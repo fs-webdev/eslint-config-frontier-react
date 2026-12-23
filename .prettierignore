@@ -1,0 +1,3 @@
+test/fixtures/
+*.snapshot
+CHANGELOG.md

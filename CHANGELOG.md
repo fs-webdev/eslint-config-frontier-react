@@ -11,6 +11,9 @@
   package.json.
 - Strictness levels: `level: 'default'` (adoptable; guardrails as warnings) and `level: 'strict'` (adopt with
   `eslint --suppress-all`).
+- **Breaking: Prettier no longer runs through ESLint.** The `prettier` layer is now `eslint-config-prettier` only.
+  Run `prettier --check .` as its own CI step, with `"prettier": "@fs/eslint-config-frontier-react/prettier-options"`
+  in package.json. On zion this cut ESLint time by 27%.
 - **Breaking: no more `eslint-config-airbnb`.** The base is `@eslint/js`, typescript-eslint 8 (type-checked),
   eslint-plugin-react, react-hooks 7, jsx-a11y and `import-x`, plus the airbnb rules we kept. Every change is in
   RULES.md.
