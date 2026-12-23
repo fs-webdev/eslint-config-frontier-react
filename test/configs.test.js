@@ -153,3 +153,27 @@ describe('viteApp preset', () => {
     assert.ok(!rules.some((rule) => rule.startsWith('jest/')))
   })
 })
+
+describe('strictness levels', () => {
+  it('reports the AI guardrails as warnings by default and errors when strict', async () => {
+    const severities = async (level) => {
+      const [result] = await eslintFor(presets.reactApp({ level })).lintFiles(['src/FullName.tsx'])
+      return new Map(result.messages.map((message) => [message.ruleId, message.severity]))
+    }
+    const byDefault = await severities('default')
+    const strict = await severities('strict')
+    for (const rule of [
+      'react-you-might-not-need-an-effect/no-derived-state',
+      'react-hooks/set-state-in-effect',
+      'no-empty',
+      'preserve-caught-error',
+    ]) {
+      assert.equal(byDefault.get(rule), 1, `${rule} warns by default`)
+      assert.equal(strict.get(rule), 2, `${rule} errors when strict`)
+    }
+  })
+
+  it('rejects an unknown level', () => {
+    assert.throws(() => presets.reactApp({ level: 'strcit' }), /Unknown level "strcit"/)
+  })
+})

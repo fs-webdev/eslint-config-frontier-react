@@ -3,6 +3,10 @@
 Composable [ESLint flat configs](https://eslint.org/docs/latest/use/configure/configuration-files) for FamilySearch
 frontier apps, Node services, GitHub Actions, tests and tooling. Requires ESLint 9 and Node 24.
 
+**CRA apps need a matching @fs/react-scripts.** @fs/react-scripts 8.x lints inside webpack with ESLint 8 and
+extends this package's eslintrc files, which 12.0 removes. Apps can move to 12.0 only with an @fs/react-scripts
+release that allows it (ESLint 9 with a flat config, or no webpack lint step).
+
 12.0 replaces the eslintrc configs built on `eslint-config-airbnb`, which hasn't been released since 2021 and
 blocks ESLint 9. The rules that were kept, dropped and added are listed in [RULES.md](RULES.md).
 
@@ -31,6 +35,26 @@ Every plugin is a dependency of this package, so a repo installs only `eslint`, 
 | `presets.viteApp()` | Vite React apps (React 18+): automatic JSX, Vitest |
 | `presets.nodeService({ tests })` | Node services, CLIs and GitHub Actions; `tests` is `'vitest'` (default), `'jest'` or `'none'` |
 | `presets.tooling()` | Config files and scripts in any repo, no type information |
+
+### Strictness levels
+
+Every preset except `tooling` takes `level`:
+
+- `'default'`: adoptable without a cleanup sprint. Rules that catch real bugs are errors; the AI guardrails, the
+  React Compiler checks and the stricter type-checked rules are warnings (`DEFAULT_WARN_RULES` in `levels.js`).
+  Run CI with `--max-warnings <today's count>` and lower it over time.
+- `'strict'`: those rules at error too (rules that are warnings in every level, such as
+  `react-hooks/exhaustive-deps`, stay warnings). Where repos should end up, and what agents need, since a zero exit code is how an
+  agent knows it's done and agents ignore warnings. To adopt it without fixing everything first:
+
+  ```bash
+  npx eslint . --suppress-all   # writes eslint-suppressions.json; commit it
+  ```
+
+  CI then fails only on new violations. When code gets fixed, `eslint --prune-suppressions` shrinks the file (ESLint
+  exits non-zero while there are suppressions left to prune).
+
+`atLevel(configs, level)` applies a level to your own list of layers.
 
 ### Layers
 

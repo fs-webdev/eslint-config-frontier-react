@@ -9,13 +9,20 @@
 - `reactApp` keeps the classic JSX transform by default, as CRA apps and zion use; `reactApp({ jsxRuntime:
   'automatic' })` and `viteApp` use the automatic one. `reactMonorepo` checks each package's imports against its own
   package.json.
+- Strictness levels: `level: 'default'` (adoptable; guardrails as warnings) and `level: 'strict'` (adopt with
+  `eslint --suppress-all`).
 - **Breaking: no more `eslint-config-airbnb`.** The base is `@eslint/js`, typescript-eslint 8 (type-checked),
   eslint-plugin-react, react-hooks 7, jsx-a11y and `import-x`, plus the airbnb rules we kept. Every change is in
   RULES.md.
 - Every plugin is now a dependency, so consumers no longer install plugins themselves.
-- New `guardrails` layer with rules aimed at AI-written code.
+- New `guardrails` layer and React rules aimed at AI-written code: swallowed errors, duplicate code, unnecessary
+  effects, `any` and assertions, disabled guards. New plugins: sonarjs, unicorn (subset), regexp, de-morgan,
+  react-you-might-not-need-an-effect.
+- `testing.js` (`@fs/eslint-config-frontier-react/testing`): helpers for plain-text snapshot tests of a config.
 - Jest and Cypress rules apply only to their own test files instead of every file.
 - The package is ESM (`"type": "module"`).
+- CRA apps need an @fs/react-scripts release that allows 12.0: 8.x extends the removed eslintrc files from
+  webpack.
 
 ## 11.8.0 - 2026-09-09
 

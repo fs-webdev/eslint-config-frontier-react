@@ -6,6 +6,7 @@
 // the automatic transform (`"jsx": "react-jsx"`, React 19 apps), which turns off the React-in-scope rules.
 import react from 'eslint-plugin-react'
 import reactHooks from 'eslint-plugin-react-hooks'
+import noUnneededEffect from 'eslint-plugin-react-you-might-not-need-an-effect'
 import jsxA11y from 'eslint-plugin-jsx-a11y'
 import zion from '@fs/eslint-plugin-zion'
 import { CODE_FILES } from '../files.js'
@@ -19,12 +20,27 @@ export default withPluginsEverywhere('fs/react', [
   {
     name: 'fs/react/rules',
     files: CODE_FILES,
-    plugins: { 'react-hooks': reactHooks, '@fs/zion': zion },
+    plugins: { 'react-hooks': reactHooks, 'react-you-might-not-need-an-effect': noUnneededEffect, '@fs/zion': zion },
     languageOptions: { parserOptions: { ecmaFeatures: { jsx: true } } },
     settings: { react: { version: 'detect' } },
     rules: {
       'react-hooks/rules-of-hooks': 'error',
       'react-hooks/exhaustive-deps': 'warn',
+
+      // The React Compiler's checks, which don't need the compiler itself: state set in effects and render,
+      // refs read during render, impure render, mutated props and state, components defined inside components.
+      // These are the effect and state mistakes generated React code makes most.
+      'react-hooks/set-state-in-effect': 'error',
+      'react-hooks/set-state-in-render': 'error',
+      'react-hooks/refs': 'error',
+      'react-hooks/purity': 'error',
+      'react-hooks/immutability': 'error',
+      'react-hooks/globals': 'error',
+      'react-hooks/static-components': 'error',
+      'react-hooks/use-memo': 'error',
+      'react-hooks/error-boundaries': 'error',
+      // "You might not need an effect": derived state, chained updates and event logic written as effects.
+      ...Object.fromEntries(Object.keys(noUnneededEffect.configs.recommended.rules).map((rule) => [rule, 'error'])),
 
       'react/prop-types': 'off',
       'react/no-unknown-property': 'off', // custom props for css (is-desktop) and layout parents (columns, growX)

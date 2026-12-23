@@ -47,33 +47,54 @@ reference). Measured against tree-person-r9's resolved config on 2026-12-22.
 | `jsx-a11y/autocomplete-valid` | jsx-a11y strict | Valid `autocomplete` values |
 | `no-restricted-globals` with confusing browser globals | airbnb, kept | `name`, `event`, `status` silently resolve to `window` |
 
-## Guardrails for AI-written code (`configs/guardrails.js`)
+## Guardrails for AI-written code (`configs/guardrails.js`, react layer)
 
-| Rule | Level | Why |
-| --- | --- | --- |
-| `max-lines` 400, `max-lines-per-function` 150 | warn | Agents grow one file instead of adding a new one |
-| `max-depth` 4, `max-params` 4 | warn | Deep nesting and long parameter lists hide mistakes |
-| `@typescript-eslint/no-explicit-any`, `no-unsafe-*` | error | `any` turns off every other type check |
-| `@typescript-eslint/no-non-null-assertion`, `consistent-type-assertions` (no object-literal assertions), `no-unnecessary-type-assertion` | error | Assertions silence the compiler instead of proving a type |
-| `@typescript-eslint/no-deprecated` | error | Models reach for older APIs |
-| `@typescript-eslint/no-floating-promises`, `no-misused-promises` | error | Unawaited promises lose their errors |
-| `@typescript-eslint/no-unnecessary-condition` | error | Defensive checks for impossible values hide the real type |
-| `@typescript-eslint/ban-ts-comment` (`@ts-expect-error` with a 10+ character reason) | error | Suppressions need a reason |
-| `@eslint-community/eslint-comments/require-description` (base) | error | Same, for ESLint disables |
-| `react-hooks/exhaustive-deps` (react) | warn | Missing deps are a common generated bug; stays warn until apps are clean |
+Every source on linting for coding agents (Ultracite's ESLint provider, Factory's "Using linters to direct agents",
+Claude Code's best practices) lands on the same pattern: lint green is the definition of done, so rules must be
+errors, messages must say what to do instead, and lint runs in the agent's loop (a hook). These rules are errors at
+the `strict` level and warnings at `default` (see the README).
 
-Restricted imports for shared utilities (e.g. `date-fns-tz` → `@fs/zion-locale/date-fns`) are repo-specific, so
-they belong in `@fs/eslint-config-tree` or the app's own config via `no-restricted-imports`.
+| Rule | Why |
+| --- | --- |
+| `max-lines` 400, `max-lines-per-function` 150, `max-depth` 4, `max-params` 4, `sonarjs/cognitive-complexity` 15 | Agents grow one file or function instead of adding a new one |
+| `@typescript-eslint/no-explicit-any`, `no-unsafe-*` | `any` turns off every other type check |
+| `@typescript-eslint/no-non-null-assertion`, `consistent-type-assertions`, `no-unnecessary-type-assertion` | Assertions silence the compiler instead of proving a type |
+| `@typescript-eslint/no-deprecated` | Models reach for older APIs |
+| `@typescript-eslint/no-floating-promises`, `no-misused-promises`, `only-throw-error`, `prefer-promise-reject-errors` | Lost and untyped errors |
+| `@typescript-eslint/no-unnecessary-condition`, `prefer-optional-chain` | Defensive checks for impossible values hide the real type |
+| `@typescript-eslint/switch-exhaustiveness-check` | Adding a union member becomes a compile-time to-do list |
+| `@typescript-eslint/ban-ts-comment` (`@ts-expect-error` with a 10+ character reason) | Suppressions need a reason |
+| `preserve-caught-error`, `no-empty` (catch too), `sonarjs/no-ignored-exceptions`, `sonarjs/no-useless-catch`, `unicorn/error-message`, `throw-new-error`, `prefer-type-error` | Swallowed errors and rethrows that drop the original |
+| `sonarjs/no-identical-functions`, `no-all-duplicated-branches`, `no-duplicated-branches`, `no-identical-conditions`, `no-identical-expressions`, `no-dead-store`, `no-redundant-jump`, `no-commented-code` | Copy-pasted helpers and dead code |
+| `sonarjs/no-collapsible-if`, `prefer-single-boolean-return`, `unicorn/no-lonely-if`, `no-negated-condition`, `de-morgan/no-negated-conjunction`, `no-negated-disjunction` | Verbose branching with a clearer form (mostly autofixable) |
+| A `unicorn` subset (`prefer-node-protocol`, `prefer-array-find`/`some`/`flat-map`, `no-useless-spread`, `no-useless-undefined`, `no-instanceof-builtins`, `prefer-string-replace-all`, `consistent-function-scoping`) | One modern idiom instead of a mix; not unicorn's `recommended`, which is noisy (`no-null`, `prevent-abbreviations`, `filename-case`) |
+| `regexp` recommended | Broken and ReDoS-prone regexes |
+| `eslint-comments/no-restricted-disable` for `no-explicit-any`, `no-unsafe-*`, `no-floating-promises`, `ban-ts-comment`, `rules-of-hooks` | Agents disable a rule when that's the quickest way to green |
+| `react-hooks` compiler checks: `set-state-in-effect`, `set-state-in-render`, `refs`, `purity`, `immutability`, `globals`, `static-components`, `use-memo`, `error-boundaries` | The effect and state mistakes generated React code makes most; they don't need the React Compiler itself |
+| `react-you-might-not-need-an-effect` recommended (derived state, chained updates, event logic in effects, ...) | Unnecessary `useEffect` is the most common LLM React mistake |
+| `react-hooks/exhaustive-deps` | warn at both levels until apps are clean |
+
+Considered and left out: `@typescript-eslint/no-magic-numbers` (noisy; encode specific constants with
+`no-restricted-syntax` instead), `strict-boolean-expressions` (noisy), `@eslint-react` (its 2.x line is the last on
+ESLint 9; move to it with ESLint 10), `eslint-plugin-barrel-files` (unmaintained since February 2025),
+experimental "AI slop" plugins (ESLint 10 only).
+
+Team conventions are best taught with `no-restricted-imports` / `no-restricted-syntax` entries whose `message` says
+what to use instead (e.g. `date-fns-tz` → `@fs/zion-locale/date-fns`). They are repo-specific, so they belong in
+`@fs/eslint-config-tree` or the app's own config.
+
+Plugin pins for ESLint 9: unicorn `~65` (66+ needs ESLint 10), `@vitest/eslint-plugin` `<1.6.28` (needs TS 6).
 
 ## Open questions for FAWG
 
 - ESLint 9 is already out of support. eslint-plugin-react and eslint-plugin-jsx-a11y don't support ESLint 10 yet;
   the alternatives are `@eslint-react/eslint-plugin` and the `eslint-plugin-jsx-a11y-x` fork.
-- Whether to turn on the React Compiler rules in react-hooks 7 (`purity`, `refs`, `set-state-in-effect`, ...).
 - Whether `react-hooks/exhaustive-deps` should become an error.
 - Whether Prettier should keep running through ESLint or run on its own (faster, and what Vercel did).
 
 ## Known churn from the zion trial run
 
-- `no-unused-vars` on `import React`: ~5,000 in zion JS files. The `jsx-runtime` preset no longer marks `React` as used, and these imports are dead under the automatic JSX runtime. Fix them with `npx react-codemod update-react-imports` before adopting, not with a rule exception.
+- `no-unused-vars` on `import React`: ~5,000 in zion. That was a config gap, now fixed: zion's Babel and the shared
+  `@fs/zion-global-types` tsconfig (`"jsx": "react"`) use the classic transform, where the import is required, so
+  the presets default to `jsxRuntime: 'classic'`.
 - Unused disable directives (`reportUnusedDisableDirectives: 'error'`): ~540 in zion, all autofixable, most for rules that no longer exist or no longer fire.
