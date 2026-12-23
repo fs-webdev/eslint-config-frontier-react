@@ -78,6 +78,7 @@ Build your own list when no preset fits. Keep `base` first and `prettier` last.
 | `json`                 | JSON, and JSONC for tsconfig and editor settings                                                                                                  |
 | `jsdoc`                | Optional JSDoc checks for JavaScript                                                                                                              |
 | `prettier`             | Turns off the ESLint rules that conflict with Prettier (`eslint-config-prettier`)                                                                 |
+| `untyped`              | Opt-out: turns off the rules that need type information, for repos too large to type-check. Add it last                                           |
 
 `configs/storybook` is the one layer outside `configs` and the presets: eslint-plugin-storybook is an optional peer whose
 major follows Storybook's, so a repo with stories installs the version that matches its Storybook and adds the layer
