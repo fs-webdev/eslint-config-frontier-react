@@ -15,6 +15,7 @@ import prettier from './configs/prettier.js'
 import react, { jsxRuntime as automaticJsx } from './configs/react.js'
 import typescript from './configs/typescript.js'
 import vitest from './configs/vitest.js'
+import { NODE_TOOLING_FILES } from './files.js'
 import { atLevel } from './levels.js'
 import { scope } from './utils.js'
 
@@ -35,6 +36,7 @@ export function reactApp({ jsxRuntime = 'classic', level = 'default' } = {}) {
       ...react,
       ...(jsxRuntime === 'automatic' ? automaticJsx : []),
       ...lodash,
+      ...scope(node, { files: NODE_TOOLING_FILES }),
       ...scope(esx, { files: ['src/**'] }),
       ...jest,
       ...cypress,
@@ -73,6 +75,7 @@ export function viteApp({ level = 'default' } = {}) {
       ...react,
       ...automaticJsx,
       ...lodash,
+      ...scope(node, { files: NODE_TOOLING_FILES }),
       ...vitest,
       ...json,
       ...guardrails,
