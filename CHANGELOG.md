@@ -9,26 +9,23 @@
 - `reactApp` keeps the classic JSX transform by default, as CRA apps and zion use; `reactApp({ jsxRuntime:
   'automatic' })` and `viteApp` use the automatic one. `reactMonorepo` checks each package's imports against its own
   package.json.
+- Strictness levels: `level: 'default'` (adoptable; guardrails as warnings) and `level: 'strict'` (adopt with
+  `eslint --suppress-all`).
 - **Breaking: no more `eslint-config-airbnb`.** The base is `@eslint/js`, typescript-eslint 8 (type-checked),
   eslint-plugin-react, react-hooks 7, jsx-a11y and `import-x`, plus the airbnb rules we kept. Every change is in
   RULES.md.
 - `reactApp` skips CRA's `src/serviceWorker.js` and `fr-test`'s coverage (`coverage-*/`, `.nyc_output/`), and lets
   app code read `process.env`, which @fs/react-scripts' webpack defines.
 - Every plugin is now a dependency, so consumers no longer install plugins themselves.
-- New `guardrails` layer with rules aimed at AI-written code.
+- New `guardrails` layer and React rules aimed at AI-written code: swallowed errors, duplicate code, unnecessary
+  effects, `any` and assertions, disabled guards. New plugins: sonarjs, unicorn (subset), regexp, de-morgan,
+  react-you-might-not-need-an-effect.
+- `testing.js` (`@fs/eslint-config-frontier-react/testing`): helpers for plain-text snapshot tests of a config.
 - Jest and Cypress rules apply only to their own test files instead of every file. New `vitest` layer, the default for `nodeService()`.
-  It turns `import-x/first` off, since tests put `vi.mock()` first.
 - New `configs/storybook` layer with eslint-plugin-storybook's recommended rules, which zion used on its own. The plugin is an optional peer, since its major follows Storybook's: repos with stories install it and import `@fs/eslint-config-frontier-react/configs/storybook`.
 - The package is ESM (`"type": "module"`).
-- Rule changes from the zion trial: `import-x/named`, `namespace` and `export` are off (TypeScript covers them without
-  the false positives), `no-implicit-coercion` stays off as in 11.x, and `prefer-const` keeps airbnb's
-  `ignoreReadBeforeAssign`. See RULES.md.
-- `package-lock.json` is committed, for reproducible CI. It doesn't change what consumers install.
-- TypeScript: `@typescript-eslint/no-unused-expressions` allows short-circuits and ternaries, and
-  `@typescript-eslint/unified-signatures` and `no-unnecessary-type-annotations` are off. See RULES.md.
-- React: `react/jsx-pascal-case`, `jsx-a11y/no-autofocus` and the jsx-a11y interaction rules keep airbnb's options.
-- Cypress: `mocha/no-exports` is off in `cypress/support/`, where helper modules export on purpose.
-- `react/display-name` is off in test files, where `jest.mock()` factories define components inline.
+- CRA apps need an @fs/react-scripts release that allows 12.0: 8.x extends the removed eslintrc files from
+  webpack.
 
 ## 11.8.0 - 2026-09-09
 

@@ -1,6 +1,7 @@
 // The guardrails for TypeScript files: no `any` or unchecked assertions, no floating promises or deprecated APIs.
 // Several restate a level the typescript layer already sets, so this file is the one place that lists them and says
-// why. They need type information, so compose them after `typescript`.
+// why. They need type information, so compose them after `typescript`; like `guardrails`, the presets set them to
+// `warn` at the default level and `error` at the strict level (see levels.js).
 import tseslint from 'typescript-eslint'
 import { TS_FILES } from '../files.js'
 import { withPluginsEverywhere } from '../utils.js'
@@ -32,10 +33,19 @@ export default withPluginsEverywhere('fs/guardrails/typescript', [
       // A promise nobody awaits loses its errors.
       '@typescript-eslint/no-floating-promises': 'error',
       '@typescript-eslint/no-misused-promises': 'error',
+      // Throw and reject with Error objects, so callers get a stack and `instanceof Error` narrowing works.
+      '@typescript-eslint/only-throw-error': 'error',
+      '@typescript-eslint/prefer-promise-reject-errors': 'error',
       // Defensive checks for values that can't be null add noise and hide the real type.
       '@typescript-eslint/no-unnecessary-condition': [
         'error',
         { allowConstantLoopConditions: 'only-allowed-literals' },
+      ],
+      '@typescript-eslint/prefer-optional-chain': 'error',
+      // Every member of a union handled, so adding one is a compile-time to-do list.
+      '@typescript-eslint/switch-exhaustiveness-check': [
+        'error',
+        { considerDefaultExhaustiveForUnions: true, requireDefaultForNonUnion: false },
       ],
       // Suppressions need a reason a reviewer can check.
       '@typescript-eslint/ban-ts-comment': [
