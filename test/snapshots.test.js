@@ -13,14 +13,23 @@ import path from 'node:path'
 import { describe, it } from 'node:test'
 import { fileURLToPath } from 'node:url'
 import { ESLint } from 'eslint'
+import { createTypeScriptImportResolver } from 'eslint-import-resolver-typescript'
 import { presets } from '../index.js'
-import { asText, block, lintLines, pluginCounts, ruleLines } from '../testing.js'
+import { asText, block, installedPackages, lintLines, pluginCounts, ruleLines } from '../testing.js'
 
 const fixtures = path.join(path.dirname(fileURLToPath(import.meta.url)), 'fixtures')
-// The fixtures have no node_modules: declare what a consumer would have installed.
+// The fixtures have no node_modules: declare what a consumer would have installed, and resolve the packages the
+// fixtures import as installed.
 const consumerSettings = {
   languageOptions: { parserOptions: { tsconfigRootDir: fixtures } },
-  settings: { jest: { version: 30 }, react: { version: '19' } },
+  settings: {
+    jest: { version: 30 },
+    react: { version: '19' },
+    'import-x/resolver-next': [
+      installedPackages(['react', '@testing-library/react']),
+      createTypeScriptImportResolver({ alwaysTryTypes: true }),
+    ],
+  },
 }
 
 const eslintFor = (config) =>

@@ -86,3 +86,21 @@ export const asText = (value) => value
  * @returns {string} The block.
  */
 export const block = (lines) => `\n${lines.join('\n')}\n`
+
+/**
+ * An import resolver for fixtures that have no node_modules. It resolves the named packages to an install location
+ * outside the fixtures, so import rules treat them as installed external packages. Nothing reads those files.
+ * Put it first in `import-x/resolver-next`, ahead of the repo's own resolver.
+ * @param {string[]} names - The packages the fixtures import.
+ * @returns {object} An `import-x/resolver-next` resolver.
+ */
+export function installedPackages(names) {
+  return {
+    name: 'installed-packages',
+    interfaceVersion: 3,
+    resolve: (source) =>
+      names.includes(source)
+        ? { found: true, path: path.join(path.parse(process.cwd()).root, 'node_modules', source, 'index.js') }
+        : { found: false },
+  }
+}

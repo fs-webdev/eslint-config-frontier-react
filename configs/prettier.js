@@ -3,12 +3,13 @@
 import prettierRecommended from 'eslint-plugin-prettier/recommended'
 import { CODE_FILES } from '../files.js'
 import prettierOptions from '../prettier-options.js'
+import { withPluginsEverywhere } from '../utils.js'
 
-export default [
+export default withPluginsEverywhere('fs/prettier', [
   {
     ...prettierRecommended,
     name: 'fs/prettier',
     files: CODE_FILES,
     rules: { ...prettierRecommended.rules, 'prettier/prettier': ['warn', prettierOptions] },
   },
-]
+])

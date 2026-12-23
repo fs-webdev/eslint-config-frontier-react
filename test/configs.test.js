@@ -6,14 +6,24 @@ import path from 'node:path'
 import { describe, it } from 'node:test'
 import { fileURLToPath } from 'node:url'
 import { ESLint } from 'eslint'
+import { createTypeScriptImportResolver } from 'eslint-import-resolver-typescript'
 import { configs, presets } from '../index.js'
+import { installedPackages } from '../testing.js'
 
 const fixtures = path.join(path.dirname(fileURLToPath(import.meta.url)), 'fixtures')
 // The fixtures have no node_modules: point type info at their tsconfig, and tell the Jest plugin which version a
-// real Jest repo would have installed (it reads jest/package.json otherwise).
+// real Jest repo would have installed (it reads jest/package.json otherwise), and resolve the packages the fixtures
+// import as installed.
 const typeInfo = {
   languageOptions: { parserOptions: { tsconfigRootDir: fixtures } },
-  settings: { jest: { version: 30 }, react: { version: '19' } },
+  settings: {
+    jest: { version: 30 },
+    react: { version: '19' },
+    'import-x/resolver-next': [
+      installedPackages(['react', '@testing-library/react']),
+      createTypeScriptImportResolver({ alwaysTryTypes: true }),
+    ],
+  },
 }
 
 function eslintFor(config) {
