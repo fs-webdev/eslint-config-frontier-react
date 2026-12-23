@@ -5,4 +5,13 @@
 import tseslint from 'typescript-eslint'
 import { CODE_FILES } from '../files.js'
 
-export default [{ ...tseslint.configs.disableTypeChecked, name: 'fs/untyped', files: CODE_FILES }]
+export default [
+  { ...tseslint.configs.disableTypeChecked, name: 'fs/untyped', files: CODE_FILES },
+  {
+    name: 'fs/untyped/plugins',
+    files: CODE_FILES,
+    // Rules from other plugins that need type information without saying so in their metadata, which is what
+    // disableTypeChecked goes by.
+    rules: { 'jest/unbound-method': 'off' },
+  },
+]
