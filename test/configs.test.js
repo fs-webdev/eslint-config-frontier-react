@@ -197,18 +197,26 @@ describe('untyped layer', () => {
     }
   })
 
-  it('lints TypeScript without a tsconfig', async () => {
-    const eslint = new ESLint({
-      cwd: fixtures,
-      overrideConfigFile: true,
-      overrideConfig: [...presets.reactApp(), ...configs.untyped, { settings: typeInfo.settings }],
-    })
-    const [result] = await eslint.lintText('export const id = (value: string): string => value\n', {
-      filePath: 'src/notInAnyTsconfig.ts',
-    })
-    assert.deepEqual(
-      result.messages.filter((message) => message.fatal),
-      []
-    )
+  it('lints TypeScript outside every tsconfig, tests included', async () => {
+    for (const preset of [presets.reactApp(), presets.nodeService({ tests: 'jest' }), presets.viteApp()]) {
+      const eslint = new ESLint({
+        cwd: fixtures,
+        overrideConfigFile: true,
+        overrideConfig: [...preset, ...configs.untyped, { settings: typeInfo.settings }],
+      })
+      for (const filePath of [
+        'src/notInAnyTsconfig.ts',
+        'src/notInAnyTsconfig.test.tsx',
+        'src/notInAnyTsconfig.cy.tsx',
+      ]) {
+        // eslint-disable-next-line no-await-in-loop -- a few files, order doesn't matter
+        const [result] = await eslint.lintText('export const id = (value: string): string => value\n', { filePath })
+        assert.deepEqual(
+          result.messages.filter((message) => message.fatal),
+          [],
+          filePath
+        )
+      }
+    }
   })
 })

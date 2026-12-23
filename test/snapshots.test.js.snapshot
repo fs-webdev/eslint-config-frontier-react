@@ -2329,7 +2329,7 @@ reactApp untyped src/types.d.ts: @eslint-community/eslint-comments=7 @fs/zion=1 
 reactApp untyped src/module.mjs: @eslint-community/eslint-comments=7 @fs/zion=1 core=141 de-morgan=2 es-x=49 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
 reactApp untyped src/legacy.cjs: @eslint-community/eslint-comments=7 @fs/zion=1 core=141 de-morgan=2 es-x=49 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
 reactApp untyped src/App.test.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 es-x=49 import-x=24 jest-dom=11 jest=20 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 testing-library=20 unicorn=13 you-dont-need-lodash-underscore=71
-reactApp untyped src/App.test.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=47 core=108 de-morgan=2 es-x=49 import-x=19 jest-dom=11 jest=21 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 testing-library=20 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp untyped src/App.test.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=47 core=108 de-morgan=2 es-x=49 import-x=19 jest-dom=11 jest=20 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 testing-library=20 unicorn=13 you-dont-need-lodash-underscore=71
 reactApp untyped src/setupTests.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 es-x=49 import-x=24 jest-dom=11 jest=20 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 testing-library=20 unicorn=13 you-dont-need-lodash-underscore=71
 reactApp untyped src/__mocks__/api.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 es-x=49 import-x=24 jest-dom=11 jest=20 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 testing-library=20 unicorn=13 you-dont-need-lodash-underscore=71
 reactApp untyped src/App.spec.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 cypress=4 de-morgan=2 es-x=49 import-x=24 jsx-a11y=31 mocha=10 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
@@ -15711,7 +15711,6 @@ parser: typescript-eslint/parser
 + jest/no-mocks-import = error
 + jest/no-standalone-expect = error
 + jest/no-test-prefixes = error
-+ jest/unbound-method = error
 + jest/valid-describe-callback = error
 + jest/valid-expect = error
 + jest/valid-expect-in-promise = error
@@ -16311,7 +16310,7 @@ unicorn/no-instanceof-builtins = warn [{"useErrorIsError":false,"strategy":"loos
 unicorn/no-lonely-if = warn
 unicorn/no-negated-condition = warn
 unicorn/no-useless-spread = warn
-unicorn/no-useless-undefined = warn [{"checkArguments":false,"checkArrowFunctionBody":true}]
+unicorn/no-useless-undefined = warn [{"checkArguments":false,"checkArrowFunctionBody":false}]
 unicorn/prefer-array-find = warn [{"checkFromLast":true}]
 unicorn/prefer-array-flat-map = warn
 unicorn/prefer-array-some = warn
