@@ -75,6 +75,9 @@ const cases = {
   },
 }
 
+// Options such as reactMonorepo's packageDir hold absolute paths, which differ per checkout.
+const withoutCheckoutPath = (lines) => lines.map((line) => line.replaceAll(fixtures, '<fixtures>'))
+
 // The resolved config of a probe, or undefined when the preset ignores the file.
 const resolve = async (eslint, file) =>
   (await eslint.isPathIgnored(file)) ? undefined : eslint.calculateConfigForFile(file)
@@ -101,9 +104,8 @@ for (const [preset, { eslint, probes: files = probes }] of Object.entries(cases)
 
     it(baseline.path, async (t) => {
       const config = await baseConfig
-      t.assert.snapshot(block([`parser: ${languageName(config)}`, ...ruleLines(config.rules)]), {
-        serializers: [asText],
-      })
+      const lines = [`parser: ${languageName(config)}`, ...ruleLines(config.rules)]
+      t.assert.snapshot(block(withoutCheckoutPath(lines)), { serializers: [asText] })
     })
 
     for (const { path: file } of others) {
@@ -115,7 +117,7 @@ for (const [preset, { eslint, probes: files = probes }] of Object.entries(cases)
           lines = [...parser, ...ruleDelta(base.rules, config.rules)]
           if (!lines.length) lines = [`(same as ${baseline.path})`]
         }
-        t.assert.snapshot(block(lines), { serializers: [asText] })
+        t.assert.snapshot(block(withoutCheckoutPath(lines)), { serializers: [asText] })
       })
     }
   })

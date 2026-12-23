@@ -8659,7 +8659,7 @@ exports[`reactApp resolved rules > vite.config.mjs 1`] = `
 
 exports[`reactMonorepo resolved rules > packages/widget/.storybook/main.js 1`] = `
 
-~ import-x/no-extraneous-dependencies = error [{"devDependencies":true,"packageDir":["/home/vetaz/fs-webdev/wt/eslint-config-frontier-react-flat-config/test/fixtures/packages/widget","/home/vetaz/fs-webdev/wt/eslint-config-frontier-react-flat-config/test/fixtures"],"includeTypes":true}]
+~ import-x/no-extraneous-dependencies = error [{"devDependencies":true,"packageDir":["<fixtures>/packages/widget","<fixtures>"],"includeTypes":true}]
 
 `;
 
@@ -8993,7 +8993,7 @@ exports[`reactMonorepo resolved rules > packages/widget/cypress/e2e/login.cy.js 
 + cypress/no-async-tests = error
 + cypress/no-unnecessary-waiting = error
 + cypress/unsafe-to-chain-command = error
-~ import-x/no-extraneous-dependencies = error [{"devDependencies":true,"packageDir":["/home/vetaz/fs-webdev/wt/eslint-config-frontier-react-flat-config/test/fixtures/packages/widget","/home/vetaz/fs-webdev/wt/eslint-config-frontier-react-flat-config/test/fixtures"],"includeTypes":true}]
+~ import-x/no-extraneous-dependencies = error [{"devDependencies":true,"packageDir":["<fixtures>/packages/widget","<fixtures>"],"includeTypes":true}]
 - max-depth
 - max-lines
 - max-lines-per-function
@@ -9122,7 +9122,7 @@ parser: typescript-eslint/parser
 - import-x/default
 - import-x/named
 - import-x/namespace
-~ import-x/no-extraneous-dependencies = error [{"devDependencies":true,"packageDir":["/home/vetaz/fs-webdev/wt/eslint-config-frontier-react-flat-config/test/fixtures/packages/widget","/home/vetaz/fs-webdev/wt/eslint-config-frontier-react-flat-config/test/fixtures"],"includeTypes":true}]
+~ import-x/no-extraneous-dependencies = error [{"devDependencies":true,"packageDir":["<fixtures>/packages/widget","<fixtures>"],"includeTypes":true}]
 - import-x/no-named-as-default-member
 - import-x/no-unresolved
 - no-class-assign
@@ -9160,7 +9160,7 @@ exports[`reactMonorepo resolved rules > packages/widget/dist/bundle.js 1`] = `
 
 exports[`reactMonorepo resolved rules > packages/widget/docs/example.js 1`] = `
 
-~ import-x/no-extraneous-dependencies = error [{"devDependencies":true,"packageDir":["/home/vetaz/fs-webdev/wt/eslint-config-frontier-react-flat-config/test/fixtures/packages/widget","/home/vetaz/fs-webdev/wt/eslint-config-frontier-react-flat-config/test/fixtures"],"includeTypes":true}]
+~ import-x/no-extraneous-dependencies = error [{"devDependencies":true,"packageDir":["<fixtures>/packages/widget","<fixtures>"],"includeTypes":true}]
 - max-depth
 - max-lines
 - max-lines-per-function
@@ -9170,7 +9170,7 @@ exports[`reactMonorepo resolved rules > packages/widget/docs/example.js 1`] = `
 
 exports[`reactMonorepo resolved rules > packages/widget/eslint.config.js 1`] = `
 
-~ import-x/no-extraneous-dependencies = error [{"devDependencies":true,"packageDir":["/home/vetaz/fs-webdev/wt/eslint-config-frontier-react-flat-config/test/fixtures/packages/widget","/home/vetaz/fs-webdev/wt/eslint-config-frontier-react-flat-config/test/fixtures"],"includeTypes":true}]
+~ import-x/no-extraneous-dependencies = error [{"devDependencies":true,"packageDir":["<fixtures>/packages/widget","<fixtures>"],"includeTypes":true}]
 - max-depth
 - max-lines
 - max-lines-per-function
@@ -9504,7 +9504,7 @@ parser: json
 
 exports[`reactMonorepo resolved rules > packages/widget/scripts/build.js 1`] = `
 
-~ import-x/no-extraneous-dependencies = error [{"devDependencies":true,"packageDir":["/home/vetaz/fs-webdev/wt/eslint-config-frontier-react-flat-config/test/fixtures/packages/widget","/home/vetaz/fs-webdev/wt/eslint-config-frontier-react-flat-config/test/fixtures"],"includeTypes":true}]
+~ import-x/no-extraneous-dependencies = error [{"devDependencies":true,"packageDir":["<fixtures>/packages/widget","<fixtures>"],"includeTypes":true}]
 
 `;
 
@@ -9617,7 +9617,7 @@ parser: typescript-eslint/parser
 - import-x/default
 - import-x/named
 - import-x/namespace
-~ import-x/no-extraneous-dependencies = error [{"devDependencies":true,"packageDir":["/home/vetaz/fs-webdev/wt/eslint-config-frontier-react-flat-config/test/fixtures/packages/widget","/home/vetaz/fs-webdev/wt/eslint-config-frontier-react-flat-config/test/fixtures"],"includeTypes":true}]
+~ import-x/no-extraneous-dependencies = error [{"devDependencies":true,"packageDir":["<fixtures>/packages/widget","<fixtures>"],"includeTypes":true}]
 - import-x/no-named-as-default-member
 - import-x/no-unresolved
 - max-depth
@@ -9673,7 +9673,7 @@ exports[`reactMonorepo resolved rules > packages/widget/src/App.spec.js 1`] = `
 + cypress/no-async-tests = error
 + cypress/no-unnecessary-waiting = error
 + cypress/unsafe-to-chain-command = error
-~ import-x/no-extraneous-dependencies = error [{"devDependencies":true,"packageDir":["/home/vetaz/fs-webdev/wt/eslint-config-frontier-react-flat-config/test/fixtures/packages/widget","/home/vetaz/fs-webdev/wt/eslint-config-frontier-react-flat-config/test/fixtures"],"includeTypes":true}]
+~ import-x/no-extraneous-dependencies = error [{"devDependencies":true,"packageDir":["<fixtures>/packages/widget","<fixtures>"],"includeTypes":true}]
 - max-depth
 - max-lines
 - max-lines-per-function
@@ -9797,7 +9797,7 @@ parser: typescript-eslint/parser
 - import-x/default
 - import-x/named
 - import-x/namespace
-~ import-x/no-extraneous-dependencies = error [{"devDependencies":true,"packageDir":["/home/vetaz/fs-webdev/wt/eslint-config-frontier-react-flat-config/test/fixtures/packages/widget","/home/vetaz/fs-webdev/wt/eslint-config-frontier-react-flat-config/test/fixtures"],"includeTypes":true}]
+~ import-x/no-extraneous-dependencies = error [{"devDependencies":true,"packageDir":["<fixtures>/packages/widget","<fixtures>"],"includeTypes":true}]
 - import-x/no-named-as-default-member
 - import-x/no-unresolved
 - max-depth
@@ -9833,7 +9833,7 @@ parser: typescript-eslint/parser
 
 exports[`reactMonorepo resolved rules > packages/widget/src/App.test.js 1`] = `
 
-~ import-x/no-extraneous-dependencies = error [{"devDependencies":true,"packageDir":["/home/vetaz/fs-webdev/wt/eslint-config-frontier-react-flat-config/test/fixtures/packages/widget","/home/vetaz/fs-webdev/wt/eslint-config-frontier-react-flat-config/test/fixtures"],"includeTypes":true}]
+~ import-x/no-extraneous-dependencies = error [{"devDependencies":true,"packageDir":["<fixtures>/packages/widget","<fixtures>"],"includeTypes":true}]
 + jest-dom/prefer-checked = error
 + jest-dom/prefer-empty = error
 + jest-dom/prefer-enabled-disabled = error
@@ -9997,7 +9997,7 @@ parser: typescript-eslint/parser
 - import-x/default
 - import-x/named
 - import-x/namespace
-~ import-x/no-extraneous-dependencies = error [{"devDependencies":true,"packageDir":["/home/vetaz/fs-webdev/wt/eslint-config-frontier-react-flat-config/test/fixtures/packages/widget","/home/vetaz/fs-webdev/wt/eslint-config-frontier-react-flat-config/test/fixtures"],"includeTypes":true}]
+~ import-x/no-extraneous-dependencies = error [{"devDependencies":true,"packageDir":["<fixtures>/packages/widget","<fixtures>"],"includeTypes":true}]
 - import-x/no-named-as-default-member
 - import-x/no-unresolved
 + jest-dom/prefer-checked = error
@@ -10225,7 +10225,7 @@ parser: typescript-eslint/parser
 
 exports[`reactMonorepo resolved rules > packages/widget/src/__mocks__/api.js 1`] = `
 
-~ import-x/no-extraneous-dependencies = error [{"devDependencies":true,"packageDir":["/home/vetaz/fs-webdev/wt/eslint-config-frontier-react-flat-config/test/fixtures/packages/widget","/home/vetaz/fs-webdev/wt/eslint-config-frontier-react-flat-config/test/fixtures"],"includeTypes":true}]
+~ import-x/no-extraneous-dependencies = error [{"devDependencies":true,"packageDir":["<fixtures>/packages/widget","<fixtures>"],"includeTypes":true}]
 + jest-dom/prefer-checked = error
 + jest-dom/prefer-empty = error
 + jest-dom/prefer-enabled-disabled = error
@@ -10319,7 +10319,7 @@ import-x/no-amd = error
 import-x/no-cycle = error [{"ignoreExternal":true,"allowUnsafeDynamicCyclicDependency":false,"includeTypes":false}]
 import-x/no-duplicates = warn
 import-x/no-dynamic-require = error
-import-x/no-extraneous-dependencies = error [{"devDependencies":["packages/widget/**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/setupTests.{js,ts,jsx,tsx}","packages/widget/**/__mocks__/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/*.spec.{js,mjs,cjs,ts,mts,cts}","packages/widget/**/*.cy.{js,jsx,ts,tsx}","packages/widget/**/*.spec.{js,jsx,ts,tsx}","packages/widget/cypress/**/*.{js,jsx,ts,tsx}","packages/widget/**/*.stories.{js,jsx,ts,tsx}","packages/widget/**/*.config.{js,mjs,cjs,ts,mts,cts}","packages/widget/.storybook/**","packages/widget/**/demo/**","packages/widget/**/docs/**","packages/widget/**/fixtures/**","packages/widget/**/__mocks__/**","packages/widget/scripts/**","packages/widget/test/**"],"packageDir":"/home/vetaz/fs-webdev/wt/eslint-config-frontier-react-flat-config/test/fixtures/packages/widget","includeTypes":true}]
+import-x/no-extraneous-dependencies = error [{"devDependencies":["packages/widget/**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/setupTests.{js,ts,jsx,tsx}","packages/widget/**/__mocks__/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/*.spec.{js,mjs,cjs,ts,mts,cts}","packages/widget/**/*.cy.{js,jsx,ts,tsx}","packages/widget/**/*.spec.{js,jsx,ts,tsx}","packages/widget/cypress/**/*.{js,jsx,ts,tsx}","packages/widget/**/*.stories.{js,jsx,ts,tsx}","packages/widget/**/*.config.{js,mjs,cjs,ts,mts,cts}","packages/widget/.storybook/**","packages/widget/**/demo/**","packages/widget/**/docs/**","packages/widget/**/fixtures/**","packages/widget/**/__mocks__/**","packages/widget/scripts/**","packages/widget/test/**"],"packageDir":"<fixtures>/packages/widget","includeTypes":true}]
 import-x/no-import-module-exports = error
 import-x/no-mutable-exports = error
 import-x/no-named-as-default = warn
@@ -10619,7 +10619,7 @@ exports[`reactMonorepo resolved rules > packages/widget/src/module.mjs 1`] = `
 
 exports[`reactMonorepo resolved rules > packages/widget/src/setupTests.js 1`] = `
 
-~ import-x/no-extraneous-dependencies = error [{"devDependencies":true,"packageDir":["/home/vetaz/fs-webdev/wt/eslint-config-frontier-react-flat-config/test/fixtures/packages/widget","/home/vetaz/fs-webdev/wt/eslint-config-frontier-react-flat-config/test/fixtures"],"includeTypes":true}]
+~ import-x/no-extraneous-dependencies = error [{"devDependencies":true,"packageDir":["<fixtures>/packages/widget","<fixtures>"],"includeTypes":true}]
 + jest-dom/prefer-checked = error
 + jest-dom/prefer-empty = error
 + jest-dom/prefer-enabled-disabled = error
@@ -10960,7 +10960,7 @@ parser: typescript-eslint/parser
 
 exports[`reactMonorepo resolved rules > packages/widget/test/login-spec.js 1`] = `
 
-~ import-x/no-extraneous-dependencies = error [{"devDependencies":true,"packageDir":["/home/vetaz/fs-webdev/wt/eslint-config-frontier-react-flat-config/test/fixtures/packages/widget","/home/vetaz/fs-webdev/wt/eslint-config-frontier-react-flat-config/test/fixtures"],"includeTypes":true}]
+~ import-x/no-extraneous-dependencies = error [{"devDependencies":true,"packageDir":["<fixtures>/packages/widget","<fixtures>"],"includeTypes":true}]
 
 `;
 
@@ -11296,7 +11296,7 @@ parser: json {"allowTrailingCommas":true}
 
 exports[`reactMonorepo resolved rules > packages/widget/vite.config.mjs 1`] = `
 
-~ import-x/no-extraneous-dependencies = error [{"devDependencies":true,"packageDir":["/home/vetaz/fs-webdev/wt/eslint-config-frontier-react-flat-config/test/fixtures/packages/widget","/home/vetaz/fs-webdev/wt/eslint-config-frontier-react-flat-config/test/fixtures"],"includeTypes":true}]
+~ import-x/no-extraneous-dependencies = error [{"devDependencies":true,"packageDir":["<fixtures>/packages/widget","<fixtures>"],"includeTypes":true}]
 - max-depth
 - max-lines
 - max-lines-per-function

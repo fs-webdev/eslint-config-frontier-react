@@ -26,7 +26,9 @@ Every plugin is a dependency of this package, so a repo installs only `eslint`, 
 
 | Preset | For |
 | --- | --- |
-| `presets.reactApp()` | React apps and libraries on @fs/react-scripts: browser code, Jest, Cypress, ES2022 in `src/` |
+| `presets.reactApp({ jsxRuntime })` | Create React App apps on @fs/react-scripts (about 100 repos): browser code, Jest, Cypress, ES2022 in `src/`. `jsxRuntime` is `'classic'` (default: tsconfig `"jsx": "react"`, files import React) or `'automatic'` |
+| `presets.reactMonorepo({ root })` | Monorepos of React packages such as zion: `reactApp` plus a dependency check per package against its own package.json. `root` is `import.meta.dirname` |
+| `presets.viteApp()` | Vite React apps (React 18+): automatic JSX, Vitest |
 | `presets.nodeService({ tests })` | Node services, CLIs and GitHub Actions; `tests` is `'vitest'` (default), `'jest'` or `'none'` |
 | `presets.tooling()` | Config files and scripts in any repo, no type information |
 
