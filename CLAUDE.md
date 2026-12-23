@@ -10,7 +10,7 @@ A shared ESLint package (`@fs/eslint-config-frontier-react`) of composable **fla
 
 PRs run `npm install` → `npm run lint` → `npm test`; pushes to `master` also run `npm run publish`.
 
-`npm test` (`node --test test/*.test.js`) loads every layer in `configs/` and every preset the way a consumer does, resolves them for fixture files in `test/fixtures/`, and lints those fixtures. That catches typo'd rule names, plugins that don't load, and rules that crash on this ESLint version. The fixtures have no `node_modules`, so the test sets the Jest and React versions in `settings`.
+`npm test` (`node --test test/*.test.js`) loads every layer in `configs/` and every preset the way a consumer does, resolves them for every file shape in `test/probes.js` (paths that need not exist; the snapshot holds the full rule list for the baseline shape and a `+`/`-`/`~` diff against it for each other shape), and lints the fixtures in `test/fixtures/`. Add a shape to `probes.js` when a layer starts treating a new kind of file differently. That catches typo'd rule names, plugins that don't load, and rules that crash on this ESLint version. The fixtures have no `node_modules`, so the test sets the Jest and React versions in `settings`.
 
 `npm install`, not `npm ci`, and no `cache: npm` — `package-lock.json` is gitignored here.
 
