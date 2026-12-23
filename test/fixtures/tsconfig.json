@@ -1,5 +1,5 @@
 {
   // comments are allowed here
-  "compilerOptions": { "strict": true, "jsx": "react-jsx", "module": "esnext", "moduleResolution": "bundler", "target": "es2022", "noEmit": true, "skipLibCheck": true },
+  "compilerOptions": { "strict": true, "jsx": "react", "module": "esnext", "moduleResolution": "bundler", "target": "es2022", "noEmit": true, "skipLibCheck": true },
   "include": ["src", "cypress"],
 }

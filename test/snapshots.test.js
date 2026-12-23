@@ -55,6 +55,18 @@ const cases = {
   reactApp: {
     eslint: eslintFor(presets.reactApp()),
   },
+  // Only the rule list differs from reactApp: the React-in-scope rules are off.
+  'reactApp automatic JSX': {
+    eslint: eslintFor(presets.reactApp({ jsxRuntime: 'automatic' })),
+  },
+  // Every shape inside a package, since each package's dev files and dependencies are its own.
+  reactMonorepo: {
+    eslint: eslintFor(presets.reactMonorepo({ root: fixtures })),
+    probes: probes.map((probe) => ({ ...probe, path: `packages/widget/${probe.path}` })),
+  },
+  viteApp: {
+    eslint: eslintFor(presets.viteApp()),
+  },
   nodeService: {
     eslint: eslintFor(presets.nodeService()),
   },
@@ -67,13 +79,11 @@ const cases = {
 const resolve = async (eslint, file) =>
   (await eslint.isPathIgnored(file)) ? undefined : eslint.calculateConfigForFile(file)
 
-const [baseline, ...others] = probes
-
 describe('plugin counts per preset and file shape', () => {
   it('overview', async (t) => {
     const lines = []
-    for (const [preset, { eslint }] of Object.entries(cases)) {
-      for (const { path: file } of probes) {
+    for (const [preset, { eslint, probes: files = probes }] of Object.entries(cases)) {
+      for (const { path: file } of files) {
         // eslint-disable-next-line no-await-in-loop -- sequential keeps the output order stable
         const config = await resolve(eslint, file)
         lines.push(`${preset} ${file}: ${config ? pluginCounts(config.rules) : '(ignored)'}`)
@@ -83,8 +93,10 @@ describe('plugin counts per preset and file shape', () => {
   })
 })
 
-for (const [preset, { eslint }] of Object.entries(cases)) {
+for (const [preset, { eslint, probes: files = probes }] of Object.entries(cases)) {
   describe(`${preset} resolved rules`, () => {
+    // The first shape is the baseline the others are compared with.
+    const [baseline, ...others] = files
     const baseConfig = resolve(eslint, baseline.path)
 
     it(baseline.path, async (t) => {

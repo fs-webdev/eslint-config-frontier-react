@@ -1,4 +1,4 @@
-# Lint, validate every shareable config, and publish to Artifactory. Replaces .travis.yml.
+# Lint, test every layer and preset, and publish to Artifactory on master.
 name: CI
 
 on:
@@ -23,7 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # `scope: '@fs'` matches the `@fs:registry=` line Travis hand-wrote.
+      # `scope: '@fs'` points the @fs packages at Artifactory.
       # No `cache: npm` -- package-lock.json is gitignored, and the cache needs a lockfile.
       - uses: actions/setup-node@v4
         with:
