@@ -1,6 +1,6 @@
 // Ready-made combinations of the layers in configs/. Each preset is a plain array, so a repo can spread it and
-// append its own entries, or build its own list from the layers instead. Every preset but `tooling` takes `level`:
-// `'default'` (adoptable, stricter rules as warnings) or `'strict'` (those rules at error too); see levels.js.
+// append its own entries, or build its own list from the layers instead. Each takes `level`: `'default'` (adoptable,
+// stricter rules as warnings) or `'strict'` (those rules at error too); see levels.js.
 import base from './configs/base.js'
 import browser from './configs/browser.js'
 import cypress from './configs/cypress.js'
@@ -16,7 +16,7 @@ import react, { jsxRuntime as automaticJsx } from './configs/react.js'
 import typescript from './configs/typescript.js'
 import typescriptGuardrails from './configs/typescript-guardrails.js'
 import vitest from './configs/vitest.js'
-import { CRA_IGNORES } from './files.js'
+import { CRA_IGNORES, NODE_TOOLING_FILES } from './files.js'
 import { atLevel } from './levels.js'
 import { scope } from './utils.js'
 
@@ -35,31 +35,26 @@ export const createReactApp = [
  * @returns {import('eslint').Linter.Config[]} The preset.
  */
 export function reactApp({ jsxRuntime = 'classic', level = 'default' } = {}) {
-  return atLevel(reactAppLayers({ jsxRuntime }), level)
-}
-
-/**
- * The reactApp layers, before the level is applied.
- * @param {{ jsxRuntime: 'classic' | 'automatic' }} options - The JSX transform.
- * @returns {import('eslint').Linter.Config[]} The layers.
- */
-function reactAppLayers({ jsxRuntime }) {
-  return [
-    ...createReactApp,
-    ...base,
-    ...browser,
-    ...typescript,
-    ...react,
-    ...(jsxRuntime === 'automatic' ? automaticJsx : []),
-    ...lodash,
-    ...scope(esx, { files: ['src/**'] }),
-    ...jest,
-    ...cypress,
-    ...json,
-    ...guardrails,
-    ...typescriptGuardrails,
-    ...prettier,
-  ]
+  return atLevel(
+    [
+      ...createReactApp,
+      ...base,
+      ...browser,
+      ...typescript,
+      ...react,
+      ...(jsxRuntime === 'automatic' ? automaticJsx : []),
+      ...lodash,
+      ...scope(node, { files: NODE_TOOLING_FILES }),
+      ...scope(esx, { files: ['src/**'] }),
+      ...jest,
+      ...cypress,
+      ...json,
+      ...guardrails,
+      ...typescriptGuardrails,
+      ...prettier,
+    ],
+    level
+  )
 }
 
 /**
@@ -70,19 +65,16 @@ function reactAppLayers({ jsxRuntime }) {
  *   `root` is the monorepo root (`import.meta.dirname`); the rest as in `monorepoPackages` and `reactApp`.
  * @returns {import('eslint').Linter.Config[]} The preset.
  */
-export function reactMonorepo({ jsxRuntime = 'classic', level = 'default', ...packageOptions }) {
+export function reactMonorepo({ jsxRuntime, level, ...packageOptions }) {
   const { packagesDir = 'packages' } = packageOptions
-  // Prettier stays last, so the package checks go in front of it. The level applies to the whole list, these too.
-  const layers = reactAppLayers({ jsxRuntime }).slice(0, -prettier.length)
-  return atLevel(
-    [
-      ...layers,
-      ...scope(esx, { files: [`${packagesDir}/*/src/**`] }),
-      ...monorepoPackages(packageOptions),
-      ...prettier,
-    ],
-    level
-  )
+  // Prettier stays last, so the package checks go in front of it.
+  const layers = reactApp({ jsxRuntime, level }).slice(0, -prettier.length)
+  return [
+    ...layers,
+    ...scope(esx, { files: [`${packagesDir}/*/src/**`] }),
+    ...monorepoPackages(packageOptions),
+    ...prettier,
+  ]
 }
 
 /**
@@ -99,6 +91,7 @@ export function viteApp({ level = 'default' } = {}) {
       ...react,
       ...automaticJsx,
       ...lodash,
+      ...scope(node, { files: NODE_TOOLING_FILES }),
       ...vitest,
       ...json,
       ...guardrails,
