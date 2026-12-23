@@ -1,0 +1,44 @@
+// Cypress component and e2e tests, with the mocha structure rules frontier has always applied to them.
+import cypress from 'eslint-plugin-cypress'
+import mocha from 'eslint-plugin-mocha'
+import { CYPRESS_FILES, TS_FILES } from '../files.js'
+import { scope, withPluginsEverywhere } from '../utils.js'
+
+export const mochaStructureRules = {
+  'mocha/consistent-spacing-between-blocks': 'error',
+  'mocha/no-async-suite': 'error',
+  'mocha/no-empty-title': 'error',
+  'mocha/no-exclusive-tests': 'error',
+  'mocha/no-identical-title': 'error',
+  'mocha/no-nested-tests': 'error',
+  'mocha/no-return-and-callback': 'error',
+  'mocha/no-sibling-hooks': 'error',
+  'mocha/no-pending-tests': 'error',
+}
+
+export default withPluginsEverywhere('fs/cypress', [
+  { ...cypress.configs.recommended, name: 'fs/cypress/recommended', files: CYPRESS_FILES },
+  {
+    name: 'fs/cypress/rules',
+    files: CYPRESS_FILES,
+    plugins: { mocha },
+    rules: {
+      ...mochaStructureRules,
+      'mocha/no-exports': 'error',
+      // chai assertions are bare expressions: `expect(x).to.be.true`
+      'no-unused-expressions': 'off',
+    },
+  },
+  ...scope(
+    [
+      {
+        name: 'fs/cypress/typescript',
+        files: CYPRESS_FILES,
+        rules: { '@typescript-eslint/no-unused-expressions': 'off' },
+      },
+    ],
+    {
+      files: TS_FILES,
+    }
+  ),
+])

@@ -1,5 +1,18 @@
 # CHANGELOG
 
+## 12.0.0 - unreleased
+
+- **Breaking: flat config only, ESLint 9.** The eslintrc configs (`index`, `react`, `es6`, `typescript`, `jest`,
+  `cypress`, `esx`, `json`, `jsdoc`, `node`, `dont-need-lodash`, `noFixRules`, `prettierSetup`) are replaced by
+  flat-config layers in `configs/` and three presets (`reactApp`, `nodeService`, `tooling`). See the README.
+- **Breaking: no more `eslint-config-airbnb`.** The base is `@eslint/js`, typescript-eslint 8 (type-checked),
+  eslint-plugin-react, react-hooks 7, jsx-a11y and `import-x`, plus the airbnb rules we kept. Every change is in
+  RULES.md.
+- Every plugin is now a dependency, so consumers no longer install plugins themselves.
+- New `guardrails` layer with rules aimed at AI-written code.
+- Jest and Cypress rules apply only to their own test files instead of every file.
+- The package is ESM (`"type": "module"`).
+
 ## 11.8.0 - 2026-09-09
 
 - Replace Travis CI with GitHub Actions (`.github/workflows/ci.yml`). PRs now run lint + config

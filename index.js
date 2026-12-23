@@ -1,16 +1,49 @@
-// we don't include typescript out of the box here because the eslint typescript plugin REQUIRES typescript
-// to be installed. The vast majority of apps do not use typescript at this time, so it make zero sense for
-// them to have to install typescript, just to use eslint.
+// @fs/eslint-config-frontier-react: composable ESLint flat configs.
+//
+//   // eslint.config.mjs in a React app
+//   import { defineConfig } from 'eslint/config'
+//   import { presets } from '@fs/eslint-config-frontier-react'
+//   export default defineConfig(presets.reactApp())
+//
+//   // or pick layers
+//   import { configs } from '@fs/eslint-config-frontier-react'
+//   export default defineConfig([...configs.base, ...configs.node, ...configs.typescript, ...configs.prettier])
+import base from './configs/base.js'
+import browser from './configs/browser.js'
+import cypress from './configs/cypress.js'
+import esx from './configs/esx.js'
+import guardrails from './configs/guardrails.js'
+import jest from './configs/jest.js'
+import jsdoc from './configs/jsdoc.js'
+import json from './configs/json.js'
+import lodash from './configs/lodash.js'
+import node from './configs/node.js'
+import prettier from './configs/prettier.js'
+import react from './configs/react.js'
+import typescript from './configs/typescript.js'
+import vitest from './configs/vitest.js'
+import * as presets from './presets.js'
 
-module.exports = {
-  extends: [
-    '@fs/eslint-config-frontier-react/react',
-    '@fs/eslint-config-frontier-react/es6',
-    '@fs/eslint-config-frontier-react/json',
-    '@fs/eslint-config-frontier-react/jest',
-    '@fs/eslint-config-frontier-react/cypress',
-    '@fs/eslint-config-frontier-react/dont-need-lodash',
-    '@fs/eslint-config-frontier-react/prettierSetup', // Always have prettier last so it can override format rules in the extends before it
-  ],
-  overrides: [{ files: ['src/**'], extends: ['@fs/eslint-config-frontier-react/esx'] }],
+export const configs = {
+  base,
+  browser,
+  cypress,
+  esx,
+  guardrails,
+  jest,
+  jsdoc,
+  json,
+  lodash,
+  node,
+  prettier,
+  react,
+  typescript,
+  vitest,
 }
+
+export { presets }
+export * as files from './files.js'
+export { scope, withPluginsEverywhere } from './utils.js'
+export { default as prettierOptions } from './prettier-options.js'
+
+export default presets.reactApp()
