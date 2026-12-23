@@ -12,6 +12,7 @@ const assert = require('node:assert/strict')
 const path = require('node:path')
 const { describe, it } = require('node:test')
 // The eslintrc API by its explicit name: under ESLint 9 (also in the peer range) `ESLint` is the flat-config class.
+// eslint-disable-next-line import/no-unresolved -- eslint-plugin-import doesn't read the `exports` map that defines it
 const { LegacyESLint } = require('eslint/use-at-your-own-risk')
 const { asText, block, linkSelfIntoNodeModules, lintLines, pluginCounts, ruleLines } = require('./helpers')
 
@@ -28,8 +29,13 @@ const eslintFor = (configs) =>
     resolvePluginsRelativeTo: repoRoot,
     baseConfig: {
       extends: configs.map(config),
-      // The fixtures have no real node_modules: declare what a consumer would have installed.
-      settings: { jest: { version: 30 }, react: { version: '19' } },
+      // The fixtures have no node_modules: declare what a consumer would have installed, and treat the packages the
+      // fixtures import as installed.
+      settings: {
+        jest: { version: 30 },
+        react: { version: '19' },
+        'import/core-modules': ['react', '@testing-library/react'],
+      },
     },
   })
 

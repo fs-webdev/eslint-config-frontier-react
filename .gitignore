@@ -61,5 +61,3 @@ typings/
 .next
 package-lock.json
 
-# Stub packages so import rules can resolve fixture imports
-!test/fixtures/node_modules/
