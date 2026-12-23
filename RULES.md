@@ -17,7 +17,6 @@ reference). Measured against tree-person-r9's resolved config on 2026-12-22.
 | `react/forbid-prop-types`, `react/default-props-match-prop-types`, `react/no-unused-prop-types`, `react/forbid-foreign-prop-types`, `react/prefer-exact-props` | prop-types era; TypeScript types props |
 | `react/sort-comp`, `react/state-in-constructor`, `react/static-property-placement`, `react/no-did-update-set-state`, `react/no-will-update-set-state`, `react/no-access-state-in-setstate`, `react/no-arrow-function-lifecycle`, `react/no-redundant-should-component-update`, `react/no-unused-class-component-methods`, `react/no-unused-state`, `react/prefer-es6-class`, `react/prefer-stateless-function` | Class-component rules; new code is function components |
 | `react/destructuring-assignment` | Style only |
-| `react/react-in-jsx-scope`, `react/jsx-uses-react` | Not needed with the automatic JSX runtime |
 | `jsx-a11y/control-has-associated-label`, `jsx-a11y/lang` | Not in jsx-a11y `strict`; worth a look before release |
 | `import/no-unresolved`, `import/named`, `import/default`, `import/namespace`, `import/no-named-as-default-member` on TypeScript | TypeScript checks these when the repo runs `tsc`; typescript-eslint recommends turning them off |
 | `@babel/no-unused-expressions` | `no-unused-expressions` / typescript-eslint's version replace it; no Babel parser any more |
@@ -48,6 +47,7 @@ reference). Measured against tree-person-r9's resolved config on 2026-12-22.
 | `consistent-return` | error | `@typescript-eslint/consistent-return` in TypeScript files | Knows `void` and `Promise<void>` returns; still checked when tsconfig lacks `noImplicitReturns` (not part of `strict`) |
 | `max-classes-per-file` in Jest and Vitest tests | 1 | off | Tests fake APIs with several small classes in one file (actions, slack-updater-bot) |
 | `import-x/first` in Vitest tests | error | off | Vitest hoists `vi.mock()` above the imports, and tests write it first so the file reads in the order it runs (tree-arches trial: 385) |
+| `react/react-in-jsx-scope`, `react/jsx-uses-react` | error | error with `jsxRuntime: 'classic'` (the default), off with `'automatic'` and in `viteApp` | Only the classic transform needs React in scope |
 | `import-x/order` | airbnb groups | built-ins, packages and internal in one group | Keeps the order rule without fights over grouping |
 | `react/display-name` | off (airbnb) | on (react `recommended`), but off in Jest, Vitest and Cypress files | Test files define components inline, as `jest.mock()` factories and wrappers, where a name adds nothing (zion: 117 of its reports; tree-person 67 of 70) |
 | `mocha/no-exports` | every file in `cypress/` | off in `cypress/support/` | Support files are helper modules that exist to export; only specs shouldn't (zion trial: 8) |

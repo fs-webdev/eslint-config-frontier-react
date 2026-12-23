@@ -4,7 +4,11 @@
 
 - **Breaking: flat config only, ESLint 9.** The eslintrc configs (`index`, `react`, `es6`, `typescript`, `jest`,
   `cypress`, `esx`, `json`, `jsdoc`, `node`, `dont-need-lodash`, `noFixRules`, `prettierSetup`) are replaced by
-  flat-config layers in `configs/` and three presets (`reactApp`, `nodeService`, `tooling`). See the README.
+  flat-config layers in `configs/` and presets (`reactApp`, `reactMonorepo`, `viteApp`, `nodeService`, `tooling`).
+  See the README.
+- `reactApp` keeps the classic JSX transform by default, as CRA apps and zion use; `reactApp({ jsxRuntime:
+  'automatic' })` and `viteApp` use the automatic one. `reactMonorepo` checks each package's imports against its own
+  package.json.
 - **Breaking: no more `eslint-config-airbnb`.** The base is `@eslint/js`, typescript-eslint 8 (type-checked),
   eslint-plugin-react, react-hooks 7, jsx-a11y and `import-x`, plus the airbnb rules we kept. Every change is in
   RULES.md.

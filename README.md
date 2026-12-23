@@ -10,13 +10,13 @@ blocks ESLint 9. The rules that were kept, dropped and added are listed in [RULE
 
 ```js
 // eslint.config.mjs in a React app
-import { defineConfig } from 'eslint/config'
-import { presets } from '@fs/eslint-config-frontier-react'
+import { defineConfig } from "eslint/config";
+import { presets } from "@fs/eslint-config-frontier-react";
 
 export default defineConfig([
   ...presets.reactApp(),
   // your own entries last
-])
+]);
 ```
 
 Every plugin is a dependency of this package, so a repo installs only `eslint`, this package and `typescript` 5.x or
@@ -24,11 +24,13 @@ Every plugin is a dependency of this package, so a repo installs only `eslint`, 
 
 ### Presets
 
-| Preset                           | For                                                                                           |
-| -------------------------------- | --------------------------------------------------------------------------------------------- |
-| `presets.reactApp()`             | React apps and libraries on @fs/react-scripts: browser code, Jest, Cypress, ES2022 in `src/`  |
-| `presets.nodeService({ tests })` | Node services, CLIs and GitHub Actions; `tests` is `'vitest'` (default), `'jest'` or `'none'` |
-| `presets.tooling()`              | Config files and scripts in any repo, no type information                                     |
+| Preset                             | For                                                                                                                                                                                                                |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `presets.reactApp({ jsxRuntime })` | Create React App apps on @fs/react-scripts (about 100 repos): browser code, Jest, Cypress, ES2022 in `src/`. `jsxRuntime` is `'classic'` (default: tsconfig `"jsx": "react"`, files import React) or `'automatic'` |
+| `presets.reactMonorepo({ root })`  | Monorepos of React packages such as zion: `reactApp` plus a dependency check per package against its own package.json. `root` is `import.meta.dirname`                                                             |
+| `presets.viteApp()`                | Vite React apps (React 18+): automatic JSX, Vitest                                                                                                                                                                 |
+| `presets.nodeService({ tests })`   | Node services, CLIs and GitHub Actions; `tests` is `'vitest'` (default), `'jest'` or `'none'`                                                                                                                      |
+| `presets.tooling()`                | Config files and scripts in any repo, no type information                                                                                                                                                          |
 
 ### Layers
 
@@ -39,6 +41,7 @@ Build your own list when no preset fits. Keep `base` first and `prettier` last.
 | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `base`                 | `@eslint/js` recommended, kept airbnb rules, `import-x`, eslint-comments; default ignores                                                         |
 | `browser`              | Browser globals, confusing-globals guard, extensionless imports                                                                                   |
+| `createReactApp`       | What `@fs/react-scripts` adds: skips CRA's `src/serviceWorker` and test coverage output, and defines `process` (for `process.env`) in `src/`      |
 | `node`                 | Node globals, `console` allowed                                                                                                                   |
 | `typescript`           | typescript-eslint `strictTypeChecked` + `stylisticTypeChecked` for `*.ts(x)`, via the project service                                             |
 | `react`                | eslint-plugin-react, react-hooks, jsx-a11y (strict), zion's `logical-over-directional`                                                            |
@@ -52,25 +55,15 @@ Build your own list when no preset fits. Keep `base` first and `prettier` last.
 | `jsdoc`                | Optional JSDoc checks for JavaScript                                                                                                              |
 | `prettier`             | Prettier as a lint rule with the shared options                                                                                                   |
 
-`configs/storybook` is the one layer outside `configs` and the presets: eslint-plugin-storybook is an optional peer whose
-major follows Storybook's, so a repo with stories installs the version that matches its Storybook and adds the layer
-itself. It checks `*.stories.*` and `.storybook/main.*`.
-
-```js
-import storybook from '@fs/eslint-config-frontier-react/configs/storybook'
-
-export default defineConfig([...presets.reactApp(), ...storybook])
-```
-
 `files` exports the globs the layers use, and `scope(layer, { files, ignores })` narrows a layer to part of a repo:
 
 ```js
-import { configs, scope } from '@fs/eslint-config-frontier-react'
+import { configs, scope } from "@fs/eslint-config-frontier-react";
 
 export default [
   ...configs.base,
-  ...scope(configs.jest, { ignores: ['test/**'] }), // Jest files outside the acceptance tests
-]
+  ...scope(configs.jest, { ignores: ["test/**"] }), // Jest everywhere except the acceptance tests
+];
 ```
 
 ### TypeScript
