@@ -16,7 +16,7 @@ import { describe, it } from 'node:test'
 import { fileURLToPath } from 'node:url'
 import { ESLint } from 'eslint'
 import { createTypeScriptImportResolver } from 'eslint-import-resolver-typescript'
-import { presets } from '../index.js'
+import { configs, presets } from '../index.js'
 import {
   asText,
   block,
@@ -54,6 +54,10 @@ const eslintFor = (config) =>
 const cases = {
   reactApp: {
     eslint: eslintFor(presets.reactApp()),
+  },
+  // Only the rule list differs from reactApp: no rule that needs type information.
+  'reactApp untyped': {
+    eslint: eslintFor([...presets.reactApp(), ...configs.untyped]),
   },
   'reactApp strict': {
     eslint: eslintFor(presets.reactApp({ level: 'strict' })),

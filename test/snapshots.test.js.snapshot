@@ -2321,6 +2321,33 @@ reactApp package.json: json=4
 reactApp tsconfig.json: json=4
 reactApp .vscode/settings.json: json=4
 reactApp dist/bundle.js: (ignored)
+reactApp untyped src/index.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=141 de-morgan=2 es-x=49 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
+reactApp untyped src/App.jsx: @eslint-community/eslint-comments=7 @fs/zion=1 core=141 de-morgan=2 es-x=49 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
+reactApp untyped src/App.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=47 core=112 de-morgan=2 es-x=49 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
+reactApp untyped src/util.ts: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=47 core=112 de-morgan=2 es-x=49 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
+reactApp untyped src/types.d.ts: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=47 core=112 de-morgan=2 es-x=49 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
+reactApp untyped src/module.mjs: @eslint-community/eslint-comments=7 @fs/zion=1 core=141 de-morgan=2 es-x=49 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
+reactApp untyped src/legacy.cjs: @eslint-community/eslint-comments=7 @fs/zion=1 core=141 de-morgan=2 es-x=49 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
+reactApp untyped src/App.test.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 es-x=49 import-x=24 jest-dom=11 jest=20 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 testing-library=20 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp untyped src/App.test.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=47 core=108 de-morgan=2 es-x=49 import-x=19 jest-dom=11 jest=21 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 testing-library=20 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp untyped src/setupTests.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 es-x=49 import-x=24 jest-dom=11 jest=20 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 testing-library=20 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp untyped src/__mocks__/api.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 es-x=49 import-x=24 jest-dom=11 jest=20 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 testing-library=20 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp untyped src/App.spec.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 cypress=4 de-morgan=2 es-x=49 import-x=24 jsx-a11y=31 mocha=10 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp untyped src/App.cy.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=46 core=108 cypress=4 de-morgan=2 es-x=49 import-x=19 jsx-a11y=31 mocha=10 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp untyped cypress/e2e/login.cy.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 cypress=4 de-morgan=2 import-x=24 jsx-a11y=31 mocha=10 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp untyped cypress/support/commands.ts: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=46 core=108 cypress=4 de-morgan=2 import-x=19 jsx-a11y=31 mocha=10 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp untyped src/App.stories.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=47 core=108 de-morgan=2 es-x=49 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp untyped .storybook/main.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp untyped vite.config.mjs: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp untyped eslint.config.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp untyped scripts/build.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp untyped test/login-spec.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp untyped tools/release.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=141 de-morgan=2 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
+reactApp untyped docs/example.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp untyped package.json: json=4
+reactApp untyped tsconfig.json: json=4
+reactApp untyped .vscode/settings.json: json=4
+reactApp untyped dist/bundle.js: (ignored)
 reactApp strict src/index.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=141 de-morgan=2 es-x=49 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
 reactApp strict src/App.jsx: @eslint-community/eslint-comments=7 @fs/zion=1 core=141 de-morgan=2 es-x=49 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
 reactApp strict src/App.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=100 core=112 de-morgan=2 es-x=49 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
@@ -13791,6 +13818,3431 @@ parser: json {"allowTrailingCommas":true}
 `;
 
 exports[`reactApp strict resolved rules > vite.config.mjs 1`] = `
+
+- es-x/no-array-prototype-findlast-findlastindex
+- es-x/no-array-prototype-tosorted
+- es-x/no-array-prototype-tospliced
+- es-x/no-array-prototype-with
+- es-x/no-arraybuffer-prototype-transfer
+- es-x/no-atomics-waitasync
+- es-x/no-dataview-prototype-getfloat16-setfloat16
+- es-x/no-dynamic-import-options
+- es-x/no-float16array
+- es-x/no-hashbang
+- es-x/no-import-attributes
+- es-x/no-intl-durationformat
+- es-x/no-intl-numberformat-prototype-formatrange
+- es-x/no-intl-numberformat-prototype-formatrangetoparts
+- es-x/no-intl-pluralrules-prototype-selectrange
+- es-x/no-iterator
+- es-x/no-iterator-prototype-drop
+- es-x/no-iterator-prototype-every
+- es-x/no-iterator-prototype-filter
+- es-x/no-iterator-prototype-find
+- es-x/no-iterator-prototype-flatmap
+- es-x/no-iterator-prototype-foreach
+- es-x/no-iterator-prototype-map
+- es-x/no-iterator-prototype-reduce
+- es-x/no-iterator-prototype-some
+- es-x/no-iterator-prototype-take
+- es-x/no-iterator-prototype-toarray
+- es-x/no-json-modules
+- es-x/no-map-groupby
+- es-x/no-math-f16round
+- es-x/no-object-groupby
+- es-x/no-promise-try
+- es-x/no-promise-withresolvers
+- es-x/no-regexp-duplicate-named-capturing-groups
+- es-x/no-regexp-escape
+- es-x/no-regexp-modifiers
+- es-x/no-regexp-unicode-property-escapes-2023
+- es-x/no-regexp-v-flag
+- es-x/no-resizable-and-growable-arraybuffers
+- es-x/no-set-prototype-difference
+- es-x/no-set-prototype-intersection
+- es-x/no-set-prototype-isdisjointfrom
+- es-x/no-set-prototype-issubsetof
+- es-x/no-set-prototype-issupersetof
+- es-x/no-set-prototype-symmetricdifference
+- es-x/no-set-prototype-union
+- es-x/no-string-prototype-iswellformed
+- es-x/no-string-prototype-towellformed
+- es-x/no-trailing-dynamic-import-commas
+- max-depth
+- max-lines
+- max-lines-per-function
+- max-params
+- sonarjs/cognitive-complexity
+- sonarjs/no-commented-code
+- sonarjs/no-identical-functions
+- unicorn/consistent-function-scoping
+
+`;
+
+exports[`reactApp untyped resolved rules > .storybook/main.js 1`] = `
+
+- es-x/no-array-prototype-findlast-findlastindex
+- es-x/no-array-prototype-tosorted
+- es-x/no-array-prototype-tospliced
+- es-x/no-array-prototype-with
+- es-x/no-arraybuffer-prototype-transfer
+- es-x/no-atomics-waitasync
+- es-x/no-dataview-prototype-getfloat16-setfloat16
+- es-x/no-dynamic-import-options
+- es-x/no-float16array
+- es-x/no-hashbang
+- es-x/no-import-attributes
+- es-x/no-intl-durationformat
+- es-x/no-intl-numberformat-prototype-formatrange
+- es-x/no-intl-numberformat-prototype-formatrangetoparts
+- es-x/no-intl-pluralrules-prototype-selectrange
+- es-x/no-iterator
+- es-x/no-iterator-prototype-drop
+- es-x/no-iterator-prototype-every
+- es-x/no-iterator-prototype-filter
+- es-x/no-iterator-prototype-find
+- es-x/no-iterator-prototype-flatmap
+- es-x/no-iterator-prototype-foreach
+- es-x/no-iterator-prototype-map
+- es-x/no-iterator-prototype-reduce
+- es-x/no-iterator-prototype-some
+- es-x/no-iterator-prototype-take
+- es-x/no-iterator-prototype-toarray
+- es-x/no-json-modules
+- es-x/no-map-groupby
+- es-x/no-math-f16round
+- es-x/no-object-groupby
+- es-x/no-promise-try
+- es-x/no-promise-withresolvers
+- es-x/no-regexp-duplicate-named-capturing-groups
+- es-x/no-regexp-escape
+- es-x/no-regexp-modifiers
+- es-x/no-regexp-unicode-property-escapes-2023
+- es-x/no-regexp-v-flag
+- es-x/no-resizable-and-growable-arraybuffers
+- es-x/no-set-prototype-difference
+- es-x/no-set-prototype-intersection
+- es-x/no-set-prototype-isdisjointfrom
+- es-x/no-set-prototype-issubsetof
+- es-x/no-set-prototype-issupersetof
+- es-x/no-set-prototype-symmetricdifference
+- es-x/no-set-prototype-union
+- es-x/no-string-prototype-iswellformed
+- es-x/no-string-prototype-towellformed
+- es-x/no-trailing-dynamic-import-commas
+- max-depth
+- max-lines
+- max-lines-per-function
+- max-params
+- sonarjs/cognitive-complexity
+- sonarjs/no-commented-code
+- sonarjs/no-identical-functions
+- unicorn/consistent-function-scoping
+
+`;
+
+exports[`reactApp untyped resolved rules > .vscode/settings.json 1`] = `
+
+parser: json {"allowTrailingCommas":true}
+- @eslint-community/eslint-comments/disable-enable-pair
+- @eslint-community/eslint-comments/no-aggregating-enable
+- @eslint-community/eslint-comments/no-duplicate-disable
+- @eslint-community/eslint-comments/no-restricted-disable
+- @eslint-community/eslint-comments/no-unlimited-disable
+- @eslint-community/eslint-comments/no-unused-enable
+- @eslint-community/eslint-comments/require-description
+- @fs/zion/logical-over-directional
+- array-callback-return
+- block-scoped-var
+- constructor-super
+- de-morgan/no-negated-conjunction
+- de-morgan/no-negated-disjunction
+- default-case
+- default-case-last
+- default-param-last
+- dot-notation
+- eqeqeq
+- es-x/no-array-prototype-findlast-findlastindex
+- es-x/no-array-prototype-tosorted
+- es-x/no-array-prototype-tospliced
+- es-x/no-array-prototype-with
+- es-x/no-arraybuffer-prototype-transfer
+- es-x/no-atomics-waitasync
+- es-x/no-dataview-prototype-getfloat16-setfloat16
+- es-x/no-dynamic-import-options
+- es-x/no-float16array
+- es-x/no-hashbang
+- es-x/no-import-attributes
+- es-x/no-intl-durationformat
+- es-x/no-intl-numberformat-prototype-formatrange
+- es-x/no-intl-numberformat-prototype-formatrangetoparts
+- es-x/no-intl-pluralrules-prototype-selectrange
+- es-x/no-iterator
+- es-x/no-iterator-prototype-drop
+- es-x/no-iterator-prototype-every
+- es-x/no-iterator-prototype-filter
+- es-x/no-iterator-prototype-find
+- es-x/no-iterator-prototype-flatmap
+- es-x/no-iterator-prototype-foreach
+- es-x/no-iterator-prototype-map
+- es-x/no-iterator-prototype-reduce
+- es-x/no-iterator-prototype-some
+- es-x/no-iterator-prototype-take
+- es-x/no-iterator-prototype-toarray
+- es-x/no-json-modules
+- es-x/no-map-groupby
+- es-x/no-math-f16round
+- es-x/no-object-groupby
+- es-x/no-promise-try
+- es-x/no-promise-withresolvers
+- es-x/no-regexp-duplicate-named-capturing-groups
+- es-x/no-regexp-escape
+- es-x/no-regexp-modifiers
+- es-x/no-regexp-unicode-property-escapes-2023
+- es-x/no-regexp-v-flag
+- es-x/no-resizable-and-growable-arraybuffers
+- es-x/no-set-prototype-difference
+- es-x/no-set-prototype-intersection
+- es-x/no-set-prototype-isdisjointfrom
+- es-x/no-set-prototype-issubsetof
+- es-x/no-set-prototype-issupersetof
+- es-x/no-set-prototype-symmetricdifference
+- es-x/no-set-prototype-union
+- es-x/no-string-prototype-iswellformed
+- es-x/no-string-prototype-towellformed
+- es-x/no-trailing-dynamic-import-commas
+- for-direction
+- func-names
+- getter-return
+- grouped-accessor-pairs
+- guard-for-in
+- import-x/default
+- import-x/export
+- import-x/extensions
+- import-x/first
+- import-x/named
+- import-x/namespace
+- import-x/newline-after-import
+- import-x/no-absolute-path
+- import-x/no-amd
+- import-x/no-cycle
+- import-x/no-duplicates
+- import-x/no-dynamic-require
+- import-x/no-extraneous-dependencies
+- import-x/no-import-module-exports
+- import-x/no-mutable-exports
+- import-x/no-named-as-default
+- import-x/no-named-as-default-member
+- import-x/no-named-default
+- import-x/no-relative-packages
+- import-x/no-self-import
+- import-x/no-unresolved
+- import-x/no-useless-path-segments
+- import-x/no-webpack-loader-syntax
+- import-x/order
++ json/no-duplicate-keys = error
++ json/no-empty-keys = error
++ json/no-unnormalized-keys = error [{"form":"NFC"}]
++ json/no-unsafe-values = error
+- jsx-a11y/alt-text
+- jsx-a11y/anchor-has-content
+- jsx-a11y/anchor-is-valid
+- jsx-a11y/aria-activedescendant-has-tabindex
+- jsx-a11y/aria-props
+- jsx-a11y/aria-proptypes
+- jsx-a11y/aria-role
+- jsx-a11y/aria-unsupported-elements
+- jsx-a11y/autocomplete-valid
+- jsx-a11y/click-events-have-key-events
+- jsx-a11y/heading-has-content
+- jsx-a11y/html-has-lang
+- jsx-a11y/iframe-has-title
+- jsx-a11y/img-redundant-alt
+- jsx-a11y/interactive-supports-focus
+- jsx-a11y/label-has-associated-control
+- jsx-a11y/media-has-caption
+- jsx-a11y/mouse-events-have-key-events
+- jsx-a11y/no-access-key
+- jsx-a11y/no-autofocus
+- jsx-a11y/no-distracting-elements
+- jsx-a11y/no-interactive-element-to-noninteractive-role
+- jsx-a11y/no-noninteractive-element-interactions
+- jsx-a11y/no-noninteractive-element-to-interactive-role
+- jsx-a11y/no-noninteractive-tabindex
+- jsx-a11y/no-redundant-roles
+- jsx-a11y/no-static-element-interactions
+- jsx-a11y/role-has-required-aria-props
+- jsx-a11y/role-supports-aria-props
+- jsx-a11y/scope
+- jsx-a11y/tabindex-no-positive
+- max-classes-per-file
+- max-depth
+- max-lines
+- max-lines-per-function
+- max-params
+- new-cap
+- no-alert
+- no-async-promise-executor
+- no-await-in-loop
+- no-bitwise
+- no-caller
+- no-case-declarations
+- no-class-assign
+- no-compare-neg-zero
+- no-cond-assign
+- no-console
+- no-const-assign
+- no-constant-binary-expression
+- no-constant-condition
+- no-constructor-return
+- no-control-regex
+- no-debugger
+- no-delete-var
+- no-dupe-args
+- no-dupe-class-members
+- no-dupe-else-if
+- no-dupe-keys
+- no-duplicate-case
+- no-else-return
+- no-empty
+- no-empty-pattern
+- no-empty-static-block
+- no-eval
+- no-ex-assign
+- no-extend-native
+- no-extra-bind
+- no-extra-boolean-cast
+- no-extra-label
+- no-fallthrough
+- no-func-assign
+- no-global-assign
+- no-implicit-coercion
+- no-implied-eval
+- no-import-assign
+- no-irregular-whitespace
+- no-iterator
+- no-label-var
+- no-labels
+- no-lone-blocks
+- no-lonely-if
+- no-loop-func
+- no-loss-of-precision
+- no-misleading-character-class
+- no-multi-assign
+- no-multi-str
+- no-nested-ternary
+- no-new
+- no-new-func
+- no-new-native-nonconstructor
+- no-new-wrappers
+- no-nonoctal-decimal-escape
+- no-obj-calls
+- no-object-constructor
+- no-octal
+- no-octal-escape
+- no-promise-executor-return
+- no-proto
+- no-prototype-builtins
+- no-redeclare
+- no-regex-spaces
+- no-restricted-globals
+- no-restricted-syntax
+- no-return-assign
+- no-script-url
+- no-self-assign
+- no-self-compare
+- no-sequences
+- no-setter-return
+- no-shadow
+- no-shadow-restricted-names
+- no-sparse-arrays
+- no-template-curly-in-string
+- no-this-before-super
+- no-throw-literal
+- no-undef
+- no-undef-init
+- no-unneeded-ternary
+- no-unreachable
+- no-unreachable-loop
+- no-unsafe-finally
+- no-unsafe-negation
+- no-unsafe-optional-chaining
+- no-unused-labels
+- no-unused-private-class-members
+- no-unused-vars
+- no-use-before-define
+- no-useless-assignment
+- no-useless-catch
+- no-useless-computed-key
+- no-useless-concat
+- no-useless-constructor
+- no-useless-escape
+- no-useless-rename
+- no-useless-return
+- no-var
+- no-void
+- no-warning-comments
+- no-with
+- object-shorthand
+- one-var
+- operator-assignment
+- prefer-const
+- prefer-exponentiation-operator
+- prefer-numeric-literals
+- prefer-object-spread
+- prefer-promise-reject-errors
+- prefer-regex-literals
+- prefer-rest-params
+- prefer-spread
+- prefer-template
+- preserve-caught-error
+- radix
+- react-hooks/error-boundaries
+- react-hooks/exhaustive-deps
+- react-hooks/globals
+- react-hooks/immutability
+- react-hooks/purity
+- react-hooks/refs
+- react-hooks/rules-of-hooks
+- react-hooks/set-state-in-effect
+- react-hooks/set-state-in-render
+- react-hooks/static-components
+- react-hooks/use-memo
+- react-you-might-not-need-an-effect/no-adjust-state-on-prop-change
+- react-you-might-not-need-an-effect/no-chain-state-updates
+- react-you-might-not-need-an-effect/no-derived-state
+- react-you-might-not-need-an-effect/no-event-handler
+- react-you-might-not-need-an-effect/no-external-store-subscription
+- react-you-might-not-need-an-effect/no-initialize-state
+- react-you-might-not-need-an-effect/no-pass-data-to-parent
+- react-you-might-not-need-an-effect/no-pass-live-state-to-parent
+- react-you-might-not-need-an-effect/no-reset-all-state-on-prop-change
+- react/button-has-type
+- react/display-name
+- react/hook-use-state
+- react/jsx-boolean-value
+- react/jsx-curly-brace-presence
+- react/jsx-fragments
+- react/jsx-key
+- react/jsx-no-bind
+- react/jsx-no-comment-textnodes
+- react/jsx-no-constructed-context-values
+- react/jsx-no-duplicate-props
+- react/jsx-no-leaked-render
+- react/jsx-no-script-url
+- react/jsx-no-target-blank
+- react/jsx-no-undef
+- react/jsx-no-useless-fragment
+- react/jsx-pascal-case
+- react/jsx-uses-react
+- react/jsx-uses-vars
+- react/no-array-index-key
+- react/no-children-prop
+- react/no-danger
+- react/no-danger-with-children
+- react/no-deprecated
+- react/no-direct-mutation-state
+- react/no-find-dom-node
+- react/no-invalid-html-attribute
+- react/no-is-mounted
+- react/no-render-return-value
+- react/no-string-refs
+- react/no-this-in-sfc
+- react/no-unescaped-entities
+- react/no-unstable-nested-components
+- react/react-in-jsx-scope
+- react/require-render-return
+- react/self-closing-comp
+- regexp/confusing-quantifier
+- regexp/control-character-escape
+- regexp/match-any
+- regexp/negation
+- regexp/no-contradiction-with-assertion
+- regexp/no-dupe-characters-character-class
+- regexp/no-dupe-disjunctions
+- regexp/no-empty-alternative
+- regexp/no-empty-capturing-group
+- regexp/no-empty-character-class
+- regexp/no-empty-group
+- regexp/no-empty-lookarounds-assertion
+- regexp/no-empty-string-literal
+- regexp/no-escape-backspace
+- regexp/no-extra-lookaround-assertions
+- regexp/no-invalid-regexp
+- regexp/no-invisible-character
+- regexp/no-lazy-ends
+- regexp/no-legacy-features
+- regexp/no-misleading-capturing-group
+- regexp/no-misleading-unicode-character
+- regexp/no-missing-g-flag
+- regexp/no-non-standard-flag
+- regexp/no-obscure-range
+- regexp/no-optional-assertion
+- regexp/no-potentially-useless-backreference
+- regexp/no-super-linear-backtracking
+- regexp/no-trivially-nested-assertion
+- regexp/no-trivially-nested-quantifier
+- regexp/no-unused-capturing-group
+- regexp/no-useless-assertions
+- regexp/no-useless-backreference
+- regexp/no-useless-character-class
+- regexp/no-useless-dollar-replacements
+- regexp/no-useless-escape
+- regexp/no-useless-flag
+- regexp/no-useless-lazy
+- regexp/no-useless-non-capturing-group
+- regexp/no-useless-quantifier
+- regexp/no-useless-range
+- regexp/no-useless-set-operand
+- regexp/no-useless-string-literal
+- regexp/no-useless-two-nums-quantifier
+- regexp/no-zero-quantifier
+- regexp/optimal-lookaround-quantifier
+- regexp/optimal-quantifier-concatenation
+- regexp/prefer-character-class
+- regexp/prefer-d
+- regexp/prefer-plus-quantifier
+- regexp/prefer-predefined-assertion
+- regexp/prefer-question-quantifier
+- regexp/prefer-range
+- regexp/prefer-set-operation
+- regexp/prefer-star-quantifier
+- regexp/prefer-unicode-codepoint-escapes
+- regexp/prefer-w
+- regexp/simplify-set-operations
+- regexp/sort-flags
+- regexp/strict
+- regexp/use-ignore-case
+- require-yield
+- sonarjs/cognitive-complexity
+- sonarjs/no-all-duplicated-branches
+- sonarjs/no-collapsible-if
+- sonarjs/no-commented-code
+- sonarjs/no-dead-store
+- sonarjs/no-duplicated-branches
+- sonarjs/no-identical-conditions
+- sonarjs/no-identical-expressions
+- sonarjs/no-identical-functions
+- sonarjs/no-ignored-exceptions
+- sonarjs/no-redundant-jump
+- sonarjs/no-useless-catch
+- sonarjs/prefer-single-boolean-return
+- symbol-description
+- unicorn/consistent-function-scoping
+- unicorn/error-message
+- unicorn/no-instanceof-builtins
+- unicorn/no-lonely-if
+- unicorn/no-negated-condition
+- unicorn/no-useless-spread
+- unicorn/no-useless-undefined
+- unicorn/prefer-array-find
+- unicorn/prefer-array-flat-map
+- unicorn/prefer-array-some
+- unicorn/prefer-node-protocol
+- unicorn/prefer-string-replace-all
+- unicorn/prefer-type-error
+- unicorn/throw-new-error
+- use-isnan
+- valid-typeof
+- vars-on-top
+- yoda
+- you-dont-need-lodash-underscore/all
+- you-dont-need-lodash-underscore/any
+- you-dont-need-lodash-underscore/assign
+- you-dont-need-lodash-underscore/bind
+- you-dont-need-lodash-underscore/capitalize
+- you-dont-need-lodash-underscore/cast-array
+- you-dont-need-lodash-underscore/collect
+- you-dont-need-lodash-underscore/concat
+- you-dont-need-lodash-underscore/contains
+- you-dont-need-lodash-underscore/defaults
+- you-dont-need-lodash-underscore/detect
+- you-dont-need-lodash-underscore/drop
+- you-dont-need-lodash-underscore/drop-right
+- you-dont-need-lodash-underscore/each
+- you-dont-need-lodash-underscore/ends-with
+- you-dont-need-lodash-underscore/entries
+- you-dont-need-lodash-underscore/every
+- you-dont-need-lodash-underscore/extend-own
+- you-dont-need-lodash-underscore/fill
+- you-dont-need-lodash-underscore/filter
+- you-dont-need-lodash-underscore/find
+- you-dont-need-lodash-underscore/find-index
+- you-dont-need-lodash-underscore/first
+- you-dont-need-lodash-underscore/flatten
+- you-dont-need-lodash-underscore/foldl
+- you-dont-need-lodash-underscore/foldr
+- you-dont-need-lodash-underscore/for-each
+- you-dont-need-lodash-underscore/get
+- you-dont-need-lodash-underscore/head
+- you-dont-need-lodash-underscore/includes
+- you-dont-need-lodash-underscore/index-of
+- you-dont-need-lodash-underscore/inject
+- you-dont-need-lodash-underscore/is-array
+- you-dont-need-lodash-underscore/is-array-buffer
+- you-dont-need-lodash-underscore/is-date
+- you-dont-need-lodash-underscore/is-finite
+- you-dont-need-lodash-underscore/is-function
+- you-dont-need-lodash-underscore/is-integer
+- you-dont-need-lodash-underscore/is-nan
+- you-dont-need-lodash-underscore/is-nil
+- you-dont-need-lodash-underscore/is-null
+- you-dont-need-lodash-underscore/is-string
+- you-dont-need-lodash-underscore/is-undefined
+- you-dont-need-lodash-underscore/join
+- you-dont-need-lodash-underscore/keys
+- you-dont-need-lodash-underscore/last
+- you-dont-need-lodash-underscore/last-index-of
+- you-dont-need-lodash-underscore/map
+- you-dont-need-lodash-underscore/omit
+- you-dont-need-lodash-underscore/pad-end
+- you-dont-need-lodash-underscore/pad-start
+- you-dont-need-lodash-underscore/pairs
+- you-dont-need-lodash-underscore/reduce
+- you-dont-need-lodash-underscore/reduce-right
+- you-dont-need-lodash-underscore/repeat
+- you-dont-need-lodash-underscore/replace
+- you-dont-need-lodash-underscore/reverse
+- you-dont-need-lodash-underscore/select
+- you-dont-need-lodash-underscore/size
+- you-dont-need-lodash-underscore/slice
+- you-dont-need-lodash-underscore/some
+- you-dont-need-lodash-underscore/split
+- you-dont-need-lodash-underscore/starts-with
+- you-dont-need-lodash-underscore/take-right
+- you-dont-need-lodash-underscore/to-lower
+- you-dont-need-lodash-underscore/to-pairs
+- you-dont-need-lodash-underscore/to-upper
+- you-dont-need-lodash-underscore/trim
+- you-dont-need-lodash-underscore/union-by
+- you-dont-need-lodash-underscore/uniq
+- you-dont-need-lodash-underscore/values
+
+`;
+
+exports[`reactApp untyped resolved rules > cypress/e2e/login.cy.js 1`] = `
+
++ cypress/no-assigning-return-values = error
++ cypress/no-async-tests = error
++ cypress/no-unnecessary-waiting = error
++ cypress/unsafe-to-chain-command = error
+- es-x/no-array-prototype-findlast-findlastindex
+- es-x/no-array-prototype-tosorted
+- es-x/no-array-prototype-tospliced
+- es-x/no-array-prototype-with
+- es-x/no-arraybuffer-prototype-transfer
+- es-x/no-atomics-waitasync
+- es-x/no-dataview-prototype-getfloat16-setfloat16
+- es-x/no-dynamic-import-options
+- es-x/no-float16array
+- es-x/no-hashbang
+- es-x/no-import-attributes
+- es-x/no-intl-durationformat
+- es-x/no-intl-numberformat-prototype-formatrange
+- es-x/no-intl-numberformat-prototype-formatrangetoparts
+- es-x/no-intl-pluralrules-prototype-selectrange
+- es-x/no-iterator
+- es-x/no-iterator-prototype-drop
+- es-x/no-iterator-prototype-every
+- es-x/no-iterator-prototype-filter
+- es-x/no-iterator-prototype-find
+- es-x/no-iterator-prototype-flatmap
+- es-x/no-iterator-prototype-foreach
+- es-x/no-iterator-prototype-map
+- es-x/no-iterator-prototype-reduce
+- es-x/no-iterator-prototype-some
+- es-x/no-iterator-prototype-take
+- es-x/no-iterator-prototype-toarray
+- es-x/no-json-modules
+- es-x/no-map-groupby
+- es-x/no-math-f16round
+- es-x/no-object-groupby
+- es-x/no-promise-try
+- es-x/no-promise-withresolvers
+- es-x/no-regexp-duplicate-named-capturing-groups
+- es-x/no-regexp-escape
+- es-x/no-regexp-modifiers
+- es-x/no-regexp-unicode-property-escapes-2023
+- es-x/no-regexp-v-flag
+- es-x/no-resizable-and-growable-arraybuffers
+- es-x/no-set-prototype-difference
+- es-x/no-set-prototype-intersection
+- es-x/no-set-prototype-isdisjointfrom
+- es-x/no-set-prototype-issubsetof
+- es-x/no-set-prototype-issupersetof
+- es-x/no-set-prototype-symmetricdifference
+- es-x/no-set-prototype-union
+- es-x/no-string-prototype-iswellformed
+- es-x/no-string-prototype-towellformed
+- es-x/no-trailing-dynamic-import-commas
+- max-depth
+- max-lines
+- max-lines-per-function
+- max-params
++ mocha/consistent-spacing-between-blocks = error
++ mocha/no-async-suite = error
++ mocha/no-empty-title = error
++ mocha/no-exclusive-tests = error
++ mocha/no-exports = error
++ mocha/no-identical-title = error
++ mocha/no-nested-tests = error
++ mocha/no-pending-tests = error
++ mocha/no-return-and-callback = error
++ mocha/no-sibling-hooks = error
+- sonarjs/cognitive-complexity
+- sonarjs/no-commented-code
+- sonarjs/no-identical-functions
+- unicorn/consistent-function-scoping
+
+`;
+
+exports[`reactApp untyped resolved rules > cypress/support/commands.ts 1`] = `
+
+parser: typescript-eslint/parser
++ @typescript-eslint/adjacent-overload-signatures = error
++ @typescript-eslint/array-type = error
++ @typescript-eslint/ban-ts-comment = warn [{"ts-expect-error":"allow-with-description","minimumDescriptionLength":10}]
++ @typescript-eslint/ban-tslint-comment = error
++ @typescript-eslint/class-literal-property-style = error
++ @typescript-eslint/consistent-generic-constructors = error
++ @typescript-eslint/consistent-indexed-object-style = error
++ @typescript-eslint/consistent-type-assertions = warn [{"assertionStyle":"as","objectLiteralTypeAssertions":"never"}]
++ @typescript-eslint/consistent-type-definitions = warn ["type"]
++ @typescript-eslint/consistent-type-imports = warn [{"fixStyle":"inline-type-imports"}]
++ @typescript-eslint/default-param-last = error
++ @typescript-eslint/explicit-function-return-type = error [{"allowExpressions":true,"allowTypedFunctionExpressions":true,"allowHigherOrderFunctions":true}]
++ @typescript-eslint/no-array-constructor = error
++ @typescript-eslint/no-confusing-non-null-assertion = error
++ @typescript-eslint/no-duplicate-enum-values = error
++ @typescript-eslint/no-dynamic-delete = error
++ @typescript-eslint/no-empty-function = error [{"allow":[]}]
++ @typescript-eslint/no-empty-object-type = error
++ @typescript-eslint/no-explicit-any = warn
++ @typescript-eslint/no-extra-non-null-assertion = error
++ @typescript-eslint/no-extraneous-class = error
++ @typescript-eslint/no-inferrable-types = error
++ @typescript-eslint/no-invalid-void-type = error
++ @typescript-eslint/no-loop-func = error
++ @typescript-eslint/no-misused-new = error
++ @typescript-eslint/no-namespace = error
++ @typescript-eslint/no-non-null-asserted-nullish-coalescing = error
++ @typescript-eslint/no-non-null-asserted-optional-chain = error
++ @typescript-eslint/no-non-null-assertion = warn
++ @typescript-eslint/no-require-imports = error
++ @typescript-eslint/no-shadow = error
++ @typescript-eslint/no-this-alias = error
++ @typescript-eslint/no-unnecessary-type-constraint = error
++ @typescript-eslint/no-unsafe-declaration-merging = error
++ @typescript-eslint/no-unsafe-function-type = error
++ @typescript-eslint/no-unused-vars = error [{"args":"after-used","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
++ @typescript-eslint/no-use-before-define = error [{"functions":false,"classes":true,"variables":true}]
++ @typescript-eslint/no-useless-constructor = error
++ @typescript-eslint/no-wrapper-object-types = error
++ @typescript-eslint/prefer-as-const = error
++ @typescript-eslint/prefer-for-of = error
++ @typescript-eslint/prefer-function-type = error
++ @typescript-eslint/prefer-literal-enum-member = error
++ @typescript-eslint/prefer-namespace-keyword = error
++ @typescript-eslint/triple-slash-reference = error
++ @typescript-eslint/unified-signatures = error
+- constructor-super
++ cypress/no-assigning-return-values = error
++ cypress/no-async-tests = error
++ cypress/no-unnecessary-waiting = error
++ cypress/unsafe-to-chain-command = error
+- default-case
+- default-param-last
+- dot-notation
+- es-x/no-array-prototype-findlast-findlastindex
+- es-x/no-array-prototype-tosorted
+- es-x/no-array-prototype-tospliced
+- es-x/no-array-prototype-with
+- es-x/no-arraybuffer-prototype-transfer
+- es-x/no-atomics-waitasync
+- es-x/no-dataview-prototype-getfloat16-setfloat16
+- es-x/no-dynamic-import-options
+- es-x/no-float16array
+- es-x/no-hashbang
+- es-x/no-import-attributes
+- es-x/no-intl-durationformat
+- es-x/no-intl-numberformat-prototype-formatrange
+- es-x/no-intl-numberformat-prototype-formatrangetoparts
+- es-x/no-intl-pluralrules-prototype-selectrange
+- es-x/no-iterator
+- es-x/no-iterator-prototype-drop
+- es-x/no-iterator-prototype-every
+- es-x/no-iterator-prototype-filter
+- es-x/no-iterator-prototype-find
+- es-x/no-iterator-prototype-flatmap
+- es-x/no-iterator-prototype-foreach
+- es-x/no-iterator-prototype-map
+- es-x/no-iterator-prototype-reduce
+- es-x/no-iterator-prototype-some
+- es-x/no-iterator-prototype-take
+- es-x/no-iterator-prototype-toarray
+- es-x/no-json-modules
+- es-x/no-map-groupby
+- es-x/no-math-f16round
+- es-x/no-object-groupby
+- es-x/no-promise-try
+- es-x/no-promise-withresolvers
+- es-x/no-regexp-duplicate-named-capturing-groups
+- es-x/no-regexp-escape
+- es-x/no-regexp-modifiers
+- es-x/no-regexp-unicode-property-escapes-2023
+- es-x/no-regexp-v-flag
+- es-x/no-resizable-and-growable-arraybuffers
+- es-x/no-set-prototype-difference
+- es-x/no-set-prototype-intersection
+- es-x/no-set-prototype-isdisjointfrom
+- es-x/no-set-prototype-issubsetof
+- es-x/no-set-prototype-issupersetof
+- es-x/no-set-prototype-symmetricdifference
+- es-x/no-set-prototype-union
+- es-x/no-string-prototype-iswellformed
+- es-x/no-string-prototype-towellformed
+- es-x/no-trailing-dynamic-import-commas
+- getter-return
+- import-x/default
+- import-x/named
+- import-x/namespace
+- import-x/no-named-as-default-member
+- import-x/no-unresolved
+- max-depth
+- max-lines
+- max-lines-per-function
+- max-params
++ mocha/consistent-spacing-between-blocks = error
++ mocha/no-async-suite = error
++ mocha/no-empty-title = error
++ mocha/no-exclusive-tests = error
++ mocha/no-exports = error
++ mocha/no-identical-title = error
++ mocha/no-nested-tests = error
++ mocha/no-pending-tests = error
++ mocha/no-return-and-callback = error
++ mocha/no-sibling-hooks = error
+- no-class-assign
+- no-const-assign
+- no-dupe-args
+- no-dupe-class-members
+- no-dupe-keys
+- no-func-assign
+- no-implied-eval
+- no-import-assign
+- no-loop-func
+- no-new-native-nonconstructor
+- no-obj-calls
+- no-redeclare
+- no-setter-return
+- no-shadow
+- no-this-before-super
+- no-throw-literal
+- no-undef
+- no-unreachable
+- no-unsafe-negation
+- no-unused-vars
+- no-use-before-define
+- no-useless-constructor
+- no-with
+- prefer-promise-reject-errors
+- sonarjs/cognitive-complexity
+- sonarjs/no-commented-code
+- sonarjs/no-identical-functions
+- unicorn/consistent-function-scoping
+
+`;
+
+exports[`reactApp untyped resolved rules > dist/bundle.js 1`] = `
+
+(ignored)
+
+`;
+
+exports[`reactApp untyped resolved rules > docs/example.js 1`] = `
+
+- es-x/no-array-prototype-findlast-findlastindex
+- es-x/no-array-prototype-tosorted
+- es-x/no-array-prototype-tospliced
+- es-x/no-array-prototype-with
+- es-x/no-arraybuffer-prototype-transfer
+- es-x/no-atomics-waitasync
+- es-x/no-dataview-prototype-getfloat16-setfloat16
+- es-x/no-dynamic-import-options
+- es-x/no-float16array
+- es-x/no-hashbang
+- es-x/no-import-attributes
+- es-x/no-intl-durationformat
+- es-x/no-intl-numberformat-prototype-formatrange
+- es-x/no-intl-numberformat-prototype-formatrangetoparts
+- es-x/no-intl-pluralrules-prototype-selectrange
+- es-x/no-iterator
+- es-x/no-iterator-prototype-drop
+- es-x/no-iterator-prototype-every
+- es-x/no-iterator-prototype-filter
+- es-x/no-iterator-prototype-find
+- es-x/no-iterator-prototype-flatmap
+- es-x/no-iterator-prototype-foreach
+- es-x/no-iterator-prototype-map
+- es-x/no-iterator-prototype-reduce
+- es-x/no-iterator-prototype-some
+- es-x/no-iterator-prototype-take
+- es-x/no-iterator-prototype-toarray
+- es-x/no-json-modules
+- es-x/no-map-groupby
+- es-x/no-math-f16round
+- es-x/no-object-groupby
+- es-x/no-promise-try
+- es-x/no-promise-withresolvers
+- es-x/no-regexp-duplicate-named-capturing-groups
+- es-x/no-regexp-escape
+- es-x/no-regexp-modifiers
+- es-x/no-regexp-unicode-property-escapes-2023
+- es-x/no-regexp-v-flag
+- es-x/no-resizable-and-growable-arraybuffers
+- es-x/no-set-prototype-difference
+- es-x/no-set-prototype-intersection
+- es-x/no-set-prototype-isdisjointfrom
+- es-x/no-set-prototype-issubsetof
+- es-x/no-set-prototype-issupersetof
+- es-x/no-set-prototype-symmetricdifference
+- es-x/no-set-prototype-union
+- es-x/no-string-prototype-iswellformed
+- es-x/no-string-prototype-towellformed
+- es-x/no-trailing-dynamic-import-commas
+- max-depth
+- max-lines
+- max-lines-per-function
+- max-params
+- sonarjs/cognitive-complexity
+- sonarjs/no-commented-code
+- sonarjs/no-identical-functions
+- unicorn/consistent-function-scoping
+
+`;
+
+exports[`reactApp untyped resolved rules > eslint.config.js 1`] = `
+
+- es-x/no-array-prototype-findlast-findlastindex
+- es-x/no-array-prototype-tosorted
+- es-x/no-array-prototype-tospliced
+- es-x/no-array-prototype-with
+- es-x/no-arraybuffer-prototype-transfer
+- es-x/no-atomics-waitasync
+- es-x/no-dataview-prototype-getfloat16-setfloat16
+- es-x/no-dynamic-import-options
+- es-x/no-float16array
+- es-x/no-hashbang
+- es-x/no-import-attributes
+- es-x/no-intl-durationformat
+- es-x/no-intl-numberformat-prototype-formatrange
+- es-x/no-intl-numberformat-prototype-formatrangetoparts
+- es-x/no-intl-pluralrules-prototype-selectrange
+- es-x/no-iterator
+- es-x/no-iterator-prototype-drop
+- es-x/no-iterator-prototype-every
+- es-x/no-iterator-prototype-filter
+- es-x/no-iterator-prototype-find
+- es-x/no-iterator-prototype-flatmap
+- es-x/no-iterator-prototype-foreach
+- es-x/no-iterator-prototype-map
+- es-x/no-iterator-prototype-reduce
+- es-x/no-iterator-prototype-some
+- es-x/no-iterator-prototype-take
+- es-x/no-iterator-prototype-toarray
+- es-x/no-json-modules
+- es-x/no-map-groupby
+- es-x/no-math-f16round
+- es-x/no-object-groupby
+- es-x/no-promise-try
+- es-x/no-promise-withresolvers
+- es-x/no-regexp-duplicate-named-capturing-groups
+- es-x/no-regexp-escape
+- es-x/no-regexp-modifiers
+- es-x/no-regexp-unicode-property-escapes-2023
+- es-x/no-regexp-v-flag
+- es-x/no-resizable-and-growable-arraybuffers
+- es-x/no-set-prototype-difference
+- es-x/no-set-prototype-intersection
+- es-x/no-set-prototype-isdisjointfrom
+- es-x/no-set-prototype-issubsetof
+- es-x/no-set-prototype-issupersetof
+- es-x/no-set-prototype-symmetricdifference
+- es-x/no-set-prototype-union
+- es-x/no-string-prototype-iswellformed
+- es-x/no-string-prototype-towellformed
+- es-x/no-trailing-dynamic-import-commas
+- max-depth
+- max-lines
+- max-lines-per-function
+- max-params
+- sonarjs/cognitive-complexity
+- sonarjs/no-commented-code
+- sonarjs/no-identical-functions
+- unicorn/consistent-function-scoping
+
+`;
+
+exports[`reactApp untyped resolved rules > package.json 1`] = `
+
+parser: json
+- @eslint-community/eslint-comments/disable-enable-pair
+- @eslint-community/eslint-comments/no-aggregating-enable
+- @eslint-community/eslint-comments/no-duplicate-disable
+- @eslint-community/eslint-comments/no-restricted-disable
+- @eslint-community/eslint-comments/no-unlimited-disable
+- @eslint-community/eslint-comments/no-unused-enable
+- @eslint-community/eslint-comments/require-description
+- @fs/zion/logical-over-directional
+- array-callback-return
+- block-scoped-var
+- constructor-super
+- de-morgan/no-negated-conjunction
+- de-morgan/no-negated-disjunction
+- default-case
+- default-case-last
+- default-param-last
+- dot-notation
+- eqeqeq
+- es-x/no-array-prototype-findlast-findlastindex
+- es-x/no-array-prototype-tosorted
+- es-x/no-array-prototype-tospliced
+- es-x/no-array-prototype-with
+- es-x/no-arraybuffer-prototype-transfer
+- es-x/no-atomics-waitasync
+- es-x/no-dataview-prototype-getfloat16-setfloat16
+- es-x/no-dynamic-import-options
+- es-x/no-float16array
+- es-x/no-hashbang
+- es-x/no-import-attributes
+- es-x/no-intl-durationformat
+- es-x/no-intl-numberformat-prototype-formatrange
+- es-x/no-intl-numberformat-prototype-formatrangetoparts
+- es-x/no-intl-pluralrules-prototype-selectrange
+- es-x/no-iterator
+- es-x/no-iterator-prototype-drop
+- es-x/no-iterator-prototype-every
+- es-x/no-iterator-prototype-filter
+- es-x/no-iterator-prototype-find
+- es-x/no-iterator-prototype-flatmap
+- es-x/no-iterator-prototype-foreach
+- es-x/no-iterator-prototype-map
+- es-x/no-iterator-prototype-reduce
+- es-x/no-iterator-prototype-some
+- es-x/no-iterator-prototype-take
+- es-x/no-iterator-prototype-toarray
+- es-x/no-json-modules
+- es-x/no-map-groupby
+- es-x/no-math-f16round
+- es-x/no-object-groupby
+- es-x/no-promise-try
+- es-x/no-promise-withresolvers
+- es-x/no-regexp-duplicate-named-capturing-groups
+- es-x/no-regexp-escape
+- es-x/no-regexp-modifiers
+- es-x/no-regexp-unicode-property-escapes-2023
+- es-x/no-regexp-v-flag
+- es-x/no-resizable-and-growable-arraybuffers
+- es-x/no-set-prototype-difference
+- es-x/no-set-prototype-intersection
+- es-x/no-set-prototype-isdisjointfrom
+- es-x/no-set-prototype-issubsetof
+- es-x/no-set-prototype-issupersetof
+- es-x/no-set-prototype-symmetricdifference
+- es-x/no-set-prototype-union
+- es-x/no-string-prototype-iswellformed
+- es-x/no-string-prototype-towellformed
+- es-x/no-trailing-dynamic-import-commas
+- for-direction
+- func-names
+- getter-return
+- grouped-accessor-pairs
+- guard-for-in
+- import-x/default
+- import-x/export
+- import-x/extensions
+- import-x/first
+- import-x/named
+- import-x/namespace
+- import-x/newline-after-import
+- import-x/no-absolute-path
+- import-x/no-amd
+- import-x/no-cycle
+- import-x/no-duplicates
+- import-x/no-dynamic-require
+- import-x/no-extraneous-dependencies
+- import-x/no-import-module-exports
+- import-x/no-mutable-exports
+- import-x/no-named-as-default
+- import-x/no-named-as-default-member
+- import-x/no-named-default
+- import-x/no-relative-packages
+- import-x/no-self-import
+- import-x/no-unresolved
+- import-x/no-useless-path-segments
+- import-x/no-webpack-loader-syntax
+- import-x/order
++ json/no-duplicate-keys = error
++ json/no-empty-keys = error
++ json/no-unnormalized-keys = error [{"form":"NFC"}]
++ json/no-unsafe-values = error
+- jsx-a11y/alt-text
+- jsx-a11y/anchor-has-content
+- jsx-a11y/anchor-is-valid
+- jsx-a11y/aria-activedescendant-has-tabindex
+- jsx-a11y/aria-props
+- jsx-a11y/aria-proptypes
+- jsx-a11y/aria-role
+- jsx-a11y/aria-unsupported-elements
+- jsx-a11y/autocomplete-valid
+- jsx-a11y/click-events-have-key-events
+- jsx-a11y/heading-has-content
+- jsx-a11y/html-has-lang
+- jsx-a11y/iframe-has-title
+- jsx-a11y/img-redundant-alt
+- jsx-a11y/interactive-supports-focus
+- jsx-a11y/label-has-associated-control
+- jsx-a11y/media-has-caption
+- jsx-a11y/mouse-events-have-key-events
+- jsx-a11y/no-access-key
+- jsx-a11y/no-autofocus
+- jsx-a11y/no-distracting-elements
+- jsx-a11y/no-interactive-element-to-noninteractive-role
+- jsx-a11y/no-noninteractive-element-interactions
+- jsx-a11y/no-noninteractive-element-to-interactive-role
+- jsx-a11y/no-noninteractive-tabindex
+- jsx-a11y/no-redundant-roles
+- jsx-a11y/no-static-element-interactions
+- jsx-a11y/role-has-required-aria-props
+- jsx-a11y/role-supports-aria-props
+- jsx-a11y/scope
+- jsx-a11y/tabindex-no-positive
+- max-classes-per-file
+- max-depth
+- max-lines
+- max-lines-per-function
+- max-params
+- new-cap
+- no-alert
+- no-async-promise-executor
+- no-await-in-loop
+- no-bitwise
+- no-caller
+- no-case-declarations
+- no-class-assign
+- no-compare-neg-zero
+- no-cond-assign
+- no-console
+- no-const-assign
+- no-constant-binary-expression
+- no-constant-condition
+- no-constructor-return
+- no-control-regex
+- no-debugger
+- no-delete-var
+- no-dupe-args
+- no-dupe-class-members
+- no-dupe-else-if
+- no-dupe-keys
+- no-duplicate-case
+- no-else-return
+- no-empty
+- no-empty-pattern
+- no-empty-static-block
+- no-eval
+- no-ex-assign
+- no-extend-native
+- no-extra-bind
+- no-extra-boolean-cast
+- no-extra-label
+- no-fallthrough
+- no-func-assign
+- no-global-assign
+- no-implicit-coercion
+- no-implied-eval
+- no-import-assign
+- no-irregular-whitespace
+- no-iterator
+- no-label-var
+- no-labels
+- no-lone-blocks
+- no-lonely-if
+- no-loop-func
+- no-loss-of-precision
+- no-misleading-character-class
+- no-multi-assign
+- no-multi-str
+- no-nested-ternary
+- no-new
+- no-new-func
+- no-new-native-nonconstructor
+- no-new-wrappers
+- no-nonoctal-decimal-escape
+- no-obj-calls
+- no-object-constructor
+- no-octal
+- no-octal-escape
+- no-promise-executor-return
+- no-proto
+- no-prototype-builtins
+- no-redeclare
+- no-regex-spaces
+- no-restricted-globals
+- no-restricted-syntax
+- no-return-assign
+- no-script-url
+- no-self-assign
+- no-self-compare
+- no-sequences
+- no-setter-return
+- no-shadow
+- no-shadow-restricted-names
+- no-sparse-arrays
+- no-template-curly-in-string
+- no-this-before-super
+- no-throw-literal
+- no-undef
+- no-undef-init
+- no-unneeded-ternary
+- no-unreachable
+- no-unreachable-loop
+- no-unsafe-finally
+- no-unsafe-negation
+- no-unsafe-optional-chaining
+- no-unused-labels
+- no-unused-private-class-members
+- no-unused-vars
+- no-use-before-define
+- no-useless-assignment
+- no-useless-catch
+- no-useless-computed-key
+- no-useless-concat
+- no-useless-constructor
+- no-useless-escape
+- no-useless-rename
+- no-useless-return
+- no-var
+- no-void
+- no-warning-comments
+- no-with
+- object-shorthand
+- one-var
+- operator-assignment
+- prefer-const
+- prefer-exponentiation-operator
+- prefer-numeric-literals
+- prefer-object-spread
+- prefer-promise-reject-errors
+- prefer-regex-literals
+- prefer-rest-params
+- prefer-spread
+- prefer-template
+- preserve-caught-error
+- radix
+- react-hooks/error-boundaries
+- react-hooks/exhaustive-deps
+- react-hooks/globals
+- react-hooks/immutability
+- react-hooks/purity
+- react-hooks/refs
+- react-hooks/rules-of-hooks
+- react-hooks/set-state-in-effect
+- react-hooks/set-state-in-render
+- react-hooks/static-components
+- react-hooks/use-memo
+- react-you-might-not-need-an-effect/no-adjust-state-on-prop-change
+- react-you-might-not-need-an-effect/no-chain-state-updates
+- react-you-might-not-need-an-effect/no-derived-state
+- react-you-might-not-need-an-effect/no-event-handler
+- react-you-might-not-need-an-effect/no-external-store-subscription
+- react-you-might-not-need-an-effect/no-initialize-state
+- react-you-might-not-need-an-effect/no-pass-data-to-parent
+- react-you-might-not-need-an-effect/no-pass-live-state-to-parent
+- react-you-might-not-need-an-effect/no-reset-all-state-on-prop-change
+- react/button-has-type
+- react/display-name
+- react/hook-use-state
+- react/jsx-boolean-value
+- react/jsx-curly-brace-presence
+- react/jsx-fragments
+- react/jsx-key
+- react/jsx-no-bind
+- react/jsx-no-comment-textnodes
+- react/jsx-no-constructed-context-values
+- react/jsx-no-duplicate-props
+- react/jsx-no-leaked-render
+- react/jsx-no-script-url
+- react/jsx-no-target-blank
+- react/jsx-no-undef
+- react/jsx-no-useless-fragment
+- react/jsx-pascal-case
+- react/jsx-uses-react
+- react/jsx-uses-vars
+- react/no-array-index-key
+- react/no-children-prop
+- react/no-danger
+- react/no-danger-with-children
+- react/no-deprecated
+- react/no-direct-mutation-state
+- react/no-find-dom-node
+- react/no-invalid-html-attribute
+- react/no-is-mounted
+- react/no-render-return-value
+- react/no-string-refs
+- react/no-this-in-sfc
+- react/no-unescaped-entities
+- react/no-unstable-nested-components
+- react/react-in-jsx-scope
+- react/require-render-return
+- react/self-closing-comp
+- regexp/confusing-quantifier
+- regexp/control-character-escape
+- regexp/match-any
+- regexp/negation
+- regexp/no-contradiction-with-assertion
+- regexp/no-dupe-characters-character-class
+- regexp/no-dupe-disjunctions
+- regexp/no-empty-alternative
+- regexp/no-empty-capturing-group
+- regexp/no-empty-character-class
+- regexp/no-empty-group
+- regexp/no-empty-lookarounds-assertion
+- regexp/no-empty-string-literal
+- regexp/no-escape-backspace
+- regexp/no-extra-lookaround-assertions
+- regexp/no-invalid-regexp
+- regexp/no-invisible-character
+- regexp/no-lazy-ends
+- regexp/no-legacy-features
+- regexp/no-misleading-capturing-group
+- regexp/no-misleading-unicode-character
+- regexp/no-missing-g-flag
+- regexp/no-non-standard-flag
+- regexp/no-obscure-range
+- regexp/no-optional-assertion
+- regexp/no-potentially-useless-backreference
+- regexp/no-super-linear-backtracking
+- regexp/no-trivially-nested-assertion
+- regexp/no-trivially-nested-quantifier
+- regexp/no-unused-capturing-group
+- regexp/no-useless-assertions
+- regexp/no-useless-backreference
+- regexp/no-useless-character-class
+- regexp/no-useless-dollar-replacements
+- regexp/no-useless-escape
+- regexp/no-useless-flag
+- regexp/no-useless-lazy
+- regexp/no-useless-non-capturing-group
+- regexp/no-useless-quantifier
+- regexp/no-useless-range
+- regexp/no-useless-set-operand
+- regexp/no-useless-string-literal
+- regexp/no-useless-two-nums-quantifier
+- regexp/no-zero-quantifier
+- regexp/optimal-lookaround-quantifier
+- regexp/optimal-quantifier-concatenation
+- regexp/prefer-character-class
+- regexp/prefer-d
+- regexp/prefer-plus-quantifier
+- regexp/prefer-predefined-assertion
+- regexp/prefer-question-quantifier
+- regexp/prefer-range
+- regexp/prefer-set-operation
+- regexp/prefer-star-quantifier
+- regexp/prefer-unicode-codepoint-escapes
+- regexp/prefer-w
+- regexp/simplify-set-operations
+- regexp/sort-flags
+- regexp/strict
+- regexp/use-ignore-case
+- require-yield
+- sonarjs/cognitive-complexity
+- sonarjs/no-all-duplicated-branches
+- sonarjs/no-collapsible-if
+- sonarjs/no-commented-code
+- sonarjs/no-dead-store
+- sonarjs/no-duplicated-branches
+- sonarjs/no-identical-conditions
+- sonarjs/no-identical-expressions
+- sonarjs/no-identical-functions
+- sonarjs/no-ignored-exceptions
+- sonarjs/no-redundant-jump
+- sonarjs/no-useless-catch
+- sonarjs/prefer-single-boolean-return
+- symbol-description
+- unicorn/consistent-function-scoping
+- unicorn/error-message
+- unicorn/no-instanceof-builtins
+- unicorn/no-lonely-if
+- unicorn/no-negated-condition
+- unicorn/no-useless-spread
+- unicorn/no-useless-undefined
+- unicorn/prefer-array-find
+- unicorn/prefer-array-flat-map
+- unicorn/prefer-array-some
+- unicorn/prefer-node-protocol
+- unicorn/prefer-string-replace-all
+- unicorn/prefer-type-error
+- unicorn/throw-new-error
+- use-isnan
+- valid-typeof
+- vars-on-top
+- yoda
+- you-dont-need-lodash-underscore/all
+- you-dont-need-lodash-underscore/any
+- you-dont-need-lodash-underscore/assign
+- you-dont-need-lodash-underscore/bind
+- you-dont-need-lodash-underscore/capitalize
+- you-dont-need-lodash-underscore/cast-array
+- you-dont-need-lodash-underscore/collect
+- you-dont-need-lodash-underscore/concat
+- you-dont-need-lodash-underscore/contains
+- you-dont-need-lodash-underscore/defaults
+- you-dont-need-lodash-underscore/detect
+- you-dont-need-lodash-underscore/drop
+- you-dont-need-lodash-underscore/drop-right
+- you-dont-need-lodash-underscore/each
+- you-dont-need-lodash-underscore/ends-with
+- you-dont-need-lodash-underscore/entries
+- you-dont-need-lodash-underscore/every
+- you-dont-need-lodash-underscore/extend-own
+- you-dont-need-lodash-underscore/fill
+- you-dont-need-lodash-underscore/filter
+- you-dont-need-lodash-underscore/find
+- you-dont-need-lodash-underscore/find-index
+- you-dont-need-lodash-underscore/first
+- you-dont-need-lodash-underscore/flatten
+- you-dont-need-lodash-underscore/foldl
+- you-dont-need-lodash-underscore/foldr
+- you-dont-need-lodash-underscore/for-each
+- you-dont-need-lodash-underscore/get
+- you-dont-need-lodash-underscore/head
+- you-dont-need-lodash-underscore/includes
+- you-dont-need-lodash-underscore/index-of
+- you-dont-need-lodash-underscore/inject
+- you-dont-need-lodash-underscore/is-array
+- you-dont-need-lodash-underscore/is-array-buffer
+- you-dont-need-lodash-underscore/is-date
+- you-dont-need-lodash-underscore/is-finite
+- you-dont-need-lodash-underscore/is-function
+- you-dont-need-lodash-underscore/is-integer
+- you-dont-need-lodash-underscore/is-nan
+- you-dont-need-lodash-underscore/is-nil
+- you-dont-need-lodash-underscore/is-null
+- you-dont-need-lodash-underscore/is-string
+- you-dont-need-lodash-underscore/is-undefined
+- you-dont-need-lodash-underscore/join
+- you-dont-need-lodash-underscore/keys
+- you-dont-need-lodash-underscore/last
+- you-dont-need-lodash-underscore/last-index-of
+- you-dont-need-lodash-underscore/map
+- you-dont-need-lodash-underscore/omit
+- you-dont-need-lodash-underscore/pad-end
+- you-dont-need-lodash-underscore/pad-start
+- you-dont-need-lodash-underscore/pairs
+- you-dont-need-lodash-underscore/reduce
+- you-dont-need-lodash-underscore/reduce-right
+- you-dont-need-lodash-underscore/repeat
+- you-dont-need-lodash-underscore/replace
+- you-dont-need-lodash-underscore/reverse
+- you-dont-need-lodash-underscore/select
+- you-dont-need-lodash-underscore/size
+- you-dont-need-lodash-underscore/slice
+- you-dont-need-lodash-underscore/some
+- you-dont-need-lodash-underscore/split
+- you-dont-need-lodash-underscore/starts-with
+- you-dont-need-lodash-underscore/take-right
+- you-dont-need-lodash-underscore/to-lower
+- you-dont-need-lodash-underscore/to-pairs
+- you-dont-need-lodash-underscore/to-upper
+- you-dont-need-lodash-underscore/trim
+- you-dont-need-lodash-underscore/union-by
+- you-dont-need-lodash-underscore/uniq
+- you-dont-need-lodash-underscore/values
+
+`;
+
+exports[`reactApp untyped resolved rules > scripts/build.js 1`] = `
+
+- es-x/no-array-prototype-findlast-findlastindex
+- es-x/no-array-prototype-tosorted
+- es-x/no-array-prototype-tospliced
+- es-x/no-array-prototype-with
+- es-x/no-arraybuffer-prototype-transfer
+- es-x/no-atomics-waitasync
+- es-x/no-dataview-prototype-getfloat16-setfloat16
+- es-x/no-dynamic-import-options
+- es-x/no-float16array
+- es-x/no-hashbang
+- es-x/no-import-attributes
+- es-x/no-intl-durationformat
+- es-x/no-intl-numberformat-prototype-formatrange
+- es-x/no-intl-numberformat-prototype-formatrangetoparts
+- es-x/no-intl-pluralrules-prototype-selectrange
+- es-x/no-iterator
+- es-x/no-iterator-prototype-drop
+- es-x/no-iterator-prototype-every
+- es-x/no-iterator-prototype-filter
+- es-x/no-iterator-prototype-find
+- es-x/no-iterator-prototype-flatmap
+- es-x/no-iterator-prototype-foreach
+- es-x/no-iterator-prototype-map
+- es-x/no-iterator-prototype-reduce
+- es-x/no-iterator-prototype-some
+- es-x/no-iterator-prototype-take
+- es-x/no-iterator-prototype-toarray
+- es-x/no-json-modules
+- es-x/no-map-groupby
+- es-x/no-math-f16round
+- es-x/no-object-groupby
+- es-x/no-promise-try
+- es-x/no-promise-withresolvers
+- es-x/no-regexp-duplicate-named-capturing-groups
+- es-x/no-regexp-escape
+- es-x/no-regexp-modifiers
+- es-x/no-regexp-unicode-property-escapes-2023
+- es-x/no-regexp-v-flag
+- es-x/no-resizable-and-growable-arraybuffers
+- es-x/no-set-prototype-difference
+- es-x/no-set-prototype-intersection
+- es-x/no-set-prototype-isdisjointfrom
+- es-x/no-set-prototype-issubsetof
+- es-x/no-set-prototype-issupersetof
+- es-x/no-set-prototype-symmetricdifference
+- es-x/no-set-prototype-union
+- es-x/no-string-prototype-iswellformed
+- es-x/no-string-prototype-towellformed
+- es-x/no-trailing-dynamic-import-commas
+- max-depth
+- max-lines
+- max-lines-per-function
+- max-params
+- sonarjs/cognitive-complexity
+- sonarjs/no-commented-code
+- sonarjs/no-identical-functions
+- unicorn/consistent-function-scoping
+
+`;
+
+exports[`reactApp untyped resolved rules > src/App.cy.tsx 1`] = `
+
+parser: typescript-eslint/parser
++ @typescript-eslint/adjacent-overload-signatures = error
++ @typescript-eslint/array-type = error
++ @typescript-eslint/ban-ts-comment = warn [{"ts-expect-error":"allow-with-description","minimumDescriptionLength":10}]
++ @typescript-eslint/ban-tslint-comment = error
++ @typescript-eslint/class-literal-property-style = error
++ @typescript-eslint/consistent-generic-constructors = error
++ @typescript-eslint/consistent-indexed-object-style = error
++ @typescript-eslint/consistent-type-assertions = warn [{"assertionStyle":"as","objectLiteralTypeAssertions":"never"}]
++ @typescript-eslint/consistent-type-definitions = warn ["type"]
++ @typescript-eslint/consistent-type-imports = warn [{"fixStyle":"inline-type-imports"}]
++ @typescript-eslint/default-param-last = error
++ @typescript-eslint/explicit-function-return-type = error [{"allowExpressions":true,"allowTypedFunctionExpressions":true,"allowHigherOrderFunctions":true}]
++ @typescript-eslint/no-array-constructor = error
++ @typescript-eslint/no-confusing-non-null-assertion = error
++ @typescript-eslint/no-duplicate-enum-values = error
++ @typescript-eslint/no-dynamic-delete = error
++ @typescript-eslint/no-empty-function = error [{"allow":[]}]
++ @typescript-eslint/no-empty-object-type = error
++ @typescript-eslint/no-explicit-any = warn
++ @typescript-eslint/no-extra-non-null-assertion = error
++ @typescript-eslint/no-extraneous-class = error
++ @typescript-eslint/no-inferrable-types = error
++ @typescript-eslint/no-invalid-void-type = error
++ @typescript-eslint/no-loop-func = error
++ @typescript-eslint/no-misused-new = error
++ @typescript-eslint/no-namespace = error
++ @typescript-eslint/no-non-null-asserted-nullish-coalescing = error
++ @typescript-eslint/no-non-null-asserted-optional-chain = error
++ @typescript-eslint/no-non-null-assertion = warn
++ @typescript-eslint/no-require-imports = error
++ @typescript-eslint/no-shadow = error
++ @typescript-eslint/no-this-alias = error
++ @typescript-eslint/no-unnecessary-type-constraint = error
++ @typescript-eslint/no-unsafe-declaration-merging = error
++ @typescript-eslint/no-unsafe-function-type = error
++ @typescript-eslint/no-unused-vars = error [{"args":"after-used","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
++ @typescript-eslint/no-use-before-define = error [{"functions":false,"classes":true,"variables":true}]
++ @typescript-eslint/no-useless-constructor = error
++ @typescript-eslint/no-wrapper-object-types = error
++ @typescript-eslint/prefer-as-const = error
++ @typescript-eslint/prefer-for-of = error
++ @typescript-eslint/prefer-function-type = error
++ @typescript-eslint/prefer-literal-enum-member = error
++ @typescript-eslint/prefer-namespace-keyword = error
++ @typescript-eslint/triple-slash-reference = error
++ @typescript-eslint/unified-signatures = error
+- constructor-super
++ cypress/no-assigning-return-values = error
++ cypress/no-async-tests = error
++ cypress/no-unnecessary-waiting = error
++ cypress/unsafe-to-chain-command = error
+- default-case
+- default-param-last
+- dot-notation
+- getter-return
+- import-x/default
+- import-x/named
+- import-x/namespace
+- import-x/no-named-as-default-member
+- import-x/no-unresolved
+- max-depth
+- max-lines
+- max-lines-per-function
+- max-params
++ mocha/consistent-spacing-between-blocks = error
++ mocha/no-async-suite = error
++ mocha/no-empty-title = error
++ mocha/no-exclusive-tests = error
++ mocha/no-exports = error
++ mocha/no-identical-title = error
++ mocha/no-nested-tests = error
++ mocha/no-pending-tests = error
++ mocha/no-return-and-callback = error
++ mocha/no-sibling-hooks = error
+- no-class-assign
+- no-const-assign
+- no-dupe-args
+- no-dupe-class-members
+- no-dupe-keys
+- no-func-assign
+- no-implied-eval
+- no-import-assign
+- no-loop-func
+- no-new-native-nonconstructor
+- no-obj-calls
+- no-redeclare
+- no-setter-return
+- no-shadow
+- no-this-before-super
+- no-throw-literal
+- no-undef
+- no-unreachable
+- no-unsafe-negation
+- no-unused-vars
+- no-use-before-define
+- no-useless-constructor
+- no-with
+- prefer-promise-reject-errors
+- sonarjs/cognitive-complexity
+- sonarjs/no-commented-code
+- sonarjs/no-identical-functions
+- unicorn/consistent-function-scoping
+
+`;
+
+exports[`reactApp untyped resolved rules > src/App.jsx 1`] = `
+
+(same as src/index.js)
+
+`;
+
+exports[`reactApp untyped resolved rules > src/App.spec.js 1`] = `
+
++ cypress/no-assigning-return-values = error
++ cypress/no-async-tests = error
++ cypress/no-unnecessary-waiting = error
++ cypress/unsafe-to-chain-command = error
+- max-depth
+- max-lines
+- max-lines-per-function
+- max-params
++ mocha/consistent-spacing-between-blocks = error
++ mocha/no-async-suite = error
++ mocha/no-empty-title = error
++ mocha/no-exclusive-tests = error
++ mocha/no-exports = error
++ mocha/no-identical-title = error
++ mocha/no-nested-tests = error
++ mocha/no-pending-tests = error
++ mocha/no-return-and-callback = error
++ mocha/no-sibling-hooks = error
+- sonarjs/cognitive-complexity
+- sonarjs/no-commented-code
+- sonarjs/no-identical-functions
+- unicorn/consistent-function-scoping
+
+`;
+
+exports[`reactApp untyped resolved rules > src/App.stories.tsx 1`] = `
+
+parser: typescript-eslint/parser
++ @typescript-eslint/adjacent-overload-signatures = error
++ @typescript-eslint/array-type = error
++ @typescript-eslint/ban-ts-comment = warn [{"ts-expect-error":"allow-with-description","minimumDescriptionLength":10}]
++ @typescript-eslint/ban-tslint-comment = error
++ @typescript-eslint/class-literal-property-style = error
++ @typescript-eslint/consistent-generic-constructors = error
++ @typescript-eslint/consistent-indexed-object-style = error
++ @typescript-eslint/consistent-type-assertions = warn [{"assertionStyle":"as","objectLiteralTypeAssertions":"never"}]
++ @typescript-eslint/consistent-type-definitions = warn ["type"]
++ @typescript-eslint/consistent-type-imports = warn [{"fixStyle":"inline-type-imports"}]
++ @typescript-eslint/default-param-last = error
++ @typescript-eslint/explicit-function-return-type = error [{"allowExpressions":true,"allowTypedFunctionExpressions":true,"allowHigherOrderFunctions":true}]
++ @typescript-eslint/no-array-constructor = error
++ @typescript-eslint/no-confusing-non-null-assertion = error
++ @typescript-eslint/no-duplicate-enum-values = error
++ @typescript-eslint/no-dynamic-delete = error
++ @typescript-eslint/no-empty-function = error [{"allow":[]}]
++ @typescript-eslint/no-empty-object-type = error
++ @typescript-eslint/no-explicit-any = warn
++ @typescript-eslint/no-extra-non-null-assertion = error
++ @typescript-eslint/no-extraneous-class = error
++ @typescript-eslint/no-inferrable-types = error
++ @typescript-eslint/no-invalid-void-type = error
++ @typescript-eslint/no-loop-func = error
++ @typescript-eslint/no-misused-new = error
++ @typescript-eslint/no-namespace = error
++ @typescript-eslint/no-non-null-asserted-nullish-coalescing = error
++ @typescript-eslint/no-non-null-asserted-optional-chain = error
++ @typescript-eslint/no-non-null-assertion = warn
++ @typescript-eslint/no-require-imports = error
++ @typescript-eslint/no-shadow = error
++ @typescript-eslint/no-this-alias = error
++ @typescript-eslint/no-unnecessary-type-constraint = error
++ @typescript-eslint/no-unsafe-declaration-merging = error
++ @typescript-eslint/no-unsafe-function-type = error
++ @typescript-eslint/no-unused-expressions = error [{"allowShortCircuit":false,"allowTaggedTemplates":false,"allowTernary":false}]
++ @typescript-eslint/no-unused-vars = error [{"args":"after-used","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
++ @typescript-eslint/no-use-before-define = error [{"functions":false,"classes":true,"variables":true}]
++ @typescript-eslint/no-useless-constructor = error
++ @typescript-eslint/no-wrapper-object-types = error
++ @typescript-eslint/prefer-as-const = error
++ @typescript-eslint/prefer-for-of = error
++ @typescript-eslint/prefer-function-type = error
++ @typescript-eslint/prefer-literal-enum-member = error
++ @typescript-eslint/prefer-namespace-keyword = error
++ @typescript-eslint/triple-slash-reference = error
++ @typescript-eslint/unified-signatures = error
+- constructor-super
+- default-case
+- default-param-last
+- dot-notation
+- getter-return
+- import-x/default
+- import-x/named
+- import-x/namespace
+- import-x/no-named-as-default-member
+- import-x/no-unresolved
+- max-depth
+- max-lines
+- max-lines-per-function
+- max-params
+- no-class-assign
+- no-const-assign
+- no-dupe-args
+- no-dupe-class-members
+- no-dupe-keys
+- no-func-assign
+- no-implied-eval
+- no-import-assign
+- no-loop-func
+- no-new-native-nonconstructor
+- no-obj-calls
+- no-redeclare
+- no-setter-return
+- no-shadow
+- no-this-before-super
+- no-throw-literal
+- no-undef
+- no-unreachable
+- no-unsafe-negation
+- no-unused-vars
+- no-use-before-define
+- no-useless-constructor
+- no-with
+- prefer-promise-reject-errors
+- sonarjs/cognitive-complexity
+- sonarjs/no-commented-code
+- sonarjs/no-identical-functions
+- unicorn/consistent-function-scoping
+
+`;
+
+exports[`reactApp untyped resolved rules > src/App.test.js 1`] = `
+
++ jest-dom/prefer-checked = error
++ jest-dom/prefer-empty = error
++ jest-dom/prefer-enabled-disabled = error
++ jest-dom/prefer-focus = error
++ jest-dom/prefer-in-document = error
++ jest-dom/prefer-required = error
++ jest-dom/prefer-to-have-attribute = error
++ jest-dom/prefer-to-have-class = error
++ jest-dom/prefer-to-have-style = error
++ jest-dom/prefer-to-have-text-content = error
++ jest-dom/prefer-to-have-value = error
++ jest/expect-expect = warn [{"assertFunctionNames":["expect","*expect*"]}]
++ jest/no-alias-methods = error
++ jest/no-commented-out-tests = warn
++ jest/no-conditional-expect = error
++ jest/no-deprecated-functions = error
++ jest/no-disabled-tests = error
++ jest/no-done-callback = error
++ jest/no-export = error
++ jest/no-focused-tests = error
++ jest/no-identical-title = error
++ jest/no-interpolation-in-snapshots = error
++ jest/no-jasmine-globals = error
++ jest/no-large-snapshots = error
++ jest/no-mocks-import = error
++ jest/no-standalone-expect = error
++ jest/no-test-prefixes = error
++ jest/valid-describe-callback = error
++ jest/valid-expect = error
++ jest/valid-expect-in-promise = error
++ jest/valid-title = error
+- max-depth
+- max-lines
+- max-lines-per-function
+- max-params
+- sonarjs/cognitive-complexity
+- sonarjs/no-commented-code
+- sonarjs/no-identical-functions
++ testing-library/await-async-events = error [{"eventModule":"userEvent"}]
++ testing-library/await-async-queries = error
++ testing-library/await-async-utils = error
++ testing-library/no-await-sync-events = error [{"eventModules":["fire-event"]}]
++ testing-library/no-await-sync-queries = error
++ testing-library/no-container = error
++ testing-library/no-dom-import = error ["react"]
++ testing-library/no-global-regexp-flag-in-query = error
++ testing-library/no-manual-cleanup = error
++ testing-library/no-promise-in-fire-event = error
++ testing-library/no-render-in-lifecycle = error
++ testing-library/no-unnecessary-act = error
++ testing-library/no-wait-for-multiple-assertions = error
++ testing-library/no-wait-for-side-effects = error
++ testing-library/no-wait-for-snapshot = error
++ testing-library/prefer-find-by = error
++ testing-library/prefer-presence-queries = error
++ testing-library/prefer-query-by-disappearance = error
++ testing-library/prefer-screen-queries = error
++ testing-library/render-result-naming-convention = error
+- unicorn/consistent-function-scoping
+
+`;
+
+exports[`reactApp untyped resolved rules > src/App.test.tsx 1`] = `
+
+parser: typescript-eslint/parser
++ @typescript-eslint/adjacent-overload-signatures = error
++ @typescript-eslint/array-type = error
++ @typescript-eslint/ban-ts-comment = warn [{"ts-expect-error":"allow-with-description","minimumDescriptionLength":10}]
++ @typescript-eslint/ban-tslint-comment = error
++ @typescript-eslint/class-literal-property-style = error
++ @typescript-eslint/consistent-generic-constructors = error
++ @typescript-eslint/consistent-indexed-object-style = error
++ @typescript-eslint/consistent-type-assertions = warn [{"assertionStyle":"as","objectLiteralTypeAssertions":"never"}]
++ @typescript-eslint/consistent-type-definitions = warn ["type"]
++ @typescript-eslint/consistent-type-imports = warn [{"fixStyle":"inline-type-imports"}]
++ @typescript-eslint/default-param-last = error
++ @typescript-eslint/explicit-function-return-type = error [{"allowExpressions":true,"allowTypedFunctionExpressions":true,"allowHigherOrderFunctions":true}]
++ @typescript-eslint/no-array-constructor = error
++ @typescript-eslint/no-confusing-non-null-assertion = error
++ @typescript-eslint/no-duplicate-enum-values = error
++ @typescript-eslint/no-dynamic-delete = error
++ @typescript-eslint/no-empty-function = error [{"allow":[]}]
++ @typescript-eslint/no-empty-object-type = error
++ @typescript-eslint/no-explicit-any = warn
++ @typescript-eslint/no-extra-non-null-assertion = error
++ @typescript-eslint/no-extraneous-class = error
++ @typescript-eslint/no-inferrable-types = error
++ @typescript-eslint/no-invalid-void-type = error
++ @typescript-eslint/no-loop-func = error
++ @typescript-eslint/no-misused-new = error
++ @typescript-eslint/no-namespace = error
++ @typescript-eslint/no-non-null-asserted-nullish-coalescing = error
++ @typescript-eslint/no-non-null-asserted-optional-chain = error
++ @typescript-eslint/no-non-null-assertion = warn
++ @typescript-eslint/no-require-imports = error
++ @typescript-eslint/no-shadow = error
++ @typescript-eslint/no-this-alias = error
++ @typescript-eslint/no-unnecessary-type-constraint = error
++ @typescript-eslint/no-unsafe-declaration-merging = error
++ @typescript-eslint/no-unsafe-function-type = error
++ @typescript-eslint/no-unused-expressions = error [{"allowShortCircuit":false,"allowTaggedTemplates":false,"allowTernary":false}]
++ @typescript-eslint/no-unused-vars = error [{"args":"after-used","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
++ @typescript-eslint/no-use-before-define = error [{"functions":false,"classes":true,"variables":true}]
++ @typescript-eslint/no-useless-constructor = error
++ @typescript-eslint/no-wrapper-object-types = error
++ @typescript-eslint/prefer-as-const = error
++ @typescript-eslint/prefer-for-of = error
++ @typescript-eslint/prefer-function-type = error
++ @typescript-eslint/prefer-literal-enum-member = error
++ @typescript-eslint/prefer-namespace-keyword = error
++ @typescript-eslint/triple-slash-reference = error
++ @typescript-eslint/unified-signatures = error
+- constructor-super
+- default-case
+- default-param-last
+- dot-notation
+- getter-return
+- import-x/default
+- import-x/named
+- import-x/namespace
+- import-x/no-named-as-default-member
+- import-x/no-unresolved
++ jest-dom/prefer-checked = error
++ jest-dom/prefer-empty = error
++ jest-dom/prefer-enabled-disabled = error
++ jest-dom/prefer-focus = error
++ jest-dom/prefer-in-document = error
++ jest-dom/prefer-required = error
++ jest-dom/prefer-to-have-attribute = error
++ jest-dom/prefer-to-have-class = error
++ jest-dom/prefer-to-have-style = error
++ jest-dom/prefer-to-have-text-content = error
++ jest-dom/prefer-to-have-value = error
++ jest/expect-expect = warn [{"assertFunctionNames":["expect","*expect*"]}]
++ jest/no-alias-methods = error
++ jest/no-commented-out-tests = warn
++ jest/no-conditional-expect = error
++ jest/no-deprecated-functions = error
++ jest/no-disabled-tests = error
++ jest/no-done-callback = error
++ jest/no-export = error
++ jest/no-focused-tests = error
++ jest/no-identical-title = error
++ jest/no-interpolation-in-snapshots = error
++ jest/no-jasmine-globals = error
++ jest/no-large-snapshots = error
++ jest/no-mocks-import = error
++ jest/no-standalone-expect = error
++ jest/no-test-prefixes = error
++ jest/unbound-method = error
++ jest/valid-describe-callback = error
++ jest/valid-expect = error
++ jest/valid-expect-in-promise = error
++ jest/valid-title = error
+- max-depth
+- max-lines
+- max-lines-per-function
+- max-params
+- no-class-assign
+- no-const-assign
+- no-dupe-args
+- no-dupe-class-members
+- no-dupe-keys
+- no-func-assign
+- no-implied-eval
+- no-import-assign
+- no-loop-func
+- no-new-native-nonconstructor
+- no-obj-calls
+- no-redeclare
+- no-setter-return
+- no-shadow
+- no-this-before-super
+- no-throw-literal
+- no-undef
+- no-unreachable
+- no-unsafe-negation
+- no-unused-vars
+- no-use-before-define
+- no-useless-constructor
+- no-with
+- prefer-promise-reject-errors
+- sonarjs/cognitive-complexity
+- sonarjs/no-commented-code
+- sonarjs/no-identical-functions
++ testing-library/await-async-events = error [{"eventModule":"userEvent"}]
++ testing-library/await-async-queries = error
++ testing-library/await-async-utils = error
++ testing-library/no-await-sync-events = error [{"eventModules":["fire-event"]}]
++ testing-library/no-await-sync-queries = error
++ testing-library/no-container = error
++ testing-library/no-dom-import = error ["react"]
++ testing-library/no-global-regexp-flag-in-query = error
++ testing-library/no-manual-cleanup = error
++ testing-library/no-promise-in-fire-event = error
++ testing-library/no-render-in-lifecycle = error
++ testing-library/no-unnecessary-act = error
++ testing-library/no-wait-for-multiple-assertions = error
++ testing-library/no-wait-for-side-effects = error
++ testing-library/no-wait-for-snapshot = error
++ testing-library/prefer-find-by = error
++ testing-library/prefer-presence-queries = error
++ testing-library/prefer-query-by-disappearance = error
++ testing-library/prefer-screen-queries = error
++ testing-library/render-result-naming-convention = error
+- unicorn/consistent-function-scoping
+
+`;
+
+exports[`reactApp untyped resolved rules > src/App.tsx 1`] = `
+
+parser: typescript-eslint/parser
++ @typescript-eslint/adjacent-overload-signatures = error
++ @typescript-eslint/array-type = error
++ @typescript-eslint/ban-ts-comment = warn [{"ts-expect-error":"allow-with-description","minimumDescriptionLength":10}]
++ @typescript-eslint/ban-tslint-comment = error
++ @typescript-eslint/class-literal-property-style = error
++ @typescript-eslint/consistent-generic-constructors = error
++ @typescript-eslint/consistent-indexed-object-style = error
++ @typescript-eslint/consistent-type-assertions = warn [{"assertionStyle":"as","objectLiteralTypeAssertions":"never"}]
++ @typescript-eslint/consistent-type-definitions = warn ["type"]
++ @typescript-eslint/consistent-type-imports = warn [{"fixStyle":"inline-type-imports"}]
++ @typescript-eslint/default-param-last = error
++ @typescript-eslint/explicit-function-return-type = error [{"allowExpressions":true,"allowTypedFunctionExpressions":true,"allowHigherOrderFunctions":true}]
++ @typescript-eslint/no-array-constructor = error
++ @typescript-eslint/no-confusing-non-null-assertion = error
++ @typescript-eslint/no-duplicate-enum-values = error
++ @typescript-eslint/no-dynamic-delete = error
++ @typescript-eslint/no-empty-function = error [{"allow":[]}]
++ @typescript-eslint/no-empty-object-type = error
++ @typescript-eslint/no-explicit-any = warn
++ @typescript-eslint/no-extra-non-null-assertion = error
++ @typescript-eslint/no-extraneous-class = error
++ @typescript-eslint/no-inferrable-types = error
++ @typescript-eslint/no-invalid-void-type = error
++ @typescript-eslint/no-loop-func = error
++ @typescript-eslint/no-misused-new = error
++ @typescript-eslint/no-namespace = error
++ @typescript-eslint/no-non-null-asserted-nullish-coalescing = error
++ @typescript-eslint/no-non-null-asserted-optional-chain = error
++ @typescript-eslint/no-non-null-assertion = warn
++ @typescript-eslint/no-require-imports = error
++ @typescript-eslint/no-shadow = error
++ @typescript-eslint/no-this-alias = error
++ @typescript-eslint/no-unnecessary-type-constraint = error
++ @typescript-eslint/no-unsafe-declaration-merging = error
++ @typescript-eslint/no-unsafe-function-type = error
++ @typescript-eslint/no-unused-expressions = error [{"allowShortCircuit":false,"allowTaggedTemplates":false,"allowTernary":false}]
++ @typescript-eslint/no-unused-vars = error [{"args":"after-used","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
++ @typescript-eslint/no-use-before-define = error [{"functions":false,"classes":true,"variables":true}]
++ @typescript-eslint/no-useless-constructor = error
++ @typescript-eslint/no-wrapper-object-types = error
++ @typescript-eslint/prefer-as-const = error
++ @typescript-eslint/prefer-for-of = error
++ @typescript-eslint/prefer-function-type = error
++ @typescript-eslint/prefer-literal-enum-member = error
++ @typescript-eslint/prefer-namespace-keyword = error
++ @typescript-eslint/triple-slash-reference = error
++ @typescript-eslint/unified-signatures = error
+- constructor-super
+- default-case
+- default-param-last
+- dot-notation
+- getter-return
+- import-x/default
+- import-x/named
+- import-x/namespace
+- import-x/no-named-as-default-member
+- import-x/no-unresolved
+- no-class-assign
+- no-const-assign
+- no-dupe-args
+- no-dupe-class-members
+- no-dupe-keys
+- no-func-assign
+- no-implied-eval
+- no-import-assign
+- no-loop-func
+- no-new-native-nonconstructor
+- no-obj-calls
+- no-redeclare
+- no-setter-return
+- no-shadow
+- no-this-before-super
+- no-throw-literal
+- no-undef
+- no-unreachable
+- no-unsafe-negation
+- no-unused-vars
+- no-use-before-define
+- no-useless-constructor
+- no-with
+- prefer-promise-reject-errors
+
+`;
+
+exports[`reactApp untyped resolved rules > src/__mocks__/api.js 1`] = `
+
++ jest-dom/prefer-checked = error
++ jest-dom/prefer-empty = error
++ jest-dom/prefer-enabled-disabled = error
++ jest-dom/prefer-focus = error
++ jest-dom/prefer-in-document = error
++ jest-dom/prefer-required = error
++ jest-dom/prefer-to-have-attribute = error
++ jest-dom/prefer-to-have-class = error
++ jest-dom/prefer-to-have-style = error
++ jest-dom/prefer-to-have-text-content = error
++ jest-dom/prefer-to-have-value = error
++ jest/expect-expect = warn [{"assertFunctionNames":["expect","*expect*"]}]
++ jest/no-alias-methods = error
++ jest/no-commented-out-tests = warn
++ jest/no-conditional-expect = error
++ jest/no-deprecated-functions = error
++ jest/no-disabled-tests = error
++ jest/no-done-callback = error
++ jest/no-export = error
++ jest/no-focused-tests = error
++ jest/no-identical-title = error
++ jest/no-interpolation-in-snapshots = error
++ jest/no-jasmine-globals = error
++ jest/no-large-snapshots = error
++ jest/no-mocks-import = error
++ jest/no-standalone-expect = error
++ jest/no-test-prefixes = error
++ jest/valid-describe-callback = error
++ jest/valid-expect = error
++ jest/valid-expect-in-promise = error
++ jest/valid-title = error
+- max-depth
+- max-lines
+- max-lines-per-function
+- max-params
+- sonarjs/cognitive-complexity
+- sonarjs/no-commented-code
+- sonarjs/no-identical-functions
++ testing-library/await-async-events = error [{"eventModule":"userEvent"}]
++ testing-library/await-async-queries = error
++ testing-library/await-async-utils = error
++ testing-library/no-await-sync-events = error [{"eventModules":["fire-event"]}]
++ testing-library/no-await-sync-queries = error
++ testing-library/no-container = error
++ testing-library/no-dom-import = error ["react"]
++ testing-library/no-global-regexp-flag-in-query = error
++ testing-library/no-manual-cleanup = error
++ testing-library/no-promise-in-fire-event = error
++ testing-library/no-render-in-lifecycle = error
++ testing-library/no-unnecessary-act = error
++ testing-library/no-wait-for-multiple-assertions = error
++ testing-library/no-wait-for-side-effects = error
++ testing-library/no-wait-for-snapshot = error
++ testing-library/prefer-find-by = error
++ testing-library/prefer-presence-queries = error
++ testing-library/prefer-query-by-disappearance = error
++ testing-library/prefer-screen-queries = error
++ testing-library/render-result-naming-convention = error
+- unicorn/consistent-function-scoping
+
+`;
+
+exports[`reactApp untyped resolved rules > src/index.js 1`] = `
+
+parser: espree
+@eslint-community/eslint-comments/disable-enable-pair = error
+@eslint-community/eslint-comments/no-aggregating-enable = error
+@eslint-community/eslint-comments/no-duplicate-disable = error
+@eslint-community/eslint-comments/no-restricted-disable = warn ["@typescript-eslint/no-explicit-any","@typescript-eslint/no-unsafe-*","@typescript-eslint/no-floating-promises","@typescript-eslint/ban-ts-comment","react-hooks/rules-of-hooks"]
+@eslint-community/eslint-comments/no-unlimited-disable = error
+@eslint-community/eslint-comments/no-unused-enable = error
+@eslint-community/eslint-comments/require-description = warn
+@fs/zion/logical-over-directional = warn
+array-callback-return = error [{"allowImplicit":true,"checkForEach":false,"allowVoid":false}]
+block-scoped-var = error
+constructor-super = error
+de-morgan/no-negated-conjunction = warn
+de-morgan/no-negated-disjunction = warn [{"enforceForMixedOperators":false}]
+default-case = error [{"commentPattern":"^no default$"}]
+default-case-last = error
+default-param-last = error
+dot-notation = error [{"allowKeywords":true,"allowPattern":""}]
+eqeqeq = error ["always",{"null":"ignore"}]
+es-x/no-array-prototype-findlast-findlastindex = error
+es-x/no-array-prototype-tosorted = error
+es-x/no-array-prototype-tospliced = error
+es-x/no-array-prototype-with = error
+es-x/no-arraybuffer-prototype-transfer = error
+es-x/no-atomics-waitasync = error
+es-x/no-dataview-prototype-getfloat16-setfloat16 = error
+es-x/no-dynamic-import-options = error
+es-x/no-float16array = error
+es-x/no-hashbang = error
+es-x/no-import-attributes = error
+es-x/no-intl-durationformat = error
+es-x/no-intl-numberformat-prototype-formatrange = error
+es-x/no-intl-numberformat-prototype-formatrangetoparts = error
+es-x/no-intl-pluralrules-prototype-selectrange = error
+es-x/no-iterator = error
+es-x/no-iterator-prototype-drop = error
+es-x/no-iterator-prototype-every = error
+es-x/no-iterator-prototype-filter = error
+es-x/no-iterator-prototype-find = error
+es-x/no-iterator-prototype-flatmap = error
+es-x/no-iterator-prototype-foreach = error
+es-x/no-iterator-prototype-map = error
+es-x/no-iterator-prototype-reduce = error
+es-x/no-iterator-prototype-some = error
+es-x/no-iterator-prototype-take = error
+es-x/no-iterator-prototype-toarray = error
+es-x/no-json-modules = error
+es-x/no-map-groupby = error
+es-x/no-math-f16round = error
+es-x/no-object-groupby = error
+es-x/no-promise-try = error
+es-x/no-promise-withresolvers = error
+es-x/no-regexp-duplicate-named-capturing-groups = error
+es-x/no-regexp-escape = error
+es-x/no-regexp-modifiers = error
+es-x/no-regexp-unicode-property-escapes-2023 = error
+es-x/no-regexp-v-flag = error
+es-x/no-resizable-and-growable-arraybuffers = error
+es-x/no-set-prototype-difference = error
+es-x/no-set-prototype-intersection = error
+es-x/no-set-prototype-isdisjointfrom = error
+es-x/no-set-prototype-issubsetof = error
+es-x/no-set-prototype-issupersetof = error
+es-x/no-set-prototype-symmetricdifference = error
+es-x/no-set-prototype-union = error
+es-x/no-string-prototype-iswellformed = error
+es-x/no-string-prototype-towellformed = error
+es-x/no-trailing-dynamic-import-commas = error
+for-direction = error
+func-names = warn ["as-needed",{}]
+getter-return = error [{"allowImplicit":false}]
+grouped-accessor-pairs = error ["anyOrder",{"enforceForTSTypes":false}]
+guard-for-in = error
+import-x/default = error
+import-x/export = error
+import-x/extensions = error ["ignorePackages",{"js":"never","jsx":"never","ts":"never","tsx":"never","mjs":"never","mts":"never"}]
+import-x/first = error
+import-x/named = error
+import-x/namespace = error
+import-x/newline-after-import = error
+import-x/no-absolute-path = error
+import-x/no-amd = error
+import-x/no-cycle = error [{"ignoreExternal":true,"allowUnsafeDynamicCyclicDependency":false,"includeTypes":false}]
+import-x/no-duplicates = warn
+import-x/no-dynamic-require = error
+import-x/no-extraneous-dependencies = error [{"devDependencies":["**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/setupTests.{js,ts,jsx,tsx}","**/__mocks__/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.spec.{js,mjs,cjs,ts,mts,cts}","**/*.cy.{js,jsx,ts,tsx}","**/*.spec.{js,jsx,ts,tsx}","cypress/**/*.{js,jsx,ts,tsx}","**/*.stories.{js,jsx,ts,tsx}","**/*.config.{js,mjs,cjs,ts,mts,cts}",".storybook/**","**/demo/**","**/docs/**","**/fixtures/**","**/__mocks__/**","scripts/**","test/**"],"includeTypes":true}]
+import-x/no-import-module-exports = error
+import-x/no-mutable-exports = error
+import-x/no-named-as-default = warn
+import-x/no-named-as-default-member = warn
+import-x/no-named-default = error
+import-x/no-relative-packages = error
+import-x/no-self-import = error
+import-x/no-unresolved = error
+import-x/no-useless-path-segments = error [{"commonjs":true}]
+import-x/no-webpack-loader-syntax = error
+import-x/order = error [{"groups":[["builtin","external","internal"]],"distinctGroup":true,"sortTypesGroup":false,"forceFix":false,"named":false,"warnOnUnassignedImports":false}]
+jsx-a11y/alt-text = error
+jsx-a11y/anchor-has-content = error
+jsx-a11y/anchor-is-valid = error
+jsx-a11y/aria-activedescendant-has-tabindex = error
+jsx-a11y/aria-props = error
+jsx-a11y/aria-proptypes = error
+jsx-a11y/aria-role = error
+jsx-a11y/aria-unsupported-elements = error
+jsx-a11y/autocomplete-valid = error
+jsx-a11y/click-events-have-key-events = error
+jsx-a11y/heading-has-content = error
+jsx-a11y/html-has-lang = error
+jsx-a11y/iframe-has-title = error
+jsx-a11y/img-redundant-alt = error
+jsx-a11y/interactive-supports-focus = error [{"tabbable":["button","checkbox","link","progressbar","searchbox","slider","spinbutton","switch","textbox"]}]
+jsx-a11y/label-has-associated-control = error [{"assert":"either"}]
+jsx-a11y/media-has-caption = error
+jsx-a11y/mouse-events-have-key-events = error
+jsx-a11y/no-access-key = error
+jsx-a11y/no-autofocus = error
+jsx-a11y/no-distracting-elements = error
+jsx-a11y/no-interactive-element-to-noninteractive-role = error
+jsx-a11y/no-noninteractive-element-interactions = error [{"body":["onError","onLoad"],"iframe":["onError","onLoad"],"img":["onError","onLoad"]}]
+jsx-a11y/no-noninteractive-element-to-interactive-role = error
+jsx-a11y/no-noninteractive-tabindex = error
+jsx-a11y/no-redundant-roles = error
+jsx-a11y/no-static-element-interactions = error
+jsx-a11y/role-has-required-aria-props = error
+jsx-a11y/role-supports-aria-props = error
+jsx-a11y/scope = error
+jsx-a11y/tabindex-no-positive = error
+max-classes-per-file = error [1]
+max-depth = warn [4]
+max-lines = warn [{"max":400,"skipBlankLines":true,"skipComments":true}]
+max-lines-per-function = warn [{"max":150,"skipBlankLines":true,"skipComments":true,"IIFEs":true}]
+max-params = warn [4]
+new-cap = error [{"capIsNew":false,"capIsNewExceptions":["Array","Boolean","Date","Error","Function","Number","Object","RegExp","String","Symbol","BigInt"],"newIsCap":true,"newIsCapExceptions":[],"properties":true}]
+no-alert = warn
+no-async-promise-executor = error
+no-await-in-loop = error
+no-bitwise = error [{"allow":[],"int32Hint":false}]
+no-caller = error
+no-case-declarations = error
+no-class-assign = error
+no-compare-neg-zero = error
+no-cond-assign = error ["except-parens"]
+no-console = warn [{"allow":["error","trace","time"]}]
+no-const-assign = error
+no-constant-binary-expression = error
+no-constant-condition = error [{"checkLoops":"allExceptWhileTrue"}]
+no-constructor-return = error
+no-control-regex = warn
+no-debugger = error
+no-delete-var = error
+no-dupe-args = error
+no-dupe-class-members = error
+no-dupe-else-if = error
+no-dupe-keys = error
+no-duplicate-case = error
+no-else-return = error [{"allowElseIf":false}]
+no-empty = warn [{"allowEmptyCatch":false}]
+no-empty-pattern = error [{"allowObjectPatternsAsParameters":false}]
+no-empty-static-block = error
+no-eval = error [{"allowIndirect":false}]
+no-ex-assign = error
+no-extend-native = error [{"exceptions":[]}]
+no-extra-bind = error
+no-extra-boolean-cast = error [{}]
+no-extra-label = error
+no-fallthrough = error [{"allowEmptyCase":false,"reportUnusedFallthroughComment":false}]
+no-func-assign = error
+no-global-assign = error [{"exceptions":[]}]
+no-implicit-coercion = error [{"allow":["!!"],"boolean":true,"disallowTemplateShorthand":false,"number":true,"string":true}]
+no-implied-eval = error
+no-import-assign = error
+no-irregular-whitespace = error [{"skipComments":false,"skipJSXText":false,"skipRegExps":false,"skipStrings":true,"skipTemplates":false}]
+no-iterator = error
+no-label-var = error
+no-labels = error [{"allowLoop":false,"allowSwitch":false}]
+no-lone-blocks = error
+no-lonely-if = error
+no-loop-func = error
+no-loss-of-precision = error
+no-misleading-character-class = warn [{"allowEscape":false}]
+no-multi-assign = error [{"ignoreNonDeclaration":false}]
+no-multi-str = error
+no-nested-ternary = error
+no-new = error
+no-new-func = error
+no-new-native-nonconstructor = error
+no-new-wrappers = error
+no-nonoctal-decimal-escape = error
+no-obj-calls = error
+no-object-constructor = error
+no-octal = error
+no-octal-escape = error
+no-promise-executor-return = error [{"allowVoid":false}]
+no-proto = error
+no-prototype-builtins = error
+no-redeclare = error [{"builtinGlobals":true}]
+no-regex-spaces = warn
+no-restricted-globals = error [{"name":"isNaN","message":"Use Number.isNaN instead."},{"name":"isFinite","message":"Use Number.isFinite instead."},"addEventListener","blur","close","closed","confirm","defaultStatus","defaultstatus","event","external","find","focus","frameElement","frames","history","innerHeight","innerWidth","length","location","locationbar","menubar","moveBy","moveTo","name","onblur","onerror","onfocus","onload","onresize","onunload","open","opener","opera","outerHeight","outerWidth","pageXOffset","pageYOffset","parent","print","removeEventListener","resizeBy","resizeTo","screen","screenLeft","screenTop","screenX","screenY","scroll","scrollbars","scrollBy","scrollTo","scrollX","scrollY","self","status","statusbar","stop","toolbar","top"]
+no-restricted-syntax = error [{"selector":"ForInStatement","message":"Use Object.keys/values/entries instead of for...in."},{"selector":"LabeledStatement","message":"Labels are a form of GOTO; restructure the loop instead."},{"selector":"WithStatement","message":"\`with\` is disallowed in strict mode."}]
+no-return-assign = error ["always"]
+no-script-url = error
+no-self-assign = error [{"props":true}]
+no-self-compare = error
+no-sequences = error [{"allowInParentheses":true}]
+no-setter-return = error
+no-shadow = error [{"allow":[],"builtinGlobals":false,"hoist":"functions","ignoreOnInitialization":false,"ignoreTypeValueShadow":true,"ignoreFunctionTypeParameterNameValueShadow":true}]
+no-shadow-restricted-names = error [{"reportGlobalThis":false}]
+no-sparse-arrays = error
+no-template-curly-in-string = error
+no-this-before-super = error
+no-throw-literal = error
+no-undef = error [{"typeof":false}]
+no-undef-init = error
+no-unneeded-ternary = error [{"defaultAssignment":false}]
+no-unreachable = error
+no-unreachable-loop = error [{"ignore":[]}]
+no-unsafe-finally = error
+no-unsafe-negation = error [{"enforceForOrderingRelations":false}]
+no-unsafe-optional-chaining = error [{"disallowArithmeticOperators":false}]
+no-unused-labels = error
+no-unused-private-class-members = error
+no-unused-vars = error [{"args":"after-used","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
+no-use-before-define = error [{"classes":true,"functions":false,"variables":true,"allowNamedExports":false,"enums":true,"typedefs":true,"ignoreTypeReferences":true}]
+no-useless-assignment = error
+no-useless-catch = error
+no-useless-computed-key = error [{"enforceForClassMembers":true}]
+no-useless-concat = error
+no-useless-constructor = error
+no-useless-escape = error [{"allowRegexCharacters":[]}]
+no-useless-rename = error [{"ignoreDestructuring":false,"ignoreImport":false,"ignoreExport":false}]
+no-useless-return = error
+no-var = error
+no-void = error [{"allowAsStatement":true}]
+no-warning-comments = warn [{"location":"anywhere","terms":["FIXME","TODO","HACK"]}]
+no-with = error
+object-shorthand = error ["always",{"avoidQuotes":true,"ignoreConstructors":false}]
+one-var = error ["never"]
+operator-assignment = error ["always"]
+prefer-const = error [{"destructuring":"all","ignoreReadBeforeAssign":false}]
+prefer-exponentiation-operator = error
+prefer-numeric-literals = error
+prefer-object-spread = error
+prefer-promise-reject-errors = error [{"allowEmptyReject":true}]
+prefer-regex-literals = warn [{"disallowRedundantWrapping":true}]
+prefer-rest-params = error
+prefer-spread = error
+prefer-template = error
+preserve-caught-error = warn [{"requireCatchParameter":true}]
+radix = error ["always"]
+react-hooks/error-boundaries = warn
+react-hooks/exhaustive-deps = warn
+react-hooks/globals = warn
+react-hooks/immutability = warn
+react-hooks/purity = warn
+react-hooks/refs = warn
+react-hooks/rules-of-hooks = error
+react-hooks/set-state-in-effect = warn
+react-hooks/set-state-in-render = warn
+react-hooks/static-components = warn
+react-hooks/use-memo = warn
+react-you-might-not-need-an-effect/no-adjust-state-on-prop-change = warn
+react-you-might-not-need-an-effect/no-chain-state-updates = warn
+react-you-might-not-need-an-effect/no-derived-state = warn
+react-you-might-not-need-an-effect/no-event-handler = warn
+react-you-might-not-need-an-effect/no-external-store-subscription = warn
+react-you-might-not-need-an-effect/no-initialize-state = warn
+react-you-might-not-need-an-effect/no-pass-data-to-parent = warn
+react-you-might-not-need-an-effect/no-pass-live-state-to-parent = warn
+react-you-might-not-need-an-effect/no-reset-all-state-on-prop-change = warn
+react/button-has-type = error
+react/display-name = warn
+react/hook-use-state = warn
+react/jsx-boolean-value = error ["never"]
+react/jsx-curly-brace-presence = error [{"props":"never","children":"never"}]
+react/jsx-fragments = error ["syntax"]
+react/jsx-key = error
+react/jsx-no-bind = error [{"ignoreRefs":true,"allowArrowFunctions":true,"allowFunctions":true,"allowBind":false,"ignoreDOMComponents":true}]
+react/jsx-no-comment-textnodes = error
+react/jsx-no-constructed-context-values = error
+react/jsx-no-duplicate-props = error
+react/jsx-no-leaked-render = warn [{"validStrategies":["ternary","coerce"]}]
+react/jsx-no-script-url = error
+react/jsx-no-target-blank = error
+react/jsx-no-undef = error
+react/jsx-no-useless-fragment = error [{"allowExpressions":true}]
+react/jsx-pascal-case = error
+react/jsx-uses-react = error
+react/jsx-uses-vars = error
+react/no-array-index-key = warn
+react/no-children-prop = error
+react/no-danger = warn
+react/no-danger-with-children = error
+react/no-deprecated = error
+react/no-direct-mutation-state = error
+react/no-find-dom-node = error
+react/no-invalid-html-attribute = error
+react/no-is-mounted = error
+react/no-render-return-value = error
+react/no-string-refs = error
+react/no-this-in-sfc = error
+react/no-unescaped-entities = error
+react/no-unstable-nested-components = error
+react/react-in-jsx-scope = error
+react/require-render-return = error
+react/self-closing-comp = error
+regexp/confusing-quantifier = warn
+regexp/control-character-escape = warn
+regexp/match-any = warn
+regexp/negation = warn
+regexp/no-contradiction-with-assertion = warn
+regexp/no-dupe-characters-character-class = warn
+regexp/no-dupe-disjunctions = warn
+regexp/no-empty-alternative = warn
+regexp/no-empty-capturing-group = warn
+regexp/no-empty-character-class = warn
+regexp/no-empty-group = warn
+regexp/no-empty-lookarounds-assertion = warn
+regexp/no-empty-string-literal = warn
+regexp/no-escape-backspace = warn
+regexp/no-extra-lookaround-assertions = warn
+regexp/no-invalid-regexp = warn
+regexp/no-invisible-character = warn
+regexp/no-lazy-ends = warn
+regexp/no-legacy-features = warn
+regexp/no-misleading-capturing-group = warn
+regexp/no-misleading-unicode-character = warn
+regexp/no-missing-g-flag = warn
+regexp/no-non-standard-flag = warn
+regexp/no-obscure-range = warn
+regexp/no-optional-assertion = warn
+regexp/no-potentially-useless-backreference = warn
+regexp/no-super-linear-backtracking = warn
+regexp/no-trivially-nested-assertion = warn
+regexp/no-trivially-nested-quantifier = warn
+regexp/no-unused-capturing-group = warn
+regexp/no-useless-assertions = warn
+regexp/no-useless-backreference = warn
+regexp/no-useless-character-class = warn
+regexp/no-useless-dollar-replacements = warn
+regexp/no-useless-escape = warn
+regexp/no-useless-flag = warn
+regexp/no-useless-lazy = warn
+regexp/no-useless-non-capturing-group = warn
+regexp/no-useless-quantifier = warn
+regexp/no-useless-range = warn
+regexp/no-useless-set-operand = warn
+regexp/no-useless-string-literal = warn
+regexp/no-useless-two-nums-quantifier = warn
+regexp/no-zero-quantifier = warn
+regexp/optimal-lookaround-quantifier = warn
+regexp/optimal-quantifier-concatenation = warn
+regexp/prefer-character-class = warn
+regexp/prefer-d = warn
+regexp/prefer-plus-quantifier = warn
+regexp/prefer-predefined-assertion = warn
+regexp/prefer-question-quantifier = warn
+regexp/prefer-range = warn
+regexp/prefer-set-operation = warn
+regexp/prefer-star-quantifier = warn
+regexp/prefer-unicode-codepoint-escapes = warn
+regexp/prefer-w = warn
+regexp/simplify-set-operations = warn
+regexp/sort-flags = warn
+regexp/strict = warn
+regexp/use-ignore-case = warn
+require-yield = error
+sonarjs/cognitive-complexity = warn [15]
+sonarjs/no-all-duplicated-branches = warn
+sonarjs/no-collapsible-if = warn
+sonarjs/no-commented-code = warn
+sonarjs/no-dead-store = warn
+sonarjs/no-duplicated-branches = warn
+sonarjs/no-identical-conditions = warn
+sonarjs/no-identical-expressions = warn
+sonarjs/no-identical-functions = warn [3]
+sonarjs/no-ignored-exceptions = warn
+sonarjs/no-redundant-jump = warn
+sonarjs/no-useless-catch = warn
+sonarjs/prefer-single-boolean-return = warn
+symbol-description = error
+unicorn/consistent-function-scoping = warn [{"checkArrowFunctions":false}]
+unicorn/error-message = warn
+unicorn/no-instanceof-builtins = warn [{"useErrorIsError":false,"strategy":"loose","include":[],"exclude":[]}]
+unicorn/no-lonely-if = warn
+unicorn/no-negated-condition = warn
+unicorn/no-useless-spread = warn
+unicorn/no-useless-undefined = warn [{"checkArguments":false,"checkArrowFunctionBody":true}]
+unicorn/prefer-array-find = warn [{"checkFromLast":true}]
+unicorn/prefer-array-flat-map = warn
+unicorn/prefer-array-some = warn
+unicorn/prefer-node-protocol = warn
+unicorn/prefer-string-replace-all = warn
+unicorn/prefer-type-error = warn
+unicorn/throw-new-error = warn
+use-isnan = error [{"enforceForIndexOf":false,"enforceForSwitchCase":true}]
+valid-typeof = error [{"requireStringLiterals":false}]
+vars-on-top = error
+yoda = error ["never",{"exceptRange":false,"onlyEquality":false}]
+you-dont-need-lodash-underscore/all = warn
+you-dont-need-lodash-underscore/any = warn
+you-dont-need-lodash-underscore/assign = error
+you-dont-need-lodash-underscore/bind = error
+you-dont-need-lodash-underscore/capitalize = error
+you-dont-need-lodash-underscore/cast-array = error
+you-dont-need-lodash-underscore/collect = warn
+you-dont-need-lodash-underscore/concat = error
+you-dont-need-lodash-underscore/contains = warn
+you-dont-need-lodash-underscore/defaults = error
+you-dont-need-lodash-underscore/detect = error
+you-dont-need-lodash-underscore/drop = error
+you-dont-need-lodash-underscore/drop-right = error
+you-dont-need-lodash-underscore/each = warn
+you-dont-need-lodash-underscore/ends-with = error
+you-dont-need-lodash-underscore/entries = error
+you-dont-need-lodash-underscore/every = warn
+you-dont-need-lodash-underscore/extend-own = error
+you-dont-need-lodash-underscore/fill = error
+you-dont-need-lodash-underscore/filter = warn
+you-dont-need-lodash-underscore/find = warn
+you-dont-need-lodash-underscore/find-index = warn
+you-dont-need-lodash-underscore/first = error
+you-dont-need-lodash-underscore/flatten = error
+you-dont-need-lodash-underscore/foldl = warn
+you-dont-need-lodash-underscore/foldr = warn
+you-dont-need-lodash-underscore/for-each = warn
+you-dont-need-lodash-underscore/get = warn
+you-dont-need-lodash-underscore/head = error
+you-dont-need-lodash-underscore/includes = warn
+you-dont-need-lodash-underscore/index-of = error
+you-dont-need-lodash-underscore/inject = warn
+you-dont-need-lodash-underscore/is-array = error
+you-dont-need-lodash-underscore/is-array-buffer = warn
+you-dont-need-lodash-underscore/is-date = error
+you-dont-need-lodash-underscore/is-finite = error
+you-dont-need-lodash-underscore/is-function = error
+you-dont-need-lodash-underscore/is-integer = error
+you-dont-need-lodash-underscore/is-nan = error
+you-dont-need-lodash-underscore/is-nil = error
+you-dont-need-lodash-underscore/is-null = error
+you-dont-need-lodash-underscore/is-string = error
+you-dont-need-lodash-underscore/is-undefined = error
+you-dont-need-lodash-underscore/join = error
+you-dont-need-lodash-underscore/keys = error
+you-dont-need-lodash-underscore/last = error
+you-dont-need-lodash-underscore/last-index-of = error
+you-dont-need-lodash-underscore/map = warn
+you-dont-need-lodash-underscore/omit = error
+you-dont-need-lodash-underscore/pad-end = error
+you-dont-need-lodash-underscore/pad-start = error
+you-dont-need-lodash-underscore/pairs = error
+you-dont-need-lodash-underscore/reduce = warn
+you-dont-need-lodash-underscore/reduce-right = warn
+you-dont-need-lodash-underscore/repeat = error
+you-dont-need-lodash-underscore/replace = error
+you-dont-need-lodash-underscore/reverse = error
+you-dont-need-lodash-underscore/select = warn
+you-dont-need-lodash-underscore/size = warn
+you-dont-need-lodash-underscore/slice = error
+you-dont-need-lodash-underscore/some = warn
+you-dont-need-lodash-underscore/split = error
+you-dont-need-lodash-underscore/starts-with = error
+you-dont-need-lodash-underscore/take-right = warn
+you-dont-need-lodash-underscore/to-lower = error
+you-dont-need-lodash-underscore/to-pairs = error
+you-dont-need-lodash-underscore/to-upper = error
+you-dont-need-lodash-underscore/trim = error
+you-dont-need-lodash-underscore/union-by = warn
+you-dont-need-lodash-underscore/uniq = error
+you-dont-need-lodash-underscore/values = error
+
+`;
+
+exports[`reactApp untyped resolved rules > src/legacy.cjs 1`] = `
+
+(same as src/index.js)
+
+`;
+
+exports[`reactApp untyped resolved rules > src/module.mjs 1`] = `
+
+(same as src/index.js)
+
+`;
+
+exports[`reactApp untyped resolved rules > src/setupTests.js 1`] = `
+
++ jest-dom/prefer-checked = error
++ jest-dom/prefer-empty = error
++ jest-dom/prefer-enabled-disabled = error
++ jest-dom/prefer-focus = error
++ jest-dom/prefer-in-document = error
++ jest-dom/prefer-required = error
++ jest-dom/prefer-to-have-attribute = error
++ jest-dom/prefer-to-have-class = error
++ jest-dom/prefer-to-have-style = error
++ jest-dom/prefer-to-have-text-content = error
++ jest-dom/prefer-to-have-value = error
++ jest/expect-expect = warn [{"assertFunctionNames":["expect","*expect*"]}]
++ jest/no-alias-methods = error
++ jest/no-commented-out-tests = warn
++ jest/no-conditional-expect = error
++ jest/no-deprecated-functions = error
++ jest/no-disabled-tests = error
++ jest/no-done-callback = error
++ jest/no-export = error
++ jest/no-focused-tests = error
++ jest/no-identical-title = error
++ jest/no-interpolation-in-snapshots = error
++ jest/no-jasmine-globals = error
++ jest/no-large-snapshots = error
++ jest/no-mocks-import = error
++ jest/no-standalone-expect = error
++ jest/no-test-prefixes = error
++ jest/valid-describe-callback = error
++ jest/valid-expect = error
++ jest/valid-expect-in-promise = error
++ jest/valid-title = error
+- max-depth
+- max-lines
+- max-lines-per-function
+- max-params
+- sonarjs/cognitive-complexity
+- sonarjs/no-commented-code
+- sonarjs/no-identical-functions
++ testing-library/await-async-events = error [{"eventModule":"userEvent"}]
++ testing-library/await-async-queries = error
++ testing-library/await-async-utils = error
++ testing-library/no-await-sync-events = error [{"eventModules":["fire-event"]}]
++ testing-library/no-await-sync-queries = error
++ testing-library/no-container = error
++ testing-library/no-dom-import = error ["react"]
++ testing-library/no-global-regexp-flag-in-query = error
++ testing-library/no-manual-cleanup = error
++ testing-library/no-promise-in-fire-event = error
++ testing-library/no-render-in-lifecycle = error
++ testing-library/no-unnecessary-act = error
++ testing-library/no-wait-for-multiple-assertions = error
++ testing-library/no-wait-for-side-effects = error
++ testing-library/no-wait-for-snapshot = error
++ testing-library/prefer-find-by = error
++ testing-library/prefer-presence-queries = error
++ testing-library/prefer-query-by-disappearance = error
++ testing-library/prefer-screen-queries = error
++ testing-library/render-result-naming-convention = error
+- unicorn/consistent-function-scoping
+
+`;
+
+exports[`reactApp untyped resolved rules > src/types.d.ts 1`] = `
+
+parser: typescript-eslint/parser
++ @typescript-eslint/adjacent-overload-signatures = error
++ @typescript-eslint/array-type = error
++ @typescript-eslint/ban-ts-comment = warn [{"ts-expect-error":"allow-with-description","minimumDescriptionLength":10}]
++ @typescript-eslint/ban-tslint-comment = error
++ @typescript-eslint/class-literal-property-style = error
++ @typescript-eslint/consistent-generic-constructors = error
++ @typescript-eslint/consistent-indexed-object-style = error
++ @typescript-eslint/consistent-type-assertions = warn [{"assertionStyle":"as","objectLiteralTypeAssertions":"never"}]
++ @typescript-eslint/consistent-type-definitions = warn ["type"]
++ @typescript-eslint/consistent-type-imports = warn [{"fixStyle":"inline-type-imports"}]
++ @typescript-eslint/default-param-last = error
++ @typescript-eslint/explicit-function-return-type = error [{"allowExpressions":true,"allowTypedFunctionExpressions":true,"allowHigherOrderFunctions":true}]
++ @typescript-eslint/no-array-constructor = error
++ @typescript-eslint/no-confusing-non-null-assertion = error
++ @typescript-eslint/no-duplicate-enum-values = error
++ @typescript-eslint/no-dynamic-delete = error
++ @typescript-eslint/no-empty-function = error [{"allow":[]}]
++ @typescript-eslint/no-empty-object-type = error
++ @typescript-eslint/no-explicit-any = warn
++ @typescript-eslint/no-extra-non-null-assertion = error
++ @typescript-eslint/no-extraneous-class = error
++ @typescript-eslint/no-inferrable-types = error
++ @typescript-eslint/no-invalid-void-type = error
++ @typescript-eslint/no-loop-func = error
++ @typescript-eslint/no-misused-new = error
++ @typescript-eslint/no-namespace = error
++ @typescript-eslint/no-non-null-asserted-nullish-coalescing = error
++ @typescript-eslint/no-non-null-asserted-optional-chain = error
++ @typescript-eslint/no-non-null-assertion = warn
++ @typescript-eslint/no-require-imports = error
++ @typescript-eslint/no-shadow = error
++ @typescript-eslint/no-this-alias = error
++ @typescript-eslint/no-unnecessary-type-constraint = error
++ @typescript-eslint/no-unsafe-declaration-merging = error
++ @typescript-eslint/no-unsafe-function-type = error
++ @typescript-eslint/no-unused-expressions = error [{"allowShortCircuit":false,"allowTaggedTemplates":false,"allowTernary":false}]
++ @typescript-eslint/no-unused-vars = error [{"args":"after-used","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
++ @typescript-eslint/no-use-before-define = error [{"functions":false,"classes":true,"variables":true}]
++ @typescript-eslint/no-useless-constructor = error
++ @typescript-eslint/no-wrapper-object-types = error
++ @typescript-eslint/prefer-as-const = error
++ @typescript-eslint/prefer-for-of = error
++ @typescript-eslint/prefer-function-type = error
++ @typescript-eslint/prefer-literal-enum-member = error
++ @typescript-eslint/prefer-namespace-keyword = error
++ @typescript-eslint/triple-slash-reference = error
++ @typescript-eslint/unified-signatures = error
+- constructor-super
+- default-case
+- default-param-last
+- dot-notation
+- getter-return
+- import-x/default
+- import-x/named
+- import-x/namespace
+- import-x/no-named-as-default-member
+- import-x/no-unresolved
+- no-class-assign
+- no-const-assign
+- no-dupe-args
+- no-dupe-class-members
+- no-dupe-keys
+- no-func-assign
+- no-implied-eval
+- no-import-assign
+- no-loop-func
+- no-new-native-nonconstructor
+- no-obj-calls
+- no-redeclare
+- no-setter-return
+- no-shadow
+- no-this-before-super
+- no-throw-literal
+- no-undef
+- no-unreachable
+- no-unsafe-negation
+- no-unused-vars
+- no-use-before-define
+- no-useless-constructor
+- no-with
+- prefer-promise-reject-errors
+
+`;
+
+exports[`reactApp untyped resolved rules > src/util.ts 1`] = `
+
+parser: typescript-eslint/parser
++ @typescript-eslint/adjacent-overload-signatures = error
++ @typescript-eslint/array-type = error
++ @typescript-eslint/ban-ts-comment = warn [{"ts-expect-error":"allow-with-description","minimumDescriptionLength":10}]
++ @typescript-eslint/ban-tslint-comment = error
++ @typescript-eslint/class-literal-property-style = error
++ @typescript-eslint/consistent-generic-constructors = error
++ @typescript-eslint/consistent-indexed-object-style = error
++ @typescript-eslint/consistent-type-assertions = warn [{"assertionStyle":"as","objectLiteralTypeAssertions":"never"}]
++ @typescript-eslint/consistent-type-definitions = warn ["type"]
++ @typescript-eslint/consistent-type-imports = warn [{"fixStyle":"inline-type-imports"}]
++ @typescript-eslint/default-param-last = error
++ @typescript-eslint/explicit-function-return-type = error [{"allowExpressions":true,"allowTypedFunctionExpressions":true,"allowHigherOrderFunctions":true}]
++ @typescript-eslint/no-array-constructor = error
++ @typescript-eslint/no-confusing-non-null-assertion = error
++ @typescript-eslint/no-duplicate-enum-values = error
++ @typescript-eslint/no-dynamic-delete = error
++ @typescript-eslint/no-empty-function = error [{"allow":[]}]
++ @typescript-eslint/no-empty-object-type = error
++ @typescript-eslint/no-explicit-any = warn
++ @typescript-eslint/no-extra-non-null-assertion = error
++ @typescript-eslint/no-extraneous-class = error
++ @typescript-eslint/no-inferrable-types = error
++ @typescript-eslint/no-invalid-void-type = error
++ @typescript-eslint/no-loop-func = error
++ @typescript-eslint/no-misused-new = error
++ @typescript-eslint/no-namespace = error
++ @typescript-eslint/no-non-null-asserted-nullish-coalescing = error
++ @typescript-eslint/no-non-null-asserted-optional-chain = error
++ @typescript-eslint/no-non-null-assertion = warn
++ @typescript-eslint/no-require-imports = error
++ @typescript-eslint/no-shadow = error
++ @typescript-eslint/no-this-alias = error
++ @typescript-eslint/no-unnecessary-type-constraint = error
++ @typescript-eslint/no-unsafe-declaration-merging = error
++ @typescript-eslint/no-unsafe-function-type = error
++ @typescript-eslint/no-unused-expressions = error [{"allowShortCircuit":false,"allowTaggedTemplates":false,"allowTernary":false}]
++ @typescript-eslint/no-unused-vars = error [{"args":"after-used","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
++ @typescript-eslint/no-use-before-define = error [{"functions":false,"classes":true,"variables":true}]
++ @typescript-eslint/no-useless-constructor = error
++ @typescript-eslint/no-wrapper-object-types = error
++ @typescript-eslint/prefer-as-const = error
++ @typescript-eslint/prefer-for-of = error
++ @typescript-eslint/prefer-function-type = error
++ @typescript-eslint/prefer-literal-enum-member = error
++ @typescript-eslint/prefer-namespace-keyword = error
++ @typescript-eslint/triple-slash-reference = error
++ @typescript-eslint/unified-signatures = error
+- constructor-super
+- default-case
+- default-param-last
+- dot-notation
+- getter-return
+- import-x/default
+- import-x/named
+- import-x/namespace
+- import-x/no-named-as-default-member
+- import-x/no-unresolved
+- no-class-assign
+- no-const-assign
+- no-dupe-args
+- no-dupe-class-members
+- no-dupe-keys
+- no-func-assign
+- no-implied-eval
+- no-import-assign
+- no-loop-func
+- no-new-native-nonconstructor
+- no-obj-calls
+- no-redeclare
+- no-setter-return
+- no-shadow
+- no-this-before-super
+- no-throw-literal
+- no-undef
+- no-unreachable
+- no-unsafe-negation
+- no-unused-vars
+- no-use-before-define
+- no-useless-constructor
+- no-with
+- prefer-promise-reject-errors
+
+`;
+
+exports[`reactApp untyped resolved rules > test/login-spec.js 1`] = `
+
+- es-x/no-array-prototype-findlast-findlastindex
+- es-x/no-array-prototype-tosorted
+- es-x/no-array-prototype-tospliced
+- es-x/no-array-prototype-with
+- es-x/no-arraybuffer-prototype-transfer
+- es-x/no-atomics-waitasync
+- es-x/no-dataview-prototype-getfloat16-setfloat16
+- es-x/no-dynamic-import-options
+- es-x/no-float16array
+- es-x/no-hashbang
+- es-x/no-import-attributes
+- es-x/no-intl-durationformat
+- es-x/no-intl-numberformat-prototype-formatrange
+- es-x/no-intl-numberformat-prototype-formatrangetoparts
+- es-x/no-intl-pluralrules-prototype-selectrange
+- es-x/no-iterator
+- es-x/no-iterator-prototype-drop
+- es-x/no-iterator-prototype-every
+- es-x/no-iterator-prototype-filter
+- es-x/no-iterator-prototype-find
+- es-x/no-iterator-prototype-flatmap
+- es-x/no-iterator-prototype-foreach
+- es-x/no-iterator-prototype-map
+- es-x/no-iterator-prototype-reduce
+- es-x/no-iterator-prototype-some
+- es-x/no-iterator-prototype-take
+- es-x/no-iterator-prototype-toarray
+- es-x/no-json-modules
+- es-x/no-map-groupby
+- es-x/no-math-f16round
+- es-x/no-object-groupby
+- es-x/no-promise-try
+- es-x/no-promise-withresolvers
+- es-x/no-regexp-duplicate-named-capturing-groups
+- es-x/no-regexp-escape
+- es-x/no-regexp-modifiers
+- es-x/no-regexp-unicode-property-escapes-2023
+- es-x/no-regexp-v-flag
+- es-x/no-resizable-and-growable-arraybuffers
+- es-x/no-set-prototype-difference
+- es-x/no-set-prototype-intersection
+- es-x/no-set-prototype-isdisjointfrom
+- es-x/no-set-prototype-issubsetof
+- es-x/no-set-prototype-issupersetof
+- es-x/no-set-prototype-symmetricdifference
+- es-x/no-set-prototype-union
+- es-x/no-string-prototype-iswellformed
+- es-x/no-string-prototype-towellformed
+- es-x/no-trailing-dynamic-import-commas
+- max-depth
+- max-lines
+- max-lines-per-function
+- max-params
+- sonarjs/cognitive-complexity
+- sonarjs/no-commented-code
+- sonarjs/no-identical-functions
+- unicorn/consistent-function-scoping
+
+`;
+
+exports[`reactApp untyped resolved rules > tools/release.js 1`] = `
+
+- es-x/no-array-prototype-findlast-findlastindex
+- es-x/no-array-prototype-tosorted
+- es-x/no-array-prototype-tospliced
+- es-x/no-array-prototype-with
+- es-x/no-arraybuffer-prototype-transfer
+- es-x/no-atomics-waitasync
+- es-x/no-dataview-prototype-getfloat16-setfloat16
+- es-x/no-dynamic-import-options
+- es-x/no-float16array
+- es-x/no-hashbang
+- es-x/no-import-attributes
+- es-x/no-intl-durationformat
+- es-x/no-intl-numberformat-prototype-formatrange
+- es-x/no-intl-numberformat-prototype-formatrangetoparts
+- es-x/no-intl-pluralrules-prototype-selectrange
+- es-x/no-iterator
+- es-x/no-iterator-prototype-drop
+- es-x/no-iterator-prototype-every
+- es-x/no-iterator-prototype-filter
+- es-x/no-iterator-prototype-find
+- es-x/no-iterator-prototype-flatmap
+- es-x/no-iterator-prototype-foreach
+- es-x/no-iterator-prototype-map
+- es-x/no-iterator-prototype-reduce
+- es-x/no-iterator-prototype-some
+- es-x/no-iterator-prototype-take
+- es-x/no-iterator-prototype-toarray
+- es-x/no-json-modules
+- es-x/no-map-groupby
+- es-x/no-math-f16round
+- es-x/no-object-groupby
+- es-x/no-promise-try
+- es-x/no-promise-withresolvers
+- es-x/no-regexp-duplicate-named-capturing-groups
+- es-x/no-regexp-escape
+- es-x/no-regexp-modifiers
+- es-x/no-regexp-unicode-property-escapes-2023
+- es-x/no-regexp-v-flag
+- es-x/no-resizable-and-growable-arraybuffers
+- es-x/no-set-prototype-difference
+- es-x/no-set-prototype-intersection
+- es-x/no-set-prototype-isdisjointfrom
+- es-x/no-set-prototype-issubsetof
+- es-x/no-set-prototype-issupersetof
+- es-x/no-set-prototype-symmetricdifference
+- es-x/no-set-prototype-union
+- es-x/no-string-prototype-iswellformed
+- es-x/no-string-prototype-towellformed
+- es-x/no-trailing-dynamic-import-commas
+
+`;
+
+exports[`reactApp untyped resolved rules > tsconfig.json 1`] = `
+
+parser: json {"allowTrailingCommas":true}
+- @eslint-community/eslint-comments/disable-enable-pair
+- @eslint-community/eslint-comments/no-aggregating-enable
+- @eslint-community/eslint-comments/no-duplicate-disable
+- @eslint-community/eslint-comments/no-restricted-disable
+- @eslint-community/eslint-comments/no-unlimited-disable
+- @eslint-community/eslint-comments/no-unused-enable
+- @eslint-community/eslint-comments/require-description
+- @fs/zion/logical-over-directional
+- array-callback-return
+- block-scoped-var
+- constructor-super
+- de-morgan/no-negated-conjunction
+- de-morgan/no-negated-disjunction
+- default-case
+- default-case-last
+- default-param-last
+- dot-notation
+- eqeqeq
+- es-x/no-array-prototype-findlast-findlastindex
+- es-x/no-array-prototype-tosorted
+- es-x/no-array-prototype-tospliced
+- es-x/no-array-prototype-with
+- es-x/no-arraybuffer-prototype-transfer
+- es-x/no-atomics-waitasync
+- es-x/no-dataview-prototype-getfloat16-setfloat16
+- es-x/no-dynamic-import-options
+- es-x/no-float16array
+- es-x/no-hashbang
+- es-x/no-import-attributes
+- es-x/no-intl-durationformat
+- es-x/no-intl-numberformat-prototype-formatrange
+- es-x/no-intl-numberformat-prototype-formatrangetoparts
+- es-x/no-intl-pluralrules-prototype-selectrange
+- es-x/no-iterator
+- es-x/no-iterator-prototype-drop
+- es-x/no-iterator-prototype-every
+- es-x/no-iterator-prototype-filter
+- es-x/no-iterator-prototype-find
+- es-x/no-iterator-prototype-flatmap
+- es-x/no-iterator-prototype-foreach
+- es-x/no-iterator-prototype-map
+- es-x/no-iterator-prototype-reduce
+- es-x/no-iterator-prototype-some
+- es-x/no-iterator-prototype-take
+- es-x/no-iterator-prototype-toarray
+- es-x/no-json-modules
+- es-x/no-map-groupby
+- es-x/no-math-f16round
+- es-x/no-object-groupby
+- es-x/no-promise-try
+- es-x/no-promise-withresolvers
+- es-x/no-regexp-duplicate-named-capturing-groups
+- es-x/no-regexp-escape
+- es-x/no-regexp-modifiers
+- es-x/no-regexp-unicode-property-escapes-2023
+- es-x/no-regexp-v-flag
+- es-x/no-resizable-and-growable-arraybuffers
+- es-x/no-set-prototype-difference
+- es-x/no-set-prototype-intersection
+- es-x/no-set-prototype-isdisjointfrom
+- es-x/no-set-prototype-issubsetof
+- es-x/no-set-prototype-issupersetof
+- es-x/no-set-prototype-symmetricdifference
+- es-x/no-set-prototype-union
+- es-x/no-string-prototype-iswellformed
+- es-x/no-string-prototype-towellformed
+- es-x/no-trailing-dynamic-import-commas
+- for-direction
+- func-names
+- getter-return
+- grouped-accessor-pairs
+- guard-for-in
+- import-x/default
+- import-x/export
+- import-x/extensions
+- import-x/first
+- import-x/named
+- import-x/namespace
+- import-x/newline-after-import
+- import-x/no-absolute-path
+- import-x/no-amd
+- import-x/no-cycle
+- import-x/no-duplicates
+- import-x/no-dynamic-require
+- import-x/no-extraneous-dependencies
+- import-x/no-import-module-exports
+- import-x/no-mutable-exports
+- import-x/no-named-as-default
+- import-x/no-named-as-default-member
+- import-x/no-named-default
+- import-x/no-relative-packages
+- import-x/no-self-import
+- import-x/no-unresolved
+- import-x/no-useless-path-segments
+- import-x/no-webpack-loader-syntax
+- import-x/order
++ json/no-duplicate-keys = error
++ json/no-empty-keys = error
++ json/no-unnormalized-keys = error [{"form":"NFC"}]
++ json/no-unsafe-values = error
+- jsx-a11y/alt-text
+- jsx-a11y/anchor-has-content
+- jsx-a11y/anchor-is-valid
+- jsx-a11y/aria-activedescendant-has-tabindex
+- jsx-a11y/aria-props
+- jsx-a11y/aria-proptypes
+- jsx-a11y/aria-role
+- jsx-a11y/aria-unsupported-elements
+- jsx-a11y/autocomplete-valid
+- jsx-a11y/click-events-have-key-events
+- jsx-a11y/heading-has-content
+- jsx-a11y/html-has-lang
+- jsx-a11y/iframe-has-title
+- jsx-a11y/img-redundant-alt
+- jsx-a11y/interactive-supports-focus
+- jsx-a11y/label-has-associated-control
+- jsx-a11y/media-has-caption
+- jsx-a11y/mouse-events-have-key-events
+- jsx-a11y/no-access-key
+- jsx-a11y/no-autofocus
+- jsx-a11y/no-distracting-elements
+- jsx-a11y/no-interactive-element-to-noninteractive-role
+- jsx-a11y/no-noninteractive-element-interactions
+- jsx-a11y/no-noninteractive-element-to-interactive-role
+- jsx-a11y/no-noninteractive-tabindex
+- jsx-a11y/no-redundant-roles
+- jsx-a11y/no-static-element-interactions
+- jsx-a11y/role-has-required-aria-props
+- jsx-a11y/role-supports-aria-props
+- jsx-a11y/scope
+- jsx-a11y/tabindex-no-positive
+- max-classes-per-file
+- max-depth
+- max-lines
+- max-lines-per-function
+- max-params
+- new-cap
+- no-alert
+- no-async-promise-executor
+- no-await-in-loop
+- no-bitwise
+- no-caller
+- no-case-declarations
+- no-class-assign
+- no-compare-neg-zero
+- no-cond-assign
+- no-console
+- no-const-assign
+- no-constant-binary-expression
+- no-constant-condition
+- no-constructor-return
+- no-control-regex
+- no-debugger
+- no-delete-var
+- no-dupe-args
+- no-dupe-class-members
+- no-dupe-else-if
+- no-dupe-keys
+- no-duplicate-case
+- no-else-return
+- no-empty
+- no-empty-pattern
+- no-empty-static-block
+- no-eval
+- no-ex-assign
+- no-extend-native
+- no-extra-bind
+- no-extra-boolean-cast
+- no-extra-label
+- no-fallthrough
+- no-func-assign
+- no-global-assign
+- no-implicit-coercion
+- no-implied-eval
+- no-import-assign
+- no-irregular-whitespace
+- no-iterator
+- no-label-var
+- no-labels
+- no-lone-blocks
+- no-lonely-if
+- no-loop-func
+- no-loss-of-precision
+- no-misleading-character-class
+- no-multi-assign
+- no-multi-str
+- no-nested-ternary
+- no-new
+- no-new-func
+- no-new-native-nonconstructor
+- no-new-wrappers
+- no-nonoctal-decimal-escape
+- no-obj-calls
+- no-object-constructor
+- no-octal
+- no-octal-escape
+- no-promise-executor-return
+- no-proto
+- no-prototype-builtins
+- no-redeclare
+- no-regex-spaces
+- no-restricted-globals
+- no-restricted-syntax
+- no-return-assign
+- no-script-url
+- no-self-assign
+- no-self-compare
+- no-sequences
+- no-setter-return
+- no-shadow
+- no-shadow-restricted-names
+- no-sparse-arrays
+- no-template-curly-in-string
+- no-this-before-super
+- no-throw-literal
+- no-undef
+- no-undef-init
+- no-unneeded-ternary
+- no-unreachable
+- no-unreachable-loop
+- no-unsafe-finally
+- no-unsafe-negation
+- no-unsafe-optional-chaining
+- no-unused-labels
+- no-unused-private-class-members
+- no-unused-vars
+- no-use-before-define
+- no-useless-assignment
+- no-useless-catch
+- no-useless-computed-key
+- no-useless-concat
+- no-useless-constructor
+- no-useless-escape
+- no-useless-rename
+- no-useless-return
+- no-var
+- no-void
+- no-warning-comments
+- no-with
+- object-shorthand
+- one-var
+- operator-assignment
+- prefer-const
+- prefer-exponentiation-operator
+- prefer-numeric-literals
+- prefer-object-spread
+- prefer-promise-reject-errors
+- prefer-regex-literals
+- prefer-rest-params
+- prefer-spread
+- prefer-template
+- preserve-caught-error
+- radix
+- react-hooks/error-boundaries
+- react-hooks/exhaustive-deps
+- react-hooks/globals
+- react-hooks/immutability
+- react-hooks/purity
+- react-hooks/refs
+- react-hooks/rules-of-hooks
+- react-hooks/set-state-in-effect
+- react-hooks/set-state-in-render
+- react-hooks/static-components
+- react-hooks/use-memo
+- react-you-might-not-need-an-effect/no-adjust-state-on-prop-change
+- react-you-might-not-need-an-effect/no-chain-state-updates
+- react-you-might-not-need-an-effect/no-derived-state
+- react-you-might-not-need-an-effect/no-event-handler
+- react-you-might-not-need-an-effect/no-external-store-subscription
+- react-you-might-not-need-an-effect/no-initialize-state
+- react-you-might-not-need-an-effect/no-pass-data-to-parent
+- react-you-might-not-need-an-effect/no-pass-live-state-to-parent
+- react-you-might-not-need-an-effect/no-reset-all-state-on-prop-change
+- react/button-has-type
+- react/display-name
+- react/hook-use-state
+- react/jsx-boolean-value
+- react/jsx-curly-brace-presence
+- react/jsx-fragments
+- react/jsx-key
+- react/jsx-no-bind
+- react/jsx-no-comment-textnodes
+- react/jsx-no-constructed-context-values
+- react/jsx-no-duplicate-props
+- react/jsx-no-leaked-render
+- react/jsx-no-script-url
+- react/jsx-no-target-blank
+- react/jsx-no-undef
+- react/jsx-no-useless-fragment
+- react/jsx-pascal-case
+- react/jsx-uses-react
+- react/jsx-uses-vars
+- react/no-array-index-key
+- react/no-children-prop
+- react/no-danger
+- react/no-danger-with-children
+- react/no-deprecated
+- react/no-direct-mutation-state
+- react/no-find-dom-node
+- react/no-invalid-html-attribute
+- react/no-is-mounted
+- react/no-render-return-value
+- react/no-string-refs
+- react/no-this-in-sfc
+- react/no-unescaped-entities
+- react/no-unstable-nested-components
+- react/react-in-jsx-scope
+- react/require-render-return
+- react/self-closing-comp
+- regexp/confusing-quantifier
+- regexp/control-character-escape
+- regexp/match-any
+- regexp/negation
+- regexp/no-contradiction-with-assertion
+- regexp/no-dupe-characters-character-class
+- regexp/no-dupe-disjunctions
+- regexp/no-empty-alternative
+- regexp/no-empty-capturing-group
+- regexp/no-empty-character-class
+- regexp/no-empty-group
+- regexp/no-empty-lookarounds-assertion
+- regexp/no-empty-string-literal
+- regexp/no-escape-backspace
+- regexp/no-extra-lookaround-assertions
+- regexp/no-invalid-regexp
+- regexp/no-invisible-character
+- regexp/no-lazy-ends
+- regexp/no-legacy-features
+- regexp/no-misleading-capturing-group
+- regexp/no-misleading-unicode-character
+- regexp/no-missing-g-flag
+- regexp/no-non-standard-flag
+- regexp/no-obscure-range
+- regexp/no-optional-assertion
+- regexp/no-potentially-useless-backreference
+- regexp/no-super-linear-backtracking
+- regexp/no-trivially-nested-assertion
+- regexp/no-trivially-nested-quantifier
+- regexp/no-unused-capturing-group
+- regexp/no-useless-assertions
+- regexp/no-useless-backreference
+- regexp/no-useless-character-class
+- regexp/no-useless-dollar-replacements
+- regexp/no-useless-escape
+- regexp/no-useless-flag
+- regexp/no-useless-lazy
+- regexp/no-useless-non-capturing-group
+- regexp/no-useless-quantifier
+- regexp/no-useless-range
+- regexp/no-useless-set-operand
+- regexp/no-useless-string-literal
+- regexp/no-useless-two-nums-quantifier
+- regexp/no-zero-quantifier
+- regexp/optimal-lookaround-quantifier
+- regexp/optimal-quantifier-concatenation
+- regexp/prefer-character-class
+- regexp/prefer-d
+- regexp/prefer-plus-quantifier
+- regexp/prefer-predefined-assertion
+- regexp/prefer-question-quantifier
+- regexp/prefer-range
+- regexp/prefer-set-operation
+- regexp/prefer-star-quantifier
+- regexp/prefer-unicode-codepoint-escapes
+- regexp/prefer-w
+- regexp/simplify-set-operations
+- regexp/sort-flags
+- regexp/strict
+- regexp/use-ignore-case
+- require-yield
+- sonarjs/cognitive-complexity
+- sonarjs/no-all-duplicated-branches
+- sonarjs/no-collapsible-if
+- sonarjs/no-commented-code
+- sonarjs/no-dead-store
+- sonarjs/no-duplicated-branches
+- sonarjs/no-identical-conditions
+- sonarjs/no-identical-expressions
+- sonarjs/no-identical-functions
+- sonarjs/no-ignored-exceptions
+- sonarjs/no-redundant-jump
+- sonarjs/no-useless-catch
+- sonarjs/prefer-single-boolean-return
+- symbol-description
+- unicorn/consistent-function-scoping
+- unicorn/error-message
+- unicorn/no-instanceof-builtins
+- unicorn/no-lonely-if
+- unicorn/no-negated-condition
+- unicorn/no-useless-spread
+- unicorn/no-useless-undefined
+- unicorn/prefer-array-find
+- unicorn/prefer-array-flat-map
+- unicorn/prefer-array-some
+- unicorn/prefer-node-protocol
+- unicorn/prefer-string-replace-all
+- unicorn/prefer-type-error
+- unicorn/throw-new-error
+- use-isnan
+- valid-typeof
+- vars-on-top
+- yoda
+- you-dont-need-lodash-underscore/all
+- you-dont-need-lodash-underscore/any
+- you-dont-need-lodash-underscore/assign
+- you-dont-need-lodash-underscore/bind
+- you-dont-need-lodash-underscore/capitalize
+- you-dont-need-lodash-underscore/cast-array
+- you-dont-need-lodash-underscore/collect
+- you-dont-need-lodash-underscore/concat
+- you-dont-need-lodash-underscore/contains
+- you-dont-need-lodash-underscore/defaults
+- you-dont-need-lodash-underscore/detect
+- you-dont-need-lodash-underscore/drop
+- you-dont-need-lodash-underscore/drop-right
+- you-dont-need-lodash-underscore/each
+- you-dont-need-lodash-underscore/ends-with
+- you-dont-need-lodash-underscore/entries
+- you-dont-need-lodash-underscore/every
+- you-dont-need-lodash-underscore/extend-own
+- you-dont-need-lodash-underscore/fill
+- you-dont-need-lodash-underscore/filter
+- you-dont-need-lodash-underscore/find
+- you-dont-need-lodash-underscore/find-index
+- you-dont-need-lodash-underscore/first
+- you-dont-need-lodash-underscore/flatten
+- you-dont-need-lodash-underscore/foldl
+- you-dont-need-lodash-underscore/foldr
+- you-dont-need-lodash-underscore/for-each
+- you-dont-need-lodash-underscore/get
+- you-dont-need-lodash-underscore/head
+- you-dont-need-lodash-underscore/includes
+- you-dont-need-lodash-underscore/index-of
+- you-dont-need-lodash-underscore/inject
+- you-dont-need-lodash-underscore/is-array
+- you-dont-need-lodash-underscore/is-array-buffer
+- you-dont-need-lodash-underscore/is-date
+- you-dont-need-lodash-underscore/is-finite
+- you-dont-need-lodash-underscore/is-function
+- you-dont-need-lodash-underscore/is-integer
+- you-dont-need-lodash-underscore/is-nan
+- you-dont-need-lodash-underscore/is-nil
+- you-dont-need-lodash-underscore/is-null
+- you-dont-need-lodash-underscore/is-string
+- you-dont-need-lodash-underscore/is-undefined
+- you-dont-need-lodash-underscore/join
+- you-dont-need-lodash-underscore/keys
+- you-dont-need-lodash-underscore/last
+- you-dont-need-lodash-underscore/last-index-of
+- you-dont-need-lodash-underscore/map
+- you-dont-need-lodash-underscore/omit
+- you-dont-need-lodash-underscore/pad-end
+- you-dont-need-lodash-underscore/pad-start
+- you-dont-need-lodash-underscore/pairs
+- you-dont-need-lodash-underscore/reduce
+- you-dont-need-lodash-underscore/reduce-right
+- you-dont-need-lodash-underscore/repeat
+- you-dont-need-lodash-underscore/replace
+- you-dont-need-lodash-underscore/reverse
+- you-dont-need-lodash-underscore/select
+- you-dont-need-lodash-underscore/size
+- you-dont-need-lodash-underscore/slice
+- you-dont-need-lodash-underscore/some
+- you-dont-need-lodash-underscore/split
+- you-dont-need-lodash-underscore/starts-with
+- you-dont-need-lodash-underscore/take-right
+- you-dont-need-lodash-underscore/to-lower
+- you-dont-need-lodash-underscore/to-pairs
+- you-dont-need-lodash-underscore/to-upper
+- you-dont-need-lodash-underscore/trim
+- you-dont-need-lodash-underscore/union-by
+- you-dont-need-lodash-underscore/uniq
+- you-dont-need-lodash-underscore/values
+
+`;
+
+exports[`reactApp untyped resolved rules > vite.config.mjs 1`] = `
 
 - es-x/no-array-prototype-findlast-findlastindex
 - es-x/no-array-prototype-tosorted
