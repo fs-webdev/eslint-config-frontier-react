@@ -20,6 +20,9 @@
   react-you-might-not-need-an-effect.
 - `testing.js` (`@fs/eslint-config-frontier-react/testing`): helpers for plain-text snapshot tests of a config.
 - Jest and Cypress rules apply only to their own test files instead of every file.
+- **Breaking: Prettier no longer runs through ESLint.** The `prettier` layer is now `eslint-config-prettier` only.
+  Run `prettier --check .` as its own CI step, with `"prettier": "@fs/eslint-config-frontier-react/prettier-options"`
+  in package.json. On zion this cut ESLint time by 27%.
 - The package is ESM (`"type": "module"`).
 - CRA apps need an @fs/react-scripts release that allows 12.0: 8.x extends the removed eslintrc files from
   webpack.
