@@ -11,7 +11,8 @@
 const assert = require('node:assert/strict')
 const path = require('node:path')
 const { describe, it } = require('node:test')
-const { ESLint } = require('eslint')
+// The eslintrc API by its explicit name: under ESLint 9 (also in the peer range) `ESLint` is the flat-config class.
+const { LegacyESLint } = require('eslint/use-at-your-own-risk')
 const { asText, block, linkSelfIntoNodeModules, lintLines, pluginCounts, ruleLines } = require('./helpers')
 
 const repoRoot = path.join(__dirname, '..')
@@ -21,7 +22,7 @@ const config = (name) => path.join(repoRoot, name)
 linkSelfIntoNodeModules(repoRoot)
 
 const eslintFor = (configs) =>
-  new ESLint({
+  new LegacyESLint({
     cwd: fixtures,
     useEslintrc: false,
     resolvePluginsRelativeTo: repoRoot,
