@@ -32,9 +32,34 @@ function enabledRules(rules) {
  * @returns {string[]} One `name = severity [options]` line per rule.
  */
 function ruleLines(rules) {
-  return enabledRules(rules).map(([name, setting]) => {
-    const options = Array.isArray(setting) ? setting.slice(1) : []
-    return `${name} = ${severity(setting)}${options.length ? ` ${JSON.stringify(options)}` : ''}`
+  return enabledRules(rules).map(([name, setting]) => `${name} = ${settingText(setting)}`)
+}
+
+/**
+ * Formats a rule setting.
+ * @param {unknown} setting - A severity, or an array of [severity, ...options].
+ * @returns {string} The severity, followed by the options as JSON if there are any.
+ */
+function settingText(setting) {
+  const options = Array.isArray(setting) ? setting.slice(1) : []
+  return `${severity(setting)}${options.length ? ` ${JSON.stringify(options)}` : ''}`
+}
+
+/**
+ * Compares the enabled rules of two resolved configs.
+ * @param {Record<string, unknown> | undefined} baseRules - The rules of the baseline file.
+ * @param {Record<string, unknown> | undefined} rules - The rules of the file being compared.
+ * @returns {string[]} Sorted by rule: `+ name = setting` (only here), `- name` (only in the baseline) and
+ *   `~ name = setting` (both, set differently).
+ */
+function ruleDelta(baseRules, rules) {
+  const base = new Map(enabledRules(baseRules).map(([name, setting]) => [name, settingText(setting)]))
+  const here = new Map(enabledRules(rules).map(([name, setting]) => [name, settingText(setting)]))
+  const names = [...new Set([...base.keys(), ...here.keys()])].sort((a, b) => a.localeCompare(b))
+  return names.flatMap((name) => {
+    if (!base.has(name)) return [`+ ${name} = ${here.get(name)}`]
+    if (!here.has(name)) return [`- ${name}`]
+    return base.get(name) === here.get(name) ? [] : [`~ ${name} = ${here.get(name)}`]
   })
 }
 
@@ -108,6 +133,7 @@ module.exports = {
   linkSelfIntoNodeModules,
   lintLines,
   pluginCounts,
+  ruleDelta,
   ruleLines,
   severity,
 }
