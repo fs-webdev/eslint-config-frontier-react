@@ -59,7 +59,8 @@ Every preset except `tooling` takes `level`:
 ### Layers
 
 Presets are arrays of these layers, exported from `configs` (or `@fs/eslint-config-frontier-react/configs/<name>`).
-Build your own list when no preset fits. Keep `base` first and `prettier` last.
+Build your own list when no preset fits. Keep `base` first and `prettier` after the other layers, except `untyped`,
+which goes at the very end when you use it.
 
 | Layer             | What it adds                                                                                             |
 | ----------------- | -------------------------------------------------------------------------------------------------------- |
