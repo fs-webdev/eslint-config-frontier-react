@@ -1,0 +1,20 @@
+// Vitest unit tests. Use instead of `jest`, not with it: both match `*.test.*`.
+import vitest from '@vitest/eslint-plugin'
+import { VITEST_FILES } from '../files.js'
+import { withPluginsEverywhere } from '../utils.js'
+
+export default withPluginsEverywhere('fs/vitest', [
+  { ...vitest.configs.recommended, name: 'fs/vitest/recommended', files: VITEST_FILES },
+  {
+    name: 'fs/vitest/rules',
+    files: VITEST_FILES,
+    rules: {
+      'vitest/no-conditional-expect': 'error',
+      'vitest/no-disabled-tests': 'error',
+      'vitest/no-duplicate-hooks': 'error',
+      'vitest/no-focused-tests': 'error',
+      'vitest/no-standalone-expect': 'error',
+      'vitest/no-test-return-statement': 'error',
+    },
+  },
+])

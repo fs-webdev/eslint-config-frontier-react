@@ -1,65 +1,69 @@
-// What each setup gives a consumer, saved as plain-text snapshots (snapshots.test.js.snapshot) so a rule change
+// What each preset gives a consumer, saved as plain-text snapshots (snapshots.test.js.snapshot) so a rule change
 // shows up as a readable diff in review:
 //
-// 1. Plugin counts: per setup and file shape (probes.js), how many rules each plugin turns on. A one-screen
-//    overview of which configs reach which files.
-// 2. Resolved rules, per setup: the parser and every enabled rule with its options for the baseline file shape,
+// 1. Plugin counts: per preset and file shape (probes.js), how many rules each plugin turns on. A one-screen
+//    overview of which layers reach which files.
+// 2. Resolved rules, per preset: the parser and every enabled rule with its options for the baseline file shape,
 //    then for every other shape how it differs from the baseline (`+` only there, `-` not there, `~` set
 //    differently). A rule change shows up once, under the shapes it affects.
 // 3. Lint results: what the fixtures report under reactApp. The fixtures break rules on purpose, so this proves a
 //    rule fires (and doesn't crash) rather than just being set.
 //
 // After an intended change, run `npm run test:update` and review the snapshot diff.
-const assert = require('node:assert/strict')
-const path = require('node:path')
-const { describe, it } = require('node:test')
-// The eslintrc API by its explicit name: under ESLint 9 (also in the peer range) `ESLint` is the flat-config class.
-// eslint-disable-next-line import/no-unresolved -- eslint-plugin-import doesn't read the `exports` map that defines it
-const { LegacyESLint } = require('eslint/use-at-your-own-risk')
-const { asText, block, linkSelfIntoNodeModules, lintLines, pluginCounts, ruleDelta, ruleLines } = require('./helpers')
-const probes = require('./probes')
+import assert from 'node:assert/strict'
+import path from 'node:path'
+import { describe, it } from 'node:test'
+import { fileURLToPath } from 'node:url'
+import { ESLint } from 'eslint'
+import { createTypeScriptImportResolver } from 'eslint-import-resolver-typescript'
+import { presets } from '../index.js'
+import {
+  asText,
+  block,
+  installedPackages,
+  languageName,
+  lintLines,
+  pluginCounts,
+  ruleDelta,
+  ruleLines,
+} from '../testing.js'
+import probes from './probes.js'
 
-const repoRoot = path.join(__dirname, '..')
-const fixtures = path.join(__dirname, 'fixtures')
-const config = (name) => path.join(repoRoot, name)
+const fixtures = path.join(path.dirname(fileURLToPath(import.meta.url)), 'fixtures')
+// The fixtures have no node_modules: declare what a consumer would have installed, and resolve the packages the
+// fixtures import as installed.
+const consumerSettings = {
+  languageOptions: { parserOptions: { tsconfigRootDir: fixtures } },
+  settings: {
+    jest: { version: 30 },
+    react: { version: '18.3.1' },
+    'import-x/resolver-next': [
+      installedPackages(['react', '@testing-library/react']),
+      createTypeScriptImportResolver({ alwaysTryTypes: true }),
+    ],
+  },
+}
 
-linkSelfIntoNodeModules(repoRoot)
-
-const eslintFor = (configs) =>
-  new LegacyESLint({
+const eslintFor = (config) =>
+  new ESLint({
     cwd: fixtures,
-    useEslintrc: false,
-    resolvePluginsRelativeTo: repoRoot,
-    baseConfig: {
-      extends: configs.map(config),
-      // The fixtures have no node_modules: declare what a consumer would have installed, and treat the packages the
-      // fixtures import as installed.
-      settings: {
-        jest: { version: 30 },
-        react: { version: '18.3.1' },
-        'import/core-modules': ['react', '@testing-library/react'],
-      },
-    },
+    overrideConfigFile: true,
+    overrideConfig: [...config, consumerSettings],
   })
 
 const cases = {
-  // What @fs/react-scripts 8 lints with: index.js, plus typescript.js when the app has a tsconfig.json.
   reactApp: {
-    eslint: eslintFor(['index.js', 'typescript.js']),
+    eslint: eslintFor(presets.reactApp()),
   },
-  // The composition node.js documents for services.
   nodeService: {
-    eslint: eslintFor(['es6.js', 'typescript.js', 'node.js', 'prettierSetup.js']),
+    eslint: eslintFor(presets.nodeService()),
+  },
+  tooling: {
+    eslint: eslintFor(presets.tooling()),
   },
 }
 
-// The parser, by package name rather than the absolute path ESLint resolves it to.
-const parserName = (resolved) => {
-  const [scopeOrName, name] = resolved.parser?.split(`node_modules${path.sep}`).pop().split(path.sep) ?? []
-  return scopeOrName?.startsWith('@') ? `${scopeOrName}/${name}` : scopeOrName
-}
-
-// The resolved config of a probe, or undefined when the setup ignores the file.
+// The resolved config of a probe, or undefined when the preset ignores the file.
 const resolve = async (eslint, file) =>
   (await eslint.isPathIgnored(file)) ? undefined : eslint.calculateConfigForFile(file)
 
@@ -67,43 +71,43 @@ const [baseline, ...others] = probes
 
 describe('plugin counts per preset and file shape', () => {
   it('overview', async (t) => {
-    const lines = await Promise.all(
-      Object.entries(cases).flatMap(([preset, { eslint }]) =>
-        probes.map(async ({ path: file }) => {
-          const resolved = await resolve(eslint, file)
-          return `${preset} ${file}: ${resolved ? pluginCounts(resolved.rules) : '(ignored)'}`
-        })
-      )
-    )
+    const lines = []
+    for (const [preset, { eslint }] of Object.entries(cases)) {
+      for (const { path: file } of probes) {
+        // eslint-disable-next-line no-await-in-loop -- sequential keeps the output order stable
+        const config = await resolve(eslint, file)
+        lines.push(`${preset} ${file}: ${config ? pluginCounts(config.rules) : '(ignored)'}`)
+      }
+    }
     t.assert.snapshot(block(lines), { serializers: [asText] })
   })
 })
 
-Object.entries(cases).forEach(([preset, { eslint }]) => {
+for (const [preset, { eslint }] of Object.entries(cases)) {
   describe(`${preset} resolved rules`, () => {
-    const baseResolved = resolve(eslint, baseline.path)
+    const baseConfig = resolve(eslint, baseline.path)
 
     it(baseline.path, async (t) => {
-      const resolved = await baseResolved
-      t.assert.snapshot(block([`parser: ${parserName(resolved)}`, ...ruleLines(resolved.rules)]), {
+      const config = await baseConfig
+      t.assert.snapshot(block([`parser: ${languageName(config)}`, ...ruleLines(config.rules)]), {
         serializers: [asText],
       })
     })
 
-    others.forEach(({ path: file }) => {
+    for (const { path: file } of others) {
       it(file, async (t) => {
-        const [base, resolved] = await Promise.all([baseResolved, resolve(eslint, file)])
+        const [base, config] = await Promise.all([baseConfig, resolve(eslint, file)])
         let lines = ['(ignored)']
-        if (resolved) {
-          const parser = parserName(resolved) === parserName(base) ? [] : [`parser: ${parserName(resolved)}`]
-          lines = [...parser, ...ruleDelta(base.rules, resolved.rules)]
+        if (config) {
+          const parser = languageName(config) === languageName(base) ? [] : [`parser: ${languageName(config)}`]
+          lines = [...parser, ...ruleDelta(base.rules, config.rules)]
           if (!lines.length) lines = [`(same as ${baseline.path})`]
         }
         t.assert.snapshot(block(lines), { serializers: [asText] })
       })
-    })
+    }
   })
-})
+}
 
 describe('reactApp lint results', () => {
   it('fixtures', async (t) => {

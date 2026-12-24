@@ -1,0 +1,129 @@
+// Loads every layer and preset the way a consumer does and lints real fixture files with them. Resolving a config
+// catches typo'd rule names and plugins that fail to load; linting catches rules that crash at run time (a plugin
+// that broke on this ESLint major) and proves the layer actually applies to the files it claims.
+import assert from 'node:assert/strict'
+import path from 'node:path'
+import { describe, it } from 'node:test'
+import { fileURLToPath } from 'node:url'
+import { ESLint } from 'eslint'
+import { createTypeScriptImportResolver } from 'eslint-import-resolver-typescript'
+import { configs, presets } from '../index.js'
+import { installedPackages } from '../testing.js'
+
+const fixtures = path.join(path.dirname(fileURLToPath(import.meta.url)), 'fixtures')
+// The fixtures have no node_modules: point type info at their tsconfig, and tell the Jest plugin which version a
+// real Jest repo would have installed (it reads jest/package.json otherwise), and resolve the packages the fixtures
+// import as installed.
+const typeInfo = {
+  languageOptions: { parserOptions: { tsconfigRootDir: fixtures } },
+  settings: {
+    jest: { version: 30 },
+    react: { version: '18.3.1' },
+    'import-x/resolver-next': [
+      installedPackages(['react', '@testing-library/react']),
+      createTypeScriptImportResolver({ alwaysTryTypes: true }),
+    ],
+  },
+}
+
+function eslintFor(config) {
+  return new ESLint({ cwd: fixtures, overrideConfigFile: true, overrideConfig: [...config, typeInfo] })
+}
+
+async function lint(config, file) {
+  const [result] = await eslintFor(config).lintFiles([file])
+  const fatal = result.messages.filter((message) => message.fatal || !message.ruleId)
+  assert.deepEqual(fatal, [], `${file} should lint without fatal errors`)
+  return new Set(result.messages.map((message) => message.ruleId))
+}
+
+async function enabledRules(config, file) {
+  const resolved = await eslintFor(config).calculateConfigForFile(file)
+  return Object.entries(resolved?.rules ?? {})
+    .filter(([, value]) => (Array.isArray(value) ? value[0] : value) !== 0)
+    .map(([rule]) => rule)
+}
+
+describe('every layer resolves on its own', () => {
+  const targets = {
+    base: 'src/legacy.js',
+    browser: 'src/legacy.js',
+    node: 'src/legacy.js',
+    typescript: 'src/Greeting.tsx',
+    guardrails: 'src/legacy.js',
+    react: 'src/Greeting.tsx',
+    esx: 'src/legacy.js',
+    lodash: 'src/legacy.js',
+    jsdoc: 'src/legacy.js',
+    jest: 'src/Greeting.test.tsx',
+    vitest: 'src/Greeting.test.tsx',
+    cypress: 'src/Greeting.cy.tsx',
+    json: 'package.json',
+    prettier: 'src/legacy.js',
+  }
+  for (const [name, layer] of Object.entries(configs)) {
+    it(name, async () => {
+      // Layers that name typescript-eslint rules need its plugin, so give them the typescript layer underneath.
+      const rules = await enabledRules([...configs.base, ...configs.typescript, ...layer], targets[name])
+      assert.ok(rules.length > 0, `${name} applies no rules to ${targets[name]}`)
+    })
+  }
+})
+
+describe('reactApp preset', () => {
+  const config = presets.reactApp()
+
+  it('lints a component with type-aware, hooks, React and guardrail rules', async () => {
+    const fired = await lint(config, 'src/Greeting.tsx')
+    for (const rule of [
+      'react-hooks/exhaustive-deps',
+      '@typescript-eslint/no-floating-promises',
+      'react/jsx-no-leaked-render',
+    ]) {
+      assert.ok(fired.has(rule), `expected ${rule} in ${[...fired].join(', ')}`)
+    }
+  })
+
+  it('lints plain JavaScript without type information', async () => {
+    const fired = await lint(config, 'src/legacy.js')
+    for (const rule of ['no-var', 'eqeqeq', 'no-console']) assert.ok(fired.has(rule), `expected ${rule}`)
+    assert.ok(![...fired].some((rule) => rule?.startsWith('@typescript-eslint/')), 'no type-aware rules on .js')
+  })
+
+  it('applies Jest only to unit tests and Cypress only to component tests', async () => {
+    const unit = await enabledRules(config, 'src/Greeting.test.tsx')
+    const component = await enabledRules(config, 'src/Greeting.cy.tsx')
+    assert.ok(unit.includes('jest/no-focused-tests'))
+    assert.ok(!unit.some((rule) => rule.startsWith('cypress/')))
+    assert.ok(component.includes('cypress/no-unnecessary-waiting'))
+    assert.ok(!component.some((rule) => rule.startsWith('jest/')))
+    await lint(config, 'src/Greeting.test.tsx')
+    await lint(config, 'src/Greeting.cy.tsx')
+  })
+
+  it('restricts ES syntax only under src/', async () => {
+    assert.ok((await enabledRules(config, 'src/legacy.js')).some((rule) => rule.startsWith('es-x/')))
+    assert.ok(!(await enabledRules(config, 'cypress/support.ts')).some((rule) => rule.startsWith('es-x/')))
+  })
+
+  it('lints JSON and JSONC', async () => {
+    await lint(config, 'package.json')
+    await lint(config, 'tsconfig.json')
+  })
+})
+
+describe('nodeService preset', () => {
+  it('uses vitest by default and Jest when asked', async () => {
+    const vitestRules = await enabledRules(presets.nodeService(), 'src/Greeting.test.tsx')
+    const jestRules = await enabledRules(presets.nodeService({ tests: 'jest' }), 'src/Greeting.test.tsx')
+    assert.ok(vitestRules.some((rule) => rule.startsWith('vitest/')))
+    assert.ok(!vitestRules.some((rule) => rule.startsWith('jest/')))
+    assert.ok(jestRules.some((rule) => rule.startsWith('jest/')))
+  })
+
+  it('allows console and has no React rules', async () => {
+    const rules = await enabledRules(presets.nodeService(), 'src/legacy.js')
+    assert.ok(!rules.includes('no-console'))
+    assert.ok(!rules.some((rule) => rule.startsWith('react/')))
+  })
+})

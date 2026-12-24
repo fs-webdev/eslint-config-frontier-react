@@ -1,85 +1,85 @@
-# eslint-config-frontier-react
+# @fs/eslint-config-frontier-react
 
-- A common ESLint configuration for frontier apps. The base is airbnb's config (a highly used and tested configuration).
+Composable [ESLint flat configs](https://eslint.org/docs/latest/use/configure/configuration-files) for FamilySearch
+frontier apps, Node services, GitHub Actions, tests and tooling. Requires ESLint 9 and Node 24.
+
+12.0 replaces the eslintrc configs built on `eslint-config-airbnb`, which hasn't been released since 2021 and
+blocks ESLint 9. The rules that were kept, dropped and added are listed in [RULES.md](RULES.md).
 
 ## Usage
 
-We have an eslint configuration setup for react projects. We HIGHLY recommend you utilize it whenever writing react.
+```js
+// eslint.config.mjs in a React app
+import { defineConfig } from 'eslint/config'
+import { presets } from '@fs/eslint-config-frontier-react'
 
-1. Run `npm install @fs/eslint-config-frontier-react --save-dev`
-2. Add `"extends": ["@fs/eslint-config-frontier-react"]` to your eslint config.
-
-### Opt in for only specific/additional configurations
-
-You may want to only use a subset of the configurations here in this eslint repo. If you add additional configs, remember that prettierSetup needs to be the last extend so that any formatting rules can be overrided properly (see <https://github.com/prettier/eslint-config-prettier#installation> for which plugins prettier turns some rules off for).
-
-#### If your repo doesn't use react
-
-This is how you can use just the es6 rules and prettier and not have to worry about react rules in a non-react repo
-
-```json
-"extends": [
-  "@fs/eslint-config-frontier-react/es6",
-  "@fs/eslint-config-frontier-react/prettierSetup"
-],
+export default defineConfig([
+  ...presets.reactApp(),
+  // your own entries last
+])
 ```
 
-#### If your repo runs on Node
+Every plugin is a dependency of this package, so a repo installs only `eslint`, this package and `typescript`
+(typescript-eslint loads it whenever the package is imported, even for JavaScript-only presets).
 
-The default config and the `react` config assume a browser environment. For backend services and tooling that run on Node (and typically as TypeScript ESM with NodeNext module resolution), add the `node` config. It provides the `node` env, turns off `no-console` (Node services log intentionally), and disables a set of `eslint-plugin-import` rules — both resolution-sensitive rules that false-positive under NodeNext (where `tsc` verifies resolution) and a few ordering/de-dup and export-shape rules the plugin mis-detects. Compose it after `es6`/`typescript` and before `prettierSetup`:
+### Presets
 
-```json
-"extends": [
-  "@fs/eslint-config-frontier-react/es6",
-  "@fs/eslint-config-frontier-react/typescript",
-  "@fs/eslint-config-frontier-react/node",
-  "@fs/eslint-config-frontier-react/prettierSetup"
-],
+| Preset | For |
+| --- | --- |
+| `presets.reactApp()` | React apps and libraries on @fs/react-scripts: browser code, Jest, Cypress, ES2022 in `src/` |
+| `presets.nodeService({ tests })` | Node services, CLIs and GitHub Actions; `tests` is `'vitest'` (default), `'jest'` or `'none'` |
+| `presets.tooling()` | Config files and scripts in any repo, no type information |
+
+### Layers
+
+Presets are arrays of these layers, exported from `configs` (or `@fs/eslint-config-frontier-react/configs/<name>`).
+Build your own list when no preset fits. Keep `base` first and `prettier` last.
+
+| Layer | What it adds |
+| --- | --- |
+| `base` | `@eslint/js` recommended, kept airbnb rules, `import-x`, eslint-comments; default ignores |
+| `browser` | Browser globals, confusing-globals guard, extensionless imports |
+| `node` | Node globals, `console` allowed |
+| `typescript` | typescript-eslint `strictTypeChecked` + `stylisticTypeChecked` for `*.ts(x)`, via the project service |
+| `react` | eslint-plugin-react, react-hooks, jsx-a11y (strict), zion's `logical-over-directional` |
+| `guardrails` | Rules aimed at AI-written code: size limits, no `any`, no assertions, floating promises, deprecated APIs |
+| `esx` | ES2022 syntax and API limit for shipped browser code |
+| `lodash` | Native replacements for lodash calls |
+| `jest` / `vitest` | Unit-test rules for `*.test.*` (pick one) |
+| `cypress` | Cypress and mocha structure rules for `*.cy.*` and `cypress/` |
+| `json` | JSON, and JSONC for tsconfig and editor settings |
+| `jsdoc` | Optional JSDoc checks for JavaScript |
+| `prettier` | Prettier as a lint rule with the shared options |
+
+`files` exports the globs the layers use, and `scope(layer, { files, ignores })` narrows a layer to part of a repo:
+
+```js
+import { configs, scope } from '@fs/eslint-config-frontier-react'
+
+export default [
+  ...configs.base,
+  ...scope(configs.jest, { ignores: ['test/**'] }), // Jest everywhere except the acceptance tests
+]
 ```
 
-#### Adding typescript eslint rules
+### TypeScript
 
-We have a configuration for typescript rules that you can use if your repo uses typescript.
-It doesn't come out of the box with @fs/eslint-config-frontier-react, so you'll need to add it explicitly.
-Also, it requires that `typescript >=3` be installed in your repo as well. prettierSetup needs to be added at the end to override some of the TypeScript rules properly.
+The `typescript` layer reads types through the project service, which finds each file's nearest `tsconfig.json`.
+Set `tsconfigRootDir` in your config when ESLint runs from another folder, and add files no tsconfig includes to
+`allowDefaultProject`:
 
-```json
-"extends": [
-  "@fs/eslint-config-frontier-react",
-  "@fs/eslint-config-frontier-react/typescript",
-  "@fs/eslint-config-frontier-react/prettierSetup"
-],
+```js
+{ languageOptions: { parserOptions: { tsconfigRootDir: import.meta.dirname } } }
 ```
 
-#### Adding jsdoc eslint rules
+### Prettier
 
-We have a configuration for jsdoc rules that you can use if your team decides they want to be more consistent with jsdocs
-It doesn't come out of the box with @fs/eslint-config-frontier-react, so you'll need to add it explicitly
+Formatting comes from `prettier-options.js` (`printWidth` 120, single quotes, no semicolons, `es5` trailing commas).
+Reuse it as the repo's Prettier config with `export { default } from '@fs/eslint-config-frontier-react/prettier-options'`.
 
-1. Add a new entry to the `extends` field of your eslint config.
+## Developing
 
-```json
-"extends": [
-  "@fs/eslint-config-frontier-react",
-  "@fs/eslint-config-frontier-react/jsdoc"
-],
-```
-
-## Development
-
-CI (`.github/workflows/ci.yml`) runs two checks on every PR, and both are worth running locally
-before you push:
-
-```sh
-npm run lint  # eslint over this repo's own files
-npm test      # asks eslint to fully resolve every shareable config in the repo
-```
-
-`npm test` is the one that matters. It runs `scripts/validateConfigs.js`, which does an
-`eslint --print-config` against every config file here -- forcing ESLint to do the same resolution
-work a consuming app does before it lints anything. A typo'd rule name, an `extends` that no longer
-resolves, or a plugin missing from `peerDependencies` fails the PR instead of shipping to
-consumers.
-
-Merging to `master` publishes the version in `package.json` to Artifactory, so bump the version and
-add a CHANGELOG entry in your PR.
+`npm test` loads every layer and preset and lints the fixtures in `test/fixtures` with them, so a typo'd rule, a
+plugin that doesn't load, or a rule that crashes on this ESLint version fails CI instead of a consumer's lint run.
+`npm run lint` lints this repo with its own `tooling` preset. Inspect the result of any config with
+`npx @eslint/config-inspector`.
