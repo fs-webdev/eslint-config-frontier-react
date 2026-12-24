@@ -46,6 +46,7 @@ export const configs = {
 export { presets, monorepoPackages }
 export * as files from './files.js'
 export { scope, withPluginsEverywhere } from './utils.js'
+export { atLevel, DEFAULT_WARN_RULES } from './levels.js'
 export { default as prettierOptions } from './prettier-options.js'
 
 export default presets.reactApp()

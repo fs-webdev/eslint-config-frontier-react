@@ -55,6 +55,9 @@ const cases = {
   reactApp: {
     eslint: eslintFor(presets.reactApp()),
   },
+  'reactApp strict': {
+    eslint: eslintFor(presets.reactApp({ level: 'strict' })),
+  },
   // Only the rule list differs from reactApp: the React-in-scope rules are off.
   'reactApp automatic JSX': {
     eslint: eslintFor(presets.reactApp({ jsxRuntime: 'automatic' })),
@@ -124,6 +127,11 @@ for (const [preset, { eslint, probes: files = probes }] of Object.entries(cases)
 }
 
 describe('reactApp lint results', () => {
+  it('strict level on the AI-mistakes fixture', async (t) => {
+    const results = await cases['reactApp strict'].eslint.lintFiles(['src/FullName.tsx'])
+    t.assert.snapshot(block(lintLines(results, fixtures)), { serializers: [asText] })
+  })
+
   it('fixtures', async (t) => {
     const results = await cases.reactApp.eslint.lintFiles(['.'])
     const fatal = results.flatMap((result) => result.messages.filter((message) => message.fatal || !message.ruleId))

@@ -1,5 +1,6 @@
 // Ready-made combinations of the layers in configs/. Each preset is a plain array, so a repo can spread it and
-// append its own entries, or build its own list from the layers instead.
+// append its own entries, or build its own list from the layers instead. Each takes `level`: `'default'` (adoptable,
+// stricter rules as warnings) or `'strict'` (those rules at error too); see levels.js.
 import base from './configs/base.js'
 import browser from './configs/browser.js'
 import cypress from './configs/cypress.js'
@@ -14,73 +15,83 @@ import prettier from './configs/prettier.js'
 import react, { jsxRuntime as automaticJsx } from './configs/react.js'
 import typescript from './configs/typescript.js'
 import vitest from './configs/vitest.js'
+import { atLevel } from './levels.js'
 import { scope } from './utils.js'
 
 /**
  * A Create React App app built with @fs/react-scripts (React 17/18): browser code in `src/`, Jest unit tests,
  * Cypress component tests.
- * @param {{ jsxRuntime?: 'classic' | 'automatic' }} [options] - The JSX transform: `'classic'` (default; tsconfig
- *   `"jsx": "react"`, files import React) or `'automatic'` (`"jsx": "react-jsx"`).
+ * @param {{ jsxRuntime?: 'classic' | 'automatic', level?: 'default' | 'strict' }} [options] - The JSX transform:
+ *   `'classic'` (default; tsconfig `"jsx": "react"`, files import React) or `'automatic'` (`"jsx": "react-jsx"`);
+ *   and the strictness level.
  * @returns {import('eslint').Linter.Config[]} The preset.
  */
-export function reactApp({ jsxRuntime = 'classic' } = {}) {
-  return [
-    ...base,
-    ...browser,
-    ...typescript,
-    ...react,
-    ...(jsxRuntime === 'automatic' ? automaticJsx : []),
-    ...lodash,
-    ...scope(esx, { files: ['src/**'] }),
-    ...jest,
-    ...cypress,
-    ...json,
-    ...guardrails,
-    ...prettier,
-  ]
+export function reactApp({ jsxRuntime = 'classic', level = 'default' } = {}) {
+  return atLevel(
+    [
+      ...base,
+      ...browser,
+      ...typescript,
+      ...react,
+      ...(jsxRuntime === 'automatic' ? automaticJsx : []),
+      ...lodash,
+      ...scope(esx, { files: ['src/**'] }),
+      ...jest,
+      ...cypress,
+      ...json,
+      ...guardrails,
+      ...prettier,
+    ],
+    level
+  )
 }
 
 /**
  * A monorepo of React packages such as zion (nx, lerna or npm workspaces): the reactApp layers, plus a
  * no-extraneous-dependencies check per package against that package's own package.json.
- * @param {{ root: string, packagesDir?: string, extraDevFiles?: Record<string, string[]>, jsxRuntime?: 'classic' | 'automatic' }} options
+ * @param {{ root: string, packagesDir?: string, extraDevFiles?: Record<string, string[]>, jsxRuntime?: 'classic' | 'automatic', level?: 'default' | 'strict' }} options
  *   `root` is the monorepo root (`import.meta.dirname`); the rest as in `monorepoPackages` and `reactApp`.
  * @returns {import('eslint').Linter.Config[]} The preset.
  */
-export function reactMonorepo({ jsxRuntime, ...packageOptions }) {
+export function reactMonorepo({ jsxRuntime, level, ...packageOptions }) {
   // Prettier stays last, so the package checks go in front of it.
-  const layers = reactApp({ jsxRuntime }).slice(0, -prettier.length)
+  const layers = reactApp({ jsxRuntime, level }).slice(0, -prettier.length)
   return [...layers, ...monorepoPackages(packageOptions), ...prettier]
 }
 
 /**
  * A Vite React app or library (React 18+, automatic JSX transform, Vitest).
+ * @param {{ level?: 'default' | 'strict' }} [options] - The strictness level.
  * @returns {import('eslint').Linter.Config[]} The preset.
  */
-export function viteApp() {
-  return [
-    ...base,
-    ...browser,
-    ...typescript,
-    ...react,
-    ...automaticJsx,
-    ...lodash,
-    ...vitest,
-    ...json,
-    ...guardrails,
-    ...prettier,
-  ]
+export function viteApp({ level = 'default' } = {}) {
+  return atLevel(
+    [
+      ...base,
+      ...browser,
+      ...typescript,
+      ...react,
+      ...automaticJsx,
+      ...lodash,
+      ...vitest,
+      ...json,
+      ...guardrails,
+      ...prettier,
+    ],
+    level
+  )
 }
 
 /**
  * A Node service, CLI or GitHub Action written in TypeScript or JavaScript, tested with vitest (pass
  * `{ tests: 'jest' }` for Jest, or `{ tests: 'none' }`).
- * @param {{ tests?: 'vitest' | 'jest' | 'none' }} [options] - Which unit-test layer to include.
+ * @param {{ tests?: 'vitest' | 'jest' | 'none', level?: 'default' | 'strict' }} [options] - Which unit-test layer
+ *   to include, and the strictness level.
  * @returns {import('eslint').Linter.Config[]} The preset.
  */
-export function nodeService({ tests = 'vitest' } = {}) {
+export function nodeService({ tests = 'vitest', level = 'default' } = {}) {
   const testLayers = { vitest, jest, none: [] }
-  return [...base, ...node, ...typescript, ...testLayers[tests], ...json, ...guardrails, ...prettier]
+  return atLevel([...base, ...node, ...typescript, ...testLayers[tests], ...json, ...guardrails, ...prettier], level)
 }
 
 /**
