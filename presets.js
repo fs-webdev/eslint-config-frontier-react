@@ -1,6 +1,6 @@
 // Ready-made combinations of the layers in configs/. Each preset is a plain array, so a repo can spread it and
 // append its own entries, or build its own list from the layers instead. Each takes `level`: `'default'` (adoptable,
-// stricter rules as warnings) or `'strict'` (everything at error); see levels.js.
+// stricter rules as warnings) or `'strict'` (those rules at error too); see levels.js.
 import base from './configs/base.js'
 import browser from './configs/browser.js'
 import cypress from './configs/cypress.js'
