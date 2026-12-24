@@ -59,7 +59,8 @@ Every preset except `tooling` takes `level`:
 ### Layers
 
 Presets are arrays of these layers, exported from `configs` (or `@fs/eslint-config-frontier-react/configs/<name>`).
-Build your own list when no preset fits. Keep `base` first and `prettier` last.
+Build your own list when no preset fits. Keep `base` first and `prettier` after the other layers, except `untyped`,
+which goes at the very end when you use it.
 
 | Layer             | What it adds                                                                                             |
 | ----------------- | -------------------------------------------------------------------------------------------------------- |
@@ -76,6 +77,7 @@ Build your own list when no preset fits. Keep `base` first and `prettier` last.
 | `json`            | JSON, and JSONC for tsconfig and editor settings                                                         |
 | `jsdoc`           | Optional JSDoc checks for JavaScript                                                                     |
 | `prettier`        | Turns off the ESLint rules that conflict with Prettier (`eslint-config-prettier`)                        |
+| `untyped`         | Opt-out: turns off the rules that need type information, for repos too large to type-check. Add it last  |
 
 `files` exports the globs the layers use, and `scope(layer, { files, ignores })` narrows a layer to part of a repo:
 

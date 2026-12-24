@@ -22,6 +22,7 @@ import node from './configs/node.js'
 import prettier from './configs/prettier.js'
 import react, { jsxRuntime } from './configs/react.js'
 import typescript from './configs/typescript.js'
+import untyped from './configs/untyped.js'
 import vitest from './configs/vitest.js'
 import * as presets from './presets.js'
 
@@ -40,6 +41,7 @@ export const configs = {
   prettier,
   react,
   typescript,
+  untyped,
   vitest,
 }
 

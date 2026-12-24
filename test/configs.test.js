@@ -61,6 +61,7 @@ describe('every layer resolves on its own', () => {
     json: 'package.json',
     jsxRuntime: 'src/Greeting.tsx',
     prettier: 'src/legacy.js',
+    untyped: 'src/Greeting.tsx',
   }
   for (const [name, layer] of Object.entries(configs)) {
     it(name, async () => {
@@ -175,5 +176,47 @@ describe('strictness levels', () => {
 
   it('rejects an unknown level', () => {
     assert.throws(() => presets.reactApp({ level: 'strcit' }), /Unknown level "strcit"/)
+  })
+})
+
+describe('untyped layer', () => {
+  it('turns off every rule that needs type information, at every level', async () => {
+    for (const level of ['default', 'strict']) {
+      const config = [...presets.reactApp({ level }), ...configs.untyped]
+      // eslint-disable-next-line no-await-in-loop -- two levels, order doesn't matter
+      const resolved = await eslintFor(config).calculateConfigForFile('src/FullName.tsx')
+      const typeAware = Object.entries(resolved.rules)
+        .filter(([, value]) => (Array.isArray(value) ? value[0] : value) !== 0)
+        .map(([rule]) => rule)
+        .filter((rule) => {
+          const slash = rule.lastIndexOf('/')
+          const plugin = slash === -1 ? undefined : resolved.plugins[rule.slice(0, slash)]
+          return plugin?.rules?.[rule.slice(slash + 1)]?.meta?.docs?.requiresTypeChecking
+        })
+      assert.deepEqual(typeAware, [], `${level}: rules that need type information`)
+    }
+  })
+
+  it('lints TypeScript outside every tsconfig, tests included', async () => {
+    for (const preset of [presets.reactApp(), presets.nodeService({ tests: 'jest' }), presets.viteApp()]) {
+      const eslint = new ESLint({
+        cwd: fixtures,
+        overrideConfigFile: true,
+        overrideConfig: [...preset, ...configs.untyped, { settings: typeInfo.settings }],
+      })
+      for (const filePath of [
+        'src/notInAnyTsconfig.ts',
+        'src/notInAnyTsconfig.test.tsx',
+        'src/notInAnyTsconfig.cy.tsx',
+      ]) {
+        // eslint-disable-next-line no-await-in-loop -- a few files, order doesn't matter
+        const [result] = await eslint.lintText('export const id = (value: string): string => value\n', { filePath })
+        assert.deepEqual(
+          result.messages.filter((message) => message.fatal),
+          [],
+          filePath
+        )
+      }
+    }
   })
 })
