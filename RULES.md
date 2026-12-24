@@ -25,14 +25,15 @@ reference). Measured against tree-person-r9's resolved config on 2026-12-22.
 
 ## Changed
 
-| Rule                                                    | 11.x          | 12.0                                                                                      | Why                                               |
-| ------------------------------------------------------- | ------------- | ----------------------------------------------------------------------------------------- | ------------------------------------------------- |
-| `@eslint-community/eslint-comments/require-description` | warn (tree)   | error                                                                                     | Every disable needs a reason a reviewer can check |
-| `react/no-array-index-key`                              | error         | warn                                                                                      | Index keys are fine for static lists              |
-| `no-constant-condition`                                 | warn          | error                                                                                     | ESLint recommended                                |
-| `@typescript-eslint/consistent-type-definitions`        | off           | `type`                                                                                    | One way to declare object types                   |
-| `react/react-in-jsx-scope`, `react/jsx-uses-react`      | error         | error with `jsxRuntime: 'classic'` (the default), off with `'automatic'` and in `viteApp` | Only the classic transform needs React in scope   |
-| `import-x/order`                                        | airbnb groups | built-ins, packages and internal in one group                                             | Keeps the order rule without fights over grouping |
+| Rule                                                    | 11.x          | 12.0                                                                                      | Why                                                                                                          |
+| ------------------------------------------------------- | ------------- | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `@eslint-community/eslint-comments/require-description` | warn (tree)   | error                                                                                     | Every disable needs a reason a reviewer can check                                                            |
+| `react/no-array-index-key`                              | error         | warn                                                                                      | Index keys are fine for static lists                                                                         |
+| `no-constant-condition`                                 | warn          | error                                                                                     | ESLint recommended                                                                                           |
+| `@typescript-eslint/consistent-type-definitions`        | off           | `type`                                                                                    | One way to declare object types                                                                              |
+| `react/react-in-jsx-scope`, `react/jsx-uses-react`      | error         | error with `jsxRuntime: 'classic'` (the default), off with `'automatic'` and in `viteApp` | Only the classic transform needs React in scope                                                              |
+| `import-x/order`                                        | airbnb groups | built-ins, packages and internal in one group                                             | Keeps the order rule without fights over grouping                                                            |
+| `no-console` in build and tool files of React presets   | warn          | off, with Node globals                                                                    | `*.config.*`, `.storybook/`, `scripts/` and `cypress/plugins/` run in Node, where logging is how they report |
 
 ## Added
 
