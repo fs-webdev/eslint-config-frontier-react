@@ -3,7 +3,8 @@
 // - `default`: what a repo can adopt without a cleanup sprint. Rules that catch real bugs stay errors; the
 //   guardrails, React Compiler checks and the stricter type-checked rules are warnings, so they show in editors and
 //   in agents' lint output without failing CI. Lower `--max-warnings` over time.
-// - `strict`: everything at error. Where repos should end up, and what agents need: a zero exit code is how an
+// - `strict`: those warnings at error too; rules that are warnings at every level (`react-hooks/exhaustive-deps`,
+//   `no-alert`) stay warnings. Where repos should end up, and what agents need: a zero exit code is how an
 //   agent knows it is done, and agents ignore warnings. Adopt it with `eslint --suppress-all`, which freezes the
 //   current violations in eslint-suppressions.json; CI then fails only on new ones, and the file shrinks as code is
 //   fixed (`--prune-suppressions`).
