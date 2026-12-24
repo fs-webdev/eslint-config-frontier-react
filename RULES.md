@@ -16,7 +16,6 @@ reference). Measured against tree-person-r9's resolved config on 2026-12-22.
 | `react/forbid-prop-types`, `react/default-props-match-prop-types`, `react/no-unused-prop-types`, `react/forbid-foreign-prop-types`, `react/prefer-exact-props` | prop-types era; TypeScript types props |
 | `react/sort-comp`, `react/state-in-constructor`, `react/static-property-placement`, `react/no-did-update-set-state`, `react/no-will-update-set-state`, `react/no-access-state-in-setstate`, `react/no-arrow-function-lifecycle`, `react/no-redundant-should-component-update`, `react/no-unused-class-component-methods`, `react/no-unused-state`, `react/prefer-es6-class`, `react/prefer-stateless-function` | Class-component rules; new code is function components |
 | `react/destructuring-assignment` | Style only |
-| `react/react-in-jsx-scope`, `react/jsx-uses-react` | Not needed with the automatic JSX runtime |
 | `jsx-a11y/control-has-associated-label`, `jsx-a11y/lang` | Not in jsx-a11y `strict`; worth a look before release |
 | `import/no-unresolved`, `import/named`, `import/default`, `import/namespace` on TypeScript | TypeScript already checks these |
 | `@babel/no-unused-expressions` | `no-unused-expressions` / typescript-eslint's version replace it; no Babel parser any more |
@@ -31,6 +30,7 @@ reference). Measured against tree-person-r9's resolved config on 2026-12-22.
 | `react/no-array-index-key` | error | warn | Index keys are fine for static lists |
 | `no-constant-condition` | warn | error | ESLint recommended |
 | `@typescript-eslint/consistent-type-definitions` | off | `type` | One way to declare object types |
+| `react/react-in-jsx-scope`, `react/jsx-uses-react` | error | error with `jsxRuntime: 'classic'` (the default), off with `'automatic'` and in `viteApp` | Only the classic transform needs React in scope |
 | `import-x/order` | airbnb groups | built-ins, packages and internal in one group | Keeps the order rule without fights over grouping |
 
 ## Added

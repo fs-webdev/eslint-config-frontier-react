@@ -1,5 +1,9 @@
 // React components: eslint-plugin-react, react-hooks, jsx-a11y (strict) and the zion RTL rule. The airbnb react
 // rules for prop-types and class components are gone; the ones kept are listed in RULES.md.
+//
+// This layer assumes the classic JSX transform, where every file with JSX imports React: that is what zion and the
+// apps extending `@fs/zion-global-types/tsconfig.base.json` (`"jsx": "react"`) use. Add `jsxRuntime` after it for
+// the automatic transform (`"jsx": "react-jsx"`, React 19 apps), which turns off the React-in-scope rules.
 import react from 'eslint-plugin-react'
 import reactHooks from 'eslint-plugin-react-hooks'
 import jsxA11y from 'eslint-plugin-jsx-a11y'
@@ -7,9 +11,10 @@ import zion from '@fs/eslint-plugin-zion'
 import { CODE_FILES } from '../files.js'
 import { withPluginsEverywhere } from '../utils.js'
 
+export const jsxRuntime = [{ ...react.configs.flat['jsx-runtime'], name: 'fs/react/jsx-runtime', files: CODE_FILES }]
+
 export default withPluginsEverywhere('fs/react', [
   { ...react.configs.flat.recommended, name: 'fs/react/recommended', files: CODE_FILES },
-  { ...react.configs.flat['jsx-runtime'], name: 'fs/react/jsx-runtime', files: CODE_FILES },
   { ...jsxA11y.flatConfigs.strict, name: 'fs/react/jsx-a11y', files: CODE_FILES },
   {
     name: 'fs/react/rules',

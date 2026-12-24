@@ -59,6 +59,7 @@ describe('every layer resolves on its own', () => {
     vitest: 'src/Greeting.test.tsx',
     cypress: 'src/Greeting.cy.tsx',
     json: 'package.json',
+    jsxRuntime: 'src/Greeting.tsx',
     prettier: 'src/legacy.js',
   }
   for (const [name, layer] of Object.entries(configs)) {
@@ -125,5 +126,30 @@ describe('nodeService preset', () => {
     const rules = await enabledRules(presets.nodeService(), 'src/legacy.js')
     assert.ok(!rules.includes('no-console'))
     assert.ok(!rules.some((rule) => rule.startsWith('react/')))
+  })
+})
+
+describe('reactMonorepo preset', () => {
+  const config = presets.reactMonorepo({ root: fixtures })
+
+  it("checks each package's imports against its own package.json", async () => {
+    const [result] = await eslintFor(config).lintFiles(['packages/widget/src/Widget.jsx'])
+    const extraneous = result.messages.filter((message) => message.ruleId === 'import-x/no-extraneous-dependencies')
+    assert.equal(extraneous.length, 1, 'the devDependency import in package code is reported')
+    assert.match(extraneous[0].message, /@testing-library\/react/)
+  })
+
+  it('keeps React-in-scope rules for the classic JSX transform', async () => {
+    const rules = await enabledRules(config, 'packages/widget/src/Widget.jsx')
+    assert.ok(rules.includes('react/react-in-jsx-scope'))
+  })
+})
+
+describe('viteApp preset', () => {
+  it('uses the automatic JSX transform and Vitest', async () => {
+    const rules = await enabledRules(presets.viteApp(), 'src/Greeting.test.tsx')
+    assert.ok(!rules.includes('react/react-in-jsx-scope'))
+    assert.ok(rules.some((rule) => rule.startsWith('vitest/')))
+    assert.ok(!rules.some((rule) => rule.startsWith('jest/')))
   })
 })

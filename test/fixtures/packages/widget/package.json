@@ -1,0 +1,1 @@
+{ "name": "@fs/widget", "version": "1.0.0", "dependencies": { "react": "^17.0.2" }, "devDependencies": { "@testing-library/react": "^12.0.0" } }
