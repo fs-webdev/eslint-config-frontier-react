@@ -1,0 +1,14 @@
+{
+  // Generates types/ from the JSDoc: `npm run types`. CI fails when types/ is out of date.
+  "compilerOptions": {
+    "allowJs": true,
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "target": "es2022",
+    "skipLibCheck": true,
+    "outDir": "types"
+  },
+  "files": ["index.js", "testing.js"]
+}

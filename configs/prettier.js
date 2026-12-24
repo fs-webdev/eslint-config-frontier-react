@@ -5,4 +5,6 @@
 import eslintConfigPrettier from 'eslint-config-prettier/flat'
 import { CODE_FILES } from '../files.js'
 
-export default [{ ...eslintConfigPrettier, name: 'fs/prettier', files: CODE_FILES }]
+export default /** @type {import('eslint').Linter.Config[]} */ ([
+  { ...eslintConfigPrettier, name: 'fs/prettier', files: CODE_FILES },
+])

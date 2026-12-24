@@ -5,7 +5,7 @@
 import tseslint from 'typescript-eslint'
 import { CODE_FILES } from '../files.js'
 
-export default [
+export default /** @type {import('eslint').Linter.Config[]} */ ([
   { ...tseslint.configs.disableTypeChecked, name: 'fs/untyped', files: CODE_FILES },
   {
     name: 'fs/untyped/plugins',
@@ -19,4 +19,4 @@ export default [
     // The typescript layer swaps consistent-return for typescript-eslint's typed version; without types, use the core rule.
     rules: { 'consistent-return': 'error' },
   },
-]
+])

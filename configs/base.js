@@ -149,41 +149,43 @@ const imports = {
   'import-x/order': ['error', { groups: [['builtin', 'external', 'internal']] }],
 }
 
-export default withPluginsEverywhere('fs/base', [
-  { name: 'fs/base/ignores', ignores: DEFAULT_IGNORES },
-  {
-    name: 'fs/base/language',
-    files: CODE_FILES,
-    languageOptions: { ecmaVersion: 'latest', sourceType: 'module' },
-    linterOptions: { reportUnusedDisableDirectives: 'error' },
-  },
-  { ...js.configs.recommended, name: 'fs/base/eslint-recommended', files: CODE_FILES },
-  { ...importX.flatConfigs.recommended, name: 'fs/base/import-recommended', files: CODE_FILES },
-  {
-    name: 'fs/base/import-resolver',
-    files: CODE_FILES,
-    settings: {
-      'import-x/resolver-next': [createTypeScriptImportResolver({ alwaysTryTypes: true })],
+export default /** @type {import('eslint').Linter.Config[]} */ (
+  withPluginsEverywhere('fs/base', [
+    { name: 'fs/base/ignores', ignores: DEFAULT_IGNORES },
+    {
+      name: 'fs/base/language',
+      files: CODE_FILES,
+      languageOptions: { ecmaVersion: 'latest', sourceType: 'module' },
+      linterOptions: { reportUnusedDisableDirectives: 'error' },
     },
-  },
-  { ...comments.recommended, name: 'fs/base/eslint-comments', files: CODE_FILES },
-  {
-    name: 'fs/base/rules',
-    files: CODE_FILES,
-    rules: {
-      ...bestPractice,
-      ...possibleErrors,
-      ...style,
-      ...variablesAndEs6,
-      ...imports,
-      // A whole-file disable at the top of a script needs no closing enable; a mid-file disable must still be paired.
-      '@eslint-community/eslint-comments/disable-enable-pair': ['error', { allowWholeFile: true }],
-      '@eslint-community/eslint-comments/require-description': 'error',
+    { ...js.configs.recommended, name: 'fs/base/eslint-recommended', files: CODE_FILES },
+    { ...importX.flatConfigs.recommended, name: 'fs/base/import-recommended', files: CODE_FILES },
+    {
+      name: 'fs/base/import-resolver',
+      files: CODE_FILES,
+      settings: {
+        'import-x/resolver-next': [createTypeScriptImportResolver({ alwaysTryTypes: true })],
+      },
     },
-  },
-  {
-    name: 'fs/base/commonjs',
-    files: ['**/*.cjs'],
-    languageOptions: { sourceType: 'commonjs' },
-  },
-])
+    { ...comments.recommended, name: 'fs/base/eslint-comments', files: CODE_FILES },
+    {
+      name: 'fs/base/rules',
+      files: CODE_FILES,
+      rules: {
+        ...bestPractice,
+        ...possibleErrors,
+        ...style,
+        ...variablesAndEs6,
+        ...imports,
+        // A whole-file disable at the top of a script needs no closing enable; a mid-file disable must still be paired.
+        '@eslint-community/eslint-comments/disable-enable-pair': ['error', { allowWholeFile: true }],
+        '@eslint-community/eslint-comments/require-description': 'error',
+      },
+    },
+    {
+      name: 'fs/base/commonjs',
+      files: ['**/*.cjs'],
+      languageOptions: { sourceType: 'commonjs' },
+    },
+  ])
+)

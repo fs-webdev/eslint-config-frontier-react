@@ -5,7 +5,7 @@
 import globals from 'globals'
 import { CODE_FILES } from '../files.js'
 
-export default [
+export default /** @type {import('eslint').Linter.Config[]} */ ([
   {
     name: 'fs/node',
     files: CODE_FILES,
@@ -14,4 +14,4 @@ export default [
       'no-console': 'off', // services and scripts log on purpose
     },
   },
-]
+])

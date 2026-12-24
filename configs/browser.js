@@ -4,7 +4,7 @@ import globals from 'globals'
 import { CODE_FILES } from '../files.js'
 import { restrictedGlobals } from './base.js'
 
-export default [
+export default /** @type {import('eslint').Linter.Config[]} */ ([
   {
     name: 'fs/browser',
     files: CODE_FILES,
@@ -19,4 +19,4 @@ export default [
       ],
     },
   },
-]
+])

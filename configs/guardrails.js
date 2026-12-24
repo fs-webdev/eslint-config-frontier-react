@@ -24,98 +24,100 @@ export const UNDISABLEABLE_RULES = [
   'react-hooks/rules-of-hooks',
 ]
 
-export default withPluginsEverywhere('fs/guardrails', [
-  {
-    name: 'fs/guardrails/size',
-    files: CODE_FILES,
-    ignores: DEV_FILES,
-    rules: {
-      // Agents grow one file instead of creating a new one; huge files are hard to review.
-      'max-lines': ['error', { max: 400, skipBlankLines: true, skipComments: true }],
-      // Long functions hide branches a reviewer misses.
-      'max-lines-per-function': ['error', { max: 150, skipBlankLines: true, skipComments: true, IIFEs: true }],
-      // Deep nesting is usually a missing early return.
-      'max-depth': ['error', 4],
-      // Long positional parameter lists get passed in the wrong order; use an options object.
-      'max-params': ['error', 4],
-      // Branchy generated functions; SonarJS's measure tracks what a reader has to hold in mind.
-      'sonarjs/cognitive-complexity': ['error', 15],
+export default /** @type {import('eslint').Linter.Config[]} */ (
+  withPluginsEverywhere('fs/guardrails', [
+    {
+      name: 'fs/guardrails/size',
+      files: CODE_FILES,
+      ignores: DEV_FILES,
+      rules: {
+        // Agents grow one file instead of creating a new one; huge files are hard to review.
+        'max-lines': ['error', { max: 400, skipBlankLines: true, skipComments: true }],
+        // Long functions hide branches a reviewer misses.
+        'max-lines-per-function': ['error', { max: 150, skipBlankLines: true, skipComments: true, IIFEs: true }],
+        // Deep nesting is usually a missing early return.
+        'max-depth': ['error', 4],
+        // Long positional parameter lists get passed in the wrong order; use an options object.
+        'max-params': ['error', 4],
+        // Branchy generated functions; SonarJS's measure tracks what a reader has to hold in mind.
+        'sonarjs/cognitive-complexity': ['error', 15],
+      },
     },
-  },
-  {
-    name: 'fs/guardrails/code',
-    files: CODE_FILES,
-    // eslint-comments is registered by `base`, which every preset includes.
-    plugins: { 'de-morgan': deMorgan, sonarjs, unicorn },
-    rules: {
-      // Errors: rethrow with `{ cause }` so the original stack survives, and never swallow one silently.
-      'preserve-caught-error': ['error', { requireCatchParameter: true }],
-      'no-empty': ['error', { allowEmptyCatch: false }],
-      'sonarjs/no-ignored-exceptions': 'error',
-      'sonarjs/no-useless-catch': 'error',
-      'unicorn/error-message': 'error',
-      'unicorn/throw-new-error': 'error',
-      'unicorn/prefer-type-error': 'error',
+    {
+      name: 'fs/guardrails/code',
+      files: CODE_FILES,
+      // eslint-comments is registered by `base`, which every preset includes.
+      plugins: { 'de-morgan': deMorgan, sonarjs, unicorn },
+      rules: {
+        // Errors: rethrow with `{ cause }` so the original stack survives, and never swallow one silently.
+        'preserve-caught-error': ['error', { requireCatchParameter: true }],
+        'no-empty': ['error', { allowEmptyCatch: false }],
+        'sonarjs/no-ignored-exceptions': 'error',
+        'sonarjs/no-useless-catch': 'error',
+        'unicorn/error-message': 'error',
+        'unicorn/throw-new-error': 'error',
+        'unicorn/prefer-type-error': 'error',
 
-      // Copy-paste and dead code.
-      'sonarjs/no-identical-functions': ['error', 3],
-      'sonarjs/no-all-duplicated-branches': 'error',
-      'sonarjs/no-duplicated-branches': 'error',
-      'sonarjs/no-identical-conditions': 'error',
-      'sonarjs/no-identical-expressions': 'error',
-      'sonarjs/no-dead-store': 'error',
-      'sonarjs/no-redundant-jump': 'error',
-      'sonarjs/no-commented-code': 'error',
+        // Copy-paste and dead code.
+        'sonarjs/no-identical-functions': ['error', 3],
+        'sonarjs/no-all-duplicated-branches': 'error',
+        'sonarjs/no-duplicated-branches': 'error',
+        'sonarjs/no-identical-conditions': 'error',
+        'sonarjs/no-identical-expressions': 'error',
+        'sonarjs/no-dead-store': 'error',
+        'sonarjs/no-redundant-jump': 'error',
+        'sonarjs/no-commented-code': 'error',
 
-      // Verbose branching that has a shorter, clearer form.
-      'sonarjs/no-collapsible-if': 'error',
-      'sonarjs/prefer-single-boolean-return': 'error',
-      'unicorn/no-lonely-if': 'error',
-      'unicorn/no-negated-condition': 'error',
-      'de-morgan/no-negated-conjunction': 'error',
-      'de-morgan/no-negated-disjunction': 'error',
+        // Verbose branching that has a shorter, clearer form.
+        'sonarjs/no-collapsible-if': 'error',
+        'sonarjs/prefer-single-boolean-return': 'error',
+        'unicorn/no-lonely-if': 'error',
+        'unicorn/no-negated-condition': 'error',
+        'de-morgan/no-negated-conjunction': 'error',
+        'de-morgan/no-negated-disjunction': 'error',
 
-      // One modern idiom instead of a mix of old and new.
-      'unicorn/no-instanceof-builtins': 'error',
-      'unicorn/no-useless-spread': 'error',
-      'unicorn/prefer-array-find': 'error',
-      'unicorn/prefer-array-flat-map': 'error',
-      'unicorn/prefer-array-some': 'error',
-      'unicorn/prefer-node-protocol': 'error',
-      'unicorn/prefer-string-replace-all': 'error',
-      'unicorn/consistent-function-scoping': ['error', { checkArrowFunctions: false }],
+        // One modern idiom instead of a mix of old and new.
+        'unicorn/no-instanceof-builtins': 'error',
+        'unicorn/no-useless-spread': 'error',
+        'unicorn/prefer-array-find': 'error',
+        'unicorn/prefer-array-flat-map': 'error',
+        'unicorn/prefer-array-some': 'error',
+        'unicorn/prefer-node-protocol': 'error',
+        'unicorn/prefer-string-replace-all': 'error',
+        'unicorn/consistent-function-scoping': ['error', { checkArrowFunctions: false }],
 
-      // Never disable the type-system and hooks guards (`base` already bans file-wide disables and requires reasons).
-      '@eslint-community/eslint-comments/no-restricted-disable': ['error', ...UNDISABLEABLE_RULES],
+        // Never disable the type-system and hooks guards (`base` already bans file-wide disables and requires reasons).
+        '@eslint-community/eslint-comments/no-restricted-disable': ['error', ...UNDISABLEABLE_RULES],
+      },
     },
-  },
-  {
-    // Not under fs/guardrails/: these are bugs, so they stay errors at the default level too. zion had them from
-    // SonarJS's recommended set. (A loop that only runs once is core's `no-unreachable-loop`, in `base`.)
-    name: 'fs/bug-checks',
-    files: CODE_FILES,
-    rules: {
-      'sonarjs/no-element-overwrite': 'error',
-      'sonarjs/no-empty-collection': 'error',
-      'sonarjs/no-use-of-empty-return-value': 'error',
-      'sonarjs/non-existent-operator': 'error',
-      'sonarjs/no-same-line-conditional': 'error',
-      'sonarjs/prefer-while': 'error',
-      // `keyCode` and `which` are deprecated; `key` reads the same in every keyboard layout.
-      'unicorn/prefer-keyboard-event-key': 'error',
+    {
+      // Not under fs/guardrails/: these are bugs, so they stay errors at the default level too. zion had them from
+      // SonarJS's recommended set. (A loop that only runs once is core's `no-unreachable-loop`, in `base`.)
+      name: 'fs/bug-checks',
+      files: CODE_FILES,
+      rules: {
+        'sonarjs/no-element-overwrite': 'error',
+        'sonarjs/no-empty-collection': 'error',
+        'sonarjs/no-use-of-empty-return-value': 'error',
+        'sonarjs/non-existent-operator': 'error',
+        'sonarjs/no-same-line-conditional': 'error',
+        'sonarjs/prefer-while': 'error',
+        // `keyCode` and `which` are deprecated; `key` reads the same in every keyboard layout.
+        'unicorn/prefer-keyboard-event-key': 'error',
+      },
     },
-  },
-  // Needs type information, so TypeScript files only.
-  { name: 'fs/bug-checks/typed', files: TS_FILES, rules: { 'sonarjs/no-collection-size-mischeck': 'error' } },
-  { ...regexp.configs['flat/recommended'], name: 'fs/guardrails/regexp', files: CODE_FILES },
-  {
-    name: 'fs/guardrails/tests',
-    files: DEV_FILES,
-    rules: {
-      // Test helpers repeat setup on purpose, and fixtures hold sample code that looks commented out.
-      'sonarjs/no-identical-functions': 'off',
-      'sonarjs/no-commented-code': 'off',
-      'unicorn/consistent-function-scoping': 'off',
+    // Needs type information, so TypeScript files only.
+    { name: 'fs/bug-checks/typed', files: TS_FILES, rules: { 'sonarjs/no-collection-size-mischeck': 'error' } },
+    { ...regexp.configs['flat/recommended'], name: 'fs/guardrails/regexp', files: CODE_FILES },
+    {
+      name: 'fs/guardrails/tests',
+      files: DEV_FILES,
+      rules: {
+        // Test helpers repeat setup on purpose, and fixtures hold sample code that looks commented out.
+        'sonarjs/no-identical-functions': 'off',
+        'sonarjs/no-commented-code': 'off',
+        'unicorn/consistent-function-scoping': 'off',
+      },
     },
-  },
-])
+  ])
+)
