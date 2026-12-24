@@ -7,31 +7,33 @@ import testingLibrary from 'eslint-plugin-testing-library'
 import { JEST_FILES, TS_FILES } from '../files.js'
 import { scope, withPluginsEverywhere } from '../utils.js'
 
-export default withPluginsEverywhere('fs/jest', [
-  { ...jest.configs['flat/recommended'], name: 'fs/jest/recommended', files: JEST_FILES },
-  { ...jestDom.configs['flat/recommended'], name: 'fs/jest/jest-dom', files: JEST_FILES },
-  { ...testingLibrary.configs['flat/react'], name: 'fs/jest/testing-library', files: JEST_FILES },
-  // Jest runs in Node, so tests can use `global`, `process` and `require` (airbnb-base allowed them everywhere).
-  { name: 'fs/jest/node-globals', files: JEST_FILES, languageOptions: { globals: globals.node } },
-  {
-    name: 'fs/jest/rules',
-    files: JEST_FILES,
-    rules: {
-      'jest/expect-expect': ['warn', { assertFunctionNames: ['expect', '*expect*'] }],
-      'jest/no-disabled-tests': 'error',
-      'jest/no-large-snapshots': 'error',
-      'testing-library/no-debugging-utils': 'off',
-      'testing-library/no-node-access': 'off',
-    },
-  },
-  ...scope(
-    [
-      {
-        name: 'fs/jest/typescript',
-        files: JEST_FILES,
-        rules: { '@typescript-eslint/unbound-method': 'off', 'jest/unbound-method': 'error' },
+export default /** @type {import('eslint').Linter.Config[]} */ (
+  withPluginsEverywhere('fs/jest', [
+    { ...jest.configs['flat/recommended'], name: 'fs/jest/recommended', files: JEST_FILES },
+    { ...jestDom.configs['flat/recommended'], name: 'fs/jest/jest-dom', files: JEST_FILES },
+    { ...testingLibrary.configs['flat/react'], name: 'fs/jest/testing-library', files: JEST_FILES },
+    // Jest runs in Node, so tests can use `global`, `process` and `require` (airbnb-base allowed them everywhere).
+    { name: 'fs/jest/node-globals', files: JEST_FILES, languageOptions: { globals: globals.node } },
+    {
+      name: 'fs/jest/rules',
+      files: JEST_FILES,
+      rules: {
+        'jest/expect-expect': ['warn', { assertFunctionNames: ['expect', '*expect*'] }],
+        'jest/no-disabled-tests': 'error',
+        'jest/no-large-snapshots': 'error',
+        'testing-library/no-debugging-utils': 'off',
+        'testing-library/no-node-access': 'off',
       },
-    ],
-    { files: TS_FILES }
-  ),
-])
+    },
+    ...scope(
+      [
+        {
+          name: 'fs/jest/typescript',
+          files: JEST_FILES,
+          rules: { '@typescript-eslint/unbound-method': 'off', 'jest/unbound-method': 'error' },
+        },
+      ],
+      { files: TS_FILES }
+    ),
+  ])
+)

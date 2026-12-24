@@ -3,7 +3,7 @@
   "version": "12.0.0-alpha.0",
   "description": "Composable ESLint flat configs for FamilySearch frontier apps, services and tooling",
   "engines": {
-    "node": ">=24"
+    "node": "^22.22.2 || >=24.15.0"
   },
   "scripts": {
     "lint": "eslint .",
@@ -11,7 +11,9 @@
     "test:update": "node --test --test-update-snapshots test/*.test.js",
     "publish": "npmPublish",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "types": "rm -rf types && tsc -p tsconfig.types.json && prettier --write types --log-level warn",
+    "types:check": "tsc -p test/types"
   },
   "repository": {
     "type": "git",
@@ -28,7 +30,7 @@
   },
   "homepage": "https://github.com/fs-webdev/eslint-config-frontier-react#readme",
   "peerDependencies": {
-    "eslint": "^9.39.0",
+    "eslint": "^9.39.0 || ^10.0.0",
     "typescript": ">=5.0.0 <6.1.0",
     "prettier": "^3.0.0"
   },
@@ -69,13 +71,34 @@
   },
   "type": "module",
   "exports": {
-    ".": "./index.js",
-    "./configs/*": "./configs/*.js",
-    "./presets": "./presets.js",
-    "./files": "./files.js",
-    "./testing": "./testing.js",
-    "./levels": "./levels.js",
-    "./prettier-options": "./prettier-options.js",
+    ".": {
+      "types": "./types/index.d.ts",
+      "default": "./index.js"
+    },
+    "./configs/*": {
+      "types": "./types/configs/*.d.ts",
+      "default": "./configs/*.js"
+    },
+    "./presets": {
+      "types": "./types/presets.d.ts",
+      "default": "./presets.js"
+    },
+    "./files": {
+      "types": "./types/files.d.ts",
+      "default": "./files.js"
+    },
+    "./testing": {
+      "types": "./types/testing.d.ts",
+      "default": "./testing.js"
+    },
+    "./levels": {
+      "types": "./types/levels.d.ts",
+      "default": "./levels.js"
+    },
+    "./prettier-options": {
+      "types": "./types/prettier-options.d.ts",
+      "default": "./prettier-options.js"
+    },
     "./package.json": "./package.json"
   },
   "files": [
@@ -86,7 +109,8 @@
     "levels.js",
     "testing.js",
     "prettier-options.js",
-    "configs/"
+    "configs/",
+    "types/"
   ],
   "peerDependenciesMeta": {
     "prettier": {

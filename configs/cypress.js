@@ -16,29 +16,31 @@ export const mochaStructureRules = {
   'mocha/no-pending-tests': 'error',
 }
 
-export default withPluginsEverywhere('fs/cypress', [
-  { ...cypress.configs.recommended, name: 'fs/cypress/recommended', files: CYPRESS_FILES },
-  {
-    name: 'fs/cypress/rules',
-    files: CYPRESS_FILES,
-    plugins: { mocha },
-    rules: {
-      ...mochaStructureRules,
-      'mocha/no-exports': 'error',
-      // chai assertions are bare expressions: `expect(x).to.be.true`
-      'no-unused-expressions': 'off',
-    },
-  },
-  ...scope(
-    [
-      {
-        name: 'fs/cypress/typescript',
-        files: CYPRESS_FILES,
-        rules: { '@typescript-eslint/no-unused-expressions': 'off' },
-      },
-    ],
+export default /** @type {import('eslint').Linter.Config[]} */ (
+  withPluginsEverywhere('fs/cypress', [
+    { ...cypress.configs.recommended, name: 'fs/cypress/recommended', files: CYPRESS_FILES },
     {
-      files: TS_FILES,
-    }
-  ),
-])
+      name: 'fs/cypress/rules',
+      files: CYPRESS_FILES,
+      plugins: { mocha },
+      rules: {
+        ...mochaStructureRules,
+        'mocha/no-exports': 'error',
+        // chai assertions are bare expressions: `expect(x).to.be.true`
+        'no-unused-expressions': 'off',
+      },
+    },
+    ...scope(
+      [
+        {
+          name: 'fs/cypress/typescript',
+          files: CYPRESS_FILES,
+          rules: { '@typescript-eslint/no-unused-expressions': 'off' },
+        },
+      ],
+      {
+        files: TS_FILES,
+      }
+    ),
+  ])
+)

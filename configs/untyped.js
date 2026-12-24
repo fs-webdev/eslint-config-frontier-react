@@ -5,7 +5,7 @@
 import tseslint from 'typescript-eslint'
 import { CODE_FILES } from '../files.js'
 
-export default [
+export default /** @type {import('eslint').Linter.Config[]} */ ([
   { ...tseslint.configs.disableTypeChecked, name: 'fs/untyped', files: CODE_FILES },
   {
     name: 'fs/untyped/plugins',
@@ -14,4 +14,4 @@ export default [
     // disableTypeChecked goes by.
     rules: { 'jest/unbound-method': 'off' },
   },
-]
+])

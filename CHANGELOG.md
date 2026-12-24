@@ -29,6 +29,9 @@
 - The package is ESM (`"type": "module"`).
 - CRA apps need an @fs/react-scripts release that allows 12.0: 8.x extends the removed eslintrc files from
   webpack.
+- Works with ESLint 9.39+ and 10, and Node 22.22+ and 24.15+ (the range eslint-plugin-jsdoc supports), so Lambda@Edge
+  services on Node 22 can install it.
+- Ships type declarations (`types/`, generated from the JSDoc), so a TypeScript `eslint.config.ts` type-checks.
 
 ## 11.8.0 - 2026-09-09
 

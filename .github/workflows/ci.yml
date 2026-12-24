@@ -51,8 +51,45 @@ jobs:
       - name: Test
         run: npm test
 
+      # types/ is generated from the JSDoc and committed, so git installs get it too.
+      - name: Types
+        run: |
+          npm run types
+          git diff --exit-code -- types || { echo "::error::types/ is out of date: run npm run types and commit it"; exit 1; }
+          npm run types:check
+
       - name: Publish
         if: github.event_name == 'push'
         run: npm run publish
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_PUBLISH_TOKEN }}
+
+  # The oldest and newest supported Node and ESLint, as consumers run them: prerender-deliver is on Node 22 (Lambda@Edge),
+  # slack-updater-bot and actions on ESLint 10. Snapshots hold ESLint 9's default rule options, so this runs the layer
+  # and fixture tests only.
+  compat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { node: '22.22', eslint: '^9.39.0' }
+          - { node: '24', eslint: '^10.0.0' }
+    name: compat (Node ${{ matrix.node }}, ESLint ${{ matrix.eslint }})
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          registry-url: https://familysearch.jfrog.io/artifactory/api/npm/fs-npm-prod-virtual/
+          scope: '@fs'
+
+      - name: Install
+        run: npm install && npm install --no-save "eslint@${{ matrix.eslint }}"
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_PUBLISH_TOKEN }}
+
+      - name: Test
+        run: node --test test/configs.test.js
