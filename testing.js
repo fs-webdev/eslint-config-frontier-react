@@ -2,6 +2,7 @@
 // plain text with one rule or message per line, so a rule change shows up as a short line diff in review instead of
 // a diff of a full --print-config dump.
 import path from 'node:path'
+import globals from 'globals'
 
 const SEVERITIES = ['off', 'warn', 'error']
 
@@ -61,6 +62,19 @@ export function ruleDelta(baseRules, rules) {
     if (!here.has(name)) return [`- ${name}`]
     return base.get(name) === here.get(name) ? [] : [`~ ${name} = ${here.get(name)}`]
   })
+}
+
+const GLOBAL_SETS = ['browser', 'node', 'jest', 'vitest', 'mocha']
+
+/**
+ * Names the environments whose globals a resolved config defines in full.
+ * @param {import('eslint').Linter.Config} config - What `ESLint#calculateConfigForFile` returned.
+ * @returns {string} Such as `browser node jest`, or `none`.
+ */
+export function globalSets(config) {
+  const defined = config.languageOptions?.globals ?? {}
+  const sets = GLOBAL_SETS.filter((set) => Object.keys(globals[set]).every((name) => name in defined))
+  return sets.join(' ') || 'none'
 }
 
 /**

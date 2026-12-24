@@ -14,6 +14,7 @@ exports[`nodeService resolved rules > .storybook/main.js 1`] = `
 exports[`nodeService resolved rules > .vscode/settings.json 1`] = `
 
 parser: json {"allowTrailingCommas":true}
+globals: none
 - @eslint-community/eslint-comments/disable-enable-pair
 - @eslint-community/eslint-comments/no-aggregating-enable
 - @eslint-community/eslint-comments/no-duplicate-disable
@@ -293,6 +294,19 @@ exports[`nodeService resolved rules > cypress/e2e/login.cy.js 1`] = `
 
 `;
 
+exports[`nodeService resolved rules > cypress/plugins/index.js 1`] = `
+
+- max-depth
+- max-lines
+- max-lines-per-function
+- max-params
+- sonarjs/cognitive-complexity
+- sonarjs/no-commented-code
+- sonarjs/no-identical-functions
+- unicorn/consistent-function-scoping
+
+`;
+
 exports[`nodeService resolved rules > cypress/support/commands.ts 1`] = `
 
 parser: typescript-eslint/parser
@@ -471,6 +485,7 @@ exports[`nodeService resolved rules > eslint.config.js 1`] = `
 exports[`nodeService resolved rules > package.json 1`] = `
 
 parser: json
+globals: none
 - @eslint-community/eslint-comments/disable-enable-pair
 - @eslint-community/eslint-comments/no-aggregating-enable
 - @eslint-community/eslint-comments/no-duplicate-disable
@@ -1424,6 +1439,7 @@ exports[`nodeService resolved rules > src/__mocks__/api.js 1`] = `
 exports[`nodeService resolved rules > src/index.js 1`] = `
 
 parser: espree
+globals: node
 @eslint-community/eslint-comments/disable-enable-pair = error
 @eslint-community/eslint-comments/no-aggregating-enable = error
 @eslint-community/eslint-comments/no-duplicate-disable = error
@@ -2013,6 +2029,7 @@ exports[`nodeService resolved rules > tools/release.js 1`] = `
 exports[`nodeService resolved rules > tsconfig.json 1`] = `
 
 parser: json {"allowTrailingCommas":true}
+globals: none
 - @eslint-community/eslint-comments/disable-enable-pair
 - @eslint-community/eslint-comments/no-aggregating-enable
 - @eslint-community/eslint-comments/no-duplicate-disable
@@ -2310,10 +2327,11 @@ reactApp src/App.cy.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescr
 reactApp cypress/e2e/login.cy.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 cypress=4 de-morgan=2 import-x=24 jsx-a11y=31 mocha=10 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
 reactApp cypress/support/commands.ts: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=94 core=108 cypress=4 de-morgan=2 import-x=19 jsx-a11y=31 mocha=10 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
 reactApp src/App.stories.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=95 core=108 de-morgan=2 es-x=49 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
-reactApp .storybook/main.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
-reactApp vite.config.mjs: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
-reactApp eslint.config.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
-reactApp scripts/build.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp .storybook/main.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=136 de-morgan=2 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp vite.config.mjs: @eslint-community/eslint-comments=7 @fs/zion=1 core=136 de-morgan=2 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp eslint.config.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=136 de-morgan=2 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp scripts/build.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=136 de-morgan=2 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp cypress/plugins/index.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=136 cypress=4 de-morgan=2 import-x=24 jsx-a11y=31 mocha=10 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
 reactApp test/login-spec.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
 reactApp tools/release.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=141 de-morgan=2 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
 reactApp docs/example.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
@@ -2337,10 +2355,11 @@ reactApp untyped src/App.cy.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 
 reactApp untyped cypress/e2e/login.cy.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 cypress=4 de-morgan=2 import-x=24 jsx-a11y=31 mocha=10 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
 reactApp untyped cypress/support/commands.ts: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=46 core=108 cypress=4 de-morgan=2 import-x=19 jsx-a11y=31 mocha=10 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
 reactApp untyped src/App.stories.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=47 core=108 de-morgan=2 es-x=49 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
-reactApp untyped .storybook/main.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
-reactApp untyped vite.config.mjs: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
-reactApp untyped eslint.config.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
-reactApp untyped scripts/build.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp untyped .storybook/main.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=136 de-morgan=2 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp untyped vite.config.mjs: @eslint-community/eslint-comments=7 @fs/zion=1 core=136 de-morgan=2 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp untyped eslint.config.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=136 de-morgan=2 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp untyped scripts/build.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=136 de-morgan=2 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp untyped cypress/plugins/index.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=136 cypress=4 de-morgan=2 import-x=24 jsx-a11y=31 mocha=10 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
 reactApp untyped test/login-spec.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
 reactApp untyped tools/release.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=141 de-morgan=2 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
 reactApp untyped docs/example.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
@@ -2364,10 +2383,11 @@ reactApp strict src/App.cy.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @
 reactApp strict cypress/e2e/login.cy.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 cypress=4 de-morgan=2 import-x=24 jsx-a11y=31 mocha=10 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
 reactApp strict cypress/support/commands.ts: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=94 core=108 cypress=4 de-morgan=2 import-x=19 jsx-a11y=31 mocha=10 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
 reactApp strict src/App.stories.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=95 core=108 de-morgan=2 es-x=49 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
-reactApp strict .storybook/main.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
-reactApp strict vite.config.mjs: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
-reactApp strict eslint.config.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
-reactApp strict scripts/build.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp strict .storybook/main.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=136 de-morgan=2 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp strict vite.config.mjs: @eslint-community/eslint-comments=7 @fs/zion=1 core=136 de-morgan=2 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp strict eslint.config.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=136 de-morgan=2 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp strict scripts/build.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=136 de-morgan=2 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp strict cypress/plugins/index.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=136 cypress=4 de-morgan=2 import-x=24 jsx-a11y=31 mocha=10 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
 reactApp strict test/login-spec.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
 reactApp strict tools/release.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=141 de-morgan=2 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
 reactApp strict docs/example.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
@@ -2391,10 +2411,11 @@ reactApp automatic JSX src/App.cy.tsx: @eslint-community/eslint-comments=7 @fs/z
 reactApp automatic JSX cypress/e2e/login.cy.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 cypress=4 de-morgan=2 import-x=24 jsx-a11y=31 mocha=10 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
 reactApp automatic JSX cypress/support/commands.ts: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=94 core=108 cypress=4 de-morgan=2 import-x=19 jsx-a11y=31 mocha=10 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
 reactApp automatic JSX src/App.stories.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=95 core=108 de-morgan=2 es-x=49 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
-reactApp automatic JSX .storybook/main.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
-reactApp automatic JSX vite.config.mjs: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
-reactApp automatic JSX eslint.config.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
-reactApp automatic JSX scripts/build.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp automatic JSX .storybook/main.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=136 de-morgan=2 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp automatic JSX vite.config.mjs: @eslint-community/eslint-comments=7 @fs/zion=1 core=136 de-morgan=2 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp automatic JSX eslint.config.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=136 de-morgan=2 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp automatic JSX scripts/build.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=136 de-morgan=2 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp automatic JSX cypress/plugins/index.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=136 cypress=4 de-morgan=2 import-x=24 jsx-a11y=31 mocha=10 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
 reactApp automatic JSX test/login-spec.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
 reactApp automatic JSX tools/release.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=141 de-morgan=2 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
 reactApp automatic JSX docs/example.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
@@ -2418,10 +2439,11 @@ reactMonorepo packages/widget/src/App.cy.tsx: @eslint-community/eslint-comments=
 reactMonorepo packages/widget/cypress/e2e/login.cy.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 cypress=4 de-morgan=2 import-x=24 jsx-a11y=31 mocha=10 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
 reactMonorepo packages/widget/cypress/support/commands.ts: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=100 core=112 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
 reactMonorepo packages/widget/src/App.stories.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=95 core=108 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
-reactMonorepo packages/widget/.storybook/main.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=141 de-morgan=2 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
-reactMonorepo packages/widget/vite.config.mjs: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
-reactMonorepo packages/widget/eslint.config.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
-reactMonorepo packages/widget/scripts/build.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=141 de-morgan=2 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
+reactMonorepo packages/widget/.storybook/main.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=140 de-morgan=2 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
+reactMonorepo packages/widget/vite.config.mjs: @eslint-community/eslint-comments=7 @fs/zion=1 core=136 de-morgan=2 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
+reactMonorepo packages/widget/eslint.config.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=136 de-morgan=2 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
+reactMonorepo packages/widget/scripts/build.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=140 de-morgan=2 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
+reactMonorepo packages/widget/cypress/plugins/index.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=140 de-morgan=2 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
 reactMonorepo packages/widget/test/login-spec.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=141 de-morgan=2 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
 reactMonorepo packages/widget/tools/release.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=141 de-morgan=2 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
 reactMonorepo packages/widget/docs/example.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
@@ -2445,10 +2467,11 @@ viteApp src/App.cy.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescri
 viteApp cypress/e2e/login.cy.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
 viteApp cypress/support/commands.ts: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=95 core=108 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
 viteApp src/App.stories.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=95 core=108 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
-viteApp .storybook/main.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
-viteApp vite.config.mjs: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
-viteApp eslint.config.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
-viteApp scripts/build.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
+viteApp .storybook/main.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=136 de-morgan=2 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
+viteApp vite.config.mjs: @eslint-community/eslint-comments=7 @fs/zion=1 core=136 de-morgan=2 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
+viteApp eslint.config.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=136 de-morgan=2 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
+viteApp scripts/build.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=136 de-morgan=2 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
+viteApp cypress/plugins/index.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=136 de-morgan=2 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
 viteApp test/login-spec.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
 viteApp tools/release.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=141 de-morgan=2 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
 viteApp docs/example.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
@@ -2476,6 +2499,7 @@ nodeService .storybook/main.js: @eslint-community/eslint-comments=7 core=136 de-
 nodeService vite.config.mjs: @eslint-community/eslint-comments=7 core=136 de-morgan=2 import-x=23 regexp=60 sonarjs=10 unicorn=13
 nodeService eslint.config.js: @eslint-community/eslint-comments=7 core=136 de-morgan=2 import-x=23 regexp=60 sonarjs=10 unicorn=13
 nodeService scripts/build.js: @eslint-community/eslint-comments=7 core=136 de-morgan=2 import-x=23 regexp=60 sonarjs=10 unicorn=13
+nodeService cypress/plugins/index.js: @eslint-community/eslint-comments=7 core=136 de-morgan=2 import-x=23 regexp=60 sonarjs=10 unicorn=13
 nodeService test/login-spec.js: @eslint-community/eslint-comments=7 core=136 de-morgan=2 import-x=23 regexp=60 sonarjs=10 unicorn=13
 nodeService tools/release.js: @eslint-community/eslint-comments=7 core=140 de-morgan=2 import-x=23 regexp=60 sonarjs=13 unicorn=14
 nodeService docs/example.js: @eslint-community/eslint-comments=7 core=136 de-morgan=2 import-x=23 regexp=60 sonarjs=10 unicorn=13
@@ -2503,6 +2527,7 @@ tooling .storybook/main.js: @eslint-community/eslint-comments=6 core=138 import-
 tooling vite.config.mjs: @eslint-community/eslint-comments=6 core=138 import-x=23
 tooling eslint.config.js: @eslint-community/eslint-comments=6 core=138 import-x=23
 tooling scripts/build.js: @eslint-community/eslint-comments=6 core=138 import-x=23
+tooling cypress/plugins/index.js: @eslint-community/eslint-comments=6 core=138 import-x=23
 tooling test/login-spec.js: @eslint-community/eslint-comments=6 core=138 import-x=23
 tooling tools/release.js: @eslint-community/eslint-comments=6 core=138 import-x=23
 tooling docs/example.js: @eslint-community/eslint-comments=6 core=138 import-x=23
@@ -2515,6 +2540,7 @@ tooling dist/bundle.js: (ignored)
 
 exports[`reactApp automatic JSX resolved rules > .storybook/main.js 1`] = `
 
+globals: browser node
 - es-x/no-array-prototype-findlast-findlastindex
 - es-x/no-array-prototype-tosorted
 - es-x/no-array-prototype-tospliced
@@ -2568,6 +2594,7 @@ exports[`reactApp automatic JSX resolved rules > .storybook/main.js 1`] = `
 - max-lines
 - max-lines-per-function
 - max-params
+- no-console
 - sonarjs/cognitive-complexity
 - sonarjs/no-commented-code
 - sonarjs/no-identical-functions
@@ -2578,6 +2605,7 @@ exports[`reactApp automatic JSX resolved rules > .storybook/main.js 1`] = `
 exports[`reactApp automatic JSX resolved rules > .vscode/settings.json 1`] = `
 
 parser: json {"allowTrailingCommas":true}
+globals: none
 - @eslint-community/eslint-comments/disable-enable-pair
 - @eslint-community/eslint-comments/no-aggregating-enable
 - @eslint-community/eslint-comments/no-duplicate-disable
@@ -3054,6 +3082,7 @@ parser: json {"allowTrailingCommas":true}
 
 exports[`reactApp automatic JSX resolved rules > cypress/e2e/login.cy.js 1`] = `
 
+globals: browser mocha
 + cypress/no-assigning-return-values = error
 + cypress/no-async-tests = error
 + cypress/no-unnecessary-waiting = error
@@ -3128,9 +3157,88 @@ exports[`reactApp automatic JSX resolved rules > cypress/e2e/login.cy.js 1`] = `
 
 `;
 
+exports[`reactApp automatic JSX resolved rules > cypress/plugins/index.js 1`] = `
+
+globals: browser node mocha
++ cypress/no-assigning-return-values = error
++ cypress/no-async-tests = error
++ cypress/no-unnecessary-waiting = error
++ cypress/unsafe-to-chain-command = error
+- es-x/no-array-prototype-findlast-findlastindex
+- es-x/no-array-prototype-tosorted
+- es-x/no-array-prototype-tospliced
+- es-x/no-array-prototype-with
+- es-x/no-arraybuffer-prototype-transfer
+- es-x/no-atomics-waitasync
+- es-x/no-dataview-prototype-getfloat16-setfloat16
+- es-x/no-dynamic-import-options
+- es-x/no-float16array
+- es-x/no-hashbang
+- es-x/no-import-attributes
+- es-x/no-intl-durationformat
+- es-x/no-intl-numberformat-prototype-formatrange
+- es-x/no-intl-numberformat-prototype-formatrangetoparts
+- es-x/no-intl-pluralrules-prototype-selectrange
+- es-x/no-iterator
+- es-x/no-iterator-prototype-drop
+- es-x/no-iterator-prototype-every
+- es-x/no-iterator-prototype-filter
+- es-x/no-iterator-prototype-find
+- es-x/no-iterator-prototype-flatmap
+- es-x/no-iterator-prototype-foreach
+- es-x/no-iterator-prototype-map
+- es-x/no-iterator-prototype-reduce
+- es-x/no-iterator-prototype-some
+- es-x/no-iterator-prototype-take
+- es-x/no-iterator-prototype-toarray
+- es-x/no-json-modules
+- es-x/no-map-groupby
+- es-x/no-math-f16round
+- es-x/no-object-groupby
+- es-x/no-promise-try
+- es-x/no-promise-withresolvers
+- es-x/no-regexp-duplicate-named-capturing-groups
+- es-x/no-regexp-escape
+- es-x/no-regexp-modifiers
+- es-x/no-regexp-unicode-property-escapes-2023
+- es-x/no-regexp-v-flag
+- es-x/no-resizable-and-growable-arraybuffers
+- es-x/no-set-prototype-difference
+- es-x/no-set-prototype-intersection
+- es-x/no-set-prototype-isdisjointfrom
+- es-x/no-set-prototype-issubsetof
+- es-x/no-set-prototype-issupersetof
+- es-x/no-set-prototype-symmetricdifference
+- es-x/no-set-prototype-union
+- es-x/no-string-prototype-iswellformed
+- es-x/no-string-prototype-towellformed
+- es-x/no-trailing-dynamic-import-commas
+- max-depth
+- max-lines
+- max-lines-per-function
+- max-params
++ mocha/consistent-spacing-between-blocks = error
++ mocha/no-async-suite = error
++ mocha/no-empty-title = error
++ mocha/no-exclusive-tests = error
++ mocha/no-exports = error
++ mocha/no-identical-title = error
++ mocha/no-nested-tests = error
++ mocha/no-pending-tests = error
++ mocha/no-return-and-callback = error
++ mocha/no-sibling-hooks = error
+- no-console
+- sonarjs/cognitive-complexity
+- sonarjs/no-commented-code
+- sonarjs/no-identical-functions
+- unicorn/consistent-function-scoping
+
+`;
+
 exports[`reactApp automatic JSX resolved rules > cypress/support/commands.ts 1`] = `
 
 parser: typescript-eslint/parser
+globals: browser mocha
 + @typescript-eslint/adjacent-overload-signatures = error
 + @typescript-eslint/array-type = error
 + @typescript-eslint/await-thenable = error
@@ -3403,6 +3511,7 @@ exports[`reactApp automatic JSX resolved rules > docs/example.js 1`] = `
 
 exports[`reactApp automatic JSX resolved rules > eslint.config.js 1`] = `
 
+globals: browser node
 - es-x/no-array-prototype-findlast-findlastindex
 - es-x/no-array-prototype-tosorted
 - es-x/no-array-prototype-tospliced
@@ -3456,6 +3565,7 @@ exports[`reactApp automatic JSX resolved rules > eslint.config.js 1`] = `
 - max-lines
 - max-lines-per-function
 - max-params
+- no-console
 - sonarjs/cognitive-complexity
 - sonarjs/no-commented-code
 - sonarjs/no-identical-functions
@@ -3466,6 +3576,7 @@ exports[`reactApp automatic JSX resolved rules > eslint.config.js 1`] = `
 exports[`reactApp automatic JSX resolved rules > package.json 1`] = `
 
 parser: json
+globals: none
 - @eslint-community/eslint-comments/disable-enable-pair
 - @eslint-community/eslint-comments/no-aggregating-enable
 - @eslint-community/eslint-comments/no-duplicate-disable
@@ -3942,6 +4053,7 @@ parser: json
 
 exports[`reactApp automatic JSX resolved rules > scripts/build.js 1`] = `
 
+globals: browser node
 - es-x/no-array-prototype-findlast-findlastindex
 - es-x/no-array-prototype-tosorted
 - es-x/no-array-prototype-tospliced
@@ -3995,6 +4107,7 @@ exports[`reactApp automatic JSX resolved rules > scripts/build.js 1`] = `
 - max-lines
 - max-lines-per-function
 - max-params
+- no-console
 - sonarjs/cognitive-complexity
 - sonarjs/no-commented-code
 - sonarjs/no-identical-functions
@@ -4005,6 +4118,7 @@ exports[`reactApp automatic JSX resolved rules > scripts/build.js 1`] = `
 exports[`reactApp automatic JSX resolved rules > src/App.cy.tsx 1`] = `
 
 parser: typescript-eslint/parser
+globals: browser mocha
 + @typescript-eslint/adjacent-overload-signatures = error
 + @typescript-eslint/array-type = error
 + @typescript-eslint/await-thenable = error
@@ -4166,6 +4280,7 @@ exports[`reactApp automatic JSX resolved rules > src/App.jsx 1`] = `
 
 exports[`reactApp automatic JSX resolved rules > src/App.spec.js 1`] = `
 
+globals: browser mocha
 + cypress/no-assigning-return-values = error
 + cypress/no-async-tests = error
 + cypress/no-unnecessary-waiting = error
@@ -4336,6 +4451,7 @@ parser: typescript-eslint/parser
 
 exports[`reactApp automatic JSX resolved rules > src/App.test.js 1`] = `
 
+globals: browser node jest
 + jest-dom/prefer-checked = error
 + jest-dom/prefer-empty = error
 + jest-dom/prefer-enabled-disabled = error
@@ -4401,6 +4517,7 @@ exports[`reactApp automatic JSX resolved rules > src/App.test.js 1`] = `
 exports[`reactApp automatic JSX resolved rules > src/App.test.tsx 1`] = `
 
 parser: typescript-eslint/parser
+globals: browser node jest
 + @typescript-eslint/adjacent-overload-signatures = error
 + @typescript-eslint/array-type = error
 + @typescript-eslint/await-thenable = error
@@ -4734,6 +4851,7 @@ parser: typescript-eslint/parser
 
 exports[`reactApp automatic JSX resolved rules > src/__mocks__/api.js 1`] = `
 
+globals: browser node jest
 + jest-dom/prefer-checked = error
 + jest-dom/prefer-empty = error
 + jest-dom/prefer-enabled-disabled = error
@@ -4799,6 +4917,7 @@ exports[`reactApp automatic JSX resolved rules > src/__mocks__/api.js 1`] = `
 exports[`reactApp automatic JSX resolved rules > src/index.js 1`] = `
 
 parser: espree
+globals: browser
 @eslint-community/eslint-comments/disable-enable-pair = error
 @eslint-community/eslint-comments/no-aggregating-enable = error
 @eslint-community/eslint-comments/no-duplicate-disable = error
@@ -5283,6 +5402,7 @@ exports[`reactApp automatic JSX resolved rules > src/module.mjs 1`] = `
 
 exports[`reactApp automatic JSX resolved rules > src/setupTests.js 1`] = `
 
+globals: browser node jest
 + jest-dom/prefer-checked = error
 + jest-dom/prefer-empty = error
 + jest-dom/prefer-enabled-disabled = error
@@ -5744,6 +5864,7 @@ exports[`reactApp automatic JSX resolved rules > tools/release.js 1`] = `
 exports[`reactApp automatic JSX resolved rules > tsconfig.json 1`] = `
 
 parser: json {"allowTrailingCommas":true}
+globals: none
 - @eslint-community/eslint-comments/disable-enable-pair
 - @eslint-community/eslint-comments/no-aggregating-enable
 - @eslint-community/eslint-comments/no-duplicate-disable
@@ -6220,6 +6341,7 @@ parser: json {"allowTrailingCommas":true}
 
 exports[`reactApp automatic JSX resolved rules > vite.config.mjs 1`] = `
 
+globals: browser node
 - es-x/no-array-prototype-findlast-findlastindex
 - es-x/no-array-prototype-tosorted
 - es-x/no-array-prototype-tospliced
@@ -6273,6 +6395,7 @@ exports[`reactApp automatic JSX resolved rules > vite.config.mjs 1`] = `
 - max-lines
 - max-lines-per-function
 - max-params
+- no-console
 - sonarjs/cognitive-complexity
 - sonarjs/no-commented-code
 - sonarjs/no-identical-functions
@@ -6331,6 +6454,7 @@ src/FullName.tsx
 
 exports[`reactApp resolved rules > .storybook/main.js 1`] = `
 
+globals: browser node
 - es-x/no-array-prototype-findlast-findlastindex
 - es-x/no-array-prototype-tosorted
 - es-x/no-array-prototype-tospliced
@@ -6384,6 +6508,7 @@ exports[`reactApp resolved rules > .storybook/main.js 1`] = `
 - max-lines
 - max-lines-per-function
 - max-params
+- no-console
 - sonarjs/cognitive-complexity
 - sonarjs/no-commented-code
 - sonarjs/no-identical-functions
@@ -6394,6 +6519,7 @@ exports[`reactApp resolved rules > .storybook/main.js 1`] = `
 exports[`reactApp resolved rules > .vscode/settings.json 1`] = `
 
 parser: json {"allowTrailingCommas":true}
+globals: none
 - @eslint-community/eslint-comments/disable-enable-pair
 - @eslint-community/eslint-comments/no-aggregating-enable
 - @eslint-community/eslint-comments/no-duplicate-disable
@@ -6872,6 +6998,7 @@ parser: json {"allowTrailingCommas":true}
 
 exports[`reactApp resolved rules > cypress/e2e/login.cy.js 1`] = `
 
+globals: browser mocha
 + cypress/no-assigning-return-values = error
 + cypress/no-async-tests = error
 + cypress/no-unnecessary-waiting = error
@@ -6946,9 +7073,88 @@ exports[`reactApp resolved rules > cypress/e2e/login.cy.js 1`] = `
 
 `;
 
+exports[`reactApp resolved rules > cypress/plugins/index.js 1`] = `
+
+globals: browser node mocha
++ cypress/no-assigning-return-values = error
++ cypress/no-async-tests = error
++ cypress/no-unnecessary-waiting = error
++ cypress/unsafe-to-chain-command = error
+- es-x/no-array-prototype-findlast-findlastindex
+- es-x/no-array-prototype-tosorted
+- es-x/no-array-prototype-tospliced
+- es-x/no-array-prototype-with
+- es-x/no-arraybuffer-prototype-transfer
+- es-x/no-atomics-waitasync
+- es-x/no-dataview-prototype-getfloat16-setfloat16
+- es-x/no-dynamic-import-options
+- es-x/no-float16array
+- es-x/no-hashbang
+- es-x/no-import-attributes
+- es-x/no-intl-durationformat
+- es-x/no-intl-numberformat-prototype-formatrange
+- es-x/no-intl-numberformat-prototype-formatrangetoparts
+- es-x/no-intl-pluralrules-prototype-selectrange
+- es-x/no-iterator
+- es-x/no-iterator-prototype-drop
+- es-x/no-iterator-prototype-every
+- es-x/no-iterator-prototype-filter
+- es-x/no-iterator-prototype-find
+- es-x/no-iterator-prototype-flatmap
+- es-x/no-iterator-prototype-foreach
+- es-x/no-iterator-prototype-map
+- es-x/no-iterator-prototype-reduce
+- es-x/no-iterator-prototype-some
+- es-x/no-iterator-prototype-take
+- es-x/no-iterator-prototype-toarray
+- es-x/no-json-modules
+- es-x/no-map-groupby
+- es-x/no-math-f16round
+- es-x/no-object-groupby
+- es-x/no-promise-try
+- es-x/no-promise-withresolvers
+- es-x/no-regexp-duplicate-named-capturing-groups
+- es-x/no-regexp-escape
+- es-x/no-regexp-modifiers
+- es-x/no-regexp-unicode-property-escapes-2023
+- es-x/no-regexp-v-flag
+- es-x/no-resizable-and-growable-arraybuffers
+- es-x/no-set-prototype-difference
+- es-x/no-set-prototype-intersection
+- es-x/no-set-prototype-isdisjointfrom
+- es-x/no-set-prototype-issubsetof
+- es-x/no-set-prototype-issupersetof
+- es-x/no-set-prototype-symmetricdifference
+- es-x/no-set-prototype-union
+- es-x/no-string-prototype-iswellformed
+- es-x/no-string-prototype-towellformed
+- es-x/no-trailing-dynamic-import-commas
+- max-depth
+- max-lines
+- max-lines-per-function
+- max-params
++ mocha/consistent-spacing-between-blocks = error
++ mocha/no-async-suite = error
++ mocha/no-empty-title = error
++ mocha/no-exclusive-tests = error
++ mocha/no-exports = error
++ mocha/no-identical-title = error
++ mocha/no-nested-tests = error
++ mocha/no-pending-tests = error
++ mocha/no-return-and-callback = error
++ mocha/no-sibling-hooks = error
+- no-console
+- sonarjs/cognitive-complexity
+- sonarjs/no-commented-code
+- sonarjs/no-identical-functions
+- unicorn/consistent-function-scoping
+
+`;
+
 exports[`reactApp resolved rules > cypress/support/commands.ts 1`] = `
 
 parser: typescript-eslint/parser
+globals: browser mocha
 + @typescript-eslint/adjacent-overload-signatures = error
 + @typescript-eslint/array-type = error
 + @typescript-eslint/await-thenable = error
@@ -7221,6 +7427,7 @@ exports[`reactApp resolved rules > docs/example.js 1`] = `
 
 exports[`reactApp resolved rules > eslint.config.js 1`] = `
 
+globals: browser node
 - es-x/no-array-prototype-findlast-findlastindex
 - es-x/no-array-prototype-tosorted
 - es-x/no-array-prototype-tospliced
@@ -7274,6 +7481,7 @@ exports[`reactApp resolved rules > eslint.config.js 1`] = `
 - max-lines
 - max-lines-per-function
 - max-params
+- no-console
 - sonarjs/cognitive-complexity
 - sonarjs/no-commented-code
 - sonarjs/no-identical-functions
@@ -7284,6 +7492,7 @@ exports[`reactApp resolved rules > eslint.config.js 1`] = `
 exports[`reactApp resolved rules > package.json 1`] = `
 
 parser: json
+globals: none
 - @eslint-community/eslint-comments/disable-enable-pair
 - @eslint-community/eslint-comments/no-aggregating-enable
 - @eslint-community/eslint-comments/no-duplicate-disable
@@ -7762,6 +7971,7 @@ parser: json
 
 exports[`reactApp resolved rules > scripts/build.js 1`] = `
 
+globals: browser node
 - es-x/no-array-prototype-findlast-findlastindex
 - es-x/no-array-prototype-tosorted
 - es-x/no-array-prototype-tospliced
@@ -7815,6 +8025,7 @@ exports[`reactApp resolved rules > scripts/build.js 1`] = `
 - max-lines
 - max-lines-per-function
 - max-params
+- no-console
 - sonarjs/cognitive-complexity
 - sonarjs/no-commented-code
 - sonarjs/no-identical-functions
@@ -7825,6 +8036,7 @@ exports[`reactApp resolved rules > scripts/build.js 1`] = `
 exports[`reactApp resolved rules > src/App.cy.tsx 1`] = `
 
 parser: typescript-eslint/parser
+globals: browser mocha
 + @typescript-eslint/adjacent-overload-signatures = error
 + @typescript-eslint/array-type = error
 + @typescript-eslint/await-thenable = error
@@ -7986,6 +8198,7 @@ exports[`reactApp resolved rules > src/App.jsx 1`] = `
 
 exports[`reactApp resolved rules > src/App.spec.js 1`] = `
 
+globals: browser mocha
 + cypress/no-assigning-return-values = error
 + cypress/no-async-tests = error
 + cypress/no-unnecessary-waiting = error
@@ -8156,6 +8369,7 @@ parser: typescript-eslint/parser
 
 exports[`reactApp resolved rules > src/App.test.js 1`] = `
 
+globals: browser node jest
 + jest-dom/prefer-checked = error
 + jest-dom/prefer-empty = error
 + jest-dom/prefer-enabled-disabled = error
@@ -8221,6 +8435,7 @@ exports[`reactApp resolved rules > src/App.test.js 1`] = `
 exports[`reactApp resolved rules > src/App.test.tsx 1`] = `
 
 parser: typescript-eslint/parser
+globals: browser node jest
 + @typescript-eslint/adjacent-overload-signatures = error
 + @typescript-eslint/array-type = error
 + @typescript-eslint/await-thenable = error
@@ -8554,6 +8769,7 @@ parser: typescript-eslint/parser
 
 exports[`reactApp resolved rules > src/__mocks__/api.js 1`] = `
 
+globals: browser node jest
 + jest-dom/prefer-checked = error
 + jest-dom/prefer-empty = error
 + jest-dom/prefer-enabled-disabled = error
@@ -8619,6 +8835,7 @@ exports[`reactApp resolved rules > src/__mocks__/api.js 1`] = `
 exports[`reactApp resolved rules > src/index.js 1`] = `
 
 parser: espree
+globals: browser
 @eslint-community/eslint-comments/disable-enable-pair = error
 @eslint-community/eslint-comments/no-aggregating-enable = error
 @eslint-community/eslint-comments/no-duplicate-disable = error
@@ -9105,6 +9322,7 @@ exports[`reactApp resolved rules > src/module.mjs 1`] = `
 
 exports[`reactApp resolved rules > src/setupTests.js 1`] = `
 
+globals: browser node jest
 + jest-dom/prefer-checked = error
 + jest-dom/prefer-empty = error
 + jest-dom/prefer-enabled-disabled = error
@@ -9566,6 +9784,7 @@ exports[`reactApp resolved rules > tools/release.js 1`] = `
 exports[`reactApp resolved rules > tsconfig.json 1`] = `
 
 parser: json {"allowTrailingCommas":true}
+globals: none
 - @eslint-community/eslint-comments/disable-enable-pair
 - @eslint-community/eslint-comments/no-aggregating-enable
 - @eslint-community/eslint-comments/no-duplicate-disable
@@ -10044,6 +10263,7 @@ parser: json {"allowTrailingCommas":true}
 
 exports[`reactApp resolved rules > vite.config.mjs 1`] = `
 
+globals: browser node
 - es-x/no-array-prototype-findlast-findlastindex
 - es-x/no-array-prototype-tosorted
 - es-x/no-array-prototype-tospliced
@@ -10097,6 +10317,7 @@ exports[`reactApp resolved rules > vite.config.mjs 1`] = `
 - max-lines
 - max-lines-per-function
 - max-params
+- no-console
 - sonarjs/cognitive-complexity
 - sonarjs/no-commented-code
 - sonarjs/no-identical-functions
@@ -10106,6 +10327,7 @@ exports[`reactApp resolved rules > vite.config.mjs 1`] = `
 
 exports[`reactApp strict resolved rules > .storybook/main.js 1`] = `
 
+globals: browser node
 - es-x/no-array-prototype-findlast-findlastindex
 - es-x/no-array-prototype-tosorted
 - es-x/no-array-prototype-tospliced
@@ -10159,6 +10381,7 @@ exports[`reactApp strict resolved rules > .storybook/main.js 1`] = `
 - max-lines
 - max-lines-per-function
 - max-params
+- no-console
 - sonarjs/cognitive-complexity
 - sonarjs/no-commented-code
 - sonarjs/no-identical-functions
@@ -10169,6 +10392,7 @@ exports[`reactApp strict resolved rules > .storybook/main.js 1`] = `
 exports[`reactApp strict resolved rules > .vscode/settings.json 1`] = `
 
 parser: json {"allowTrailingCommas":true}
+globals: none
 - @eslint-community/eslint-comments/disable-enable-pair
 - @eslint-community/eslint-comments/no-aggregating-enable
 - @eslint-community/eslint-comments/no-duplicate-disable
@@ -10647,6 +10871,7 @@ parser: json {"allowTrailingCommas":true}
 
 exports[`reactApp strict resolved rules > cypress/e2e/login.cy.js 1`] = `
 
+globals: browser mocha
 + cypress/no-assigning-return-values = error
 + cypress/no-async-tests = error
 + cypress/no-unnecessary-waiting = error
@@ -10721,9 +10946,88 @@ exports[`reactApp strict resolved rules > cypress/e2e/login.cy.js 1`] = `
 
 `;
 
+exports[`reactApp strict resolved rules > cypress/plugins/index.js 1`] = `
+
+globals: browser node mocha
++ cypress/no-assigning-return-values = error
++ cypress/no-async-tests = error
++ cypress/no-unnecessary-waiting = error
++ cypress/unsafe-to-chain-command = error
+- es-x/no-array-prototype-findlast-findlastindex
+- es-x/no-array-prototype-tosorted
+- es-x/no-array-prototype-tospliced
+- es-x/no-array-prototype-with
+- es-x/no-arraybuffer-prototype-transfer
+- es-x/no-atomics-waitasync
+- es-x/no-dataview-prototype-getfloat16-setfloat16
+- es-x/no-dynamic-import-options
+- es-x/no-float16array
+- es-x/no-hashbang
+- es-x/no-import-attributes
+- es-x/no-intl-durationformat
+- es-x/no-intl-numberformat-prototype-formatrange
+- es-x/no-intl-numberformat-prototype-formatrangetoparts
+- es-x/no-intl-pluralrules-prototype-selectrange
+- es-x/no-iterator
+- es-x/no-iterator-prototype-drop
+- es-x/no-iterator-prototype-every
+- es-x/no-iterator-prototype-filter
+- es-x/no-iterator-prototype-find
+- es-x/no-iterator-prototype-flatmap
+- es-x/no-iterator-prototype-foreach
+- es-x/no-iterator-prototype-map
+- es-x/no-iterator-prototype-reduce
+- es-x/no-iterator-prototype-some
+- es-x/no-iterator-prototype-take
+- es-x/no-iterator-prototype-toarray
+- es-x/no-json-modules
+- es-x/no-map-groupby
+- es-x/no-math-f16round
+- es-x/no-object-groupby
+- es-x/no-promise-try
+- es-x/no-promise-withresolvers
+- es-x/no-regexp-duplicate-named-capturing-groups
+- es-x/no-regexp-escape
+- es-x/no-regexp-modifiers
+- es-x/no-regexp-unicode-property-escapes-2023
+- es-x/no-regexp-v-flag
+- es-x/no-resizable-and-growable-arraybuffers
+- es-x/no-set-prototype-difference
+- es-x/no-set-prototype-intersection
+- es-x/no-set-prototype-isdisjointfrom
+- es-x/no-set-prototype-issubsetof
+- es-x/no-set-prototype-issupersetof
+- es-x/no-set-prototype-symmetricdifference
+- es-x/no-set-prototype-union
+- es-x/no-string-prototype-iswellformed
+- es-x/no-string-prototype-towellformed
+- es-x/no-trailing-dynamic-import-commas
+- max-depth
+- max-lines
+- max-lines-per-function
+- max-params
++ mocha/consistent-spacing-between-blocks = error
++ mocha/no-async-suite = error
++ mocha/no-empty-title = error
++ mocha/no-exclusive-tests = error
++ mocha/no-exports = error
++ mocha/no-identical-title = error
++ mocha/no-nested-tests = error
++ mocha/no-pending-tests = error
++ mocha/no-return-and-callback = error
++ mocha/no-sibling-hooks = error
+- no-console
+- sonarjs/cognitive-complexity
+- sonarjs/no-commented-code
+- sonarjs/no-identical-functions
+- unicorn/consistent-function-scoping
+
+`;
+
 exports[`reactApp strict resolved rules > cypress/support/commands.ts 1`] = `
 
 parser: typescript-eslint/parser
+globals: browser mocha
 + @typescript-eslint/adjacent-overload-signatures = error
 + @typescript-eslint/array-type = error
 + @typescript-eslint/await-thenable = error
@@ -10996,6 +11300,7 @@ exports[`reactApp strict resolved rules > docs/example.js 1`] = `
 
 exports[`reactApp strict resolved rules > eslint.config.js 1`] = `
 
+globals: browser node
 - es-x/no-array-prototype-findlast-findlastindex
 - es-x/no-array-prototype-tosorted
 - es-x/no-array-prototype-tospliced
@@ -11049,6 +11354,7 @@ exports[`reactApp strict resolved rules > eslint.config.js 1`] = `
 - max-lines
 - max-lines-per-function
 - max-params
+- no-console
 - sonarjs/cognitive-complexity
 - sonarjs/no-commented-code
 - sonarjs/no-identical-functions
@@ -11059,6 +11365,7 @@ exports[`reactApp strict resolved rules > eslint.config.js 1`] = `
 exports[`reactApp strict resolved rules > package.json 1`] = `
 
 parser: json
+globals: none
 - @eslint-community/eslint-comments/disable-enable-pair
 - @eslint-community/eslint-comments/no-aggregating-enable
 - @eslint-community/eslint-comments/no-duplicate-disable
@@ -11537,6 +11844,7 @@ parser: json
 
 exports[`reactApp strict resolved rules > scripts/build.js 1`] = `
 
+globals: browser node
 - es-x/no-array-prototype-findlast-findlastindex
 - es-x/no-array-prototype-tosorted
 - es-x/no-array-prototype-tospliced
@@ -11590,6 +11898,7 @@ exports[`reactApp strict resolved rules > scripts/build.js 1`] = `
 - max-lines
 - max-lines-per-function
 - max-params
+- no-console
 - sonarjs/cognitive-complexity
 - sonarjs/no-commented-code
 - sonarjs/no-identical-functions
@@ -11600,6 +11909,7 @@ exports[`reactApp strict resolved rules > scripts/build.js 1`] = `
 exports[`reactApp strict resolved rules > src/App.cy.tsx 1`] = `
 
 parser: typescript-eslint/parser
+globals: browser mocha
 + @typescript-eslint/adjacent-overload-signatures = error
 + @typescript-eslint/array-type = error
 + @typescript-eslint/await-thenable = error
@@ -11761,6 +12071,7 @@ exports[`reactApp strict resolved rules > src/App.jsx 1`] = `
 
 exports[`reactApp strict resolved rules > src/App.spec.js 1`] = `
 
+globals: browser mocha
 + cypress/no-assigning-return-values = error
 + cypress/no-async-tests = error
 + cypress/no-unnecessary-waiting = error
@@ -11931,6 +12242,7 @@ parser: typescript-eslint/parser
 
 exports[`reactApp strict resolved rules > src/App.test.js 1`] = `
 
+globals: browser node jest
 + jest-dom/prefer-checked = error
 + jest-dom/prefer-empty = error
 + jest-dom/prefer-enabled-disabled = error
@@ -11996,6 +12308,7 @@ exports[`reactApp strict resolved rules > src/App.test.js 1`] = `
 exports[`reactApp strict resolved rules > src/App.test.tsx 1`] = `
 
 parser: typescript-eslint/parser
+globals: browser node jest
 + @typescript-eslint/adjacent-overload-signatures = error
 + @typescript-eslint/array-type = error
 + @typescript-eslint/await-thenable = error
@@ -12329,6 +12642,7 @@ parser: typescript-eslint/parser
 
 exports[`reactApp strict resolved rules > src/__mocks__/api.js 1`] = `
 
+globals: browser node jest
 + jest-dom/prefer-checked = error
 + jest-dom/prefer-empty = error
 + jest-dom/prefer-enabled-disabled = error
@@ -12394,6 +12708,7 @@ exports[`reactApp strict resolved rules > src/__mocks__/api.js 1`] = `
 exports[`reactApp strict resolved rules > src/index.js 1`] = `
 
 parser: espree
+globals: browser
 @eslint-community/eslint-comments/disable-enable-pair = error
 @eslint-community/eslint-comments/no-aggregating-enable = error
 @eslint-community/eslint-comments/no-duplicate-disable = error
@@ -12880,6 +13195,7 @@ exports[`reactApp strict resolved rules > src/module.mjs 1`] = `
 
 exports[`reactApp strict resolved rules > src/setupTests.js 1`] = `
 
+globals: browser node jest
 + jest-dom/prefer-checked = error
 + jest-dom/prefer-empty = error
 + jest-dom/prefer-enabled-disabled = error
@@ -13341,6 +13657,7 @@ exports[`reactApp strict resolved rules > tools/release.js 1`] = `
 exports[`reactApp strict resolved rules > tsconfig.json 1`] = `
 
 parser: json {"allowTrailingCommas":true}
+globals: none
 - @eslint-community/eslint-comments/disable-enable-pair
 - @eslint-community/eslint-comments/no-aggregating-enable
 - @eslint-community/eslint-comments/no-duplicate-disable
@@ -13819,6 +14136,7 @@ parser: json {"allowTrailingCommas":true}
 
 exports[`reactApp strict resolved rules > vite.config.mjs 1`] = `
 
+globals: browser node
 - es-x/no-array-prototype-findlast-findlastindex
 - es-x/no-array-prototype-tosorted
 - es-x/no-array-prototype-tospliced
@@ -13872,6 +14190,7 @@ exports[`reactApp strict resolved rules > vite.config.mjs 1`] = `
 - max-lines
 - max-lines-per-function
 - max-params
+- no-console
 - sonarjs/cognitive-complexity
 - sonarjs/no-commented-code
 - sonarjs/no-identical-functions
@@ -13881,6 +14200,7 @@ exports[`reactApp strict resolved rules > vite.config.mjs 1`] = `
 
 exports[`reactApp untyped resolved rules > .storybook/main.js 1`] = `
 
+globals: browser node
 - es-x/no-array-prototype-findlast-findlastindex
 - es-x/no-array-prototype-tosorted
 - es-x/no-array-prototype-tospliced
@@ -13934,6 +14254,7 @@ exports[`reactApp untyped resolved rules > .storybook/main.js 1`] = `
 - max-lines
 - max-lines-per-function
 - max-params
+- no-console
 - sonarjs/cognitive-complexity
 - sonarjs/no-commented-code
 - sonarjs/no-identical-functions
@@ -13944,6 +14265,7 @@ exports[`reactApp untyped resolved rules > .storybook/main.js 1`] = `
 exports[`reactApp untyped resolved rules > .vscode/settings.json 1`] = `
 
 parser: json {"allowTrailingCommas":true}
+globals: none
 - @eslint-community/eslint-comments/disable-enable-pair
 - @eslint-community/eslint-comments/no-aggregating-enable
 - @eslint-community/eslint-comments/no-duplicate-disable
@@ -14422,6 +14744,7 @@ parser: json {"allowTrailingCommas":true}
 
 exports[`reactApp untyped resolved rules > cypress/e2e/login.cy.js 1`] = `
 
+globals: browser mocha
 + cypress/no-assigning-return-values = error
 + cypress/no-async-tests = error
 + cypress/no-unnecessary-waiting = error
@@ -14496,9 +14819,88 @@ exports[`reactApp untyped resolved rules > cypress/e2e/login.cy.js 1`] = `
 
 `;
 
+exports[`reactApp untyped resolved rules > cypress/plugins/index.js 1`] = `
+
+globals: browser node mocha
++ cypress/no-assigning-return-values = error
++ cypress/no-async-tests = error
++ cypress/no-unnecessary-waiting = error
++ cypress/unsafe-to-chain-command = error
+- es-x/no-array-prototype-findlast-findlastindex
+- es-x/no-array-prototype-tosorted
+- es-x/no-array-prototype-tospliced
+- es-x/no-array-prototype-with
+- es-x/no-arraybuffer-prototype-transfer
+- es-x/no-atomics-waitasync
+- es-x/no-dataview-prototype-getfloat16-setfloat16
+- es-x/no-dynamic-import-options
+- es-x/no-float16array
+- es-x/no-hashbang
+- es-x/no-import-attributes
+- es-x/no-intl-durationformat
+- es-x/no-intl-numberformat-prototype-formatrange
+- es-x/no-intl-numberformat-prototype-formatrangetoparts
+- es-x/no-intl-pluralrules-prototype-selectrange
+- es-x/no-iterator
+- es-x/no-iterator-prototype-drop
+- es-x/no-iterator-prototype-every
+- es-x/no-iterator-prototype-filter
+- es-x/no-iterator-prototype-find
+- es-x/no-iterator-prototype-flatmap
+- es-x/no-iterator-prototype-foreach
+- es-x/no-iterator-prototype-map
+- es-x/no-iterator-prototype-reduce
+- es-x/no-iterator-prototype-some
+- es-x/no-iterator-prototype-take
+- es-x/no-iterator-prototype-toarray
+- es-x/no-json-modules
+- es-x/no-map-groupby
+- es-x/no-math-f16round
+- es-x/no-object-groupby
+- es-x/no-promise-try
+- es-x/no-promise-withresolvers
+- es-x/no-regexp-duplicate-named-capturing-groups
+- es-x/no-regexp-escape
+- es-x/no-regexp-modifiers
+- es-x/no-regexp-unicode-property-escapes-2023
+- es-x/no-regexp-v-flag
+- es-x/no-resizable-and-growable-arraybuffers
+- es-x/no-set-prototype-difference
+- es-x/no-set-prototype-intersection
+- es-x/no-set-prototype-isdisjointfrom
+- es-x/no-set-prototype-issubsetof
+- es-x/no-set-prototype-issupersetof
+- es-x/no-set-prototype-symmetricdifference
+- es-x/no-set-prototype-union
+- es-x/no-string-prototype-iswellformed
+- es-x/no-string-prototype-towellformed
+- es-x/no-trailing-dynamic-import-commas
+- max-depth
+- max-lines
+- max-lines-per-function
+- max-params
++ mocha/consistent-spacing-between-blocks = error
++ mocha/no-async-suite = error
++ mocha/no-empty-title = error
++ mocha/no-exclusive-tests = error
++ mocha/no-exports = error
++ mocha/no-identical-title = error
++ mocha/no-nested-tests = error
++ mocha/no-pending-tests = error
++ mocha/no-return-and-callback = error
++ mocha/no-sibling-hooks = error
+- no-console
+- sonarjs/cognitive-complexity
+- sonarjs/no-commented-code
+- sonarjs/no-identical-functions
+- unicorn/consistent-function-scoping
+
+`;
+
 exports[`reactApp untyped resolved rules > cypress/support/commands.ts 1`] = `
 
 parser: typescript-eslint/parser
+globals: browser mocha
 + @typescript-eslint/adjacent-overload-signatures = error
 + @typescript-eslint/array-type = error
 + @typescript-eslint/ban-ts-comment = warn [{"ts-expect-error":"allow-with-description","minimumDescriptionLength":10}]
@@ -14723,6 +15125,7 @@ exports[`reactApp untyped resolved rules > docs/example.js 1`] = `
 
 exports[`reactApp untyped resolved rules > eslint.config.js 1`] = `
 
+globals: browser node
 - es-x/no-array-prototype-findlast-findlastindex
 - es-x/no-array-prototype-tosorted
 - es-x/no-array-prototype-tospliced
@@ -14776,6 +15179,7 @@ exports[`reactApp untyped resolved rules > eslint.config.js 1`] = `
 - max-lines
 - max-lines-per-function
 - max-params
+- no-console
 - sonarjs/cognitive-complexity
 - sonarjs/no-commented-code
 - sonarjs/no-identical-functions
@@ -14786,6 +15190,7 @@ exports[`reactApp untyped resolved rules > eslint.config.js 1`] = `
 exports[`reactApp untyped resolved rules > package.json 1`] = `
 
 parser: json
+globals: none
 - @eslint-community/eslint-comments/disable-enable-pair
 - @eslint-community/eslint-comments/no-aggregating-enable
 - @eslint-community/eslint-comments/no-duplicate-disable
@@ -15264,6 +15669,7 @@ parser: json
 
 exports[`reactApp untyped resolved rules > scripts/build.js 1`] = `
 
+globals: browser node
 - es-x/no-array-prototype-findlast-findlastindex
 - es-x/no-array-prototype-tosorted
 - es-x/no-array-prototype-tospliced
@@ -15317,6 +15723,7 @@ exports[`reactApp untyped resolved rules > scripts/build.js 1`] = `
 - max-lines
 - max-lines-per-function
 - max-params
+- no-console
 - sonarjs/cognitive-complexity
 - sonarjs/no-commented-code
 - sonarjs/no-identical-functions
@@ -15327,6 +15734,7 @@ exports[`reactApp untyped resolved rules > scripts/build.js 1`] = `
 exports[`reactApp untyped resolved rules > src/App.cy.tsx 1`] = `
 
 parser: typescript-eslint/parser
+globals: browser mocha
 + @typescript-eslint/adjacent-overload-signatures = error
 + @typescript-eslint/array-type = error
 + @typescript-eslint/ban-ts-comment = warn [{"ts-expect-error":"allow-with-description","minimumDescriptionLength":10}]
@@ -15440,6 +15848,7 @@ exports[`reactApp untyped resolved rules > src/App.jsx 1`] = `
 
 exports[`reactApp untyped resolved rules > src/App.spec.js 1`] = `
 
+globals: browser mocha
 + cypress/no-assigning-return-values = error
 + cypress/no-async-tests = error
 + cypress/no-unnecessary-waiting = error
@@ -15562,6 +15971,7 @@ parser: typescript-eslint/parser
 
 exports[`reactApp untyped resolved rules > src/App.test.js 1`] = `
 
+globals: browser node jest
 + jest-dom/prefer-checked = error
 + jest-dom/prefer-empty = error
 + jest-dom/prefer-enabled-disabled = error
@@ -15627,6 +16037,7 @@ exports[`reactApp untyped resolved rules > src/App.test.js 1`] = `
 exports[`reactApp untyped resolved rules > src/App.test.tsx 1`] = `
 
 parser: typescript-eslint/parser
+globals: browser node jest
 + @typescript-eslint/adjacent-overload-signatures = error
 + @typescript-eslint/array-type = error
 + @typescript-eslint/ban-ts-comment = warn [{"ts-expect-error":"allow-with-description","minimumDescriptionLength":10}]
@@ -15859,6 +16270,7 @@ parser: typescript-eslint/parser
 
 exports[`reactApp untyped resolved rules > src/__mocks__/api.js 1`] = `
 
+globals: browser node jest
 + jest-dom/prefer-checked = error
 + jest-dom/prefer-empty = error
 + jest-dom/prefer-enabled-disabled = error
@@ -15924,6 +16336,7 @@ exports[`reactApp untyped resolved rules > src/__mocks__/api.js 1`] = `
 exports[`reactApp untyped resolved rules > src/index.js 1`] = `
 
 parser: espree
+globals: browser
 @eslint-community/eslint-comments/disable-enable-pair = error
 @eslint-community/eslint-comments/no-aggregating-enable = error
 @eslint-community/eslint-comments/no-duplicate-disable = error
@@ -16410,6 +16823,7 @@ exports[`reactApp untyped resolved rules > src/module.mjs 1`] = `
 
 exports[`reactApp untyped resolved rules > src/setupTests.js 1`] = `
 
+globals: browser node jest
 + jest-dom/prefer-checked = error
 + jest-dom/prefer-empty = error
 + jest-dom/prefer-enabled-disabled = error
@@ -16765,6 +17179,7 @@ exports[`reactApp untyped resolved rules > tools/release.js 1`] = `
 exports[`reactApp untyped resolved rules > tsconfig.json 1`] = `
 
 parser: json {"allowTrailingCommas":true}
+globals: none
 - @eslint-community/eslint-comments/disable-enable-pair
 - @eslint-community/eslint-comments/no-aggregating-enable
 - @eslint-community/eslint-comments/no-duplicate-disable
@@ -17243,6 +17658,7 @@ parser: json {"allowTrailingCommas":true}
 
 exports[`reactApp untyped resolved rules > vite.config.mjs 1`] = `
 
+globals: browser node
 - es-x/no-array-prototype-findlast-findlastindex
 - es-x/no-array-prototype-tosorted
 - es-x/no-array-prototype-tospliced
@@ -17296,6 +17712,7 @@ exports[`reactApp untyped resolved rules > vite.config.mjs 1`] = `
 - max-lines
 - max-lines-per-function
 - max-params
+- no-console
 - sonarjs/cognitive-complexity
 - sonarjs/no-commented-code
 - sonarjs/no-identical-functions
@@ -17305,13 +17722,16 @@ exports[`reactApp untyped resolved rules > vite.config.mjs 1`] = `
 
 exports[`reactMonorepo resolved rules > packages/widget/.storybook/main.js 1`] = `
 
+globals: browser node
 ~ import-x/no-extraneous-dependencies = error [{"devDependencies":true,"packageDir":["<fixtures>/packages/widget","<fixtures>"],"includeTypes":true}]
+- no-console
 
 `;
 
 exports[`reactMonorepo resolved rules > packages/widget/.vscode/settings.json 1`] = `
 
 parser: json
+globals: none
 - @eslint-community/eslint-comments/disable-enable-pair
 - @eslint-community/eslint-comments/no-aggregating-enable
 - @eslint-community/eslint-comments/no-duplicate-disable
@@ -17740,6 +18160,7 @@ parser: json
 
 exports[`reactMonorepo resolved rules > packages/widget/cypress/e2e/login.cy.js 1`] = `
 
+globals: browser mocha
 + cypress/no-assigning-return-values = error
 + cypress/no-async-tests = error
 + cypress/no-unnecessary-waiting = error
@@ -17763,6 +18184,14 @@ exports[`reactMonorepo resolved rules > packages/widget/cypress/e2e/login.cy.js 
 - sonarjs/no-commented-code
 - sonarjs/no-identical-functions
 - unicorn/consistent-function-scoping
+
+`;
+
+exports[`reactMonorepo resolved rules > packages/widget/cypress/plugins/index.js 1`] = `
+
+globals: browser node
+~ import-x/no-extraneous-dependencies = error [{"devDependencies":true,"packageDir":["<fixtures>/packages/widget","<fixtures>"],"includeTypes":true}]
+- no-console
 
 `;
 
@@ -17929,11 +18358,13 @@ exports[`reactMonorepo resolved rules > packages/widget/docs/example.js 1`] = `
 
 exports[`reactMonorepo resolved rules > packages/widget/eslint.config.js 1`] = `
 
+globals: browser node
 ~ import-x/no-extraneous-dependencies = error [{"devDependencies":true,"packageDir":["<fixtures>/packages/widget","<fixtures>"],"includeTypes":true}]
 - max-depth
 - max-lines
 - max-lines-per-function
 - max-params
+- no-console
 - sonarjs/cognitive-complexity
 - sonarjs/no-commented-code
 - sonarjs/no-identical-functions
@@ -17944,6 +18375,7 @@ exports[`reactMonorepo resolved rules > packages/widget/eslint.config.js 1`] = `
 exports[`reactMonorepo resolved rules > packages/widget/package.json 1`] = `
 
 parser: json
+globals: none
 - @eslint-community/eslint-comments/disable-enable-pair
 - @eslint-community/eslint-comments/no-aggregating-enable
 - @eslint-community/eslint-comments/no-duplicate-disable
@@ -18372,13 +18804,16 @@ parser: json
 
 exports[`reactMonorepo resolved rules > packages/widget/scripts/build.js 1`] = `
 
+globals: browser node
 ~ import-x/no-extraneous-dependencies = error [{"devDependencies":true,"packageDir":["<fixtures>/packages/widget","<fixtures>"],"includeTypes":true}]
+- no-console
 
 `;
 
 exports[`reactMonorepo resolved rules > packages/widget/src/App.cy.tsx 1`] = `
 
 parser: typescript-eslint/parser
+globals: browser mocha
 + @typescript-eslint/adjacent-overload-signatures = error
 + @typescript-eslint/array-type = error
 + @typescript-eslint/await-thenable = error
@@ -18541,6 +18976,7 @@ exports[`reactMonorepo resolved rules > packages/widget/src/App.jsx 1`] = `
 
 exports[`reactMonorepo resolved rules > packages/widget/src/App.spec.js 1`] = `
 
+globals: browser mocha
 + cypress/no-assigning-return-values = error
 + cypress/no-async-tests = error
 + cypress/no-unnecessary-waiting = error
@@ -18713,6 +19149,7 @@ parser: typescript-eslint/parser
 
 exports[`reactMonorepo resolved rules > packages/widget/src/App.test.js 1`] = `
 
+globals: browser node jest
 ~ import-x/no-extraneous-dependencies = error [{"devDependencies":true,"packageDir":["<fixtures>/packages/widget","<fixtures>"],"includeTypes":true}]
 + jest-dom/prefer-checked = error
 + jest-dom/prefer-empty = error
@@ -18779,6 +19216,7 @@ exports[`reactMonorepo resolved rules > packages/widget/src/App.test.js 1`] = `
 exports[`reactMonorepo resolved rules > packages/widget/src/App.test.tsx 1`] = `
 
 parser: typescript-eslint/parser
+globals: browser node jest
 + @typescript-eslint/adjacent-overload-signatures = error
 + @typescript-eslint/array-type = error
 + @typescript-eslint/await-thenable = error
@@ -19113,6 +19551,7 @@ parser: typescript-eslint/parser
 
 exports[`reactMonorepo resolved rules > packages/widget/src/__mocks__/api.js 1`] = `
 
+globals: browser node jest
 ~ import-x/no-extraneous-dependencies = error [{"devDependencies":true,"packageDir":["<fixtures>/packages/widget","<fixtures>"],"includeTypes":true}]
 + jest-dom/prefer-checked = error
 + jest-dom/prefer-empty = error
@@ -19179,6 +19618,7 @@ exports[`reactMonorepo resolved rules > packages/widget/src/__mocks__/api.js 1`]
 exports[`reactMonorepo resolved rules > packages/widget/src/index.js 1`] = `
 
 parser: espree
+globals: browser
 @eslint-community/eslint-comments/disable-enable-pair = error
 @eslint-community/eslint-comments/no-aggregating-enable = error
 @eslint-community/eslint-comments/no-duplicate-disable = error
@@ -19616,6 +20056,7 @@ exports[`reactMonorepo resolved rules > packages/widget/src/module.mjs 1`] = `
 
 exports[`reactMonorepo resolved rules > packages/widget/src/setupTests.js 1`] = `
 
+globals: browser node jest
 ~ import-x/no-extraneous-dependencies = error [{"devDependencies":true,"packageDir":["<fixtures>/packages/widget","<fixtures>"],"includeTypes":true}]
 + jest-dom/prefer-checked = error
 + jest-dom/prefer-empty = error
@@ -19974,6 +20415,7 @@ exports[`reactMonorepo resolved rules > packages/widget/tools/release.js 1`] = `
 exports[`reactMonorepo resolved rules > packages/widget/tsconfig.json 1`] = `
 
 parser: json {"allowTrailingCommas":true}
+globals: none
 - @eslint-community/eslint-comments/disable-enable-pair
 - @eslint-community/eslint-comments/no-aggregating-enable
 - @eslint-community/eslint-comments/no-duplicate-disable
@@ -20402,11 +20844,13 @@ parser: json {"allowTrailingCommas":true}
 
 exports[`reactMonorepo resolved rules > packages/widget/vite.config.mjs 1`] = `
 
+globals: browser node
 ~ import-x/no-extraneous-dependencies = error [{"devDependencies":true,"packageDir":["<fixtures>/packages/widget","<fixtures>"],"includeTypes":true}]
 - max-depth
 - max-lines
 - max-lines-per-function
 - max-params
+- no-console
 - sonarjs/cognitive-complexity
 - sonarjs/no-commented-code
 - sonarjs/no-identical-functions
@@ -20423,6 +20867,7 @@ exports[`tooling resolved rules > .storybook/main.js 1`] = `
 exports[`tooling resolved rules > .vscode/settings.json 1`] = `
 
 parser: json {"allowTrailingCommas":true}
+globals: none
 - @eslint-community/eslint-comments/disable-enable-pair
 - @eslint-community/eslint-comments/no-aggregating-enable
 - @eslint-community/eslint-comments/no-duplicate-disable
@@ -20603,6 +21048,12 @@ exports[`tooling resolved rules > cypress/e2e/login.cy.js 1`] = `
 
 `;
 
+exports[`tooling resolved rules > cypress/plugins/index.js 1`] = `
+
+(same as src/index.js)
+
+`;
+
 exports[`tooling resolved rules > cypress/support/commands.ts 1`] = `
 
 (same as src/index.js)
@@ -20630,6 +21081,7 @@ exports[`tooling resolved rules > eslint.config.js 1`] = `
 exports[`tooling resolved rules > package.json 1`] = `
 
 parser: json
+globals: none
 - @eslint-community/eslint-comments/disable-enable-pair
 - @eslint-community/eslint-comments/no-aggregating-enable
 - @eslint-community/eslint-comments/no-duplicate-disable
@@ -20861,6 +21313,7 @@ exports[`tooling resolved rules > src/__mocks__/api.js 1`] = `
 exports[`tooling resolved rules > src/index.js 1`] = `
 
 parser: espree
+globals: node
 @eslint-community/eslint-comments/disable-enable-pair = error
 @eslint-community/eslint-comments/no-aggregating-enable = error
 @eslint-community/eslint-comments/no-duplicate-disable = error
@@ -21076,6 +21529,7 @@ exports[`tooling resolved rules > tools/release.js 1`] = `
 exports[`tooling resolved rules > tsconfig.json 1`] = `
 
 parser: json {"allowTrailingCommas":true}
+globals: none
 - @eslint-community/eslint-comments/disable-enable-pair
 - @eslint-community/eslint-comments/no-aggregating-enable
 - @eslint-community/eslint-comments/no-duplicate-disable
@@ -21258,10 +21712,12 @@ exports[`tooling resolved rules > vite.config.mjs 1`] = `
 
 exports[`viteApp resolved rules > .storybook/main.js 1`] = `
 
+globals: browser node
 - max-depth
 - max-lines
 - max-lines-per-function
 - max-params
+- no-console
 - sonarjs/cognitive-complexity
 - sonarjs/no-commented-code
 - sonarjs/no-identical-functions
@@ -21272,6 +21728,7 @@ exports[`viteApp resolved rules > .storybook/main.js 1`] = `
 exports[`viteApp resolved rules > .vscode/settings.json 1`] = `
 
 parser: json {"allowTrailingCommas":true}
+globals: none
 - @eslint-community/eslint-comments/disable-enable-pair
 - @eslint-community/eslint-comments/no-aggregating-enable
 - @eslint-community/eslint-comments/no-duplicate-disable
@@ -21710,6 +22167,21 @@ exports[`viteApp resolved rules > cypress/e2e/login.cy.js 1`] = `
 
 `;
 
+exports[`viteApp resolved rules > cypress/plugins/index.js 1`] = `
+
+globals: browser node
+- max-depth
+- max-lines
+- max-lines-per-function
+- max-params
+- no-console
+- sonarjs/cognitive-complexity
+- sonarjs/no-commented-code
+- sonarjs/no-identical-functions
+- unicorn/consistent-function-scoping
+
+`;
+
 exports[`viteApp resolved rules > cypress/support/commands.ts 1`] = `
 
 parser: typescript-eslint/parser
@@ -21874,10 +22346,12 @@ exports[`viteApp resolved rules > docs/example.js 1`] = `
 
 exports[`viteApp resolved rules > eslint.config.js 1`] = `
 
+globals: browser node
 - max-depth
 - max-lines
 - max-lines-per-function
 - max-params
+- no-console
 - sonarjs/cognitive-complexity
 - sonarjs/no-commented-code
 - sonarjs/no-identical-functions
@@ -21888,6 +22362,7 @@ exports[`viteApp resolved rules > eslint.config.js 1`] = `
 exports[`viteApp resolved rules > package.json 1`] = `
 
 parser: json
+globals: none
 - @eslint-community/eslint-comments/disable-enable-pair
 - @eslint-community/eslint-comments/no-aggregating-enable
 - @eslint-community/eslint-comments/no-duplicate-disable
@@ -22315,10 +22790,12 @@ parser: json
 
 exports[`viteApp resolved rules > scripts/build.js 1`] = `
 
+globals: browser node
 - max-depth
 - max-lines
 - max-lines-per-function
 - max-params
+- no-console
 - sonarjs/cognitive-complexity
 - sonarjs/no-commented-code
 - sonarjs/no-identical-functions
@@ -23000,6 +23477,7 @@ exports[`viteApp resolved rules > src/__mocks__/api.js 1`] = `
 exports[`viteApp resolved rules > src/index.js 1`] = `
 
 parser: espree
+globals: browser
 @eslint-community/eslint-comments/disable-enable-pair = error
 @eslint-community/eslint-comments/no-aggregating-enable = error
 @eslint-community/eslint-comments/no-duplicate-disable = error
@@ -23748,6 +24226,7 @@ exports[`viteApp resolved rules > tools/release.js 1`] = `
 exports[`viteApp resolved rules > tsconfig.json 1`] = `
 
 parser: json {"allowTrailingCommas":true}
+globals: none
 - @eslint-community/eslint-comments/disable-enable-pair
 - @eslint-community/eslint-comments/no-aggregating-enable
 - @eslint-community/eslint-comments/no-duplicate-disable
@@ -24175,10 +24654,12 @@ parser: json {"allowTrailingCommas":true}
 
 exports[`viteApp resolved rules > vite.config.mjs 1`] = `
 
+globals: browser node
 - max-depth
 - max-lines
 - max-lines-per-function
 - max-params
+- no-console
 - sonarjs/cognitive-complexity
 - sonarjs/no-commented-code
 - sonarjs/no-identical-functions

@@ -20,6 +20,7 @@ import { configs, presets } from '../index.js'
 import {
   asText,
   block,
+  globalSets,
   installedPackages,
   languageName,
   lintLines,
@@ -111,7 +112,7 @@ for (const [preset, { eslint, probes: files = probes }] of Object.entries(cases)
 
     it(baseline.path, async (t) => {
       const config = await baseConfig
-      const lines = [`parser: ${languageName(config)}`, ...ruleLines(config.rules)]
+      const lines = [`parser: ${languageName(config)}`, `globals: ${globalSets(config)}`, ...ruleLines(config.rules)]
       t.assert.snapshot(block(withoutCheckoutPath(lines)), { serializers: [asText] })
     })
 
@@ -121,7 +122,8 @@ for (const [preset, { eslint, probes: files = probes }] of Object.entries(cases)
         let lines = ['(ignored)']
         if (config) {
           const parser = languageName(config) === languageName(base) ? [] : [`parser: ${languageName(config)}`]
-          lines = [...parser, ...ruleDelta(base.rules, config.rules)]
+          const env = globalSets(config) === globalSets(base) ? [] : [`globals: ${globalSets(config)}`]
+          lines = [...parser, ...env, ...ruleDelta(base.rules, config.rules)]
           if (!lines.length) lines = [`(same as ${baseline.path})`]
         }
         t.assert.snapshot(block(withoutCheckoutPath(lines)), { serializers: [asText] })
