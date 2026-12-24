@@ -17,12 +17,13 @@ export const VITEST_FILES = ['**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}', '**/*.
 export const CYPRESS_FILES = ['**/*.cy.{js,jsx,ts,tsx}', '**/*.spec.{js,jsx,ts,tsx}', 'cypress/**/*.{js,jsx,ts,tsx}']
 export const STORY_FILES = ['**/*.stories.{js,jsx,ts,tsx}']
 
-// Files in a front-end repo that run in Node: build and tool config, Storybook's config and scripts.
+// Files in a front-end repo that run in Node: build and tool config, Storybook's config and scripts. Recursive, so a
+// monorepo's packages/<name>/.storybook/ and packages/<name>/scripts/ count too.
 export const NODE_TOOLING_FILES = [
   '**/*.config.{js,mjs,cjs,ts,mts,cts}',
-  '.storybook/**',
-  'scripts/**',
-  'cypress/plugins/**',
+  '**/.storybook/**',
+  '**/scripts/**',
+  '**/cypress/plugins/**',
 ]
 
 // Files that only run at dev or build time, so they may import devDependencies.
