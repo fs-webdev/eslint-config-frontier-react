@@ -1,15 +1,8 @@
-// Runs Prettier as a lint rule on code files and turns off every rule that fights it. Compose last. JSON is left
-// to the repo's own Prettier run, as in 11.x.
-import prettierRecommended from 'eslint-plugin-prettier/recommended'
+// Turns off every ESLint rule that would fight Prettier. Compose last. Prettier itself runs on its own
+// (`prettier --check .` in CI, `prettier --write` in editors and lint-staged), not as a lint rule: running it through
+// ESLint made zion's lint 27% slower (674 s vs 489 s) for the same findings. Use prettier-options.js as the repo's
+// Prettier config.
+import eslintConfigPrettier from 'eslint-config-prettier/flat'
 import { CODE_FILES } from '../files.js'
-import prettierOptions from '../prettier-options.js'
-import { withPluginsEverywhere } from '../utils.js'
 
-export default withPluginsEverywhere('fs/prettier', [
-  {
-    ...prettierRecommended,
-    name: 'fs/prettier',
-    files: CODE_FILES,
-    rules: { ...prettierRecommended.rules, 'prettier/prettier': ['warn', prettierOptions] },
-  },
-])
+export default [{ ...eslintConfigPrettier, name: 'fs/prettier', files: CODE_FILES }]

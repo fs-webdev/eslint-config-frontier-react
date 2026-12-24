@@ -44,6 +44,9 @@ jobs:
       - name: Lint
         run: npm run lint
 
+      - name: Format
+        run: npm run format:check
+
       # Catches configs that fail to resolve before consumers do.
       - name: Test
         run: npm test

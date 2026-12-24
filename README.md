@@ -28,13 +28,13 @@ Every plugin is a dependency of this package, so a repo installs only `eslint`, 
 
 ### Presets
 
-| Preset | For |
-| --- | --- |
+| Preset                             | For                                                                                                                                                                                                                |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `presets.reactApp({ jsxRuntime })` | Create React App apps on @fs/react-scripts (about 100 repos): browser code, Jest, Cypress, ES2022 in `src/`. `jsxRuntime` is `'classic'` (default: tsconfig `"jsx": "react"`, files import React) or `'automatic'` |
-| `presets.reactMonorepo({ root })` | Monorepos of React packages such as zion: `reactApp` plus a dependency check per package against its own package.json. `root` is `import.meta.dirname` |
-| `presets.viteApp()` | Vite React apps (React 18+): automatic JSX, Vitest |
-| `presets.nodeService({ tests })` | Node services, CLIs and GitHub Actions; `tests` is `'vitest'` (default), `'jest'` or `'none'` |
-| `presets.tooling()` | Config files and scripts in any repo, no type information |
+| `presets.reactMonorepo({ root })`  | Monorepos of React packages such as zion: `reactApp` plus a dependency check per package against its own package.json. `root` is `import.meta.dirname`                                                             |
+| `presets.viteApp()`                | Vite React apps (React 18+): automatic JSX, Vitest                                                                                                                                                                 |
+| `presets.nodeService({ tests })`   | Node services, CLIs and GitHub Actions; `tests` is `'vitest'` (default), `'jest'` or `'none'`                                                                                                                      |
+| `presets.tooling()`                | Config files and scripts in any repo, no type information                                                                                                                                                          |
 
 ### Strictness levels
 
@@ -61,21 +61,21 @@ Every preset except `tooling` takes `level`:
 Presets are arrays of these layers, exported from `configs` (or `@fs/eslint-config-frontier-react/configs/<name>`).
 Build your own list when no preset fits. Keep `base` first and `prettier` last.
 
-| Layer | What it adds |
-| --- | --- |
-| `base` | `@eslint/js` recommended, kept airbnb rules, `import-x`, eslint-comments; default ignores |
-| `browser` | Browser globals, confusing-globals guard, extensionless imports |
-| `node` | Node globals, `console` allowed |
-| `typescript` | typescript-eslint `strictTypeChecked` + `stylisticTypeChecked` for `*.ts(x)`, via the project service |
-| `react` | eslint-plugin-react, react-hooks, jsx-a11y (strict), zion's `logical-over-directional` |
-| `guardrails` | Rules aimed at AI-written code: size limits, no `any`, no assertions, floating promises, deprecated APIs |
-| `esx` | ES2022 syntax and API limit for shipped browser code |
-| `lodash` | Native replacements for lodash calls |
-| `jest` / `vitest` | Unit-test rules for `*.test.*` (pick one) |
-| `cypress` | Cypress and mocha structure rules for `*.cy.*` and `cypress/` |
-| `json` | JSON, and JSONC for tsconfig and editor settings |
-| `jsdoc` | Optional JSDoc checks for JavaScript |
-| `prettier` | Prettier as a lint rule with the shared options |
+| Layer             | What it adds                                                                                             |
+| ----------------- | -------------------------------------------------------------------------------------------------------- |
+| `base`            | `@eslint/js` recommended, kept airbnb rules, `import-x`, eslint-comments; default ignores                |
+| `browser`         | Browser globals, confusing-globals guard, extensionless imports                                          |
+| `node`            | Node globals, `console` allowed                                                                          |
+| `typescript`      | typescript-eslint `strictTypeChecked` + `stylisticTypeChecked` for `*.ts(x)`, via the project service    |
+| `react`           | eslint-plugin-react, react-hooks, jsx-a11y (strict), zion's `logical-over-directional`                   |
+| `guardrails`      | Rules aimed at AI-written code: size limits, no `any`, no assertions, floating promises, deprecated APIs |
+| `esx`             | ES2022 syntax and API limit for shipped browser code                                                     |
+| `lodash`          | Native replacements for lodash calls                                                                     |
+| `jest` / `vitest` | Unit-test rules for `*.test.*` (pick one)                                                                |
+| `cypress`         | Cypress and mocha structure rules for `*.cy.*` and `cypress/`                                            |
+| `json`            | JSON, and JSONC for tsconfig and editor settings                                                         |
+| `jsdoc`           | Optional JSDoc checks for JavaScript                                                                     |
+| `prettier`        | Turns off the ESLint rules that conflict with Prettier (`eslint-config-prettier`)                        |
 
 `files` exports the globs the layers use, and `scope(layer, { files, ignores })` narrows a layer to part of a repo:
 
@@ -95,13 +95,34 @@ Set `tsconfigRootDir` in your config when ESLint runs from another folder, and a
 `allowDefaultProject`:
 
 ```js
-{ languageOptions: { parserOptions: { tsconfigRootDir: import.meta.dirname } } }
+{
+  languageOptions: {
+    parserOptions: {
+      tsconfigRootDir: import.meta.dirname
+    }
+  }
+}
 ```
 
 ### Prettier
 
-Formatting comes from `prettier-options.js` (`printWidth` 120, single quotes, no semicolons, `es5` trailing commas).
-Reuse it as the repo's Prettier config with `export { default } from '@fs/eslint-config-frontier-react/prettier-options'`.
+Prettier runs on its own, not through ESLint: the `prettier` layer only turns off the ESLint rules that would fight
+it. On zion that makes `eslint` 27% faster (674 s → 489 s) for the same findings, and `prettier --check` takes 93 s
+as a separate CI job. In each repo:
+
+```jsonc
+// package.json
+"prettier": "@fs/eslint-config-frontier-react/prettier-options",
+"scripts": {
+  "lint": "eslint . --concurrency auto",
+  "format": "prettier --write .",
+  "format:check": "prettier --check ."
+},
+"lint-staged": { "*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}": ["eslint --fix", "prettier --write"], "*.{json,md,css,scss,yml}": "prettier --write" }
+```
+
+Run `lint` and `format:check` as separate CI steps (or jobs, so they run in parallel). The shared options are
+`printWidth` 120, single quotes, no semicolons and `es5` trailing commas.
 
 ## Developing
 
