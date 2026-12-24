@@ -36,7 +36,7 @@ const consumerSettings = {
   languageOptions: { parserOptions: { tsconfigRootDir: fixtures } },
   settings: {
     jest: { version: 30 },
-    react: { version: '19' },
+    react: { version: '18.3.1' },
     'import-x/resolver-next': [
       installedPackages(['react', '@testing-library/react']),
       createTypeScriptImportResolver({ alwaysTryTypes: true }),

@@ -19,8 +19,8 @@ export default defineConfig([
 ])
 ```
 
-Every plugin is a dependency of this package, so a repo installs only `eslint`, this package and (for TypeScript)
-`typescript`.
+Every plugin is a dependency of this package, so a repo installs only `eslint`, this package and `typescript`
+(typescript-eslint loads it whenever the package is imported, even for JavaScript-only presets).
 
 ### Presets
 

@@ -78,10 +78,5 @@
     "testing.js",
     "prettier-options.js",
     "configs/"
-  ],
-  "peerDependenciesMeta": {
-    "typescript": {
-      "optional": true
-    }
-  }
+  ]
 }
