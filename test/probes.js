@@ -47,5 +47,5 @@ module.exports = [
     path: '.vscode/settings.json',
     why: 'Editor settings, also JSON with comments.',
   },
-  { path: 'dist/bundle.js', why: 'Build output, which should be ignored.' },
+  { path: 'dist/bundle.js', why: 'Build output: shows whether a config ignores it.' },
 ]

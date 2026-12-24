@@ -36,7 +36,7 @@ const eslintFor = (configs) =>
       // fixtures import as installed.
       settings: {
         jest: { version: 30 },
-        react: { version: '19' },
+        react: { version: '18.3.1' },
         'import/core-modules': ['react', '@testing-library/react'],
       },
     },
