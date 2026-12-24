@@ -78,7 +78,8 @@ export default withPluginsEverywhere('fs/guardrails', [
       // One modern idiom instead of a mix of old and new.
       'unicorn/no-instanceof-builtins': 'error',
       'unicorn/no-useless-spread': 'error',
-      'unicorn/no-useless-undefined': ['error', { checkArguments: false }],
+      // Not arrow bodies: the fix turns `() => undefined` into `() => {}`, which no-empty-function then reports.
+      'unicorn/no-useless-undefined': ['error', { checkArguments: false, checkArrowFunctionBody: false }],
       'unicorn/prefer-array-find': 'error',
       'unicorn/prefer-array-flat-map': 'error',
       'unicorn/prefer-array-some': 'error',
