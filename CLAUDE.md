@@ -4,16 +4,18 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this repo is
 
-A shared ESLint config package (`@fs/eslint-config-frontier-react`) consumed by FamilySearch frontier apps. `npm test` does not run unit tests — it resolves every shareable config (see below). CI runs on GitHub Actions (`.github/workflows/ci.yml`) and auto-publishes to the FamilySearch Artifactory npm registry on push to `master`.
+A shared ESLint config package (`@fs/eslint-config-frontier-react`) consumed by FamilySearch frontier apps. `npm test` resolves every shareable config and snapshot-tests what consumers get (see below). CI runs on GitHub Actions (`.github/workflows/ci.yml`) and auto-publishes to the FamilySearch Artifactory npm registry on push to `master`.
 
 ## CI and validation
 
 `.github/workflows/ci.yml` is a single `ci` job. PRs run `npm install` → `npm run lint` → `npm test`; pushes to `master` run those and then `npm run publish`.
 
-`npm test` runs `scripts/validateConfigs.js` and is the only real check in the repo — there are no unit tests. It runs `eslint --print-config` against every top-level `*.js` config, which makes ESLint fully resolve each one the way a consuming app does — catching unresolvable `extends`, unknown plugins, and typo'd rule names. It also fails a config that resolves to zero rules. Two details it handles that are easy to break:
+`npm test` runs `scripts/validateConfigs.js`, then the snapshot tests in `test/`. `validateConfigs.js` runs `eslint --print-config` against every top-level `*.js` config, which makes ESLint fully resolve each one the way a consuming app does — catching unresolvable `extends`, unknown plugins, and typo'd rule names. It also fails a config that resolves to zero rules. Two details it handles that are easy to break:
 
 - It symlinks the package into its own `node_modules/@fs/`, because `index.js` extends its siblings by package name (`@fs/eslint-config-frontier-react/react`), which otherwise only resolves downstream.
 - Override-only configs (`json.js` → `*.json`, `typescript.js` → `*.ts?(x)`, `esx.js` via `src/**` in `index.js`) are resolved against several target paths, since a single `.js` path would report them as empty.
+
+`test/snapshots.test.js` (`node:test`) lints the fixtures in `test/fixtures/` with the setups consumers use (`reactApp` is what @fs/react-scripts 8 extends; `nodeService` is the composition `node.js` documents) and stores, for every file shape in `test/probes.js` (paths that need not exist), plugin counts and the resolved rules (the full list for the baseline shape, then each other shape as a `+`/`-`/`~` diff against it), plus the lint results as plain text in `test/snapshots.test.js.snapshot`. A rule change shows up there as a line diff under the shapes it affects. Add a shape to `probes.js` when a config starts treating a new kind of file differently. After an intended change, run `npm run test:update` and commit the snapshot. The fixtures have no `node_modules`; `import/core-modules` marks the packages they import as installed.
 
 Notes on the workflow itself: `npm install`, not `npm ci`, and no `cache: npm` — `package-lock.json` is gitignored here, and setup-node's npm cache hard-fails without a lockfile. `scope: '@fs'` on setup-node reproduces the `@fs:registry=` line Travis hand-wrote.
 
