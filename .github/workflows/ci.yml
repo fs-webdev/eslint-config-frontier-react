@@ -55,7 +55,12 @@ jobs:
       - name: Types
         run: |
           npm run types
-          git diff --exit-code -- types || { echo "::error::types/ is out of date: run npm run types and commit it"; exit 1; }
+          # --porcelain also lists new, untracked declarations
+          if [ -n "$(git status --porcelain -- types)" ]; then
+            git status --short -- types
+            echo "::error::types/ is out of date: run npm run types and commit it"
+            exit 1
+          fi
           npm run types:check
 
       - name: Publish
