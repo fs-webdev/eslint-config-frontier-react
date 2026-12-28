@@ -62,7 +62,7 @@ A failing test lists only what changed:
 ```
 
 - `added` / `removed`: a rule, setting or lint message that is new or gone.
-- `changed … to …`: a rule whose setting changed.
+- `changed … to …`: a rule whose setting changed, or a lint message whose severity changed.
 - `jest rules on 20 → 19`: the number of rules a plugin turns on for that file changed.
 
 If the change is intended, run `npm run test:update` and commit the snapshot with it. Reviewers read the snapshot

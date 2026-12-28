@@ -116,9 +116,13 @@ const asText = (value) => value
  */
 const block = (lines) => `\n${lines.join('\n')}\n`
 
-// The part of a snapshot line that names what it's about: the rule (after any `+`, `-` or `~` marker) or the
-// preset and file of a plugin-count line.
-const lineKey = (line) => line.replace(/^[+~-] /, '').split(/ = |: /)[0]
+// The part of a snapshot line that names what it's about: the rule (after any `+`, `-` or `~` marker), the preset
+// and file of a plugin-count line, or the file, position and rule of a lint message, so a message whose severity
+// changes reads as one change.
+const lineKey = (line) => {
+  const message = /^(\S+ \d+:\d+) (?:off|warn|error) (.+)$/.exec(line)
+  return message ? `${message[1]} ${message[2]}` : line.replace(/^[+~-] /, '').split(/ = |: /)[0]
+}
 
 const isCountList = (text) => text.split(' ').every((token) => /^\S+=\d+$/.test(token))
 
