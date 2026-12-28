@@ -31,7 +31,6 @@ parser: typescript-eslint/parser
 + @typescript-eslint/class-literal-property-style = error
 + @typescript-eslint/consistent-generic-constructors = error
 + @typescript-eslint/consistent-indexed-object-style = error
-+ @typescript-eslint/consistent-return = error [{"treatUndefinedAsUnspecified":false}]
 + @typescript-eslint/consistent-type-assertions = error
 + @typescript-eslint/consistent-type-definitions = error ["type"]
 + @typescript-eslint/consistent-type-exports = error [{"fixMixedExportsWithInlineTypeSpecifier":true}]
@@ -39,7 +38,6 @@ parser: typescript-eslint/parser
 + @typescript-eslint/default-param-last = error
 + @typescript-eslint/dot-notation = error [{"allowIndexSignaturePropertyAccess":false,"allowKeywords":true,"allowPattern":"","allowPrivateClassPropertyAccess":false,"allowProtectedClassPropertyAccess":false}]
 + @typescript-eslint/explicit-function-return-type = error [{"allowExpressions":true,"allowTypedFunctionExpressions":true,"allowHigherOrderFunctions":true}]
-+ @typescript-eslint/explicit-module-boundary-types = error
 + @typescript-eslint/no-array-constructor = error
 + @typescript-eslint/no-array-delete = error
 + @typescript-eslint/no-base-to-string = error
@@ -90,12 +88,11 @@ parser: typescript-eslint/parser
 + @typescript-eslint/no-unsafe-enum-comparison = error
 + @typescript-eslint/no-unsafe-function-type = error
 + @typescript-eslint/no-unsafe-member-access = error
-+ @typescript-eslint/no-unsafe-never = error
 + @typescript-eslint/no-unsafe-return = error
 + @typescript-eslint/no-unsafe-unary-minus = error
 + @typescript-eslint/no-unused-destructure-type-properties = error
-+ @typescript-eslint/no-unused-expressions = error [{"allowShortCircuit":true,"allowTaggedTemplates":false,"allowTernary":true}]
-+ @typescript-eslint/no-unused-vars = error [{"args":"all","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
++ @typescript-eslint/no-unused-expressions = error [{"allowShortCircuit":false,"allowTaggedTemplates":false,"allowTernary":false}]
++ @typescript-eslint/no-unused-vars = error [{"args":"after-used","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
 + @typescript-eslint/no-use-before-define = error [{"functions":false,"classes":true,"variables":true}]
 + @typescript-eslint/no-useless-constructor = error
 + @typescript-eslint/no-useless-default-assignment = error
@@ -118,13 +115,13 @@ parser: typescript-eslint/parser
 + @typescript-eslint/prefer-string-starts-ends-with = error
 + @typescript-eslint/related-getter-setter-pairs = error
 + @typescript-eslint/require-await = error
-+ @typescript-eslint/restrict-comparison-operands = error
 + @typescript-eslint/restrict-plus-operands = error [{"allowAny":false,"allowBoolean":false,"allowNullish":false,"allowNumberAndString":false,"allowRegExp":false}]
 + @typescript-eslint/restrict-template-expressions = error [{"allowNumber":true}]
 + @typescript-eslint/return-await = error ["error-handling-correctness-only"]
 + @typescript-eslint/switch-exhaustiveness-check = error [{"considerDefaultExhaustiveForUnions":false,"requireDefaultForNonUnion":true}]
 + @typescript-eslint/triple-slash-reference = error
 + @typescript-eslint/unbound-method = error
++ @typescript-eslint/unified-signatures = error
 + @typescript-eslint/use-unknown-in-catch-callback-variable = error
 - constructor-super
 - default-case
@@ -132,6 +129,9 @@ parser: typescript-eslint/parser
 - dot-notation
 - getter-return
 - import-x/default
+- import-x/named
+- import-x/namespace
+- import-x/no-named-as-default-member
 - import-x/no-unresolved
 - no-class-assign
 - no-const-assign
@@ -205,7 +205,6 @@ parser: typescript-eslint/parser
 + @typescript-eslint/class-literal-property-style = error
 + @typescript-eslint/consistent-generic-constructors = error
 + @typescript-eslint/consistent-indexed-object-style = error
-+ @typescript-eslint/consistent-return = error [{"treatUndefinedAsUnspecified":false}]
 + @typescript-eslint/consistent-type-assertions = error
 + @typescript-eslint/consistent-type-definitions = error ["type"]
 + @typescript-eslint/consistent-type-exports = error [{"fixMixedExportsWithInlineTypeSpecifier":true}]
@@ -213,7 +212,6 @@ parser: typescript-eslint/parser
 + @typescript-eslint/default-param-last = error
 + @typescript-eslint/dot-notation = error [{"allowIndexSignaturePropertyAccess":false,"allowKeywords":true,"allowPattern":"","allowPrivateClassPropertyAccess":false,"allowProtectedClassPropertyAccess":false}]
 + @typescript-eslint/explicit-function-return-type = error [{"allowExpressions":true,"allowTypedFunctionExpressions":true,"allowHigherOrderFunctions":true}]
-+ @typescript-eslint/explicit-module-boundary-types = error
 + @typescript-eslint/no-array-constructor = error
 + @typescript-eslint/no-array-delete = error
 + @typescript-eslint/no-base-to-string = error
@@ -264,12 +262,11 @@ parser: typescript-eslint/parser
 + @typescript-eslint/no-unsafe-enum-comparison = error
 + @typescript-eslint/no-unsafe-function-type = error
 + @typescript-eslint/no-unsafe-member-access = error
-+ @typescript-eslint/no-unsafe-never = error
 + @typescript-eslint/no-unsafe-return = error
 + @typescript-eslint/no-unsafe-unary-minus = error
 + @typescript-eslint/no-unused-destructure-type-properties = error
-+ @typescript-eslint/no-unused-expressions = error [{"allowShortCircuit":true,"allowTaggedTemplates":false,"allowTernary":true}]
-+ @typescript-eslint/no-unused-vars = error [{"args":"all","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
++ @typescript-eslint/no-unused-expressions = error [{"allowShortCircuit":false,"allowTaggedTemplates":false,"allowTernary":false}]
++ @typescript-eslint/no-unused-vars = error [{"args":"after-used","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
 + @typescript-eslint/no-use-before-define = error [{"functions":false,"classes":true,"variables":true}]
 + @typescript-eslint/no-useless-constructor = error
 + @typescript-eslint/no-useless-default-assignment = error
@@ -292,13 +289,13 @@ parser: typescript-eslint/parser
 + @typescript-eslint/prefer-string-starts-ends-with = error
 + @typescript-eslint/related-getter-setter-pairs = error
 + @typescript-eslint/require-await = error
-+ @typescript-eslint/restrict-comparison-operands = error
 + @typescript-eslint/restrict-plus-operands = error [{"allowAny":false,"allowBoolean":false,"allowNullish":false,"allowNumberAndString":false,"allowRegExp":false}]
 + @typescript-eslint/restrict-template-expressions = error [{"allowNumber":true}]
 + @typescript-eslint/return-await = error ["error-handling-correctness-only"]
 + @typescript-eslint/switch-exhaustiveness-check = error [{"considerDefaultExhaustiveForUnions":false,"requireDefaultForNonUnion":true}]
 + @typescript-eslint/triple-slash-reference = error
 + @typescript-eslint/unbound-method = error
++ @typescript-eslint/unified-signatures = error
 + @typescript-eslint/use-unknown-in-catch-callback-variable = error
 - constructor-super
 - default-case
@@ -306,6 +303,9 @@ parser: typescript-eslint/parser
 - dot-notation
 - getter-return
 - import-x/default
+- import-x/named
+- import-x/namespace
+- import-x/no-named-as-default-member
 - import-x/no-unresolved
 - no-class-assign
 - no-const-assign
@@ -357,7 +357,6 @@ parser: typescript-eslint/parser
 + @typescript-eslint/class-literal-property-style = error
 + @typescript-eslint/consistent-generic-constructors = error
 + @typescript-eslint/consistent-indexed-object-style = error
-+ @typescript-eslint/consistent-return = error [{"treatUndefinedAsUnspecified":false}]
 + @typescript-eslint/consistent-type-assertions = error
 + @typescript-eslint/consistent-type-definitions = error ["type"]
 + @typescript-eslint/consistent-type-exports = error [{"fixMixedExportsWithInlineTypeSpecifier":true}]
@@ -365,7 +364,6 @@ parser: typescript-eslint/parser
 + @typescript-eslint/default-param-last = error
 + @typescript-eslint/dot-notation = error [{"allowIndexSignaturePropertyAccess":false,"allowKeywords":true,"allowPattern":"","allowPrivateClassPropertyAccess":false,"allowProtectedClassPropertyAccess":false}]
 + @typescript-eslint/explicit-function-return-type = error [{"allowExpressions":true,"allowTypedFunctionExpressions":true,"allowHigherOrderFunctions":true}]
-+ @typescript-eslint/explicit-module-boundary-types = error
 + @typescript-eslint/no-array-constructor = error
 + @typescript-eslint/no-array-delete = error
 + @typescript-eslint/no-base-to-string = error
@@ -416,12 +414,11 @@ parser: typescript-eslint/parser
 + @typescript-eslint/no-unsafe-enum-comparison = error
 + @typescript-eslint/no-unsafe-function-type = error
 + @typescript-eslint/no-unsafe-member-access = error
-+ @typescript-eslint/no-unsafe-never = error
 + @typescript-eslint/no-unsafe-return = error
 + @typescript-eslint/no-unsafe-unary-minus = error
 + @typescript-eslint/no-unused-destructure-type-properties = error
-+ @typescript-eslint/no-unused-expressions = error [{"allowShortCircuit":true,"allowTaggedTemplates":false,"allowTernary":true}]
-+ @typescript-eslint/no-unused-vars = error [{"args":"all","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
++ @typescript-eslint/no-unused-expressions = error [{"allowShortCircuit":false,"allowTaggedTemplates":false,"allowTernary":false}]
++ @typescript-eslint/no-unused-vars = error [{"args":"after-used","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
 + @typescript-eslint/no-use-before-define = error [{"functions":false,"classes":true,"variables":true}]
 + @typescript-eslint/no-useless-constructor = error
 + @typescript-eslint/no-useless-default-assignment = error
@@ -444,13 +441,13 @@ parser: typescript-eslint/parser
 + @typescript-eslint/prefer-string-starts-ends-with = error
 + @typescript-eslint/related-getter-setter-pairs = error
 + @typescript-eslint/require-await = error
-+ @typescript-eslint/restrict-comparison-operands = error
 + @typescript-eslint/restrict-plus-operands = error [{"allowAny":false,"allowBoolean":false,"allowNullish":false,"allowNumberAndString":false,"allowRegExp":false}]
 + @typescript-eslint/restrict-template-expressions = error [{"allowNumber":true}]
 + @typescript-eslint/return-await = error ["error-handling-correctness-only"]
 + @typescript-eslint/switch-exhaustiveness-check = error [{"considerDefaultExhaustiveForUnions":false,"requireDefaultForNonUnion":true}]
 + @typescript-eslint/triple-slash-reference = error
 + @typescript-eslint/unbound-method = error
++ @typescript-eslint/unified-signatures = error
 + @typescript-eslint/use-unknown-in-catch-callback-variable = error
 - constructor-super
 - default-case
@@ -458,6 +455,9 @@ parser: typescript-eslint/parser
 - dot-notation
 - getter-return
 - import-x/default
+- import-x/named
+- import-x/namespace
+- import-x/no-named-as-default-member
 - import-x/no-unresolved
 - no-class-assign
 - no-const-assign
@@ -503,7 +503,6 @@ parser: typescript-eslint/parser
 + @typescript-eslint/class-literal-property-style = error
 + @typescript-eslint/consistent-generic-constructors = error
 + @typescript-eslint/consistent-indexed-object-style = error
-+ @typescript-eslint/consistent-return = error [{"treatUndefinedAsUnspecified":false}]
 + @typescript-eslint/consistent-type-assertions = error
 + @typescript-eslint/consistent-type-definitions = error ["type"]
 + @typescript-eslint/consistent-type-exports = error [{"fixMixedExportsWithInlineTypeSpecifier":true}]
@@ -511,7 +510,6 @@ parser: typescript-eslint/parser
 + @typescript-eslint/default-param-last = error
 + @typescript-eslint/dot-notation = error [{"allowIndexSignaturePropertyAccess":false,"allowKeywords":true,"allowPattern":"","allowPrivateClassPropertyAccess":false,"allowProtectedClassPropertyAccess":false}]
 + @typescript-eslint/explicit-function-return-type = error [{"allowExpressions":true,"allowTypedFunctionExpressions":true,"allowHigherOrderFunctions":true}]
-+ @typescript-eslint/explicit-module-boundary-types = error
 + @typescript-eslint/no-array-constructor = error
 + @typescript-eslint/no-array-delete = error
 + @typescript-eslint/no-base-to-string = error
@@ -562,12 +560,11 @@ parser: typescript-eslint/parser
 + @typescript-eslint/no-unsafe-enum-comparison = error
 + @typescript-eslint/no-unsafe-function-type = error
 + @typescript-eslint/no-unsafe-member-access = error
-+ @typescript-eslint/no-unsafe-never = error
 + @typescript-eslint/no-unsafe-return = error
 + @typescript-eslint/no-unsafe-unary-minus = error
 + @typescript-eslint/no-unused-destructure-type-properties = error
-+ @typescript-eslint/no-unused-expressions = error [{"allowShortCircuit":true,"allowTaggedTemplates":false,"allowTernary":true}]
-+ @typescript-eslint/no-unused-vars = error [{"args":"all","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
++ @typescript-eslint/no-unused-expressions = error [{"allowShortCircuit":false,"allowTaggedTemplates":false,"allowTernary":false}]
++ @typescript-eslint/no-unused-vars = error [{"args":"after-used","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
 + @typescript-eslint/no-use-before-define = error [{"functions":false,"classes":true,"variables":true}]
 + @typescript-eslint/no-useless-constructor = error
 + @typescript-eslint/no-useless-default-assignment = error
@@ -590,13 +587,13 @@ parser: typescript-eslint/parser
 + @typescript-eslint/prefer-string-starts-ends-with = error
 + @typescript-eslint/related-getter-setter-pairs = error
 + @typescript-eslint/require-await = error
-+ @typescript-eslint/restrict-comparison-operands = error
 + @typescript-eslint/restrict-plus-operands = error [{"allowAny":false,"allowBoolean":false,"allowNullish":false,"allowNumberAndString":false,"allowRegExp":false}]
 + @typescript-eslint/restrict-template-expressions = error [{"allowNumber":true}]
 + @typescript-eslint/return-await = error ["error-handling-correctness-only"]
 + @typescript-eslint/switch-exhaustiveness-check = error [{"considerDefaultExhaustiveForUnions":false,"requireDefaultForNonUnion":true}]
 + @typescript-eslint/triple-slash-reference = error
 + @typescript-eslint/unbound-method = error
++ @typescript-eslint/unified-signatures = error
 + @typescript-eslint/use-unknown-in-catch-callback-variable = error
 - constructor-super
 - default-case
@@ -604,6 +601,9 @@ parser: typescript-eslint/parser
 - dot-notation
 - getter-return
 - import-x/default
+- import-x/named
+- import-x/namespace
+- import-x/no-named-as-default-member
 - import-x/no-unresolved
 - no-class-assign
 - no-const-assign
@@ -643,7 +643,6 @@ parser: typescript-eslint/parser
 + @typescript-eslint/class-literal-property-style = error
 + @typescript-eslint/consistent-generic-constructors = error
 + @typescript-eslint/consistent-indexed-object-style = error
-+ @typescript-eslint/consistent-return = error [{"treatUndefinedAsUnspecified":false}]
 + @typescript-eslint/consistent-type-assertions = error
 + @typescript-eslint/consistent-type-definitions = error ["type"]
 + @typescript-eslint/consistent-type-exports = error [{"fixMixedExportsWithInlineTypeSpecifier":true}]
@@ -651,7 +650,6 @@ parser: typescript-eslint/parser
 + @typescript-eslint/default-param-last = error
 + @typescript-eslint/dot-notation = error [{"allowIndexSignaturePropertyAccess":false,"allowKeywords":true,"allowPattern":"","allowPrivateClassPropertyAccess":false,"allowProtectedClassPropertyAccess":false}]
 + @typescript-eslint/explicit-function-return-type = error [{"allowExpressions":true,"allowTypedFunctionExpressions":true,"allowHigherOrderFunctions":true}]
-+ @typescript-eslint/explicit-module-boundary-types = error
 + @typescript-eslint/no-array-constructor = error
 + @typescript-eslint/no-array-delete = error
 + @typescript-eslint/no-base-to-string = error
@@ -702,12 +700,11 @@ parser: typescript-eslint/parser
 + @typescript-eslint/no-unsafe-enum-comparison = error
 + @typescript-eslint/no-unsafe-function-type = error
 + @typescript-eslint/no-unsafe-member-access = error
-+ @typescript-eslint/no-unsafe-never = error
 + @typescript-eslint/no-unsafe-return = error
 + @typescript-eslint/no-unsafe-unary-minus = error
 + @typescript-eslint/no-unused-destructure-type-properties = error
-+ @typescript-eslint/no-unused-expressions = error [{"allowShortCircuit":true,"allowTaggedTemplates":false,"allowTernary":true}]
-+ @typescript-eslint/no-unused-vars = error [{"args":"all","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
++ @typescript-eslint/no-unused-expressions = error [{"allowShortCircuit":false,"allowTaggedTemplates":false,"allowTernary":false}]
++ @typescript-eslint/no-unused-vars = error [{"args":"after-used","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
 + @typescript-eslint/no-use-before-define = error [{"functions":false,"classes":true,"variables":true}]
 + @typescript-eslint/no-useless-constructor = error
 + @typescript-eslint/no-useless-default-assignment = error
@@ -730,13 +727,13 @@ parser: typescript-eslint/parser
 + @typescript-eslint/prefer-string-starts-ends-with = error
 + @typescript-eslint/related-getter-setter-pairs = error
 + @typescript-eslint/require-await = error
-+ @typescript-eslint/restrict-comparison-operands = error
 + @typescript-eslint/restrict-plus-operands = error [{"allowAny":false,"allowBoolean":false,"allowNullish":false,"allowNumberAndString":false,"allowRegExp":false}]
 + @typescript-eslint/restrict-template-expressions = error [{"allowNumber":true}]
 + @typescript-eslint/return-await = error ["error-handling-correctness-only"]
 + @typescript-eslint/switch-exhaustiveness-check = error [{"considerDefaultExhaustiveForUnions":false,"requireDefaultForNonUnion":true}]
 + @typescript-eslint/triple-slash-reference = error
 + @typescript-eslint/unbound-method = error
++ @typescript-eslint/unified-signatures = error
 + @typescript-eslint/use-unknown-in-catch-callback-variable = error
 - constructor-super
 - default-case
@@ -744,6 +741,9 @@ parser: typescript-eslint/parser
 - dot-notation
 - getter-return
 - import-x/default
+- import-x/named
+- import-x/namespace
+- import-x/no-named-as-default-member
 - import-x/no-unresolved
 - no-class-assign
 - no-const-assign
@@ -801,7 +801,10 @@ getter-return = error [{"allowImplicit":false}]
 grouped-accessor-pairs = error ["anyOrder",{"enforceForTSTypes":false}]
 guard-for-in = error
 import-x/default = error
+import-x/export = error
 import-x/first = error
+import-x/named = error
+import-x/namespace = error
 import-x/newline-after-import = error
 import-x/no-absolute-path = error
 import-x/no-amd = error
@@ -811,6 +814,8 @@ import-x/no-dynamic-require = error
 import-x/no-extraneous-dependencies = error [{"devDependencies":["**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/setupTests.{js,ts,jsx,tsx}","**/__mocks__/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.spec.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.cy.{js,jsx,ts,tsx}","**/*.spec.{js,jsx,ts,tsx}","cypress/**/*.{js,jsx,ts,tsx}","**/*.stories.{js,jsx,ts,tsx}","**/*.config.{js,mjs,cjs,ts,mts,cts}",".storybook/**","**/demo/**","**/docs/**","**/fixtures/**","**/__mocks__/**","scripts/**","test/**"],"includeTypes":false}]
 import-x/no-import-module-exports = error
 import-x/no-mutable-exports = error
+import-x/no-named-as-default = warn
+import-x/no-named-as-default-member = warn
 import-x/no-named-default = error
 import-x/no-relative-packages = error
 import-x/no-self-import = error
@@ -855,6 +860,7 @@ no-extra-label = error
 no-fallthrough = error [{"allowEmptyCase":false,"reportUnusedFallthroughComment":false}]
 no-func-assign = error
 no-global-assign = error [{"exceptions":[]}]
+no-implicit-coercion = error [{"allow":["!!"],"boolean":true,"disallowTemplateShorthand":false,"number":true,"string":true}]
 no-implied-eval = error
 no-import-assign = error
 no-invalid-regexp = error [{}]
@@ -926,7 +932,7 @@ no-with = error
 object-shorthand = error ["always",{"avoidQuotes":true,"ignoreConstructors":false}]
 one-var = error ["never"]
 operator-assignment = error ["always"]
-prefer-const = error [{"destructuring":"all","ignoreReadBeforeAssign":true}]
+prefer-const = error [{"destructuring":"all","ignoreReadBeforeAssign":false}]
 prefer-exponentiation-operator = error
 prefer-numeric-literals = error
 prefer-object-spread = error
@@ -975,7 +981,6 @@ parser: typescript-eslint/parser
 + @typescript-eslint/class-literal-property-style = error
 + @typescript-eslint/consistent-generic-constructors = error
 + @typescript-eslint/consistent-indexed-object-style = error
-+ @typescript-eslint/consistent-return = error [{"treatUndefinedAsUnspecified":false}]
 + @typescript-eslint/consistent-type-assertions = error
 + @typescript-eslint/consistent-type-definitions = error ["type"]
 + @typescript-eslint/consistent-type-exports = error [{"fixMixedExportsWithInlineTypeSpecifier":true}]
@@ -983,7 +988,6 @@ parser: typescript-eslint/parser
 + @typescript-eslint/default-param-last = error
 + @typescript-eslint/dot-notation = error [{"allowIndexSignaturePropertyAccess":false,"allowKeywords":true,"allowPattern":"","allowPrivateClassPropertyAccess":false,"allowProtectedClassPropertyAccess":false}]
 + @typescript-eslint/explicit-function-return-type = error [{"allowExpressions":true,"allowTypedFunctionExpressions":true,"allowHigherOrderFunctions":true}]
-+ @typescript-eslint/explicit-module-boundary-types = error
 + @typescript-eslint/no-array-constructor = error
 + @typescript-eslint/no-array-delete = error
 + @typescript-eslint/no-base-to-string = error
@@ -1034,12 +1038,11 @@ parser: typescript-eslint/parser
 + @typescript-eslint/no-unsafe-enum-comparison = error
 + @typescript-eslint/no-unsafe-function-type = error
 + @typescript-eslint/no-unsafe-member-access = error
-+ @typescript-eslint/no-unsafe-never = error
 + @typescript-eslint/no-unsafe-return = error
 + @typescript-eslint/no-unsafe-unary-minus = error
 + @typescript-eslint/no-unused-destructure-type-properties = error
-+ @typescript-eslint/no-unused-expressions = error [{"allowShortCircuit":true,"allowTaggedTemplates":false,"allowTernary":true}]
-+ @typescript-eslint/no-unused-vars = error [{"args":"all","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
++ @typescript-eslint/no-unused-expressions = error [{"allowShortCircuit":false,"allowTaggedTemplates":false,"allowTernary":false}]
++ @typescript-eslint/no-unused-vars = error [{"args":"after-used","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
 + @typescript-eslint/no-use-before-define = error [{"functions":false,"classes":true,"variables":true}]
 + @typescript-eslint/no-useless-constructor = error
 + @typescript-eslint/no-useless-default-assignment = error
@@ -1062,13 +1065,13 @@ parser: typescript-eslint/parser
 + @typescript-eslint/prefer-string-starts-ends-with = error
 + @typescript-eslint/related-getter-setter-pairs = error
 + @typescript-eslint/require-await = error
-+ @typescript-eslint/restrict-comparison-operands = error
 + @typescript-eslint/restrict-plus-operands = error [{"allowAny":false,"allowBoolean":false,"allowNullish":false,"allowNumberAndString":false,"allowRegExp":false}]
 + @typescript-eslint/restrict-template-expressions = error [{"allowNumber":true}]
 + @typescript-eslint/return-await = error ["error-handling-correctness-only"]
 + @typescript-eslint/switch-exhaustiveness-check = error [{"considerDefaultExhaustiveForUnions":false,"requireDefaultForNonUnion":true}]
 + @typescript-eslint/triple-slash-reference = error
 + @typescript-eslint/unbound-method = error
++ @typescript-eslint/unified-signatures = error
 + @typescript-eslint/use-unknown-in-catch-callback-variable = error
 - constructor-super
 - default-case
@@ -1076,6 +1079,9 @@ parser: typescript-eslint/parser
 - dot-notation
 - getter-return
 - import-x/default
+- import-x/named
+- import-x/namespace
+- import-x/no-named-as-default-member
 - import-x/no-unresolved
 - no-class-assign
 - no-const-assign
@@ -1115,7 +1121,6 @@ parser: typescript-eslint/parser
 + @typescript-eslint/class-literal-property-style = error
 + @typescript-eslint/consistent-generic-constructors = error
 + @typescript-eslint/consistent-indexed-object-style = error
-+ @typescript-eslint/consistent-return = error [{"treatUndefinedAsUnspecified":false}]
 + @typescript-eslint/consistent-type-assertions = error
 + @typescript-eslint/consistent-type-definitions = error ["type"]
 + @typescript-eslint/consistent-type-exports = error [{"fixMixedExportsWithInlineTypeSpecifier":true}]
@@ -1123,7 +1128,6 @@ parser: typescript-eslint/parser
 + @typescript-eslint/default-param-last = error
 + @typescript-eslint/dot-notation = error [{"allowIndexSignaturePropertyAccess":false,"allowKeywords":true,"allowPattern":"","allowPrivateClassPropertyAccess":false,"allowProtectedClassPropertyAccess":false}]
 + @typescript-eslint/explicit-function-return-type = error [{"allowExpressions":true,"allowTypedFunctionExpressions":true,"allowHigherOrderFunctions":true}]
-+ @typescript-eslint/explicit-module-boundary-types = error
 + @typescript-eslint/no-array-constructor = error
 + @typescript-eslint/no-array-delete = error
 + @typescript-eslint/no-base-to-string = error
@@ -1174,12 +1178,11 @@ parser: typescript-eslint/parser
 + @typescript-eslint/no-unsafe-enum-comparison = error
 + @typescript-eslint/no-unsafe-function-type = error
 + @typescript-eslint/no-unsafe-member-access = error
-+ @typescript-eslint/no-unsafe-never = error
 + @typescript-eslint/no-unsafe-return = error
 + @typescript-eslint/no-unsafe-unary-minus = error
 + @typescript-eslint/no-unused-destructure-type-properties = error
-+ @typescript-eslint/no-unused-expressions = error [{"allowShortCircuit":true,"allowTaggedTemplates":false,"allowTernary":true}]
-+ @typescript-eslint/no-unused-vars = error [{"args":"all","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
++ @typescript-eslint/no-unused-expressions = error [{"allowShortCircuit":false,"allowTaggedTemplates":false,"allowTernary":false}]
++ @typescript-eslint/no-unused-vars = error [{"args":"after-used","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
 + @typescript-eslint/no-use-before-define = error [{"functions":false,"classes":true,"variables":true}]
 + @typescript-eslint/no-useless-constructor = error
 + @typescript-eslint/no-useless-default-assignment = error
@@ -1202,13 +1205,13 @@ parser: typescript-eslint/parser
 + @typescript-eslint/prefer-string-starts-ends-with = error
 + @typescript-eslint/related-getter-setter-pairs = error
 + @typescript-eslint/require-await = error
-+ @typescript-eslint/restrict-comparison-operands = error
 + @typescript-eslint/restrict-plus-operands = error [{"allowAny":false,"allowBoolean":false,"allowNullish":false,"allowNumberAndString":false,"allowRegExp":false}]
 + @typescript-eslint/restrict-template-expressions = error [{"allowNumber":true}]
 + @typescript-eslint/return-await = error ["error-handling-correctness-only"]
 + @typescript-eslint/switch-exhaustiveness-check = error [{"considerDefaultExhaustiveForUnions":false,"requireDefaultForNonUnion":true}]
 + @typescript-eslint/triple-slash-reference = error
 + @typescript-eslint/unbound-method = error
++ @typescript-eslint/unified-signatures = error
 + @typescript-eslint/use-unknown-in-catch-callback-variable = error
 - constructor-super
 - default-case
@@ -1216,6 +1219,9 @@ parser: typescript-eslint/parser
 - dot-notation
 - getter-return
 - import-x/default
+- import-x/named
+- import-x/namespace
+- import-x/no-named-as-default-member
 - import-x/no-unresolved
 - no-class-assign
 - no-const-assign
@@ -1274,87 +1280,107 @@ exports[`nodeService resolved rules > vite.config.mjs 1`] = `
 
 exports[`plugin counts per preset and file shape > overview 1`] = `
 
-reactApp src/index.js: @eslint-community/eslint-comments=6 core=138 es-x=49 import-x=19 prettier=1
-reactApp src/App.jsx: @eslint-community/eslint-comments=6 core=138 es-x=49 import-x=19 prettier=1
-reactApp src/App.tsx: @eslint-community/eslint-comments=6 @typescript-eslint=103 core=109 es-x=49 import-x=17 prettier=1
-reactApp src/util.ts: @eslint-community/eslint-comments=6 @typescript-eslint=103 core=109 es-x=49 import-x=17 prettier=1
-reactApp src/types.d.ts: @eslint-community/eslint-comments=6 @typescript-eslint=103 core=109 es-x=49 import-x=17 prettier=1
-reactApp src/module.mjs: @eslint-community/eslint-comments=6 core=138 es-x=49 import-x=19 prettier=1
-reactApp src/legacy.cjs: @eslint-community/eslint-comments=6 core=138 es-x=49 import-x=19 prettier=1
-reactApp src/App.test.js: @eslint-community/eslint-comments=6 core=138 es-x=49 import-x=19 prettier=1
-reactApp src/App.test.tsx: @eslint-community/eslint-comments=6 @typescript-eslint=103 core=109 es-x=49 import-x=17 prettier=1
-reactApp src/setupTests.js: @eslint-community/eslint-comments=6 core=138 es-x=49 import-x=19 prettier=1
-reactApp src/__mocks__/api.js: @eslint-community/eslint-comments=6 core=138 es-x=49 import-x=19 prettier=1
-reactApp src/App.spec.js: @eslint-community/eslint-comments=6 core=138 es-x=49 import-x=19 prettier=1
-reactApp src/App.cy.tsx: @eslint-community/eslint-comments=6 @typescript-eslint=103 core=109 es-x=49 import-x=17 prettier=1
-reactApp cypress/e2e/login.cy.js: @eslint-community/eslint-comments=6 core=138 import-x=19 prettier=1
-reactApp cypress/support/commands.ts: @eslint-community/eslint-comments=6 @typescript-eslint=103 core=109 import-x=17 prettier=1
-reactApp src/App.stories.tsx: @eslint-community/eslint-comments=6 @typescript-eslint=103 core=109 es-x=49 import-x=17 prettier=1
-reactApp .storybook/main.js: @eslint-community/eslint-comments=6 core=138 import-x=19 prettier=1
-reactApp vite.config.mjs: @eslint-community/eslint-comments=6 core=138 import-x=19 prettier=1
-reactApp eslint.config.js: @eslint-community/eslint-comments=6 core=138 import-x=19 prettier=1
-reactApp scripts/build.js: @eslint-community/eslint-comments=6 core=138 import-x=19 prettier=1
-reactApp test/login-spec.js: @eslint-community/eslint-comments=6 core=138 import-x=19 prettier=1
-reactApp tools/release.js: @eslint-community/eslint-comments=6 core=138 import-x=19 prettier=1
-reactApp docs/example.js: @eslint-community/eslint-comments=6 core=138 import-x=19 prettier=1
+reactApp src/index.js: @eslint-community/eslint-comments=6 @fs/zion=1 core=139 es-x=49 import-x=24 jsx-a11y=31 prettier=1 react-hooks=2 react=34 you-dont-need-lodash-underscore=71
+reactApp src/App.jsx: @eslint-community/eslint-comments=6 @fs/zion=1 core=139 es-x=49 import-x=24 jsx-a11y=31 prettier=1 react-hooks=2 react=34 you-dont-need-lodash-underscore=71
+reactApp src/App.tsx: @eslint-community/eslint-comments=6 @fs/zion=1 @typescript-eslint=100 core=110 es-x=49 import-x=19 jsx-a11y=31 prettier=1 react-hooks=2 react=34 you-dont-need-lodash-underscore=71
+reactApp src/util.ts: @eslint-community/eslint-comments=6 @fs/zion=1 @typescript-eslint=100 core=110 es-x=49 import-x=19 jsx-a11y=31 prettier=1 react-hooks=2 react=34 you-dont-need-lodash-underscore=71
+reactApp src/types.d.ts: @eslint-community/eslint-comments=6 @fs/zion=1 @typescript-eslint=100 core=110 es-x=49 import-x=19 jsx-a11y=31 prettier=1 react-hooks=2 react=34 you-dont-need-lodash-underscore=71
+reactApp src/module.mjs: @eslint-community/eslint-comments=6 @fs/zion=1 core=139 es-x=49 import-x=24 jsx-a11y=31 prettier=1 react-hooks=2 react=34 you-dont-need-lodash-underscore=71
+reactApp src/legacy.cjs: @eslint-community/eslint-comments=6 @fs/zion=1 core=139 es-x=49 import-x=24 jsx-a11y=31 prettier=1 react-hooks=2 react=34 you-dont-need-lodash-underscore=71
+reactApp src/App.test.js: @eslint-community/eslint-comments=6 @fs/zion=1 core=139 es-x=49 import-x=24 jsx-a11y=31 prettier=1 react-hooks=2 react=34 you-dont-need-lodash-underscore=71
+reactApp src/App.test.tsx: @eslint-community/eslint-comments=6 @fs/zion=1 @typescript-eslint=100 core=110 es-x=49 import-x=19 jsx-a11y=31 prettier=1 react-hooks=2 react=34 you-dont-need-lodash-underscore=71
+reactApp src/setupTests.js: @eslint-community/eslint-comments=6 @fs/zion=1 core=139 es-x=49 import-x=24 jsx-a11y=31 prettier=1 react-hooks=2 react=34 you-dont-need-lodash-underscore=71
+reactApp src/__mocks__/api.js: @eslint-community/eslint-comments=6 @fs/zion=1 core=139 es-x=49 import-x=24 jsx-a11y=31 prettier=1 react-hooks=2 react=34 you-dont-need-lodash-underscore=71
+reactApp src/App.spec.js: @eslint-community/eslint-comments=6 @fs/zion=1 core=139 es-x=49 import-x=24 jsx-a11y=31 prettier=1 react-hooks=2 react=34 you-dont-need-lodash-underscore=71
+reactApp src/App.cy.tsx: @eslint-community/eslint-comments=6 @fs/zion=1 @typescript-eslint=100 core=110 es-x=49 import-x=19 jsx-a11y=31 prettier=1 react-hooks=2 react=34 you-dont-need-lodash-underscore=71
+reactApp cypress/e2e/login.cy.js: @eslint-community/eslint-comments=6 @fs/zion=1 core=139 import-x=24 jsx-a11y=31 prettier=1 react-hooks=2 react=34 you-dont-need-lodash-underscore=71
+reactApp cypress/support/commands.ts: @eslint-community/eslint-comments=6 @fs/zion=1 @typescript-eslint=100 core=110 import-x=19 jsx-a11y=31 prettier=1 react-hooks=2 react=34 you-dont-need-lodash-underscore=71
+reactApp src/App.stories.tsx: @eslint-community/eslint-comments=6 @fs/zion=1 @typescript-eslint=100 core=110 es-x=49 import-x=19 jsx-a11y=31 prettier=1 react-hooks=2 react=34 you-dont-need-lodash-underscore=71
+reactApp .storybook/main.js: @eslint-community/eslint-comments=6 @fs/zion=1 core=139 import-x=24 jsx-a11y=31 prettier=1 react-hooks=2 react=34 you-dont-need-lodash-underscore=71
+reactApp vite.config.mjs: @eslint-community/eslint-comments=6 @fs/zion=1 core=139 import-x=24 jsx-a11y=31 prettier=1 react-hooks=2 react=34 you-dont-need-lodash-underscore=71
+reactApp eslint.config.js: @eslint-community/eslint-comments=6 @fs/zion=1 core=139 import-x=24 jsx-a11y=31 prettier=1 react-hooks=2 react=34 you-dont-need-lodash-underscore=71
+reactApp scripts/build.js: @eslint-community/eslint-comments=6 @fs/zion=1 core=139 import-x=24 jsx-a11y=31 prettier=1 react-hooks=2 react=34 you-dont-need-lodash-underscore=71
+reactApp test/login-spec.js: @eslint-community/eslint-comments=6 @fs/zion=1 core=139 import-x=24 jsx-a11y=31 prettier=1 react-hooks=2 react=34 you-dont-need-lodash-underscore=71
+reactApp tools/release.js: @eslint-community/eslint-comments=6 @fs/zion=1 core=139 import-x=24 jsx-a11y=31 prettier=1 react-hooks=2 react=34 you-dont-need-lodash-underscore=71
+reactApp docs/example.js: @eslint-community/eslint-comments=6 @fs/zion=1 core=139 import-x=24 jsx-a11y=31 prettier=1 react-hooks=2 react=34 you-dont-need-lodash-underscore=71
 reactApp package.json: json=4
 reactApp tsconfig.json: json=4
 reactApp .vscode/settings.json: json=4
 reactApp dist/bundle.js: (ignored)
-nodeService src/index.js: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
-nodeService src/App.jsx: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
-nodeService src/App.tsx: @eslint-community/eslint-comments=6 @typescript-eslint=103 core=108 import-x=16 prettier=1
-nodeService src/util.ts: @eslint-community/eslint-comments=6 @typescript-eslint=103 core=108 import-x=16 prettier=1
-nodeService src/types.d.ts: @eslint-community/eslint-comments=6 @typescript-eslint=103 core=108 import-x=16 prettier=1
-nodeService src/module.mjs: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
-nodeService src/legacy.cjs: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
-nodeService src/App.test.js: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
-nodeService src/App.test.tsx: @eslint-community/eslint-comments=6 @typescript-eslint=103 core=108 import-x=16 prettier=1
-nodeService src/setupTests.js: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
-nodeService src/__mocks__/api.js: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
-nodeService src/App.spec.js: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
-nodeService src/App.cy.tsx: @eslint-community/eslint-comments=6 @typescript-eslint=103 core=108 import-x=16 prettier=1
-nodeService cypress/e2e/login.cy.js: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
-nodeService cypress/support/commands.ts: @eslint-community/eslint-comments=6 @typescript-eslint=103 core=108 import-x=16 prettier=1
-nodeService src/App.stories.tsx: @eslint-community/eslint-comments=6 @typescript-eslint=103 core=108 import-x=16 prettier=1
-nodeService .storybook/main.js: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
-nodeService vite.config.mjs: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
-nodeService eslint.config.js: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
-nodeService scripts/build.js: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
-nodeService test/login-spec.js: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
-nodeService tools/release.js: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
-nodeService docs/example.js: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
+nodeService src/index.js: @eslint-community/eslint-comments=6 core=138 import-x=23 prettier=1
+nodeService src/App.jsx: @eslint-community/eslint-comments=6 core=138 import-x=23 prettier=1
+nodeService src/App.tsx: @eslint-community/eslint-comments=6 @typescript-eslint=100 core=109 import-x=18 prettier=1
+nodeService src/util.ts: @eslint-community/eslint-comments=6 @typescript-eslint=100 core=109 import-x=18 prettier=1
+nodeService src/types.d.ts: @eslint-community/eslint-comments=6 @typescript-eslint=100 core=109 import-x=18 prettier=1
+nodeService src/module.mjs: @eslint-community/eslint-comments=6 core=138 import-x=23 prettier=1
+nodeService src/legacy.cjs: @eslint-community/eslint-comments=6 core=138 import-x=23 prettier=1
+nodeService src/App.test.js: @eslint-community/eslint-comments=6 core=138 import-x=23 prettier=1
+nodeService src/App.test.tsx: @eslint-community/eslint-comments=6 @typescript-eslint=100 core=109 import-x=18 prettier=1
+nodeService src/setupTests.js: @eslint-community/eslint-comments=6 core=138 import-x=23 prettier=1
+nodeService src/__mocks__/api.js: @eslint-community/eslint-comments=6 core=138 import-x=23 prettier=1
+nodeService src/App.spec.js: @eslint-community/eslint-comments=6 core=138 import-x=23 prettier=1
+nodeService src/App.cy.tsx: @eslint-community/eslint-comments=6 @typescript-eslint=100 core=109 import-x=18 prettier=1
+nodeService cypress/e2e/login.cy.js: @eslint-community/eslint-comments=6 core=138 import-x=23 prettier=1
+nodeService cypress/support/commands.ts: @eslint-community/eslint-comments=6 @typescript-eslint=100 core=109 import-x=18 prettier=1
+nodeService src/App.stories.tsx: @eslint-community/eslint-comments=6 @typescript-eslint=100 core=109 import-x=18 prettier=1
+nodeService .storybook/main.js: @eslint-community/eslint-comments=6 core=138 import-x=23 prettier=1
+nodeService vite.config.mjs: @eslint-community/eslint-comments=6 core=138 import-x=23 prettier=1
+nodeService eslint.config.js: @eslint-community/eslint-comments=6 core=138 import-x=23 prettier=1
+nodeService scripts/build.js: @eslint-community/eslint-comments=6 core=138 import-x=23 prettier=1
+nodeService test/login-spec.js: @eslint-community/eslint-comments=6 core=138 import-x=23 prettier=1
+nodeService tools/release.js: @eslint-community/eslint-comments=6 core=138 import-x=23 prettier=1
+nodeService docs/example.js: @eslint-community/eslint-comments=6 core=138 import-x=23 prettier=1
 nodeService package.json: json=4
 nodeService tsconfig.json: json=4
 nodeService .vscode/settings.json: json=4
 nodeService dist/bundle.js: (ignored)
-tooling src/index.js: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
-tooling src/App.jsx: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
-tooling src/App.tsx: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
-tooling src/util.ts: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
-tooling src/types.d.ts: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
-tooling src/module.mjs: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
-tooling src/legacy.cjs: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
-tooling src/App.test.js: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
-tooling src/App.test.tsx: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
-tooling src/setupTests.js: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
-tooling src/__mocks__/api.js: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
-tooling src/App.spec.js: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
-tooling src/App.cy.tsx: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
-tooling cypress/e2e/login.cy.js: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
-tooling cypress/support/commands.ts: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
-tooling src/App.stories.tsx: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
-tooling .storybook/main.js: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
-tooling vite.config.mjs: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
-tooling eslint.config.js: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
-tooling scripts/build.js: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
-tooling test/login-spec.js: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
-tooling tools/release.js: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
-tooling docs/example.js: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
+tooling src/index.js: @eslint-community/eslint-comments=6 core=138 import-x=23 prettier=1
+tooling src/App.jsx: @eslint-community/eslint-comments=6 core=138 import-x=23 prettier=1
+tooling src/App.tsx: @eslint-community/eslint-comments=6 core=138 import-x=23 prettier=1
+tooling src/util.ts: @eslint-community/eslint-comments=6 core=138 import-x=23 prettier=1
+tooling src/types.d.ts: @eslint-community/eslint-comments=6 core=138 import-x=23 prettier=1
+tooling src/module.mjs: @eslint-community/eslint-comments=6 core=138 import-x=23 prettier=1
+tooling src/legacy.cjs: @eslint-community/eslint-comments=6 core=138 import-x=23 prettier=1
+tooling src/App.test.js: @eslint-community/eslint-comments=6 core=138 import-x=23 prettier=1
+tooling src/App.test.tsx: @eslint-community/eslint-comments=6 core=138 import-x=23 prettier=1
+tooling src/setupTests.js: @eslint-community/eslint-comments=6 core=138 import-x=23 prettier=1
+tooling src/__mocks__/api.js: @eslint-community/eslint-comments=6 core=138 import-x=23 prettier=1
+tooling src/App.spec.js: @eslint-community/eslint-comments=6 core=138 import-x=23 prettier=1
+tooling src/App.cy.tsx: @eslint-community/eslint-comments=6 core=138 import-x=23 prettier=1
+tooling cypress/e2e/login.cy.js: @eslint-community/eslint-comments=6 core=138 import-x=23 prettier=1
+tooling cypress/support/commands.ts: @eslint-community/eslint-comments=6 core=138 import-x=23 prettier=1
+tooling src/App.stories.tsx: @eslint-community/eslint-comments=6 core=138 import-x=23 prettier=1
+tooling .storybook/main.js: @eslint-community/eslint-comments=6 core=138 import-x=23 prettier=1
+tooling vite.config.mjs: @eslint-community/eslint-comments=6 core=138 import-x=23 prettier=1
+tooling eslint.config.js: @eslint-community/eslint-comments=6 core=138 import-x=23 prettier=1
+tooling scripts/build.js: @eslint-community/eslint-comments=6 core=138 import-x=23 prettier=1
+tooling test/login-spec.js: @eslint-community/eslint-comments=6 core=138 import-x=23 prettier=1
+tooling tools/release.js: @eslint-community/eslint-comments=6 core=138 import-x=23 prettier=1
+tooling docs/example.js: @eslint-community/eslint-comments=6 core=138 import-x=23 prettier=1
 tooling package.json: json=4
 tooling tsconfig.json: json=4
 tooling .vscode/settings.json: json=4
 tooling dist/bundle.js: (ignored)
+
+`;
+
+exports[`reactApp lint results > fixtures 1`] = `
+
+src/Greeting.tsx
+  6:9 error @typescript-eslint/no-unsafe-assignment
+  6:29 error @typescript-eslint/no-unsafe-call
+  7:3 error @typescript-eslint/no-unsafe-call
+  8:5 error @typescript-eslint/no-floating-promises
+  9:6 warn react-hooks/exhaustive-deps
+  10:17 error @typescript-eslint/no-unnecessary-type-assertion
+  12:42 error @typescript-eslint/no-unsafe-return
+  12:42 error @typescript-eslint/no-unsafe-call
+  12:51 error @typescript-eslint/restrict-plus-operands
+  13:8 error react/jsx-no-leaked-render
+src/legacy.js
+  2:3 error no-var
+  3:13 error eqeqeq
+  3:21 warn no-console
 
 `;
 
@@ -1487,7 +1513,6 @@ parser: typescript-eslint/parser
 + @typescript-eslint/class-literal-property-style = error
 + @typescript-eslint/consistent-generic-constructors = error
 + @typescript-eslint/consistent-indexed-object-style = error
-+ @typescript-eslint/consistent-return = error [{"treatUndefinedAsUnspecified":false}]
 + @typescript-eslint/consistent-type-assertions = error
 + @typescript-eslint/consistent-type-definitions = error ["type"]
 + @typescript-eslint/consistent-type-exports = error [{"fixMixedExportsWithInlineTypeSpecifier":true}]
@@ -1495,7 +1520,6 @@ parser: typescript-eslint/parser
 + @typescript-eslint/default-param-last = error
 + @typescript-eslint/dot-notation = error [{"allowIndexSignaturePropertyAccess":false,"allowKeywords":true,"allowPattern":"","allowPrivateClassPropertyAccess":false,"allowProtectedClassPropertyAccess":false}]
 + @typescript-eslint/explicit-function-return-type = error [{"allowExpressions":true,"allowTypedFunctionExpressions":true,"allowHigherOrderFunctions":true}]
-+ @typescript-eslint/explicit-module-boundary-types = error
 + @typescript-eslint/no-array-constructor = error
 + @typescript-eslint/no-array-delete = error
 + @typescript-eslint/no-base-to-string = error
@@ -1546,12 +1570,11 @@ parser: typescript-eslint/parser
 + @typescript-eslint/no-unsafe-enum-comparison = error
 + @typescript-eslint/no-unsafe-function-type = error
 + @typescript-eslint/no-unsafe-member-access = error
-+ @typescript-eslint/no-unsafe-never = error
 + @typescript-eslint/no-unsafe-return = error
 + @typescript-eslint/no-unsafe-unary-minus = error
 + @typescript-eslint/no-unused-destructure-type-properties = error
-+ @typescript-eslint/no-unused-expressions = error [{"allowShortCircuit":true,"allowTaggedTemplates":false,"allowTernary":true}]
-+ @typescript-eslint/no-unused-vars = error [{"args":"all","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
++ @typescript-eslint/no-unused-expressions = error [{"allowShortCircuit":false,"allowTaggedTemplates":false,"allowTernary":false}]
++ @typescript-eslint/no-unused-vars = error [{"args":"after-used","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
 + @typescript-eslint/no-use-before-define = error [{"functions":false,"classes":true,"variables":true}]
 + @typescript-eslint/no-useless-constructor = error
 + @typescript-eslint/no-useless-default-assignment = error
@@ -1574,13 +1597,13 @@ parser: typescript-eslint/parser
 + @typescript-eslint/prefer-string-starts-ends-with = error
 + @typescript-eslint/related-getter-setter-pairs = error
 + @typescript-eslint/require-await = error
-+ @typescript-eslint/restrict-comparison-operands = error
 + @typescript-eslint/restrict-plus-operands = error [{"allowAny":false,"allowBoolean":false,"allowNullish":false,"allowNumberAndString":false,"allowRegExp":false}]
 + @typescript-eslint/restrict-template-expressions = error [{"allowNumber":true}]
 + @typescript-eslint/return-await = error ["error-handling-correctness-only"]
 + @typescript-eslint/switch-exhaustiveness-check = error [{"considerDefaultExhaustiveForUnions":false,"requireDefaultForNonUnion":true}]
 + @typescript-eslint/triple-slash-reference = error
 + @typescript-eslint/unbound-method = error
++ @typescript-eslint/unified-signatures = error
 + @typescript-eslint/use-unknown-in-catch-callback-variable = error
 - constructor-super
 - default-case
@@ -1637,6 +1660,9 @@ parser: typescript-eslint/parser
 - es-x/no-trailing-dynamic-import-commas
 - getter-return
 - import-x/default
+- import-x/named
+- import-x/namespace
+- import-x/no-named-as-default-member
 - import-x/no-unresolved
 - no-class-assign
 - no-const-assign
@@ -1854,7 +1880,6 @@ parser: typescript-eslint/parser
 + @typescript-eslint/class-literal-property-style = error
 + @typescript-eslint/consistent-generic-constructors = error
 + @typescript-eslint/consistent-indexed-object-style = error
-+ @typescript-eslint/consistent-return = error [{"treatUndefinedAsUnspecified":false}]
 + @typescript-eslint/consistent-type-assertions = error
 + @typescript-eslint/consistent-type-definitions = error ["type"]
 + @typescript-eslint/consistent-type-exports = error [{"fixMixedExportsWithInlineTypeSpecifier":true}]
@@ -1862,7 +1887,6 @@ parser: typescript-eslint/parser
 + @typescript-eslint/default-param-last = error
 + @typescript-eslint/dot-notation = error [{"allowIndexSignaturePropertyAccess":false,"allowKeywords":true,"allowPattern":"","allowPrivateClassPropertyAccess":false,"allowProtectedClassPropertyAccess":false}]
 + @typescript-eslint/explicit-function-return-type = error [{"allowExpressions":true,"allowTypedFunctionExpressions":true,"allowHigherOrderFunctions":true}]
-+ @typescript-eslint/explicit-module-boundary-types = error
 + @typescript-eslint/no-array-constructor = error
 + @typescript-eslint/no-array-delete = error
 + @typescript-eslint/no-base-to-string = error
@@ -1913,12 +1937,11 @@ parser: typescript-eslint/parser
 + @typescript-eslint/no-unsafe-enum-comparison = error
 + @typescript-eslint/no-unsafe-function-type = error
 + @typescript-eslint/no-unsafe-member-access = error
-+ @typescript-eslint/no-unsafe-never = error
 + @typescript-eslint/no-unsafe-return = error
 + @typescript-eslint/no-unsafe-unary-minus = error
 + @typescript-eslint/no-unused-destructure-type-properties = error
-+ @typescript-eslint/no-unused-expressions = error [{"allowShortCircuit":true,"allowTaggedTemplates":false,"allowTernary":true}]
-+ @typescript-eslint/no-unused-vars = error [{"args":"all","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
++ @typescript-eslint/no-unused-expressions = error [{"allowShortCircuit":false,"allowTaggedTemplates":false,"allowTernary":false}]
++ @typescript-eslint/no-unused-vars = error [{"args":"after-used","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
 + @typescript-eslint/no-use-before-define = error [{"functions":false,"classes":true,"variables":true}]
 + @typescript-eslint/no-useless-constructor = error
 + @typescript-eslint/no-useless-default-assignment = error
@@ -1941,13 +1964,13 @@ parser: typescript-eslint/parser
 + @typescript-eslint/prefer-string-starts-ends-with = error
 + @typescript-eslint/related-getter-setter-pairs = error
 + @typescript-eslint/require-await = error
-+ @typescript-eslint/restrict-comparison-operands = error
 + @typescript-eslint/restrict-plus-operands = error [{"allowAny":false,"allowBoolean":false,"allowNullish":false,"allowNumberAndString":false,"allowRegExp":false}]
 + @typescript-eslint/restrict-template-expressions = error [{"allowNumber":true}]
 + @typescript-eslint/return-await = error ["error-handling-correctness-only"]
 + @typescript-eslint/switch-exhaustiveness-check = error [{"considerDefaultExhaustiveForUnions":false,"requireDefaultForNonUnion":true}]
 + @typescript-eslint/triple-slash-reference = error
 + @typescript-eslint/unbound-method = error
++ @typescript-eslint/unified-signatures = error
 + @typescript-eslint/use-unknown-in-catch-callback-variable = error
 - constructor-super
 - default-case
@@ -1955,6 +1978,9 @@ parser: typescript-eslint/parser
 - dot-notation
 - getter-return
 - import-x/default
+- import-x/named
+- import-x/namespace
+- import-x/no-named-as-default-member
 - import-x/no-unresolved
 - no-class-assign
 - no-const-assign
@@ -2006,7 +2032,6 @@ parser: typescript-eslint/parser
 + @typescript-eslint/class-literal-property-style = error
 + @typescript-eslint/consistent-generic-constructors = error
 + @typescript-eslint/consistent-indexed-object-style = error
-+ @typescript-eslint/consistent-return = error [{"treatUndefinedAsUnspecified":false}]
 + @typescript-eslint/consistent-type-assertions = error
 + @typescript-eslint/consistent-type-definitions = error ["type"]
 + @typescript-eslint/consistent-type-exports = error [{"fixMixedExportsWithInlineTypeSpecifier":true}]
@@ -2014,7 +2039,6 @@ parser: typescript-eslint/parser
 + @typescript-eslint/default-param-last = error
 + @typescript-eslint/dot-notation = error [{"allowIndexSignaturePropertyAccess":false,"allowKeywords":true,"allowPattern":"","allowPrivateClassPropertyAccess":false,"allowProtectedClassPropertyAccess":false}]
 + @typescript-eslint/explicit-function-return-type = error [{"allowExpressions":true,"allowTypedFunctionExpressions":true,"allowHigherOrderFunctions":true}]
-+ @typescript-eslint/explicit-module-boundary-types = error
 + @typescript-eslint/no-array-constructor = error
 + @typescript-eslint/no-array-delete = error
 + @typescript-eslint/no-base-to-string = error
@@ -2065,12 +2089,11 @@ parser: typescript-eslint/parser
 + @typescript-eslint/no-unsafe-enum-comparison = error
 + @typescript-eslint/no-unsafe-function-type = error
 + @typescript-eslint/no-unsafe-member-access = error
-+ @typescript-eslint/no-unsafe-never = error
 + @typescript-eslint/no-unsafe-return = error
 + @typescript-eslint/no-unsafe-unary-minus = error
 + @typescript-eslint/no-unused-destructure-type-properties = error
-+ @typescript-eslint/no-unused-expressions = error [{"allowShortCircuit":true,"allowTaggedTemplates":false,"allowTernary":true}]
-+ @typescript-eslint/no-unused-vars = error [{"args":"all","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
++ @typescript-eslint/no-unused-expressions = error [{"allowShortCircuit":false,"allowTaggedTemplates":false,"allowTernary":false}]
++ @typescript-eslint/no-unused-vars = error [{"args":"after-used","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
 + @typescript-eslint/no-use-before-define = error [{"functions":false,"classes":true,"variables":true}]
 + @typescript-eslint/no-useless-constructor = error
 + @typescript-eslint/no-useless-default-assignment = error
@@ -2093,13 +2116,13 @@ parser: typescript-eslint/parser
 + @typescript-eslint/prefer-string-starts-ends-with = error
 + @typescript-eslint/related-getter-setter-pairs = error
 + @typescript-eslint/require-await = error
-+ @typescript-eslint/restrict-comparison-operands = error
 + @typescript-eslint/restrict-plus-operands = error [{"allowAny":false,"allowBoolean":false,"allowNullish":false,"allowNumberAndString":false,"allowRegExp":false}]
 + @typescript-eslint/restrict-template-expressions = error [{"allowNumber":true}]
 + @typescript-eslint/return-await = error ["error-handling-correctness-only"]
 + @typescript-eslint/switch-exhaustiveness-check = error [{"considerDefaultExhaustiveForUnions":false,"requireDefaultForNonUnion":true}]
 + @typescript-eslint/triple-slash-reference = error
 + @typescript-eslint/unbound-method = error
++ @typescript-eslint/unified-signatures = error
 + @typescript-eslint/use-unknown-in-catch-callback-variable = error
 - constructor-super
 - default-case
@@ -2107,6 +2130,9 @@ parser: typescript-eslint/parser
 - dot-notation
 - getter-return
 - import-x/default
+- import-x/named
+- import-x/namespace
+- import-x/no-named-as-default-member
 - import-x/no-unresolved
 - no-class-assign
 - no-const-assign
@@ -2152,7 +2178,6 @@ parser: typescript-eslint/parser
 + @typescript-eslint/class-literal-property-style = error
 + @typescript-eslint/consistent-generic-constructors = error
 + @typescript-eslint/consistent-indexed-object-style = error
-+ @typescript-eslint/consistent-return = error [{"treatUndefinedAsUnspecified":false}]
 + @typescript-eslint/consistent-type-assertions = error
 + @typescript-eslint/consistent-type-definitions = error ["type"]
 + @typescript-eslint/consistent-type-exports = error [{"fixMixedExportsWithInlineTypeSpecifier":true}]
@@ -2160,7 +2185,6 @@ parser: typescript-eslint/parser
 + @typescript-eslint/default-param-last = error
 + @typescript-eslint/dot-notation = error [{"allowIndexSignaturePropertyAccess":false,"allowKeywords":true,"allowPattern":"","allowPrivateClassPropertyAccess":false,"allowProtectedClassPropertyAccess":false}]
 + @typescript-eslint/explicit-function-return-type = error [{"allowExpressions":true,"allowTypedFunctionExpressions":true,"allowHigherOrderFunctions":true}]
-+ @typescript-eslint/explicit-module-boundary-types = error
 + @typescript-eslint/no-array-constructor = error
 + @typescript-eslint/no-array-delete = error
 + @typescript-eslint/no-base-to-string = error
@@ -2211,12 +2235,11 @@ parser: typescript-eslint/parser
 + @typescript-eslint/no-unsafe-enum-comparison = error
 + @typescript-eslint/no-unsafe-function-type = error
 + @typescript-eslint/no-unsafe-member-access = error
-+ @typescript-eslint/no-unsafe-never = error
 + @typescript-eslint/no-unsafe-return = error
 + @typescript-eslint/no-unsafe-unary-minus = error
 + @typescript-eslint/no-unused-destructure-type-properties = error
-+ @typescript-eslint/no-unused-expressions = error [{"allowShortCircuit":true,"allowTaggedTemplates":false,"allowTernary":true}]
-+ @typescript-eslint/no-unused-vars = error [{"args":"all","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
++ @typescript-eslint/no-unused-expressions = error [{"allowShortCircuit":false,"allowTaggedTemplates":false,"allowTernary":false}]
++ @typescript-eslint/no-unused-vars = error [{"args":"after-used","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
 + @typescript-eslint/no-use-before-define = error [{"functions":false,"classes":true,"variables":true}]
 + @typescript-eslint/no-useless-constructor = error
 + @typescript-eslint/no-useless-default-assignment = error
@@ -2239,13 +2262,13 @@ parser: typescript-eslint/parser
 + @typescript-eslint/prefer-string-starts-ends-with = error
 + @typescript-eslint/related-getter-setter-pairs = error
 + @typescript-eslint/require-await = error
-+ @typescript-eslint/restrict-comparison-operands = error
 + @typescript-eslint/restrict-plus-operands = error [{"allowAny":false,"allowBoolean":false,"allowNullish":false,"allowNumberAndString":false,"allowRegExp":false}]
 + @typescript-eslint/restrict-template-expressions = error [{"allowNumber":true}]
 + @typescript-eslint/return-await = error ["error-handling-correctness-only"]
 + @typescript-eslint/switch-exhaustiveness-check = error [{"considerDefaultExhaustiveForUnions":false,"requireDefaultForNonUnion":true}]
 + @typescript-eslint/triple-slash-reference = error
 + @typescript-eslint/unbound-method = error
++ @typescript-eslint/unified-signatures = error
 + @typescript-eslint/use-unknown-in-catch-callback-variable = error
 - constructor-super
 - default-case
@@ -2253,6 +2276,9 @@ parser: typescript-eslint/parser
 - dot-notation
 - getter-return
 - import-x/default
+- import-x/named
+- import-x/namespace
+- import-x/no-named-as-default-member
 - import-x/no-unresolved
 - no-class-assign
 - no-const-assign
@@ -2292,7 +2318,6 @@ parser: typescript-eslint/parser
 + @typescript-eslint/class-literal-property-style = error
 + @typescript-eslint/consistent-generic-constructors = error
 + @typescript-eslint/consistent-indexed-object-style = error
-+ @typescript-eslint/consistent-return = error [{"treatUndefinedAsUnspecified":false}]
 + @typescript-eslint/consistent-type-assertions = error
 + @typescript-eslint/consistent-type-definitions = error ["type"]
 + @typescript-eslint/consistent-type-exports = error [{"fixMixedExportsWithInlineTypeSpecifier":true}]
@@ -2300,7 +2325,6 @@ parser: typescript-eslint/parser
 + @typescript-eslint/default-param-last = error
 + @typescript-eslint/dot-notation = error [{"allowIndexSignaturePropertyAccess":false,"allowKeywords":true,"allowPattern":"","allowPrivateClassPropertyAccess":false,"allowProtectedClassPropertyAccess":false}]
 + @typescript-eslint/explicit-function-return-type = error [{"allowExpressions":true,"allowTypedFunctionExpressions":true,"allowHigherOrderFunctions":true}]
-+ @typescript-eslint/explicit-module-boundary-types = error
 + @typescript-eslint/no-array-constructor = error
 + @typescript-eslint/no-array-delete = error
 + @typescript-eslint/no-base-to-string = error
@@ -2351,12 +2375,11 @@ parser: typescript-eslint/parser
 + @typescript-eslint/no-unsafe-enum-comparison = error
 + @typescript-eslint/no-unsafe-function-type = error
 + @typescript-eslint/no-unsafe-member-access = error
-+ @typescript-eslint/no-unsafe-never = error
 + @typescript-eslint/no-unsafe-return = error
 + @typescript-eslint/no-unsafe-unary-minus = error
 + @typescript-eslint/no-unused-destructure-type-properties = error
-+ @typescript-eslint/no-unused-expressions = error [{"allowShortCircuit":true,"allowTaggedTemplates":false,"allowTernary":true}]
-+ @typescript-eslint/no-unused-vars = error [{"args":"all","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
++ @typescript-eslint/no-unused-expressions = error [{"allowShortCircuit":false,"allowTaggedTemplates":false,"allowTernary":false}]
++ @typescript-eslint/no-unused-vars = error [{"args":"after-used","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
 + @typescript-eslint/no-use-before-define = error [{"functions":false,"classes":true,"variables":true}]
 + @typescript-eslint/no-useless-constructor = error
 + @typescript-eslint/no-useless-default-assignment = error
@@ -2379,13 +2402,13 @@ parser: typescript-eslint/parser
 + @typescript-eslint/prefer-string-starts-ends-with = error
 + @typescript-eslint/related-getter-setter-pairs = error
 + @typescript-eslint/require-await = error
-+ @typescript-eslint/restrict-comparison-operands = error
 + @typescript-eslint/restrict-plus-operands = error [{"allowAny":false,"allowBoolean":false,"allowNullish":false,"allowNumberAndString":false,"allowRegExp":false}]
 + @typescript-eslint/restrict-template-expressions = error [{"allowNumber":true}]
 + @typescript-eslint/return-await = error ["error-handling-correctness-only"]
 + @typescript-eslint/switch-exhaustiveness-check = error [{"considerDefaultExhaustiveForUnions":false,"requireDefaultForNonUnion":true}]
 + @typescript-eslint/triple-slash-reference = error
 + @typescript-eslint/unbound-method = error
++ @typescript-eslint/unified-signatures = error
 + @typescript-eslint/use-unknown-in-catch-callback-variable = error
 - constructor-super
 - default-case
@@ -2393,6 +2416,9 @@ parser: typescript-eslint/parser
 - dot-notation
 - getter-return
 - import-x/default
+- import-x/named
+- import-x/namespace
+- import-x/no-named-as-default-member
 - import-x/no-unresolved
 - no-class-assign
 - no-const-assign
@@ -2436,6 +2462,7 @@ parser: espree
 @eslint-community/eslint-comments/no-unlimited-disable = error
 @eslint-community/eslint-comments/no-unused-enable = error
 @eslint-community/eslint-comments/require-description = error
+@fs/zion/logical-over-directional = warn
 array-callback-return = error [{"allowImplicit":true,"checkForEach":false,"allowVoid":false}]
 block-scoped-var = error
 constructor-super = error
@@ -2499,8 +2526,11 @@ getter-return = error [{"allowImplicit":false}]
 grouped-accessor-pairs = error ["anyOrder",{"enforceForTSTypes":false}]
 guard-for-in = error
 import-x/default = error
+import-x/export = error
 import-x/extensions = error ["ignorePackages",{"js":"never","jsx":"never","ts":"never","tsx":"never","mjs":"never","mts":"never"}]
 import-x/first = error
+import-x/named = error
+import-x/namespace = error
 import-x/newline-after-import = error
 import-x/no-absolute-path = error
 import-x/no-amd = error
@@ -2510,6 +2540,8 @@ import-x/no-dynamic-require = error
 import-x/no-extraneous-dependencies = error [{"devDependencies":["**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/setupTests.{js,ts,jsx,tsx}","**/__mocks__/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.spec.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.cy.{js,jsx,ts,tsx}","**/*.spec.{js,jsx,ts,tsx}","cypress/**/*.{js,jsx,ts,tsx}","**/*.stories.{js,jsx,ts,tsx}","**/*.config.{js,mjs,cjs,ts,mts,cts}",".storybook/**","**/demo/**","**/docs/**","**/fixtures/**","**/__mocks__/**","scripts/**","test/**"],"includeTypes":false}]
 import-x/no-import-module-exports = error
 import-x/no-mutable-exports = error
+import-x/no-named-as-default = warn
+import-x/no-named-as-default-member = warn
 import-x/no-named-default = error
 import-x/no-relative-packages = error
 import-x/no-self-import = error
@@ -2517,6 +2549,37 @@ import-x/no-unresolved = error
 import-x/no-useless-path-segments = error [{"commonjs":true}]
 import-x/no-webpack-loader-syntax = error
 import-x/order = error [{"groups":[["builtin","external","internal"]],"distinctGroup":true,"sortTypesGroup":false,"forceFix":false,"named":false,"warnOnUnassignedImports":false}]
+jsx-a11y/alt-text = error
+jsx-a11y/anchor-has-content = error
+jsx-a11y/anchor-is-valid = error
+jsx-a11y/aria-activedescendant-has-tabindex = error
+jsx-a11y/aria-props = error
+jsx-a11y/aria-proptypes = error
+jsx-a11y/aria-role = error
+jsx-a11y/aria-unsupported-elements = error
+jsx-a11y/autocomplete-valid = error
+jsx-a11y/click-events-have-key-events = error
+jsx-a11y/heading-has-content = error
+jsx-a11y/html-has-lang = error
+jsx-a11y/iframe-has-title = error
+jsx-a11y/img-redundant-alt = error
+jsx-a11y/interactive-supports-focus = error [{"tabbable":["button","checkbox","link","progressbar","searchbox","slider","spinbutton","switch","textbox"]}]
+jsx-a11y/label-has-associated-control = error [{"assert":"either"}]
+jsx-a11y/media-has-caption = error
+jsx-a11y/mouse-events-have-key-events = error
+jsx-a11y/no-access-key = error
+jsx-a11y/no-autofocus = error
+jsx-a11y/no-distracting-elements = error
+jsx-a11y/no-interactive-element-to-noninteractive-role = error
+jsx-a11y/no-noninteractive-element-interactions = error [{"body":["onError","onLoad"],"iframe":["onError","onLoad"],"img":["onError","onLoad"]}]
+jsx-a11y/no-noninteractive-element-to-interactive-role = error
+jsx-a11y/no-noninteractive-tabindex = error
+jsx-a11y/no-redundant-roles = error
+jsx-a11y/no-static-element-interactions = error
+jsx-a11y/role-has-required-aria-props = error
+jsx-a11y/role-supports-aria-props = error
+jsx-a11y/scope = error
+jsx-a11y/tabindex-no-positive = error
 max-classes-per-file = error [1]
 new-cap = error [{"capIsNew":false,"capIsNewExceptions":["Array","Boolean","Date","Error","Function","Number","Object","RegExp","String","Symbol","BigInt"],"newIsCap":true,"newIsCapExceptions":[],"properties":true}]
 no-alert = warn
@@ -2555,6 +2618,7 @@ no-extra-label = error
 no-fallthrough = error [{"allowEmptyCase":false,"reportUnusedFallthroughComment":false}]
 no-func-assign = error
 no-global-assign = error [{"exceptions":[]}]
+no-implicit-coercion = error [{"allow":["!!"],"boolean":true,"disallowTemplateShorthand":false,"number":true,"string":true}]
 no-implied-eval = error
 no-import-assign = error
 no-invalid-regexp = error [{}]
@@ -2626,7 +2690,7 @@ no-with = error
 object-shorthand = error ["always",{"avoidQuotes":true,"ignoreConstructors":false}]
 one-var = error ["never"]
 operator-assignment = error ["always"]
-prefer-const = error [{"destructuring":"all","ignoreReadBeforeAssign":true}]
+prefer-const = error [{"destructuring":"all","ignoreReadBeforeAssign":false}]
 prefer-exponentiation-operator = error
 prefer-numeric-literals = error
 prefer-object-spread = error
@@ -2637,12 +2701,119 @@ prefer-spread = error
 prefer-template = error
 prettier/prettier = warn [{"printWidth":120,"singleQuote":true,"semi":false,"trailingComma":"es5"}]
 radix = error ["always"]
+react-hooks/exhaustive-deps = warn
+react-hooks/rules-of-hooks = error
+react/button-has-type = error
+react/display-name = error
+react/hook-use-state = warn
+react/jsx-boolean-value = error ["never"]
+react/jsx-curly-brace-presence = error [{"props":"never","children":"never"}]
+react/jsx-fragments = error ["syntax"]
+react/jsx-key = error
+react/jsx-no-bind = error [{"ignoreRefs":true,"allowArrowFunctions":true,"allowFunctions":true,"allowBind":false,"ignoreDOMComponents":true}]
+react/jsx-no-comment-textnodes = error
+react/jsx-no-constructed-context-values = error
+react/jsx-no-duplicate-props = error
+react/jsx-no-leaked-render = error [{"validStrategies":["ternary","coerce"]}]
+react/jsx-no-script-url = error
+react/jsx-no-target-blank = error
+react/jsx-no-undef = error
+react/jsx-no-useless-fragment = error [{"allowExpressions":true}]
+react/jsx-pascal-case = error
+react/jsx-uses-vars = error
+react/no-array-index-key = warn
+react/no-children-prop = error
+react/no-danger = warn
+react/no-danger-with-children = error
+react/no-deprecated = error
+react/no-direct-mutation-state = error
+react/no-find-dom-node = error
+react/no-invalid-html-attribute = error
+react/no-is-mounted = error
+react/no-render-return-value = error
+react/no-string-refs = error
+react/no-this-in-sfc = error
+react/no-unescaped-entities = error
+react/no-unstable-nested-components = error
+react/require-render-return = error
+react/self-closing-comp = error
 require-yield = error
 symbol-description = error
 use-isnan = error [{"enforceForIndexOf":false,"enforceForSwitchCase":true}]
 valid-typeof = error [{"requireStringLiterals":false}]
 vars-on-top = error
 yoda = error ["never",{"exceptRange":false,"onlyEquality":false}]
+you-dont-need-lodash-underscore/all = warn
+you-dont-need-lodash-underscore/any = warn
+you-dont-need-lodash-underscore/assign = error
+you-dont-need-lodash-underscore/bind = error
+you-dont-need-lodash-underscore/capitalize = error
+you-dont-need-lodash-underscore/cast-array = error
+you-dont-need-lodash-underscore/collect = warn
+you-dont-need-lodash-underscore/concat = error
+you-dont-need-lodash-underscore/contains = warn
+you-dont-need-lodash-underscore/defaults = error
+you-dont-need-lodash-underscore/detect = error
+you-dont-need-lodash-underscore/drop = error
+you-dont-need-lodash-underscore/drop-right = error
+you-dont-need-lodash-underscore/each = warn
+you-dont-need-lodash-underscore/ends-with = error
+you-dont-need-lodash-underscore/entries = error
+you-dont-need-lodash-underscore/every = warn
+you-dont-need-lodash-underscore/extend-own = error
+you-dont-need-lodash-underscore/fill = error
+you-dont-need-lodash-underscore/filter = warn
+you-dont-need-lodash-underscore/find = warn
+you-dont-need-lodash-underscore/find-index = warn
+you-dont-need-lodash-underscore/first = error
+you-dont-need-lodash-underscore/flatten = error
+you-dont-need-lodash-underscore/foldl = warn
+you-dont-need-lodash-underscore/foldr = warn
+you-dont-need-lodash-underscore/for-each = warn
+you-dont-need-lodash-underscore/get = warn
+you-dont-need-lodash-underscore/head = error
+you-dont-need-lodash-underscore/includes = warn
+you-dont-need-lodash-underscore/index-of = error
+you-dont-need-lodash-underscore/inject = warn
+you-dont-need-lodash-underscore/is-array = error
+you-dont-need-lodash-underscore/is-array-buffer = warn
+you-dont-need-lodash-underscore/is-date = error
+you-dont-need-lodash-underscore/is-finite = error
+you-dont-need-lodash-underscore/is-function = error
+you-dont-need-lodash-underscore/is-integer = error
+you-dont-need-lodash-underscore/is-nan = error
+you-dont-need-lodash-underscore/is-nil = error
+you-dont-need-lodash-underscore/is-null = error
+you-dont-need-lodash-underscore/is-string = error
+you-dont-need-lodash-underscore/is-undefined = error
+you-dont-need-lodash-underscore/join = error
+you-dont-need-lodash-underscore/keys = error
+you-dont-need-lodash-underscore/last = error
+you-dont-need-lodash-underscore/last-index-of = error
+you-dont-need-lodash-underscore/map = warn
+you-dont-need-lodash-underscore/omit = error
+you-dont-need-lodash-underscore/pad-end = error
+you-dont-need-lodash-underscore/pad-start = error
+you-dont-need-lodash-underscore/pairs = error
+you-dont-need-lodash-underscore/reduce = warn
+you-dont-need-lodash-underscore/reduce-right = warn
+you-dont-need-lodash-underscore/repeat = error
+you-dont-need-lodash-underscore/replace = error
+you-dont-need-lodash-underscore/reverse = error
+you-dont-need-lodash-underscore/select = warn
+you-dont-need-lodash-underscore/size = warn
+you-dont-need-lodash-underscore/slice = error
+you-dont-need-lodash-underscore/some = warn
+you-dont-need-lodash-underscore/split = error
+you-dont-need-lodash-underscore/starts-with = error
+you-dont-need-lodash-underscore/take-right = warn
+you-dont-need-lodash-underscore/to-lower = error
+you-dont-need-lodash-underscore/to-pairs = error
+you-dont-need-lodash-underscore/to-upper = error
+you-dont-need-lodash-underscore/trim = error
+you-dont-need-lodash-underscore/union-by = warn
+you-dont-need-lodash-underscore/uniq = error
+you-dont-need-lodash-underscore/values = error
 
 `;
 
@@ -2675,7 +2846,6 @@ parser: typescript-eslint/parser
 + @typescript-eslint/class-literal-property-style = error
 + @typescript-eslint/consistent-generic-constructors = error
 + @typescript-eslint/consistent-indexed-object-style = error
-+ @typescript-eslint/consistent-return = error [{"treatUndefinedAsUnspecified":false}]
 + @typescript-eslint/consistent-type-assertions = error
 + @typescript-eslint/consistent-type-definitions = error ["type"]
 + @typescript-eslint/consistent-type-exports = error [{"fixMixedExportsWithInlineTypeSpecifier":true}]
@@ -2683,7 +2853,6 @@ parser: typescript-eslint/parser
 + @typescript-eslint/default-param-last = error
 + @typescript-eslint/dot-notation = error [{"allowIndexSignaturePropertyAccess":false,"allowKeywords":true,"allowPattern":"","allowPrivateClassPropertyAccess":false,"allowProtectedClassPropertyAccess":false}]
 + @typescript-eslint/explicit-function-return-type = error [{"allowExpressions":true,"allowTypedFunctionExpressions":true,"allowHigherOrderFunctions":true}]
-+ @typescript-eslint/explicit-module-boundary-types = error
 + @typescript-eslint/no-array-constructor = error
 + @typescript-eslint/no-array-delete = error
 + @typescript-eslint/no-base-to-string = error
@@ -2734,12 +2903,11 @@ parser: typescript-eslint/parser
 + @typescript-eslint/no-unsafe-enum-comparison = error
 + @typescript-eslint/no-unsafe-function-type = error
 + @typescript-eslint/no-unsafe-member-access = error
-+ @typescript-eslint/no-unsafe-never = error
 + @typescript-eslint/no-unsafe-return = error
 + @typescript-eslint/no-unsafe-unary-minus = error
 + @typescript-eslint/no-unused-destructure-type-properties = error
-+ @typescript-eslint/no-unused-expressions = error [{"allowShortCircuit":true,"allowTaggedTemplates":false,"allowTernary":true}]
-+ @typescript-eslint/no-unused-vars = error [{"args":"all","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
++ @typescript-eslint/no-unused-expressions = error [{"allowShortCircuit":false,"allowTaggedTemplates":false,"allowTernary":false}]
++ @typescript-eslint/no-unused-vars = error [{"args":"after-used","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
 + @typescript-eslint/no-use-before-define = error [{"functions":false,"classes":true,"variables":true}]
 + @typescript-eslint/no-useless-constructor = error
 + @typescript-eslint/no-useless-default-assignment = error
@@ -2762,13 +2930,13 @@ parser: typescript-eslint/parser
 + @typescript-eslint/prefer-string-starts-ends-with = error
 + @typescript-eslint/related-getter-setter-pairs = error
 + @typescript-eslint/require-await = error
-+ @typescript-eslint/restrict-comparison-operands = error
 + @typescript-eslint/restrict-plus-operands = error [{"allowAny":false,"allowBoolean":false,"allowNullish":false,"allowNumberAndString":false,"allowRegExp":false}]
 + @typescript-eslint/restrict-template-expressions = error [{"allowNumber":true}]
 + @typescript-eslint/return-await = error ["error-handling-correctness-only"]
 + @typescript-eslint/switch-exhaustiveness-check = error [{"considerDefaultExhaustiveForUnions":false,"requireDefaultForNonUnion":true}]
 + @typescript-eslint/triple-slash-reference = error
 + @typescript-eslint/unbound-method = error
++ @typescript-eslint/unified-signatures = error
 + @typescript-eslint/use-unknown-in-catch-callback-variable = error
 - constructor-super
 - default-case
@@ -2776,6 +2944,9 @@ parser: typescript-eslint/parser
 - dot-notation
 - getter-return
 - import-x/default
+- import-x/named
+- import-x/namespace
+- import-x/no-named-as-default-member
 - import-x/no-unresolved
 - no-class-assign
 - no-const-assign
@@ -2815,7 +2986,6 @@ parser: typescript-eslint/parser
 + @typescript-eslint/class-literal-property-style = error
 + @typescript-eslint/consistent-generic-constructors = error
 + @typescript-eslint/consistent-indexed-object-style = error
-+ @typescript-eslint/consistent-return = error [{"treatUndefinedAsUnspecified":false}]
 + @typescript-eslint/consistent-type-assertions = error
 + @typescript-eslint/consistent-type-definitions = error ["type"]
 + @typescript-eslint/consistent-type-exports = error [{"fixMixedExportsWithInlineTypeSpecifier":true}]
@@ -2823,7 +2993,6 @@ parser: typescript-eslint/parser
 + @typescript-eslint/default-param-last = error
 + @typescript-eslint/dot-notation = error [{"allowIndexSignaturePropertyAccess":false,"allowKeywords":true,"allowPattern":"","allowPrivateClassPropertyAccess":false,"allowProtectedClassPropertyAccess":false}]
 + @typescript-eslint/explicit-function-return-type = error [{"allowExpressions":true,"allowTypedFunctionExpressions":true,"allowHigherOrderFunctions":true}]
-+ @typescript-eslint/explicit-module-boundary-types = error
 + @typescript-eslint/no-array-constructor = error
 + @typescript-eslint/no-array-delete = error
 + @typescript-eslint/no-base-to-string = error
@@ -2874,12 +3043,11 @@ parser: typescript-eslint/parser
 + @typescript-eslint/no-unsafe-enum-comparison = error
 + @typescript-eslint/no-unsafe-function-type = error
 + @typescript-eslint/no-unsafe-member-access = error
-+ @typescript-eslint/no-unsafe-never = error
 + @typescript-eslint/no-unsafe-return = error
 + @typescript-eslint/no-unsafe-unary-minus = error
 + @typescript-eslint/no-unused-destructure-type-properties = error
-+ @typescript-eslint/no-unused-expressions = error [{"allowShortCircuit":true,"allowTaggedTemplates":false,"allowTernary":true}]
-+ @typescript-eslint/no-unused-vars = error [{"args":"all","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
++ @typescript-eslint/no-unused-expressions = error [{"allowShortCircuit":false,"allowTaggedTemplates":false,"allowTernary":false}]
++ @typescript-eslint/no-unused-vars = error [{"args":"after-used","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
 + @typescript-eslint/no-use-before-define = error [{"functions":false,"classes":true,"variables":true}]
 + @typescript-eslint/no-useless-constructor = error
 + @typescript-eslint/no-useless-default-assignment = error
@@ -2902,13 +3070,13 @@ parser: typescript-eslint/parser
 + @typescript-eslint/prefer-string-starts-ends-with = error
 + @typescript-eslint/related-getter-setter-pairs = error
 + @typescript-eslint/require-await = error
-+ @typescript-eslint/restrict-comparison-operands = error
 + @typescript-eslint/restrict-plus-operands = error [{"allowAny":false,"allowBoolean":false,"allowNullish":false,"allowNumberAndString":false,"allowRegExp":false}]
 + @typescript-eslint/restrict-template-expressions = error [{"allowNumber":true}]
 + @typescript-eslint/return-await = error ["error-handling-correctness-only"]
 + @typescript-eslint/switch-exhaustiveness-check = error [{"considerDefaultExhaustiveForUnions":false,"requireDefaultForNonUnion":true}]
 + @typescript-eslint/triple-slash-reference = error
 + @typescript-eslint/unbound-method = error
++ @typescript-eslint/unified-signatures = error
 + @typescript-eslint/use-unknown-in-catch-callback-variable = error
 - constructor-super
 - default-case
@@ -2916,6 +3084,9 @@ parser: typescript-eslint/parser
 - dot-notation
 - getter-return
 - import-x/default
+- import-x/named
+- import-x/namespace
+- import-x/no-named-as-default-member
 - import-x/no-unresolved
 - no-class-assign
 - no-const-assign
@@ -3249,7 +3420,10 @@ getter-return = error [{"allowImplicit":false}]
 grouped-accessor-pairs = error ["anyOrder",{"enforceForTSTypes":false}]
 guard-for-in = error
 import-x/default = error
+import-x/export = error
 import-x/first = error
+import-x/named = error
+import-x/namespace = error
 import-x/newline-after-import = error
 import-x/no-absolute-path = error
 import-x/no-amd = error
@@ -3259,6 +3433,8 @@ import-x/no-dynamic-require = error
 import-x/no-extraneous-dependencies = error [{"devDependencies":["**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/setupTests.{js,ts,jsx,tsx}","**/__mocks__/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.spec.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.cy.{js,jsx,ts,tsx}","**/*.spec.{js,jsx,ts,tsx}","cypress/**/*.{js,jsx,ts,tsx}","**/*.stories.{js,jsx,ts,tsx}","**/*.config.{js,mjs,cjs,ts,mts,cts}",".storybook/**","**/demo/**","**/docs/**","**/fixtures/**","**/__mocks__/**","scripts/**","test/**"],"includeTypes":false}]
 import-x/no-import-module-exports = error
 import-x/no-mutable-exports = error
+import-x/no-named-as-default = warn
+import-x/no-named-as-default-member = warn
 import-x/no-named-default = error
 import-x/no-relative-packages = error
 import-x/no-self-import = error
@@ -3303,6 +3479,7 @@ no-extra-label = error
 no-fallthrough = error [{"allowEmptyCase":false,"reportUnusedFallthroughComment":false}]
 no-func-assign = error
 no-global-assign = error [{"exceptions":[]}]
+no-implicit-coercion = error [{"allow":["!!"],"boolean":true,"disallowTemplateShorthand":false,"number":true,"string":true}]
 no-implied-eval = error
 no-import-assign = error
 no-invalid-regexp = error [{}]
@@ -3374,7 +3551,7 @@ no-with = error
 object-shorthand = error ["always",{"avoidQuotes":true,"ignoreConstructors":false}]
 one-var = error ["never"]
 operator-assignment = error ["always"]
-prefer-const = error [{"destructuring":"all","ignoreReadBeforeAssign":true}]
+prefer-const = error [{"destructuring":"all","ignoreReadBeforeAssign":false}]
 prefer-exponentiation-operator = error
 prefer-numeric-literals = error
 prefer-object-spread = error

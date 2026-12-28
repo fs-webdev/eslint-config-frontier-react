@@ -1,0 +1,58 @@
+// React components: eslint-plugin-react, react-hooks, jsx-a11y (strict) and the zion RTL rule. The airbnb react
+// rules for prop-types and class components are gone; the ones kept are listed in RULES.md.
+import react from 'eslint-plugin-react'
+import reactHooks from 'eslint-plugin-react-hooks'
+import jsxA11y from 'eslint-plugin-jsx-a11y'
+import zion from '@fs/eslint-plugin-zion'
+import { CODE_FILES } from '../files.js'
+import { withPluginsEverywhere } from '../utils.js'
+
+export default withPluginsEverywhere('fs/react', [
+  { ...react.configs.flat.recommended, name: 'fs/react/recommended', files: CODE_FILES },
+  { ...react.configs.flat['jsx-runtime'], name: 'fs/react/jsx-runtime', files: CODE_FILES },
+  { ...jsxA11y.flatConfigs.strict, name: 'fs/react/jsx-a11y', files: CODE_FILES },
+  {
+    name: 'fs/react/rules',
+    files: CODE_FILES,
+    plugins: { 'react-hooks': reactHooks, '@fs/zion': zion },
+    languageOptions: { parserOptions: { ecmaFeatures: { jsx: true } } },
+    settings: { react: { version: 'detect' } },
+    rules: {
+      'react-hooks/rules-of-hooks': 'error',
+      'react-hooks/exhaustive-deps': 'warn',
+
+      'react/prop-types': 'off',
+      'react/no-unknown-property': 'off', // custom props for css (is-desktop) and layout parents (columns, growX)
+      'react/button-has-type': 'error',
+      'react/hook-use-state': 'warn',
+      'react/jsx-boolean-value': ['error', 'never'],
+      'react/jsx-curly-brace-presence': ['error', { props: 'never', children: 'never' }],
+      'react/jsx-fragments': ['error', 'syntax'],
+      'react/jsx-no-bind': [
+        'error',
+        {
+          ignoreRefs: true,
+          allowArrowFunctions: true,
+          allowFunctions: true,
+          allowBind: false,
+          ignoreDOMComponents: true,
+        },
+      ],
+      'react/jsx-no-constructed-context-values': 'error',
+      'react/jsx-no-leaked-render': ['error', { validStrategies: ['ternary', 'coerce'] }],
+      'react/jsx-no-script-url': 'error',
+      'react/jsx-no-useless-fragment': ['error', { allowExpressions: true }],
+      'react/jsx-pascal-case': 'error',
+      'react/no-array-index-key': 'warn',
+      'react/no-danger': 'warn',
+      'react/no-invalid-html-attribute': 'error',
+      'react/no-this-in-sfc': 'error',
+      'react/no-unstable-nested-components': 'error',
+      'react/self-closing-comp': 'error',
+
+      'jsx-a11y/label-has-associated-control': ['error', { assert: 'either' }],
+
+      '@fs/zion/logical-over-directional': 'warn',
+    },
+  },
+])

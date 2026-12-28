@@ -4,8 +4,10 @@ import base from './configs/base.js'
 import browser from './configs/browser.js'
 import esx from './configs/esx.js'
 import json from './configs/json.js'
+import lodash from './configs/lodash.js'
 import node from './configs/node.js'
 import prettier from './configs/prettier.js'
+import react from './configs/react.js'
 import typescript from './configs/typescript.js'
 import { CRA_IGNORES } from './files.js'
 import { scope } from './utils.js'
@@ -26,6 +28,8 @@ export function reactApp() {
     ...base,
     ...browser,
     ...typescript,
+    ...react,
+    ...lodash,
     ...scope(esx, { files: ['src/**'] }),
     ...json,
     ...prettier,

@@ -50,7 +50,9 @@ describe('every layer resolves on its own', () => {
     browser: 'src/legacy.js',
     node: 'src/legacy.js',
     typescript: 'src/Greeting.tsx',
+    react: 'src/Greeting.tsx',
     esx: 'src/legacy.js',
+    lodash: 'src/legacy.js',
     jsdoc: 'src/legacy.js',
     json: 'package.json',
     prettier: 'src/legacy.js',
@@ -69,9 +71,13 @@ describe('every layer resolves on its own', () => {
 describe('reactApp preset', () => {
   const config = presets.reactApp()
 
-  it('lints a component with type-aware rules', async () => {
+  it('lints a component with type-aware, hooks and React rules', async () => {
     const fired = await lint(config, 'src/Greeting.tsx')
-    for (const rule of ['@typescript-eslint/no-floating-promises']) {
+    for (const rule of [
+      'react-hooks/exhaustive-deps',
+      '@typescript-eslint/no-floating-promises',
+      'react/jsx-no-leaked-render',
+    ]) {
       assert.ok(fired.has(rule), `expected ${rule} in ${[...fired].join(', ')}`)
     }
   })

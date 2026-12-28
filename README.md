@@ -41,7 +41,9 @@ Build your own list when no preset fits. Keep `base` first and `prettier` last.
 | `browser` | Browser globals, confusing-globals guard, extensionless imports |
 | `node` | Node globals, `console` allowed |
 | `typescript` | typescript-eslint `strictTypeChecked` + `stylisticTypeChecked` for `*.ts(x)`, via the project service |
+| `react` | eslint-plugin-react, react-hooks, jsx-a11y (strict), zion's `logical-over-directional` |
 | `esx` | ES2022 syntax and API limit for shipped browser code |
+| `lodash` | Native replacements for lodash calls |
 | `json` | JSON, and JSONC for tsconfig and editor settings |
 | `jsdoc` | Optional JSDoc checks for JavaScript |
 | `prettier` | Prettier as a lint rule with the shared options |
