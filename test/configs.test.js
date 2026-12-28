@@ -71,6 +71,13 @@ describe('every layer resolves on its own', () => {
 describe('reactApp preset', () => {
   const config = presets.reactApp()
 
+  it('reports accessibility and directional-style problems in JSX', async () => {
+    const fired = await lint(config, 'src/Banner.tsx')
+    for (const rule of ['jsx-a11y/alt-text', '@fs/zion/logical-over-directional']) {
+      assert.ok(fired.has(rule), `expected ${rule} in ${[...fired].join(', ')}`)
+    }
+  })
+
   it('suggests native replacements for lodash calls', async () => {
     const code = "import _ from 'lodash'\n\nexport const doubled = _.map([1, 2], (n) => n * 2)\n"
     const [result] = await eslintFor(config).lintText(code, { filePath: 'src/doubled.js' })
