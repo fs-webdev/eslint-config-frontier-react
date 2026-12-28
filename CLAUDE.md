@@ -15,7 +15,7 @@ A shared ESLint config package (`@fs/eslint-config-frontier-react`) consumed by 
 - It symlinks the package into its own `node_modules/@fs/`, because `index.js` extends its siblings by package name (`@fs/eslint-config-frontier-react/react`), which otherwise only resolves downstream.
 - Override-only configs (`json.js` → `*.json`, `typescript.js` → `*.ts?(x)`, `esx.js` via `src/**` in `index.js`) are resolved against several target paths, since a single `.js` path would report them as empty.
 
-Notes on the workflow itself: `npm install`, not `npm ci`, and no `cache: npm` — `package-lock.json` is gitignored here, and setup-node's npm cache hard-fails without a lockfile. setup-node has a `registry-url` and no `scope`, so every package installs through jfrog, the way consumers get them; a scope would send only `@fs/*` there and fetch the rest from registry.npmjs.org.
+Notes on the workflow itself: `npm install`, not `npm ci`, and no `cache: npm` — `package-lock.json` is gitignored here, and setup-node's npm cache hard-fails without a lockfile. setup-node has a `registry-url` and no `scope`, so every package installs through jfrog.
 
 ## Publishing
 
