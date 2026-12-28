@@ -60,12 +60,22 @@ export default [
 ### TypeScript
 
 The `typescript` layer reads types through the project service, which finds each file's nearest `tsconfig.json`.
-Set `tsconfigRootDir` in your config when ESLint runs from another folder, and add files no tsconfig includes to
-`allowDefaultProject`:
+Set `tsconfigRootDir` in your config when ESLint runs from another folder, and list files no tsconfig includes in
+`projectService.allowDefaultProject`:
 
 ```js
-{ languageOptions: { parserOptions: { tsconfigRootDir: import.meta.dirname } } }
+{
+  languageOptions: {
+    parserOptions: {
+      projectService: { allowDefaultProject: ['*.config.js'] },
+      tsconfigRootDir: import.meta.dirname,
+    },
+  },
+}
 ```
+
+ESLint doesn't report TypeScript's own errors, and the layer turns off the `import-x` checks TypeScript covers
+(unresolved modules, missing named and default exports), so run `tsc --noEmit` in CI as well.
 
 ### Prettier
 

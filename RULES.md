@@ -14,7 +14,7 @@ reference). Measured against tree-person-r9's resolved config on 2026-12-22.
 | `strict` | ES modules and Babel output are already strict, so a `'use strict'` directive does nothing |
 | `global-require`, `no-buffer-constructor`, `no-new-require`, `no-path-concat`, `no-return-await`, `no-new-object`, `no-new-symbol` | Deprecated in ESLint 9; replacements (`no-object-constructor`, `return-await`, `no-new-native-nonconstructor`) are on |
 | `no-continue`, `no-underscore-dangle`, `class-methods-use-this`, `no-restricted-properties`, `for...of` in `no-restricted-syntax` | Style preferences with many disables and no bugs caught |
-| `import/no-unresolved`, `import/named`, `import/default`, `import/namespace` on TypeScript | TypeScript already checks these |
+| `import/no-unresolved`, `import/named`, `import/default`, `import/namespace`, `import/no-named-as-default-member` on TypeScript | TypeScript checks these when the repo runs `tsc`; typescript-eslint recommends turning them off |
 | `@babel/no-unused-expressions` | `no-unused-expressions` / typescript-eslint's version replace it; no Babel parser any more |
 | `import-x/no-named-as-default`, `import-x/no-named-as-default-member` | Warnings in import-x `recommended` that flag packages exporting a default and a member of the same name, which is common and intended |
 | `import-x/named`, `import-x/namespace`, `import-x/export` | From import-x `recommended`, and already off for TypeScript. They give false positives on JavaScript (dynamic keys, `export *` they can't follow), and the way to get this safety is moving to TypeScript, where `tsc` reports missing and duplicate exports without them (zion trial: 23, 18 and 21 reports) |
