@@ -69,8 +69,8 @@ set, and cypress recommended with the mocha structure rules.
 
 | Rule | Level | Why |
 | --- | --- | --- |
-| `max-lines` 400, `max-lines-per-function` 150 | warn | Agents grow one file instead of adding a new one |
-| `max-depth` 4, `max-params` 4 | warn | Deep nesting and long parameter lists hide mistakes |
+| `max-lines` 400, `max-lines-per-function` 150 (not in test and dev files) | warn | Agents grow one file instead of adding a new one |
+| `max-depth` 4, `max-params` 4 (not in test and dev files) | warn | Deep nesting and long parameter lists hide mistakes |
 | `@typescript-eslint/no-explicit-any`, `no-unsafe-*` (`no-unsafe-*` off in test and dev files) | error | `any` turns off every other type check |
 | `@typescript-eslint/no-non-null-assertion`, `consistent-type-assertions` (no object-literal assertions), `no-unnecessary-type-assertion` (`no-non-null-assertion` warns in test and dev files) | error | Assertions silence the compiler instead of proving a type |
 | `@typescript-eslint/no-deprecated` | error | Models reach for older APIs |

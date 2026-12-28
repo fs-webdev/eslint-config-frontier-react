@@ -1454,33 +1454,6 @@ tooling dist/bundle.js: (ignored)
 
 `;
 
-exports[`reactApp lint results > fixtures 1`] = `
-
-src/Banner.tsx
-  4:10 error jsx-a11y/alt-text
-  4:41 warn @fs/zion/logical-over-directional
-src/Greeting.cy.tsx
-  5:55 error @typescript-eslint/no-empty-function
-src/Greeting.test.tsx
-  5:51 error @typescript-eslint/no-empty-function
-src/Greeting.tsx
-  6:9 error @typescript-eslint/no-unsafe-assignment
-  6:29 error @typescript-eslint/no-unsafe-call
-  7:3 error @typescript-eslint/no-unsafe-call
-  8:5 error @typescript-eslint/no-floating-promises
-  9:6 warn react-hooks/exhaustive-deps
-  10:17 error @typescript-eslint/no-unnecessary-type-assertion
-  12:42 error @typescript-eslint/no-unsafe-return
-  12:42 error @typescript-eslint/no-unsafe-call
-  12:51 error @typescript-eslint/restrict-plus-operands
-  13:8 error react/jsx-no-leaked-render
-src/legacy.js
-  2:3 error no-var
-  3:13 error eqeqeq
-  3:21 warn no-console
-
-`;
-
 exports[`reactApp resolved rules > .storybook/main.js 1`] = `
 
 - es-x/no-array-prototype-findlast-findlastindex

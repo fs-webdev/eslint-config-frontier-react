@@ -2,26 +2,9 @@ src/Banner.tsx
   4:10 error jsx-a11y/alt-text
   4:41 warn @fs/zion/logical-over-directional
 src/Greeting.cy.tsx
-  3:1 error @typescript-eslint/no-unsafe-call
-  4:3 error @typescript-eslint/no-unsafe-call
-  5:5 error @typescript-eslint/no-unsafe-call
-  5:8 error @typescript-eslint/no-unsafe-member-access
   5:55 error @typescript-eslint/no-empty-function
-  6:5 error @typescript-eslint/no-unsafe-call
-  6:5 error @typescript-eslint/no-unsafe-call
-  6:8 error @typescript-eslint/no-unsafe-member-access
-  6:24 error @typescript-eslint/no-unsafe-member-access
-src/Greeting.stories.tsx
-  5:64 error @typescript-eslint/explicit-module-boundary-types
 src/Greeting.test.tsx
-  4:1 error @typescript-eslint/no-unsafe-call
-  5:3 error @typescript-eslint/no-unsafe-call
   5:51 error @typescript-eslint/no-empty-function
-  6:3 error @typescript-eslint/no-unsafe-call
-  6:3 error @typescript-eslint/no-unsafe-call
-  6:16 error @typescript-eslint/no-unsafe-call
-  6:23 error @typescript-eslint/no-unsafe-member-access
-  6:42 error @typescript-eslint/no-unsafe-member-access
 src/Greeting.tsx
   8:5 error @typescript-eslint/no-floating-promises
   9:6 warn react-hooks/exhaustive-deps
