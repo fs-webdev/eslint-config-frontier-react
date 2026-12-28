@@ -2,7 +2,7 @@
 
 ## 12.0.0 - unreleased
 
-- **Breaking: flat config only, ESLint 9.** The eslintrc configs (`index`, `react`, `es6`, `typescript`, `jest`,
+- **Breaking: flat config only, ESLint 9 or 10.** The eslintrc configs (`index`, `react`, `es6`, `typescript`, `jest`,
   `cypress`, `esx`, `json`, `jsdoc`, `node`, `dont-need-lodash`, `noFixRules`, `prettierSetup`) are replaced by
   flat-config layers in `configs/` and presets (`reactApp`, `reactMonorepo`, `viteApp`, `nodeService`, `tooling`).
   See the README.
