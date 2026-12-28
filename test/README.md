@@ -30,6 +30,8 @@ npm run test:update  # accept the current output as the new snapshots
    - `- rule`: off for this file, on for the baseline
    - `~ rule = setting`: set differently than for the baseline
    - `(ignored)`: the setup doesn't lint this file
+   - A probe that shares few rules with the baseline, such as `package.json`, lists its rules in full instead (no
+     markers), when that is shorter than the diff.
 3. **Lint results**: what `reactApp` reports when it lints `fixtures/`. The probes only show that a rule is set; this
    shows it really fires and that the files parse.
 

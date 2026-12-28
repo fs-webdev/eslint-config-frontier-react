@@ -5,7 +5,8 @@
 //    overview of which configs reach which files.
 // 2. Resolved rules, per setup: the parser and every enabled rule with its options for the baseline file shape,
 //    then for every other shape how it differs from the baseline (`+` only there, `-` not there, `~` set
-//    differently). A rule change shows up once, under the shapes it affects.
+//    differently). A rule change shows up once, under the shapes it affects. A shape that is shorter in full, such as
+//    JSON, lists its rules in full.
 // 3. Lint results: what the fixtures report under reactApp. The fixtures break rules on purpose, so this proves a
 //    rule fires (and doesn't crash) rather than just being set.
 //
@@ -94,7 +95,11 @@ Object.entries(cases).forEach(([preset, { eslint }]) => {
         let lines = ['(ignored)']
         if (resolved) {
           const parser = parserName(resolved) === parserName(base) ? [] : [`parser: ${parserName(resolved)}`]
-          lines = [...parser, ...ruleDelta(base.rules, resolved.rules)]
+          const delta = ruleDelta(base.rules, resolved.rules)
+          const full = ruleLines(resolved.rules)
+          // A shape that shares few rules with the baseline (JSON) is shorter in full than as a `-` line per
+          // baseline rule; full lists have no `+`/`-`/`~` markers.
+          lines = [...parser, ...(full.length < delta.length ? full : delta)]
           if (!lines.length) lines = [`(same as ${baseline.path})`]
         }
         assertSnapshot(t, lines)
