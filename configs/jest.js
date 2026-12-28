@@ -1,5 +1,6 @@
-// Jest unit tests with Testing Library and jest-dom. Applies only to `*.test.*` files, so a repo can compose it
-// next to vitest or acceptance-test layers without the Jest plugin touching those files.
+// Jest unit tests with Testing Library and jest-dom. Applies only to `*.test.*`, `setupTests.*` and `__mocks__/`
+// (`JEST_FILES`), so a repo can compose it next to vitest or acceptance-test layers without the Jest plugin touching
+// those files.
 import globals from 'globals'
 import jest from 'eslint-plugin-jest'
 import jestDom from 'eslint-plugin-jest-dom'

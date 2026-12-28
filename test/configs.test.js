@@ -157,6 +157,11 @@ describe('nodeService preset', () => {
     assert.ok(jestRules.some((rule) => rule.startsWith('jest/')))
   })
 
+  it('has no unit-test rules with tests: none', async () => {
+    const rules = await enabledRules(presets.nodeService({ tests: 'none' }), 'src/Greeting.test.tsx')
+    assert.ok(!rules.some((rule) => rule.startsWith('vitest/') || rule.startsWith('jest/')))
+  })
+
   it('allows console and has no React rules', async () => {
     const rules = await enabledRules(presets.nodeService(), 'src/legacy.js')
     assert.ok(!rules.includes('no-console'))
