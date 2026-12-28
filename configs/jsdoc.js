@@ -1,9 +1,11 @@
-// Optional: checks JSDoc in JavaScript files. TypeScript files carry their types in code, so they are left out.
 import jsdoc from 'eslint-plugin-jsdoc'
 import { JS_FILES } from '../files.js'
 import { withPluginsEverywhere } from '../utils.js'
 
-export default /** @type {import('eslint').Linter.Config[]} */ (
+/**
+ * Optional: checks JSDoc in JavaScript files. TypeScript files carry their types in code, so they are left out.
+ */
+const jsdocConfig = /** @type {import('eslint').Linter.Config[]} */ (
   withPluginsEverywhere('fs/jsdoc', [
     {
       name: 'fs/jsdoc',
@@ -32,3 +34,5 @@ export default /** @type {import('eslint').Linter.Config[]} */ (
     },
   ])
 )
+
+export default jsdocConfig

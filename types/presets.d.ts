@@ -14,8 +14,9 @@ export function reactApp({
   level?: 'default' | 'strict'
 }): import('eslint').Linter.Config[]
 /**
- * A monorepo of React packages such as zion (nx, lerna or npm workspaces): the reactApp layers, plus a
- * no-extraneous-dependencies check per package against that package's own package.json.
+ * A monorepo of React packages such as zion (nx, lerna or npm workspaces): the reactApp layers with the ES2022 limit
+ * on each package's `src/`, plus a no-extraneous-dependencies check per package against that package's own
+ * package.json.
  * @param {{ root: string, packagesDir?: string, extraDevFiles?: Record<string, string[]>, jsxRuntime?: 'classic' | 'automatic', level?: 'default' | 'strict' }} options
  *   `root` is the monorepo root (`import.meta.dirname`); the rest as in `monorepoPackages` and `reactApp`.
  * @returns {import('eslint').Linter.Config[]} The preset.

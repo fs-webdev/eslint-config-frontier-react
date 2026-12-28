@@ -1,6 +1,3 @@
-// The environment-agnostic base every other layer builds on: ESLint's recommended rules, the extra bug-catching rules
-// in RULES.md, import hygiene, and eslint-comments. Formatting rules are absent on purpose; Prettier owns formatting.
-//
 // RULES.md says why each rule is set.
 import js from '@eslint/js'
 import comments from '@eslint-community/eslint-plugin-eslint-comments/configs'
@@ -19,7 +16,9 @@ export const restrictedSyntax = [
   { selector: 'WithStatement', message: '`with` is disallowed in strict mode.' },
 ]
 
-// Number.isNaN and Number.isFinite don't coerce their argument first.
+/**
+ * Number.isNaN and Number.isFinite don't coerce their argument first.
+ */
 export const restrictedGlobals = [
   { name: 'isNaN', message: 'Use Number.isNaN instead.' },
   { name: 'isFinite', message: 'Use Number.isFinite instead.' },
@@ -149,7 +148,11 @@ const imports = {
   'import-x/order': ['error', { groups: [['builtin', 'external', 'internal']] }],
 }
 
-export default /** @type {import('eslint').Linter.Config[]} */ (
+/**
+ * The environment-agnostic base every other layer builds on: ESLint's recommended rules, the extra bug-catching rules
+ * in RULES.md, import hygiene, and eslint-comments. Formatting rules are absent on purpose; Prettier owns formatting.
+ */
+const baseConfig = /** @type {import('eslint').Linter.Config[]} */ (
   withPluginsEverywhere('fs/base', [
     { name: 'fs/base/ignores', ignores: DEFAULT_IGNORES },
     {
@@ -189,3 +192,5 @@ export default /** @type {import('eslint').Linter.Config[]} */ (
     },
   ])
 )
+
+export default baseConfig

@@ -1,9 +1,11 @@
-// Vitest unit tests. Use instead of `jest`, not with it: both match `*.test.*`.
 import vitest from '@vitest/eslint-plugin'
 import { VITEST_FILES } from '../files.js'
 import { withPluginsEverywhere } from '../utils.js'
 
-export default /** @type {import('eslint').Linter.Config[]} */ (
+/**
+ * Vitest unit tests. Use instead of `jest`, not with it: both match `*.test.*`.
+ */
+const vitestConfig = /** @type {import('eslint').Linter.Config[]} */ (
   withPluginsEverywhere('fs/vitest', [
     { ...vitest.configs.recommended, name: 'fs/vitest/recommended', files: VITEST_FILES },
     {
@@ -22,3 +24,5 @@ export default /** @type {import('eslint').Linter.Config[]} */ (
     },
   ])
 )
+
+export default vitestConfig

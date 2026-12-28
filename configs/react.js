@@ -1,9 +1,3 @@
-// React components: eslint-plugin-react, react-hooks, jsx-a11y (strict) and the zion RTL rule. RULES.md says why each
-// rule is set.
-//
-// This layer assumes the classic JSX transform, where every file with JSX imports React: that is what zion and the
-// apps extending `@fs/zion-global-types/tsconfig.base.json` (`"jsx": "react"`) use. Add `jsxRuntime` after it for
-// the automatic transform (`"jsx": "react-jsx"`, React 19 apps), which turns off the React-in-scope rules.
 import react from 'eslint-plugin-react'
 import reactHooks from 'eslint-plugin-react-hooks'
 import noUnneededEffect from 'eslint-plugin-react-you-might-not-need-an-effect'
@@ -13,6 +7,10 @@ import { CODE_FILES, CYPRESS_FILES, JEST_FILES, VITEST_FILES } from '../files.js
 import { withPluginsEverywhere } from '../utils.js'
 import { restrictedSyntax } from './base.js'
 
+/**
+ * For the automatic JSX transform (`"jsx": "react-jsx"`, React 19 apps): turns off the React-in-scope rules. Compose
+ * after `react`.
+ */
 export const jsxRuntime = /** @type {import('eslint').Linter.Config[]} */ ([
   { ...react.configs.flat['jsx-runtime'], name: 'fs/react/jsx-runtime', files: CODE_FILES },
 ])
@@ -28,7 +26,15 @@ const reactNamespace = [
   message: "Import it from 'react' instead (`import { useState, type ReactNode } from 'react'`), not `React.X`.",
 }))
 
-export default /** @type {import('eslint').Linter.Config[]} */ (
+/**
+ * React components: eslint-plugin-react, react-hooks, jsx-a11y (strict) and the zion RTL rule. RULES.md says why each
+ * rule is set.
+ *
+ * This layer assumes the classic JSX transform, where every file with JSX imports React: that is what zion and the
+ * apps extending `@fs/zion-global-types/tsconfig.base.json` (`"jsx": "react"`) use. Add `jsxRuntime` after it for the
+ * automatic transform (`"jsx": "react-jsx"`, React 19 apps), which turns off the React-in-scope rules.
+ */
+const reactConfig = /** @type {import('eslint').Linter.Config[]} */ (
   withPluginsEverywhere('fs/react', [
     { ...react.configs.flat.recommended, name: 'fs/react/recommended', files: CODE_FILES },
     { ...jsxA11y.flatConfigs.strict, name: 'fs/react/jsx-a11y', files: CODE_FILES },
@@ -115,9 +121,11 @@ export default /** @type {import('eslint').Linter.Config[]} */ (
         ],
 
         '@fs/zion/logical-over-directional': 'warn',
-      // Classic-JSX files still import React itself for the transform; only the `React.` namespace is banned.
-      'no-restricted-syntax': ['error', ...restrictedSyntax, ...reactNamespace],
+        // Classic-JSX files still import React itself for the transform; only the `React.` namespace is banned.
+        'no-restricted-syntax': ['error', ...restrictedSyntax, ...reactNamespace],
       },
     },
   ])
 )
+
+export default reactConfig

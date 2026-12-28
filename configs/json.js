@@ -1,9 +1,11 @@
-// JSON files through ESLint's own JSON language. tsconfig and editor settings allow comments.
 import json from '@eslint/json'
 import { JSON_FILES, JSONC_FILES } from '../files.js'
 import { withPluginsEverywhere } from '../utils.js'
 
-export default /** @type {import('eslint').Linter.Config[]} */ (
+/**
+ * JSON files through ESLint's own JSON language. tsconfig and editor settings allow comments.
+ */
+const jsonConfig = /** @type {import('eslint').Linter.Config[]} */ (
   withPluginsEverywhere('fs/json', [
     {
       name: 'fs/json',
@@ -23,3 +25,5 @@ export default /** @type {import('eslint').Linter.Config[]} */ (
     },
   ])
 )
+
+export default jsonConfig

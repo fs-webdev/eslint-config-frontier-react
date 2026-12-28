@@ -1,9 +1,12 @@
-// Cypress component and e2e tests, with the mocha structure rules frontier has always applied to them.
 import cypress from 'eslint-plugin-cypress'
 import mocha from 'eslint-plugin-mocha'
 import { CYPRESS_FILES, TS_FILES } from '../files.js'
 import { scope, withPluginsEverywhere } from '../utils.js'
 
+/**
+ * The mocha structure rules the Cypress layer applies, exported so other test layers (such as @fs/eslint-config-tree's
+ * acceptance tests) apply the same ones.
+ */
 export const mochaStructureRules = {
   'mocha/consistent-spacing-between-blocks': 'error',
   'mocha/no-async-suite': 'error',
@@ -16,8 +19,11 @@ export const mochaStructureRules = {
   'mocha/no-pending-tests': 'error',
 }
 
-// The plugins file under cypress/ runs in Node, not as a test, so it gets the Node tooling setup instead.
-export default /** @type {import('eslint').Linter.Config[]} */ (
+/**
+ * Cypress component and e2e tests, with the mocha structure rules frontier has always applied to them. The plugins
+ * file under cypress/ runs in Node, not as a test, so it gets the Node tooling setup instead.
+ */
+const cypressConfig = /** @type {import('eslint').Linter.Config[]} */ (
   scope(
     withPluginsEverywhere('fs/cypress', [
       { ...cypress.configs.recommended, name: 'fs/cypress/recommended', files: CYPRESS_FILES },
@@ -54,3 +60,5 @@ export default /** @type {import('eslint').Linter.Config[]} */ (
     { ignores: ['**/cypress/plugins/**'] }
   )
 )
+
+export default cypressConfig

@@ -1,9 +1,11 @@
-// Suggests native replacements for lodash/underscore calls, except where the native version is missing or worse.
 import lodash from 'eslint-plugin-you-dont-need-lodash-underscore'
 import { CODE_FILES } from '../files.js'
 import { withPluginsEverywhere } from '../utils.js'
 
-export default /** @type {import('eslint').Linter.Config[]} */ (
+/**
+ * Suggests native replacements for lodash/underscore calls, except where the native version is missing or worse.
+ */
+const lodashConfig = /** @type {import('eslint').Linter.Config[]} */ (
   withPluginsEverywhere('fs/lodash', [
     {
       name: 'fs/lodash',
@@ -28,3 +30,5 @@ export default /** @type {import('eslint').Linter.Config[]} */ (
     },
   ])
 )
+
+export default lodashConfig

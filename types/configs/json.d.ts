@@ -1,2 +1,5 @@
-declare const _default: import('eslint').Linter.Config[]
-export default _default
+export default jsonConfig
+/**
+ * JSON files through ESLint's own JSON language. tsconfig and editor settings allow comments.
+ */
+declare const jsonConfig: import('eslint').Linter.Config[]

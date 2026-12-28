@@ -1,12 +1,3 @@
-// Rules aimed at the mistakes AI-written code tends to make: swallowed errors, defensive checks for impossible values,
-// copy-pasted helpers, old idioms next to new ones, and blanket eslint-disable comments. Each one has a message an
-// agent can act on without asking.
-//
-// The presets set the `fs/guardrails/*` rules here to `warn` at the default level and `error` at the strict level (see levels.js):
-// agents treat a zero exit code as done, so strict is where a repo should end up, and bulk suppressions
-// (`eslint --suppress-all`) get it there without a big-bang cleanup.
-//
-// Compose after `react`, if used, so these levels win. The TypeScript guardrails are in `typescript-guardrails`.
 import deMorgan from 'eslint-plugin-de-morgan'
 import regexp from 'eslint-plugin-regexp'
 import sonarjs from 'eslint-plugin-sonarjs'
@@ -14,8 +5,10 @@ import unicorn from 'eslint-plugin-unicorn'
 import { CODE_FILES, DEV_FILES, TS_FILES } from '../files.js'
 import { withPluginsEverywhere } from '../utils.js'
 
-// Rules an agent must not switch off with an eslint-disable comment: they guard the type system and React's rules.
-// Agents disable a rule when that is the quickest way to green.
+/**
+ * Rules an agent must not switch off with an eslint-disable comment: they guard the type system and React's rules.
+ * Agents disable a rule when that is the quickest way to green.
+ */
 export const UNDISABLEABLE_RULES = [
   '@typescript-eslint/no-explicit-any',
   '@typescript-eslint/no-unsafe-*',
@@ -24,7 +17,18 @@ export const UNDISABLEABLE_RULES = [
   'react-hooks/rules-of-hooks',
 ]
 
-export default /** @type {import('eslint').Linter.Config[]} */ (
+/**
+ * Rules aimed at the mistakes AI-written code tends to make: swallowed errors, defensive checks for impossible values,
+ * copy-pasted helpers, old idioms next to new ones, and blanket eslint-disable comments. Each one has a message an
+ * agent can act on without asking.
+ *
+ * The presets set every rule here to `warn` at the default level and `error` at the strict level (see levels.js):
+ * agents treat a zero exit code as done, so strict is where a repo should end up, and bulk suppressions (`eslint
+ * --suppress-all`) get it there without a big-bang cleanup.
+ *
+ * Compose after `react`, if used, so these levels win. The TypeScript guardrails are in `typescript-guardrails`.
+ */
+const guardrailsConfig = /** @type {import('eslint').Linter.Config[]} */ (
   withPluginsEverywhere('fs/guardrails', [
     {
       name: 'fs/guardrails/size',
@@ -121,3 +125,5 @@ export default /** @type {import('eslint').Linter.Config[]} */ (
     },
   ])
 )
+
+export default guardrailsConfig

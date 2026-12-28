@@ -1,14 +1,16 @@
-// TypeScript files, with type information. typescript-eslint's strict and stylistic type-checked sets. Type information
-// is what lets rules like no-floating-promises, no-unnecessary-condition and no-deprecated work.
-//
-// The parser finds each file's tsconfig through the project service. A repo with several tsconfigs, or files no
-// tsconfig includes, sets `languageOptions.parserOptions.projectService` / `tsconfigRootDir` in its own config.
 import tseslint from 'typescript-eslint'
 import { importX } from 'eslint-plugin-import-x'
 import { TS_FILES } from '../files.js'
 import { scope, withPluginsEverywhere } from '../utils.js'
 
-export default /** @type {import('eslint').Linter.Config[]} */ (
+/**
+ * TypeScript files, with type information. typescript-eslint's strict and stylistic type-checked sets. Type information
+ * is what lets rules like no-floating-promises, no-unnecessary-condition and no-deprecated work.
+ *
+ * The parser finds each file's tsconfig through the project service. A repo with several tsconfigs, or files no
+ * tsconfig includes, sets `languageOptions.parserOptions.projectService` / `tsconfigRootDir` in its own config.
+ */
+const typescriptConfig = /** @type {import('eslint').Linter.Config[]} */ (
   withPluginsEverywhere('fs/typescript', [
     ...scope([...tseslint.configs.strictTypeChecked, ...tseslint.configs.stylisticTypeChecked], { files: TS_FILES }),
     { ...importX.flatConfigs.typescript, name: 'fs/typescript/import', files: TS_FILES },
@@ -81,3 +83,5 @@ export default /** @type {import('eslint').Linter.Config[]} */ (
     },
   ])
 )
+
+export default typescriptConfig

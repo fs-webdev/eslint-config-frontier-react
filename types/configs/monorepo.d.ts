@@ -1,4 +1,9 @@
 /**
+ * Per-package dependency checks for a monorepo (nx, lerna or npm workspaces), such as zion: each package's code may
+ * only import what that package's package.json declares, and its dev-only files may also use the root devDependencies.
+ * Without this, import-x/no-extraneous-dependencies only reads the root package.json, so a package can ship an import
+ * that its own package.json is missing.
+ *
  * Builds one config per package directory.
  * @param {object} options - Where the packages are.
  * @param {string} options.root - The monorepo root, usually `import.meta.dirname` in eslint.config.mjs.
