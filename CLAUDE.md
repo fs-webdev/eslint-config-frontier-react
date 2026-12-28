@@ -21,8 +21,8 @@ Bump the version in `package.json` and add a CHANGELOG entry before merging; the
 ## Architecture
 
 - `configs/<layer>.js`: each exports an array of flat config objects, each with a `name` (`fs/<layer>/...`) and `files`, so layers compose in any order. `base` first, `prettier` last.
-- `presets.js`: `reactApp()`, `nodeService()`, `tooling()`.
+- `presets.js`: `reactApp()`, `nodeService({ tests })`, `tooling()`.
 - `files.js`: shared globs; `utils.js`: `scope(layer, { files, ignores })` and `withPluginsEverywhere(name, layer)`, which every layer uses to register its plugins for all files (rules stay scoped), so consumers can set a layer's rules on any glob.
 - `index.js`: exports `configs`, `presets`, `files`, `scope`, `prettierOptions`; default export is `reactApp()`.
 - `RULES.md`: why each rule was kept, dropped, changed or added. Update it with every rule change.
-- Every plugin is a runtime dependency.
+- Every plugin is a runtime dependency. `@vitest/eslint-plugin` is pinned below 1.6.28, which needs TypeScript 6 and conflicts with typescript-eslint's `<6.1` range for TS 5 consumers.

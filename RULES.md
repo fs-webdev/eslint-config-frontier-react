@@ -27,6 +27,7 @@ reference). Measured against tree-person-r9's resolved config on 2026-12-22.
 | `@typescript-eslint/no-unnecessary-type-annotations` | New in typescript-eslint 8.79's `strict` set. Its autofix removes annotations such as `const config: Linter.Config[] = …` that `tsc` needs to emit declarations for exported values (TS2883, "inferred type cannot be named"), so packages that publish types would break |
 | `import-x/named`, `import-x/namespace`, `import-x/export` | From import-x `recommended`, and already off for TypeScript. They give false positives on JavaScript (dynamic keys, `export *` they can't follow), and the way to get this safety is moving to TypeScript, where `tsc` reports missing and duplicate exports without them (zion trial: 23, 18 and 21 reports) |
 | `no-implicit-coercion` (was proposed from Vercel) | Off, as in 11.x. It only reads syntax, so it flags `1 * SECOND` where `SECOND` is already a number; the type-aware `restrict-plus-operands` and `restrict-template-expressions` catch the real string-number mix-ups (zion trial: 25 reports, no bugs) |
+| Jest and Cypress rules on every file | They now apply only to `*.test.*` and `*.cy.*` / `cypress/` |
 | `@typescript-eslint/ban-types`, `no-empty-interface`, `no-var-requires`, `no-loss-of-precision` | Removed or renamed in typescript-eslint 8; the replacements are on |
 
 ## Changed
