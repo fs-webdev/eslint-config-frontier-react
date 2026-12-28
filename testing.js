@@ -77,7 +77,9 @@ const GLOBAL_SETS = ['browser', 'node', 'jest', 'vitest', 'mocha']
  */
 export function globalSets(config) {
   const defined = config.languageOptions?.globals ?? {}
-  const sets = GLOBAL_SETS.filter((set) => Object.keys(globals[set]).every((name) => name in defined))
+  const sets = GLOBAL_SETS.filter((set) =>
+    Object.keys(globals[set]).every((name) => Object.hasOwn(defined, name) && defined[name] !== 'off')
+  )
   return sets.join(' ') || 'none'
 }
 
