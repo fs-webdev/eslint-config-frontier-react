@@ -68,6 +68,9 @@ These rules keep the options airbnb gave them in 11.x; without them, the zion tr
 | Rule | Option | Why |
 | --- | --- | --- |
 | `prefer-const` | `ignoreReadBeforeAssign: true` | `let timer` declared first, read in a closure (`clearTimeout(timer)`) and assigned later can't become `const` without reordering (zion trial: 5) |
+The `lodash` layer keeps 11.x's `dont-need-lodash` rules as they were: the plugin's `compatible` set, minus the
+replacements that have no native equivalent or a worse one (`chunk`, `debounce`, `throttle`, `groupBy`, `sortBy`, ...)
+and `cloneDeep`, since `structuredClone` isn't in every supported browser.
 
 ## Open questions for FAWG
 

@@ -71,6 +71,13 @@ describe('every layer resolves on its own', () => {
 describe('reactApp preset', () => {
   const config = presets.reactApp()
 
+  it('suggests native replacements for lodash calls', async () => {
+    const code = "import _ from 'lodash'\n\nexport const doubled = _.map([1, 2], (n) => n * 2)\n"
+    const [result] = await eslintFor(config).lintText(code, { filePath: 'src/doubled.js' })
+    const rules = result.messages.map((message) => message.ruleId)
+    assert.ok(rules.includes('you-dont-need-lodash-underscore/map'), `expected lodash/map in ${rules.join(', ')}`)
+  })
+
   it('lints a component with type-aware, hooks and React rules', async () => {
     const fired = await lint(config, 'src/Greeting.tsx')
     for (const rule of [
