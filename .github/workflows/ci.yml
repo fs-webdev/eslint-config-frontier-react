@@ -21,15 +21,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      # `scope: '@fs'` matches the `@fs:registry=` line Travis hand-wrote.
       # No `cache: npm` -- package-lock.json is gitignored, and the cache needs a lockfile.
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           registry-url: https://familysearch.jfrog.io/artifactory/api/npm/fs-npm-prod-virtual/
-          scope: '@fs'
 
       # NODE_AUTH_TOKEN must be step-level env on every step that hits the registry.
       # setup-node exports it job-wide as a placeholder, so setting it only there means
