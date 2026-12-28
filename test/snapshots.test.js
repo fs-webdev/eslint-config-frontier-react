@@ -134,7 +134,7 @@ for (const [preset, { eslint, probes: files = probes }] of Object.entries(cases)
 describe('reactApp lint results', () => {
   it('strict level on the AI-mistakes fixture', async (t) => {
     const results = await cases['reactApp strict'].eslint.lintFiles(['src/FullName.tsx'])
-    t.assert.snapshot(block(lintLines(results, fixtures)), { serializers: [asText] })
+    assertSnapshot(t, lintLines(results, fixtures))
   })
 
   it('fixtures', async (t) => {
