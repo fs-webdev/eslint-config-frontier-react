@@ -67,7 +67,7 @@ Set `tsconfigRootDir` in your config when ESLint runs from another folder, and l
 {
   languageOptions: {
     parserOptions: {
-      projectService: { allowDefaultProject: ['*.config.js'] },
+      projectService: { allowDefaultProject: ['*.config.ts'] },
       tsconfigRootDir: import.meta.dirname,
     },
   },
