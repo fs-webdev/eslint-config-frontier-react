@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this repo is
 
-A shared ESLint package (`@fs/eslint-config-frontier-react`) of composable **flat configs** for FamilySearch frontier apps, services and tooling. ESM, ESLint 9 or 10, Node 22.22+ or 24.15+. CI runs on GitHub Actions (`.github/workflows/ci.yml`) and auto-publishes to the FamilySearch Artifactory npm registry on push to `master`.
+A shared ESLint package (`@fs/eslint-config-frontier-react`) of composable **flat configs** for FamilySearch frontier apps, services and tooling. ESM, ESLint 9 or 10, Node 22.22.2+ or 24.15+. CI runs on GitHub Actions (`.github/workflows/ci.yml`) and auto-publishes to the FamilySearch Artifactory npm registry on push to `master`.
 
 ## CI and validation
 

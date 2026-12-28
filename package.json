@@ -81,6 +81,7 @@
     "typescript": "~6.0.3"
   },
   "type": "module",
+  "types": "./types/index.d.ts",
   "exports": {
     ".": {
       "types": "./types/index.d.ts",

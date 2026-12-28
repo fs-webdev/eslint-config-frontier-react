@@ -1,7 +1,7 @@
 # @fs/eslint-config-frontier-react
 
 Composable [ESLint flat configs](https://eslint.org/docs/latest/use/configure/configuration-files) for FamilySearch
-frontier apps, Node services, GitHub Actions, tests and tooling. Requires ESLint 9.39+ or 10, and Node 22.22+ or
+frontier apps, Node services, GitHub Actions, tests and tooling. Requires ESLint 9.39+ or 10, and Node 22.22.2+ or
 24.15+. Type declarations ship in `types/`, so an `eslint.config.ts` type-checks.
 
 **CRA apps need a matching @fs/react-scripts.** @fs/react-scripts 8.x lints inside webpack with ESLint 8 and

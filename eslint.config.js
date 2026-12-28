@@ -2,4 +2,8 @@
 import { defineConfig } from 'eslint/config'
 import { configs, presets } from './index.js'
 
-export default defineConfig([{ ignores: ['test/fixtures/**', 'types/**'] }, ...presets.tooling(), ...configs.jsdoc])
+export default defineConfig([
+  { ignores: ['test/fixtures/**', 'test/types/subpaths.ts', 'types/**'] },
+  ...presets.tooling(),
+  ...configs.jsdoc,
+])
