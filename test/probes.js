@@ -2,7 +2,7 @@
 // The paths don't need to exist: ESLint resolves a config for any path, so a new shape costs one line here. The
 // first entry is the baseline the others are compared with. `why` says what the shape stands for, so a reviewer can
 // check the list against real repos.
-module.exports = [
+export default [
   { path: 'src/index.js', why: 'Baseline: plain application code.' },
   { path: 'src/App.jsx', why: 'A React component in a .jsx file.' },
   { path: 'src/App.tsx', why: 'A React component in TypeScript.' },
