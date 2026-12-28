@@ -1,12 +1,11 @@
 src/Banner.tsx
+  4:10 error react/react-in-jsx-scope
   4:10 error jsx-a11y/alt-text
   4:41 warn @fs/zion/logical-over-directional
 src/Greeting.cy.tsx
-  5:55 error @typescript-eslint/no-empty-function
-src/Greeting.stories.tsx
-  5:64 error @typescript-eslint/explicit-module-boundary-types
+  6:55 error @typescript-eslint/no-empty-function
 src/Greeting.test.tsx
-  5:51 error @typescript-eslint/no-empty-function
+  6:51 error @typescript-eslint/no-empty-function
 src/Greeting.tsx
   8:5 error @typescript-eslint/no-floating-promises
   9:6 warn react-hooks/exhaustive-deps

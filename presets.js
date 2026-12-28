@@ -51,16 +51,23 @@ export function reactApp({ jsxRuntime = 'classic' } = {}) {
 }
 
 /**
- * A monorepo of React packages such as zion (nx, lerna or npm workspaces): the reactApp layers, plus a
- * no-extraneous-dependencies check per package against that package's own package.json.
+ * A monorepo of React packages such as zion (nx, lerna or npm workspaces): the reactApp layers with the ES2022 limit
+ * on each package's `src/`, plus a no-extraneous-dependencies check per package against that package's own
+ * package.json.
  * @param {{ root: string, packagesDir?: string, extraDevFiles?: Record<string, string[]>, jsxRuntime?: 'classic' | 'automatic' }} options
  *   `root` is the monorepo root (`import.meta.dirname`); the rest as in `monorepoPackages` and `reactApp`.
  * @returns {import('eslint').Linter.Config[]} The preset.
  */
 export function reactMonorepo({ jsxRuntime, ...packageOptions }) {
+  const { packagesDir = 'packages' } = packageOptions
   // Prettier stays last, so the package checks go in front of it.
   const layers = reactApp({ jsxRuntime }).slice(0, -prettier.length)
-  return [...layers, ...monorepoPackages(packageOptions), ...prettier]
+  return [
+    ...layers,
+    ...scope(esx, { files: [`${packagesDir}/*/src/**`] }),
+    ...monorepoPackages(packageOptions),
+    ...prettier,
+  ]
 }
 
 /**
@@ -78,6 +85,7 @@ export function viteApp() {
     ...vitest,
     ...json,
     ...guardrails,
+    ...typescriptGuardrails,
     ...prettier,
   ]
 }
