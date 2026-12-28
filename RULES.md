@@ -10,7 +10,8 @@ reference). Measured against tree-person-r9's resolved config on 2026-12-22.
 
 | Rules | Why |
 | --- | --- |
-| `lines-around-directive`, `lines-between-class-members`, `spaced-comment`, `unicode-bom`, `strict` | Formatting or deprecated; Prettier and ESM cover them |
+| `lines-around-directive`, `lines-between-class-members`, `spaced-comment`, `unicode-bom` | Formatting or deprecated; Prettier covers them |
+| `strict` | ES modules and Babel output are already strict, so a `'use strict'` directive does nothing |
 | `global-require`, `no-buffer-constructor`, `no-new-require`, `no-path-concat`, `no-return-await`, `no-new-object`, `no-new-symbol` | Deprecated in ESLint 9; replacements (`no-object-constructor`, `return-await`, `no-new-native-nonconstructor`) are on |
 | `no-continue`, `no-underscore-dangle`, `class-methods-use-this`, `no-restricted-properties`, `for...of` in `no-restricted-syntax` | Style preferences with many disables and no bugs caught |
 | `@babel/no-unused-expressions` | `no-unused-expressions` / typescript-eslint's version replace it; no Babel parser any more |
