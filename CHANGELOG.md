@@ -11,7 +11,7 @@
 - `reactApp` skips CRA's `src/serviceWorker.js` and `fr-test`'s coverage (`coverage-*/`, `.nyc_output/`), and lets
   app code read `process.env`, which @fs/react-scripts' webpack defines.
 - Every plugin is now a dependency, so consumers no longer install plugins themselves.
-- Jest and Cypress rules apply only to their own test files instead of every file.
+- Jest and Cypress rules apply only to their own test files instead of every file. New `vitest` layer, the default for `nodeService()`.
 - The package is ESM (`"type": "module"`).
 - Rule changes from the zion trial: `import-x/named`, `namespace` and `export` are off (TypeScript covers them without
   the false positives), `no-implicit-coercion` stays off as in 11.x, and `prefer-const` keeps airbnb's

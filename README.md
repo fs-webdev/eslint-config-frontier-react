@@ -45,7 +45,7 @@ Build your own list when no preset fits. Keep `base` first and `prettier` last.
 | `esx` | ES2022 syntax and API limit for shipped browser code |
 | `lodash` | Native replacements for lodash calls |
 | `jest` / `vitest` | Unit-test rules (pick one): Jest for `*.test.*`, `setupTests.*` and `__mocks__/`; Vitest for `*.test.*` and `*.spec.*` |
-| `cypress` | Cypress and mocha structure rules for `*.cy.*` and `cypress/` |
+| `cypress` | Cypress and mocha structure rules for `*.cy.*`, `*.spec.*` and `cypress/` |
 | `json` | JSON, and JSONC for tsconfig and editor settings |
 | `jsdoc` | Optional JSDoc checks for JavaScript |
 | `prettier` | Prettier as a lint rule with the shared options |
