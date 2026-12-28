@@ -127,7 +127,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/restrict-plus-operands = warn [{"allowAny":false,"allowBoolean":false,"allowNullish":false,"allowNumberAndString":false,"allowRegExp":false}]
 + @typescript-eslint/restrict-template-expressions = warn [{"allowNumber":true}]
 + @typescript-eslint/return-await = error ["error-handling-correctness-only"]
-+ @typescript-eslint/switch-exhaustiveness-check = warn [{"considerDefaultExhaustiveForUnions":true,"requireDefaultForNonUnion":false}]
++ @typescript-eslint/switch-exhaustiveness-check = warn [{"considerDefaultExhaustiveForUnions":false,"requireDefaultForNonUnion":true}]
 + @typescript-eslint/triple-slash-reference = error
 + @typescript-eslint/unbound-method = warn
 + @typescript-eslint/unified-signatures = error
@@ -325,7 +325,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/restrict-plus-operands = warn [{"allowAny":false,"allowBoolean":false,"allowNullish":false,"allowNumberAndString":false,"allowRegExp":false}]
 + @typescript-eslint/restrict-template-expressions = warn [{"allowNumber":true}]
 + @typescript-eslint/return-await = error ["error-handling-correctness-only"]
-+ @typescript-eslint/switch-exhaustiveness-check = warn [{"considerDefaultExhaustiveForUnions":true,"requireDefaultForNonUnion":false}]
++ @typescript-eslint/switch-exhaustiveness-check = warn [{"considerDefaultExhaustiveForUnions":false,"requireDefaultForNonUnion":true}]
 + @typescript-eslint/triple-slash-reference = error
 + @typescript-eslint/unbound-method = warn
 + @typescript-eslint/unified-signatures = error
@@ -506,7 +506,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/restrict-plus-operands = warn [{"allowAny":false,"allowBoolean":false,"allowNullish":false,"allowNumberAndString":false,"allowRegExp":false}]
 + @typescript-eslint/restrict-template-expressions = warn [{"allowNumber":true}]
 + @typescript-eslint/return-await = error ["error-handling-correctness-only"]
-+ @typescript-eslint/switch-exhaustiveness-check = warn [{"considerDefaultExhaustiveForUnions":true,"requireDefaultForNonUnion":false}]
++ @typescript-eslint/switch-exhaustiveness-check = warn [{"considerDefaultExhaustiveForUnions":false,"requireDefaultForNonUnion":true}]
 + @typescript-eslint/triple-slash-reference = error
 + @typescript-eslint/unbound-method = warn
 + @typescript-eslint/unified-signatures = error
@@ -681,7 +681,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/restrict-plus-operands = warn [{"allowAny":false,"allowBoolean":false,"allowNullish":false,"allowNumberAndString":false,"allowRegExp":false}]
 + @typescript-eslint/restrict-template-expressions = warn [{"allowNumber":true}]
 + @typescript-eslint/return-await = error ["error-handling-correctness-only"]
-+ @typescript-eslint/switch-exhaustiveness-check = warn [{"considerDefaultExhaustiveForUnions":true,"requireDefaultForNonUnion":false}]
++ @typescript-eslint/switch-exhaustiveness-check = warn [{"considerDefaultExhaustiveForUnions":false,"requireDefaultForNonUnion":true}]
 + @typescript-eslint/triple-slash-reference = error
 + @typescript-eslint/unbound-method = warn
 + @typescript-eslint/unified-signatures = error
@@ -848,7 +848,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/restrict-plus-operands = warn [{"allowAny":false,"allowBoolean":false,"allowNullish":false,"allowNumberAndString":false,"allowRegExp":false}]
 + @typescript-eslint/restrict-template-expressions = warn [{"allowNumber":true}]
 + @typescript-eslint/return-await = error ["error-handling-correctness-only"]
-+ @typescript-eslint/switch-exhaustiveness-check = warn [{"considerDefaultExhaustiveForUnions":true,"requireDefaultForNonUnion":false}]
++ @typescript-eslint/switch-exhaustiveness-check = warn [{"considerDefaultExhaustiveForUnions":false,"requireDefaultForNonUnion":true}]
 + @typescript-eslint/triple-slash-reference = error
 + @typescript-eslint/unbound-method = warn
 + @typescript-eslint/unified-signatures = error
@@ -939,7 +939,7 @@ import-x/no-amd = error
 import-x/no-cycle = error [{"ignoreExternal":true,"allowUnsafeDynamicCyclicDependency":false,"includeTypes":false}]
 import-x/no-duplicates = warn
 import-x/no-dynamic-require = error
-import-x/no-extraneous-dependencies = error [{"devDependencies":["**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/setupTests.{js,ts,jsx,tsx}","**/__mocks__/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.spec.{js,mjs,cjs,ts,mts,cts}","**/*.cy.{js,jsx,ts,tsx}","**/*.spec.{js,jsx,ts,tsx}","cypress/**/*.{js,jsx,ts,tsx}","**/*.stories.{js,jsx,ts,tsx}","**/*.config.{js,mjs,cjs,ts,mts,cts}",".storybook/**","**/demo/**","**/docs/**","**/fixtures/**","**/__mocks__/**","scripts/**","test/**"],"includeTypes":true}]
+import-x/no-extraneous-dependencies = error [{"devDependencies":["**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/setupTests.{js,ts,jsx,tsx}","**/__mocks__/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.spec.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.cy.{js,jsx,ts,tsx}","**/*.spec.{js,jsx,ts,tsx}","cypress/**/*.{js,jsx,ts,tsx}","**/*.stories.{js,jsx,ts,tsx}","**/*.config.{js,mjs,cjs,ts,mts,cts}",".storybook/**","**/demo/**","**/docs/**","**/fixtures/**","**/__mocks__/**","scripts/**","test/**"],"includeTypes":true}]
 import-x/no-import-module-exports = error
 import-x/no-mutable-exports = error
 import-x/no-named-as-default = warn
@@ -1291,7 +1291,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/restrict-plus-operands = warn [{"allowAny":false,"allowBoolean":false,"allowNullish":false,"allowNumberAndString":false,"allowRegExp":false}]
 + @typescript-eslint/restrict-template-expressions = warn [{"allowNumber":true}]
 + @typescript-eslint/return-await = error ["error-handling-correctness-only"]
-+ @typescript-eslint/switch-exhaustiveness-check = warn [{"considerDefaultExhaustiveForUnions":true,"requireDefaultForNonUnion":false}]
++ @typescript-eslint/switch-exhaustiveness-check = warn [{"considerDefaultExhaustiveForUnions":false,"requireDefaultForNonUnion":true}]
 + @typescript-eslint/triple-slash-reference = error
 + @typescript-eslint/unbound-method = warn
 + @typescript-eslint/unified-signatures = error
@@ -1431,7 +1431,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/restrict-plus-operands = warn [{"allowAny":false,"allowBoolean":false,"allowNullish":false,"allowNumberAndString":false,"allowRegExp":false}]
 + @typescript-eslint/restrict-template-expressions = warn [{"allowNumber":true}]
 + @typescript-eslint/return-await = error ["error-handling-correctness-only"]
-+ @typescript-eslint/switch-exhaustiveness-check = warn [{"considerDefaultExhaustiveForUnions":true,"requireDefaultForNonUnion":false}]
++ @typescript-eslint/switch-exhaustiveness-check = warn [{"considerDefaultExhaustiveForUnions":false,"requireDefaultForNonUnion":true}]
 + @typescript-eslint/triple-slash-reference = error
 + @typescript-eslint/unbound-method = warn
 + @typescript-eslint/unified-signatures = error
@@ -1598,22 +1598,22 @@ reactApp automatic JSX package.json: json=4
 reactApp automatic JSX tsconfig.json: json=4
 reactApp automatic JSX .vscode/settings.json: json=4
 reactApp automatic JSX dist/bundle.js: (ignored)
-reactMonorepo packages/widget/src/index.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=141 de-morgan=2 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
-reactMonorepo packages/widget/src/App.jsx: @eslint-community/eslint-comments=7 @fs/zion=1 core=141 de-morgan=2 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
-reactMonorepo packages/widget/src/App.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=100 core=112 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
-reactMonorepo packages/widget/src/util.ts: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=100 core=112 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
-reactMonorepo packages/widget/src/types.d.ts: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=100 core=112 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
-reactMonorepo packages/widget/src/module.mjs: @eslint-community/eslint-comments=7 @fs/zion=1 core=141 de-morgan=2 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
-reactMonorepo packages/widget/src/legacy.cjs: @eslint-community/eslint-comments=7 @fs/zion=1 core=141 de-morgan=2 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
-reactMonorepo packages/widget/src/App.test.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=24 jest-dom=11 jest=20 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 testing-library=20 unicorn=13 you-dont-need-lodash-underscore=71
-reactMonorepo packages/widget/src/App.test.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=94 core=108 de-morgan=2 import-x=19 jest-dom=11 jest=21 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 testing-library=20 unicorn=13 you-dont-need-lodash-underscore=71
-reactMonorepo packages/widget/src/setupTests.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=24 jest-dom=11 jest=20 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 testing-library=20 unicorn=13 you-dont-need-lodash-underscore=71
-reactMonorepo packages/widget/src/__mocks__/api.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=24 jest-dom=11 jest=20 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 testing-library=20 unicorn=13 you-dont-need-lodash-underscore=71
-reactMonorepo packages/widget/src/App.spec.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 cypress=4 de-morgan=2 import-x=24 jsx-a11y=31 mocha=10 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
-reactMonorepo packages/widget/src/App.cy.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=94 core=108 cypress=4 de-morgan=2 import-x=19 jsx-a11y=31 mocha=10 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
+reactMonorepo packages/widget/src/index.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=141 de-morgan=2 es-x=49 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
+reactMonorepo packages/widget/src/App.jsx: @eslint-community/eslint-comments=7 @fs/zion=1 core=141 de-morgan=2 es-x=49 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
+reactMonorepo packages/widget/src/App.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=100 core=112 de-morgan=2 es-x=49 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
+reactMonorepo packages/widget/src/util.ts: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=100 core=112 de-morgan=2 es-x=49 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
+reactMonorepo packages/widget/src/types.d.ts: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=100 core=112 de-morgan=2 es-x=49 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
+reactMonorepo packages/widget/src/module.mjs: @eslint-community/eslint-comments=7 @fs/zion=1 core=141 de-morgan=2 es-x=49 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
+reactMonorepo packages/widget/src/legacy.cjs: @eslint-community/eslint-comments=7 @fs/zion=1 core=141 de-morgan=2 es-x=49 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
+reactMonorepo packages/widget/src/App.test.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 es-x=49 import-x=24 jest-dom=11 jest=20 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 testing-library=20 unicorn=13 you-dont-need-lodash-underscore=71
+reactMonorepo packages/widget/src/App.test.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=94 core=108 de-morgan=2 es-x=49 import-x=19 jest-dom=11 jest=21 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 testing-library=20 unicorn=13 you-dont-need-lodash-underscore=71
+reactMonorepo packages/widget/src/setupTests.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 es-x=49 import-x=24 jest-dom=11 jest=20 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 testing-library=20 unicorn=13 you-dont-need-lodash-underscore=71
+reactMonorepo packages/widget/src/__mocks__/api.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 es-x=49 import-x=24 jest-dom=11 jest=20 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 testing-library=20 unicorn=13 you-dont-need-lodash-underscore=71
+reactMonorepo packages/widget/src/App.spec.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 cypress=4 de-morgan=2 es-x=49 import-x=24 jsx-a11y=31 mocha=10 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
+reactMonorepo packages/widget/src/App.cy.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=94 core=108 cypress=4 de-morgan=2 es-x=49 import-x=19 jsx-a11y=31 mocha=10 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
 reactMonorepo packages/widget/cypress/e2e/login.cy.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 cypress=4 de-morgan=2 import-x=24 jsx-a11y=31 mocha=10 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
 reactMonorepo packages/widget/cypress/support/commands.ts: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=100 core=112 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
-reactMonorepo packages/widget/src/App.stories.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=95 core=108 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
+reactMonorepo packages/widget/src/App.stories.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=95 core=108 de-morgan=2 es-x=49 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
 reactMonorepo packages/widget/.storybook/main.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=141 de-morgan=2 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
 reactMonorepo packages/widget/vite.config.mjs: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
 reactMonorepo packages/widget/eslint.config.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=24 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
@@ -1949,7 +1949,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/restrict-plus-operands = warn [{"allowAny":false,"allowBoolean":false,"allowNullish":false,"allowNumberAndString":false,"allowRegExp":false}]
 + @typescript-eslint/restrict-template-expressions = warn [{"allowNumber":true}]
 + @typescript-eslint/return-await = error ["error-handling-correctness-only"]
-+ @typescript-eslint/switch-exhaustiveness-check = warn [{"considerDefaultExhaustiveForUnions":true,"requireDefaultForNonUnion":false}]
++ @typescript-eslint/switch-exhaustiveness-check = warn [{"considerDefaultExhaustiveForUnions":false,"requireDefaultForNonUnion":true}]
 + @typescript-eslint/triple-slash-reference = error
 + @typescript-eslint/unbound-method = warn
 + @typescript-eslint/unified-signatures = error
@@ -2356,7 +2356,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/restrict-plus-operands = warn [{"allowAny":false,"allowBoolean":false,"allowNullish":false,"allowNumberAndString":false,"allowRegExp":false}]
 + @typescript-eslint/restrict-template-expressions = warn [{"allowNumber":true}]
 + @typescript-eslint/return-await = error ["error-handling-correctness-only"]
-+ @typescript-eslint/switch-exhaustiveness-check = warn [{"considerDefaultExhaustiveForUnions":true,"requireDefaultForNonUnion":false}]
++ @typescript-eslint/switch-exhaustiveness-check = warn [{"considerDefaultExhaustiveForUnions":false,"requireDefaultForNonUnion":true}]
 + @typescript-eslint/triple-slash-reference = error
 + @typescript-eslint/unbound-method = warn
 + @typescript-eslint/unified-signatures = error
@@ -2546,7 +2546,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/restrict-plus-operands = warn [{"allowAny":false,"allowBoolean":false,"allowNullish":false,"allowNumberAndString":false,"allowRegExp":false}]
 + @typescript-eslint/restrict-template-expressions = warn [{"allowNumber":true}]
 + @typescript-eslint/return-await = error ["error-handling-correctness-only"]
-+ @typescript-eslint/switch-exhaustiveness-check = warn [{"considerDefaultExhaustiveForUnions":true,"requireDefaultForNonUnion":false}]
++ @typescript-eslint/switch-exhaustiveness-check = warn [{"considerDefaultExhaustiveForUnions":false,"requireDefaultForNonUnion":true}]
 + @typescript-eslint/triple-slash-reference = error
 + @typescript-eslint/unbound-method = warn
 + @typescript-eslint/unified-signatures = error
@@ -2753,7 +2753,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/restrict-plus-operands = warn [{"allowAny":false,"allowBoolean":false,"allowNullish":false,"allowNumberAndString":false,"allowRegExp":false}]
 + @typescript-eslint/restrict-template-expressions = warn [{"allowNumber":true}]
 + @typescript-eslint/return-await = error ["error-handling-correctness-only"]
-+ @typescript-eslint/switch-exhaustiveness-check = warn [{"considerDefaultExhaustiveForUnions":true,"requireDefaultForNonUnion":false}]
++ @typescript-eslint/switch-exhaustiveness-check = warn [{"considerDefaultExhaustiveForUnions":false,"requireDefaultForNonUnion":true}]
 + @typescript-eslint/triple-slash-reference = error
 + @typescript-eslint/unified-signatures = error
 + @typescript-eslint/use-unknown-in-catch-callback-variable = error
@@ -2952,7 +2952,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/restrict-plus-operands = warn [{"allowAny":false,"allowBoolean":false,"allowNullish":false,"allowNumberAndString":false,"allowRegExp":false}]
 + @typescript-eslint/restrict-template-expressions = warn [{"allowNumber":true}]
 + @typescript-eslint/return-await = error ["error-handling-correctness-only"]
-+ @typescript-eslint/switch-exhaustiveness-check = warn [{"considerDefaultExhaustiveForUnions":true,"requireDefaultForNonUnion":false}]
++ @typescript-eslint/switch-exhaustiveness-check = warn [{"considerDefaultExhaustiveForUnions":false,"requireDefaultForNonUnion":true}]
 + @typescript-eslint/triple-slash-reference = error
 + @typescript-eslint/unbound-method = warn
 + @typescript-eslint/unified-signatures = error
@@ -3145,7 +3145,7 @@ import-x/no-amd = error
 import-x/no-cycle = error [{"ignoreExternal":true,"allowUnsafeDynamicCyclicDependency":false,"includeTypes":false}]
 import-x/no-duplicates = warn
 import-x/no-dynamic-require = error
-import-x/no-extraneous-dependencies = error [{"devDependencies":["**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/setupTests.{js,ts,jsx,tsx}","**/__mocks__/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.spec.{js,mjs,cjs,ts,mts,cts}","**/*.cy.{js,jsx,ts,tsx}","**/*.spec.{js,jsx,ts,tsx}","cypress/**/*.{js,jsx,ts,tsx}","**/*.stories.{js,jsx,ts,tsx}","**/*.config.{js,mjs,cjs,ts,mts,cts}",".storybook/**","**/demo/**","**/docs/**","**/fixtures/**","**/__mocks__/**","scripts/**","test/**"],"includeTypes":true}]
+import-x/no-extraneous-dependencies = error [{"devDependencies":["**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/setupTests.{js,ts,jsx,tsx}","**/__mocks__/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.spec.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.cy.{js,jsx,ts,tsx}","**/*.spec.{js,jsx,ts,tsx}","cypress/**/*.{js,jsx,ts,tsx}","**/*.stories.{js,jsx,ts,tsx}","**/*.config.{js,mjs,cjs,ts,mts,cts}",".storybook/**","**/demo/**","**/docs/**","**/fixtures/**","**/__mocks__/**","scripts/**","test/**"],"includeTypes":true}]
 import-x/no-import-module-exports = error
 import-x/no-mutable-exports = error
 import-x/no-named-as-default = warn
@@ -3705,7 +3705,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/restrict-plus-operands = warn [{"allowAny":false,"allowBoolean":false,"allowNullish":false,"allowNumberAndString":false,"allowRegExp":false}]
 + @typescript-eslint/restrict-template-expressions = warn [{"allowNumber":true}]
 + @typescript-eslint/return-await = error ["error-handling-correctness-only"]
-+ @typescript-eslint/switch-exhaustiveness-check = warn [{"considerDefaultExhaustiveForUnions":true,"requireDefaultForNonUnion":false}]
++ @typescript-eslint/switch-exhaustiveness-check = warn [{"considerDefaultExhaustiveForUnions":false,"requireDefaultForNonUnion":true}]
 + @typescript-eslint/triple-slash-reference = error
 + @typescript-eslint/unbound-method = warn
 + @typescript-eslint/unified-signatures = error
@@ -3845,7 +3845,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/restrict-plus-operands = warn [{"allowAny":false,"allowBoolean":false,"allowNullish":false,"allowNumberAndString":false,"allowRegExp":false}]
 + @typescript-eslint/restrict-template-expressions = warn [{"allowNumber":true}]
 + @typescript-eslint/return-await = error ["error-handling-correctness-only"]
-+ @typescript-eslint/switch-exhaustiveness-check = warn [{"considerDefaultExhaustiveForUnions":true,"requireDefaultForNonUnion":false}]
++ @typescript-eslint/switch-exhaustiveness-check = warn [{"considerDefaultExhaustiveForUnions":false,"requireDefaultForNonUnion":true}]
 + @typescript-eslint/triple-slash-reference = error
 + @typescript-eslint/unbound-method = warn
 + @typescript-eslint/unified-signatures = error
@@ -4075,49 +4075,11 @@ exports[`reactApp automatic JSX resolved rules > vite.config.mjs 1`] = `
 
 `;
 
-exports[`reactApp lint results > fixtures 1`] = `
-
-src/FullName.tsx
-  7:9 warn @typescript-eslint/no-unsafe-assignment
-  7:35 warn @typescript-eslint/no-unsafe-call
-  8:3 warn @typescript-eslint/no-unsafe-call
-  9:5 warn react-hooks/set-state-in-effect
-  9:5 warn react-you-might-not-need-an-effect/no-derived-state
-  9:5 warn @typescript-eslint/no-unsafe-call
-  17:11 warn no-empty
-  20:12 error @typescript-eslint/no-unused-vars
-  21:5 warn preserve-caught-error
-src/Greeting.cy.tsx
-  6:55 error @typescript-eslint/no-empty-function
-src/Greeting.test.tsx
-  6:51 error @typescript-eslint/no-empty-function
-src/Greeting.tsx
-  6:9 warn @typescript-eslint/no-unsafe-assignment
-  6:29 warn @typescript-eslint/no-unsafe-call
-  7:3 warn @typescript-eslint/no-unsafe-call
-  8:5 warn @typescript-eslint/no-floating-promises
-  9:6 warn react-hooks/exhaustive-deps
-  10:17 warn @typescript-eslint/no-unnecessary-type-assertion
-  12:42 warn @typescript-eslint/no-unsafe-return
-  12:42 warn @typescript-eslint/no-unsafe-call
-  12:51 warn @typescript-eslint/restrict-plus-operands
-  13:8 warn react/jsx-no-leaked-render
-src/legacy.js
-  2:3 error no-var
-  3:13 error eqeqeq
-  3:21 warn no-console
-
-`;
-
 exports[`reactApp lint results > strict level on the AI-mistakes fixture 1`] = `
 
 src/FullName.tsx
-  7:9 error @typescript-eslint/no-unsafe-assignment
-  7:35 error @typescript-eslint/no-unsafe-call
-  8:3 error @typescript-eslint/no-unsafe-call
   9:5 error react-hooks/set-state-in-effect
   9:5 error react-you-might-not-need-an-effect/no-derived-state
-  9:5 error @typescript-eslint/no-unsafe-call
   17:11 error no-empty
   20:12 error @typescript-eslint/no-unused-vars
   21:5 error preserve-caught-error
@@ -4364,7 +4326,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/restrict-plus-operands = warn [{"allowAny":false,"allowBoolean":false,"allowNullish":false,"allowNumberAndString":false,"allowRegExp":false}]
 + @typescript-eslint/restrict-template-expressions = warn [{"allowNumber":true}]
 + @typescript-eslint/return-await = error ["error-handling-correctness-only"]
-+ @typescript-eslint/switch-exhaustiveness-check = warn [{"considerDefaultExhaustiveForUnions":true,"requireDefaultForNonUnion":false}]
++ @typescript-eslint/switch-exhaustiveness-check = warn [{"considerDefaultExhaustiveForUnions":false,"requireDefaultForNonUnion":true}]
 + @typescript-eslint/triple-slash-reference = error
 + @typescript-eslint/unbound-method = warn
 + @typescript-eslint/unified-signatures = error
@@ -4771,7 +4733,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/restrict-plus-operands = warn [{"allowAny":false,"allowBoolean":false,"allowNullish":false,"allowNumberAndString":false,"allowRegExp":false}]
 + @typescript-eslint/restrict-template-expressions = warn [{"allowNumber":true}]
 + @typescript-eslint/return-await = error ["error-handling-correctness-only"]
-+ @typescript-eslint/switch-exhaustiveness-check = warn [{"considerDefaultExhaustiveForUnions":true,"requireDefaultForNonUnion":false}]
++ @typescript-eslint/switch-exhaustiveness-check = warn [{"considerDefaultExhaustiveForUnions":false,"requireDefaultForNonUnion":true}]
 + @typescript-eslint/triple-slash-reference = error
 + @typescript-eslint/unbound-method = warn
 + @typescript-eslint/unified-signatures = error
@@ -4961,7 +4923,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/restrict-plus-operands = warn [{"allowAny":false,"allowBoolean":false,"allowNullish":false,"allowNumberAndString":false,"allowRegExp":false}]
 + @typescript-eslint/restrict-template-expressions = warn [{"allowNumber":true}]
 + @typescript-eslint/return-await = error ["error-handling-correctness-only"]
-+ @typescript-eslint/switch-exhaustiveness-check = warn [{"considerDefaultExhaustiveForUnions":true,"requireDefaultForNonUnion":false}]
++ @typescript-eslint/switch-exhaustiveness-check = warn [{"considerDefaultExhaustiveForUnions":false,"requireDefaultForNonUnion":true}]
 + @typescript-eslint/triple-slash-reference = error
 + @typescript-eslint/unbound-method = warn
 + @typescript-eslint/unified-signatures = error
@@ -5168,7 +5130,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/restrict-plus-operands = warn [{"allowAny":false,"allowBoolean":false,"allowNullish":false,"allowNumberAndString":false,"allowRegExp":false}]
 + @typescript-eslint/restrict-template-expressions = warn [{"allowNumber":true}]
 + @typescript-eslint/return-await = error ["error-handling-correctness-only"]
-+ @typescript-eslint/switch-exhaustiveness-check = warn [{"considerDefaultExhaustiveForUnions":true,"requireDefaultForNonUnion":false}]
++ @typescript-eslint/switch-exhaustiveness-check = warn [{"considerDefaultExhaustiveForUnions":false,"requireDefaultForNonUnion":true}]
 + @typescript-eslint/triple-slash-reference = error
 + @typescript-eslint/unified-signatures = error
 + @typescript-eslint/use-unknown-in-catch-callback-variable = error
@@ -5367,7 +5329,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/restrict-plus-operands = warn [{"allowAny":false,"allowBoolean":false,"allowNullish":false,"allowNumberAndString":false,"allowRegExp":false}]
 + @typescript-eslint/restrict-template-expressions = warn [{"allowNumber":true}]
 + @typescript-eslint/return-await = error ["error-handling-correctness-only"]
-+ @typescript-eslint/switch-exhaustiveness-check = warn [{"considerDefaultExhaustiveForUnions":true,"requireDefaultForNonUnion":false}]
++ @typescript-eslint/switch-exhaustiveness-check = warn [{"considerDefaultExhaustiveForUnions":false,"requireDefaultForNonUnion":true}]
 + @typescript-eslint/triple-slash-reference = error
 + @typescript-eslint/unbound-method = warn
 + @typescript-eslint/unified-signatures = error
@@ -5560,7 +5522,7 @@ import-x/no-amd = error
 import-x/no-cycle = error [{"ignoreExternal":true,"allowUnsafeDynamicCyclicDependency":false,"includeTypes":false}]
 import-x/no-duplicates = warn
 import-x/no-dynamic-require = error
-import-x/no-extraneous-dependencies = error [{"devDependencies":["**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/setupTests.{js,ts,jsx,tsx}","**/__mocks__/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.spec.{js,mjs,cjs,ts,mts,cts}","**/*.cy.{js,jsx,ts,tsx}","**/*.spec.{js,jsx,ts,tsx}","cypress/**/*.{js,jsx,ts,tsx}","**/*.stories.{js,jsx,ts,tsx}","**/*.config.{js,mjs,cjs,ts,mts,cts}",".storybook/**","**/demo/**","**/docs/**","**/fixtures/**","**/__mocks__/**","scripts/**","test/**"],"includeTypes":true}]
+import-x/no-extraneous-dependencies = error [{"devDependencies":["**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/setupTests.{js,ts,jsx,tsx}","**/__mocks__/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.spec.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.cy.{js,jsx,ts,tsx}","**/*.spec.{js,jsx,ts,tsx}","cypress/**/*.{js,jsx,ts,tsx}","**/*.stories.{js,jsx,ts,tsx}","**/*.config.{js,mjs,cjs,ts,mts,cts}",".storybook/**","**/demo/**","**/docs/**","**/fixtures/**","**/__mocks__/**","scripts/**","test/**"],"includeTypes":true}]
 import-x/no-import-module-exports = error
 import-x/no-mutable-exports = error
 import-x/no-named-as-default = warn
@@ -6122,7 +6084,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/restrict-plus-operands = warn [{"allowAny":false,"allowBoolean":false,"allowNullish":false,"allowNumberAndString":false,"allowRegExp":false}]
 + @typescript-eslint/restrict-template-expressions = warn [{"allowNumber":true}]
 + @typescript-eslint/return-await = error ["error-handling-correctness-only"]
-+ @typescript-eslint/switch-exhaustiveness-check = warn [{"considerDefaultExhaustiveForUnions":true,"requireDefaultForNonUnion":false}]
++ @typescript-eslint/switch-exhaustiveness-check = warn [{"considerDefaultExhaustiveForUnions":false,"requireDefaultForNonUnion":true}]
 + @typescript-eslint/triple-slash-reference = error
 + @typescript-eslint/unbound-method = warn
 + @typescript-eslint/unified-signatures = error
@@ -6262,7 +6224,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/restrict-plus-operands = warn [{"allowAny":false,"allowBoolean":false,"allowNullish":false,"allowNumberAndString":false,"allowRegExp":false}]
 + @typescript-eslint/restrict-template-expressions = warn [{"allowNumber":true}]
 + @typescript-eslint/return-await = error ["error-handling-correctness-only"]
-+ @typescript-eslint/switch-exhaustiveness-check = warn [{"considerDefaultExhaustiveForUnions":true,"requireDefaultForNonUnion":false}]
++ @typescript-eslint/switch-exhaustiveness-check = warn [{"considerDefaultExhaustiveForUnions":false,"requireDefaultForNonUnion":true}]
 + @typescript-eslint/triple-slash-reference = error
 + @typescript-eslint/unbound-method = warn
 + @typescript-eslint/unified-signatures = error
@@ -6732,7 +6694,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/restrict-plus-operands = error [{"allowAny":false,"allowBoolean":false,"allowNullish":false,"allowNumberAndString":false,"allowRegExp":false}]
 + @typescript-eslint/restrict-template-expressions = error [{"allowNumber":true}]
 + @typescript-eslint/return-await = error ["error-handling-correctness-only"]
-+ @typescript-eslint/switch-exhaustiveness-check = error [{"considerDefaultExhaustiveForUnions":true,"requireDefaultForNonUnion":false}]
++ @typescript-eslint/switch-exhaustiveness-check = error [{"considerDefaultExhaustiveForUnions":false,"requireDefaultForNonUnion":true}]
 + @typescript-eslint/triple-slash-reference = error
 + @typescript-eslint/unbound-method = error
 + @typescript-eslint/unified-signatures = error
@@ -7139,7 +7101,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/restrict-plus-operands = error [{"allowAny":false,"allowBoolean":false,"allowNullish":false,"allowNumberAndString":false,"allowRegExp":false}]
 + @typescript-eslint/restrict-template-expressions = error [{"allowNumber":true}]
 + @typescript-eslint/return-await = error ["error-handling-correctness-only"]
-+ @typescript-eslint/switch-exhaustiveness-check = error [{"considerDefaultExhaustiveForUnions":true,"requireDefaultForNonUnion":false}]
++ @typescript-eslint/switch-exhaustiveness-check = error [{"considerDefaultExhaustiveForUnions":false,"requireDefaultForNonUnion":true}]
 + @typescript-eslint/triple-slash-reference = error
 + @typescript-eslint/unbound-method = error
 + @typescript-eslint/unified-signatures = error
@@ -7329,7 +7291,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/restrict-plus-operands = error [{"allowAny":false,"allowBoolean":false,"allowNullish":false,"allowNumberAndString":false,"allowRegExp":false}]
 + @typescript-eslint/restrict-template-expressions = error [{"allowNumber":true}]
 + @typescript-eslint/return-await = error ["error-handling-correctness-only"]
-+ @typescript-eslint/switch-exhaustiveness-check = error [{"considerDefaultExhaustiveForUnions":true,"requireDefaultForNonUnion":false}]
++ @typescript-eslint/switch-exhaustiveness-check = error [{"considerDefaultExhaustiveForUnions":false,"requireDefaultForNonUnion":true}]
 + @typescript-eslint/triple-slash-reference = error
 + @typescript-eslint/unbound-method = error
 + @typescript-eslint/unified-signatures = error
@@ -7536,7 +7498,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/restrict-plus-operands = error [{"allowAny":false,"allowBoolean":false,"allowNullish":false,"allowNumberAndString":false,"allowRegExp":false}]
 + @typescript-eslint/restrict-template-expressions = error [{"allowNumber":true}]
 + @typescript-eslint/return-await = error ["error-handling-correctness-only"]
-+ @typescript-eslint/switch-exhaustiveness-check = error [{"considerDefaultExhaustiveForUnions":true,"requireDefaultForNonUnion":false}]
++ @typescript-eslint/switch-exhaustiveness-check = error [{"considerDefaultExhaustiveForUnions":false,"requireDefaultForNonUnion":true}]
 + @typescript-eslint/triple-slash-reference = error
 + @typescript-eslint/unified-signatures = error
 + @typescript-eslint/use-unknown-in-catch-callback-variable = error
@@ -7735,7 +7697,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/restrict-plus-operands = error [{"allowAny":false,"allowBoolean":false,"allowNullish":false,"allowNumberAndString":false,"allowRegExp":false}]
 + @typescript-eslint/restrict-template-expressions = error [{"allowNumber":true}]
 + @typescript-eslint/return-await = error ["error-handling-correctness-only"]
-+ @typescript-eslint/switch-exhaustiveness-check = error [{"considerDefaultExhaustiveForUnions":true,"requireDefaultForNonUnion":false}]
++ @typescript-eslint/switch-exhaustiveness-check = error [{"considerDefaultExhaustiveForUnions":false,"requireDefaultForNonUnion":true}]
 + @typescript-eslint/triple-slash-reference = error
 + @typescript-eslint/unbound-method = error
 + @typescript-eslint/unified-signatures = error
@@ -7928,7 +7890,7 @@ import-x/no-amd = error
 import-x/no-cycle = error [{"ignoreExternal":true,"allowUnsafeDynamicCyclicDependency":false,"includeTypes":false}]
 import-x/no-duplicates = warn
 import-x/no-dynamic-require = error
-import-x/no-extraneous-dependencies = error [{"devDependencies":["**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/setupTests.{js,ts,jsx,tsx}","**/__mocks__/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.spec.{js,mjs,cjs,ts,mts,cts}","**/*.cy.{js,jsx,ts,tsx}","**/*.spec.{js,jsx,ts,tsx}","cypress/**/*.{js,jsx,ts,tsx}","**/*.stories.{js,jsx,ts,tsx}","**/*.config.{js,mjs,cjs,ts,mts,cts}",".storybook/**","**/demo/**","**/docs/**","**/fixtures/**","**/__mocks__/**","scripts/**","test/**"],"includeTypes":true}]
+import-x/no-extraneous-dependencies = error [{"devDependencies":["**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/setupTests.{js,ts,jsx,tsx}","**/__mocks__/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.spec.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.cy.{js,jsx,ts,tsx}","**/*.spec.{js,jsx,ts,tsx}","cypress/**/*.{js,jsx,ts,tsx}","**/*.stories.{js,jsx,ts,tsx}","**/*.config.{js,mjs,cjs,ts,mts,cts}",".storybook/**","**/demo/**","**/docs/**","**/fixtures/**","**/__mocks__/**","scripts/**","test/**"],"includeTypes":true}]
 import-x/no-import-module-exports = error
 import-x/no-mutable-exports = error
 import-x/no-named-as-default = warn
@@ -8490,7 +8452,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/restrict-plus-operands = error [{"allowAny":false,"allowBoolean":false,"allowNullish":false,"allowNumberAndString":false,"allowRegExp":false}]
 + @typescript-eslint/restrict-template-expressions = error [{"allowNumber":true}]
 + @typescript-eslint/return-await = error ["error-handling-correctness-only"]
-+ @typescript-eslint/switch-exhaustiveness-check = error [{"considerDefaultExhaustiveForUnions":true,"requireDefaultForNonUnion":false}]
++ @typescript-eslint/switch-exhaustiveness-check = error [{"considerDefaultExhaustiveForUnions":false,"requireDefaultForNonUnion":true}]
 + @typescript-eslint/triple-slash-reference = error
 + @typescript-eslint/unbound-method = error
 + @typescript-eslint/unified-signatures = error
@@ -8630,7 +8592,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/restrict-plus-operands = error [{"allowAny":false,"allowBoolean":false,"allowNullish":false,"allowNumberAndString":false,"allowRegExp":false}]
 + @typescript-eslint/restrict-template-expressions = error [{"allowNumber":true}]
 + @typescript-eslint/return-await = error ["error-handling-correctness-only"]
-+ @typescript-eslint/switch-exhaustiveness-check = error [{"considerDefaultExhaustiveForUnions":true,"requireDefaultForNonUnion":false}]
++ @typescript-eslint/switch-exhaustiveness-check = error [{"considerDefaultExhaustiveForUnions":false,"requireDefaultForNonUnion":true}]
 + @typescript-eslint/triple-slash-reference = error
 + @typescript-eslint/unbound-method = error
 + @typescript-eslint/unified-signatures = error
@@ -8862,6 +8824,55 @@ exports[`reactApp strict resolved rules > vite.config.mjs 1`] = `
 
 exports[`reactMonorepo resolved rules > packages/widget/.storybook/main.js 1`] = `
 
+- es-x/no-array-prototype-findlast-findlastindex
+- es-x/no-array-prototype-tosorted
+- es-x/no-array-prototype-tospliced
+- es-x/no-array-prototype-with
+- es-x/no-arraybuffer-prototype-transfer
+- es-x/no-atomics-waitasync
+- es-x/no-dataview-prototype-getfloat16-setfloat16
+- es-x/no-dynamic-import-options
+- es-x/no-float16array
+- es-x/no-hashbang
+- es-x/no-import-attributes
+- es-x/no-intl-durationformat
+- es-x/no-intl-numberformat-prototype-formatrange
+- es-x/no-intl-numberformat-prototype-formatrangetoparts
+- es-x/no-intl-pluralrules-prototype-selectrange
+- es-x/no-iterator
+- es-x/no-iterator-prototype-drop
+- es-x/no-iterator-prototype-every
+- es-x/no-iterator-prototype-filter
+- es-x/no-iterator-prototype-find
+- es-x/no-iterator-prototype-flatmap
+- es-x/no-iterator-prototype-foreach
+- es-x/no-iterator-prototype-map
+- es-x/no-iterator-prototype-reduce
+- es-x/no-iterator-prototype-some
+- es-x/no-iterator-prototype-take
+- es-x/no-iterator-prototype-toarray
+- es-x/no-json-modules
+- es-x/no-map-groupby
+- es-x/no-math-f16round
+- es-x/no-object-groupby
+- es-x/no-promise-try
+- es-x/no-promise-withresolvers
+- es-x/no-regexp-duplicate-named-capturing-groups
+- es-x/no-regexp-escape
+- es-x/no-regexp-modifiers
+- es-x/no-regexp-unicode-property-escapes-2023
+- es-x/no-regexp-v-flag
+- es-x/no-resizable-and-growable-arraybuffers
+- es-x/no-set-prototype-difference
+- es-x/no-set-prototype-intersection
+- es-x/no-set-prototype-isdisjointfrom
+- es-x/no-set-prototype-issubsetof
+- es-x/no-set-prototype-issupersetof
+- es-x/no-set-prototype-symmetricdifference
+- es-x/no-set-prototype-union
+- es-x/no-string-prototype-iswellformed
+- es-x/no-string-prototype-towellformed
+- es-x/no-trailing-dynamic-import-commas
 ~ import-x/no-extraneous-dependencies = error [{"devDependencies":true,"packageDir":["<fixtures>/packages/widget","<fixtures>"],"includeTypes":true}]
 
 `;
@@ -8869,7 +8880,7 @@ exports[`reactMonorepo resolved rules > packages/widget/.storybook/main.js 1`] =
 exports[`reactMonorepo resolved rules > packages/widget/.vscode/settings.json 1`] = `
 
 parser: json
-import-x/no-extraneous-dependencies = error [{"devDependencies":["packages/widget/**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/setupTests.{js,ts,jsx,tsx}","packages/widget/**/__mocks__/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/*.spec.{js,mjs,cjs,ts,mts,cts}","packages/widget/**/*.cy.{js,jsx,ts,tsx}","packages/widget/**/*.spec.{js,jsx,ts,tsx}","packages/widget/cypress/**/*.{js,jsx,ts,tsx}","packages/widget/**/*.stories.{js,jsx,ts,tsx}","packages/widget/**/*.config.{js,mjs,cjs,ts,mts,cts}","packages/widget/.storybook/**","packages/widget/**/demo/**","packages/widget/**/docs/**","packages/widget/**/fixtures/**","packages/widget/**/__mocks__/**","packages/widget/scripts/**","packages/widget/test/**"],"packageDir":"<fixtures>/packages/widget","includeTypes":true}]
+import-x/no-extraneous-dependencies = error [{"devDependencies":["packages/widget/**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/setupTests.{js,ts,jsx,tsx}","packages/widget/**/__mocks__/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/*.spec.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/*.cy.{js,jsx,ts,tsx}","packages/widget/**/*.spec.{js,jsx,ts,tsx}","packages/widget/cypress/**/*.{js,jsx,ts,tsx}","packages/widget/**/*.stories.{js,jsx,ts,tsx}","packages/widget/**/*.config.{js,mjs,cjs,ts,mts,cts}","packages/widget/.storybook/**","packages/widget/**/demo/**","packages/widget/**/docs/**","packages/widget/**/fixtures/**","packages/widget/**/__mocks__/**","packages/widget/scripts/**","packages/widget/test/**"],"packageDir":"<fixtures>/packages/widget","includeTypes":true}]
 json/no-duplicate-keys = error
 json/no-empty-keys = error
 json/no-unnormalized-keys = error [{"form":"NFC"}]
@@ -8883,6 +8894,55 @@ exports[`reactMonorepo resolved rules > packages/widget/cypress/e2e/login.cy.js 
 + cypress/no-async-tests = error
 + cypress/no-unnecessary-waiting = error
 + cypress/unsafe-to-chain-command = error
+- es-x/no-array-prototype-findlast-findlastindex
+- es-x/no-array-prototype-tosorted
+- es-x/no-array-prototype-tospliced
+- es-x/no-array-prototype-with
+- es-x/no-arraybuffer-prototype-transfer
+- es-x/no-atomics-waitasync
+- es-x/no-dataview-prototype-getfloat16-setfloat16
+- es-x/no-dynamic-import-options
+- es-x/no-float16array
+- es-x/no-hashbang
+- es-x/no-import-attributes
+- es-x/no-intl-durationformat
+- es-x/no-intl-numberformat-prototype-formatrange
+- es-x/no-intl-numberformat-prototype-formatrangetoparts
+- es-x/no-intl-pluralrules-prototype-selectrange
+- es-x/no-iterator
+- es-x/no-iterator-prototype-drop
+- es-x/no-iterator-prototype-every
+- es-x/no-iterator-prototype-filter
+- es-x/no-iterator-prototype-find
+- es-x/no-iterator-prototype-flatmap
+- es-x/no-iterator-prototype-foreach
+- es-x/no-iterator-prototype-map
+- es-x/no-iterator-prototype-reduce
+- es-x/no-iterator-prototype-some
+- es-x/no-iterator-prototype-take
+- es-x/no-iterator-prototype-toarray
+- es-x/no-json-modules
+- es-x/no-map-groupby
+- es-x/no-math-f16round
+- es-x/no-object-groupby
+- es-x/no-promise-try
+- es-x/no-promise-withresolvers
+- es-x/no-regexp-duplicate-named-capturing-groups
+- es-x/no-regexp-escape
+- es-x/no-regexp-modifiers
+- es-x/no-regexp-unicode-property-escapes-2023
+- es-x/no-regexp-v-flag
+- es-x/no-resizable-and-growable-arraybuffers
+- es-x/no-set-prototype-difference
+- es-x/no-set-prototype-intersection
+- es-x/no-set-prototype-isdisjointfrom
+- es-x/no-set-prototype-issubsetof
+- es-x/no-set-prototype-issupersetof
+- es-x/no-set-prototype-symmetricdifference
+- es-x/no-set-prototype-union
+- es-x/no-string-prototype-iswellformed
+- es-x/no-string-prototype-towellformed
+- es-x/no-trailing-dynamic-import-commas
 ~ import-x/no-extraneous-dependencies = error [{"devDependencies":true,"packageDir":["<fixtures>/packages/widget","<fixtures>"],"includeTypes":true}]
 - max-depth
 - max-lines
@@ -9003,7 +9063,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/restrict-plus-operands = warn [{"allowAny":false,"allowBoolean":false,"allowNullish":false,"allowNumberAndString":false,"allowRegExp":false}]
 + @typescript-eslint/restrict-template-expressions = warn [{"allowNumber":true}]
 + @typescript-eslint/return-await = error ["error-handling-correctness-only"]
-+ @typescript-eslint/switch-exhaustiveness-check = warn [{"considerDefaultExhaustiveForUnions":true,"requireDefaultForNonUnion":false}]
++ @typescript-eslint/switch-exhaustiveness-check = warn [{"considerDefaultExhaustiveForUnions":false,"requireDefaultForNonUnion":true}]
 + @typescript-eslint/triple-slash-reference = error
 + @typescript-eslint/unbound-method = warn
 + @typescript-eslint/unified-signatures = error
@@ -9012,6 +9072,55 @@ parser: typescript-eslint/parser
 - default-case
 - default-param-last
 - dot-notation
+- es-x/no-array-prototype-findlast-findlastindex
+- es-x/no-array-prototype-tosorted
+- es-x/no-array-prototype-tospliced
+- es-x/no-array-prototype-with
+- es-x/no-arraybuffer-prototype-transfer
+- es-x/no-atomics-waitasync
+- es-x/no-dataview-prototype-getfloat16-setfloat16
+- es-x/no-dynamic-import-options
+- es-x/no-float16array
+- es-x/no-hashbang
+- es-x/no-import-attributes
+- es-x/no-intl-durationformat
+- es-x/no-intl-numberformat-prototype-formatrange
+- es-x/no-intl-numberformat-prototype-formatrangetoparts
+- es-x/no-intl-pluralrules-prototype-selectrange
+- es-x/no-iterator
+- es-x/no-iterator-prototype-drop
+- es-x/no-iterator-prototype-every
+- es-x/no-iterator-prototype-filter
+- es-x/no-iterator-prototype-find
+- es-x/no-iterator-prototype-flatmap
+- es-x/no-iterator-prototype-foreach
+- es-x/no-iterator-prototype-map
+- es-x/no-iterator-prototype-reduce
+- es-x/no-iterator-prototype-some
+- es-x/no-iterator-prototype-take
+- es-x/no-iterator-prototype-toarray
+- es-x/no-json-modules
+- es-x/no-map-groupby
+- es-x/no-math-f16round
+- es-x/no-object-groupby
+- es-x/no-promise-try
+- es-x/no-promise-withresolvers
+- es-x/no-regexp-duplicate-named-capturing-groups
+- es-x/no-regexp-escape
+- es-x/no-regexp-modifiers
+- es-x/no-regexp-unicode-property-escapes-2023
+- es-x/no-regexp-v-flag
+- es-x/no-resizable-and-growable-arraybuffers
+- es-x/no-set-prototype-difference
+- es-x/no-set-prototype-intersection
+- es-x/no-set-prototype-isdisjointfrom
+- es-x/no-set-prototype-issubsetof
+- es-x/no-set-prototype-issupersetof
+- es-x/no-set-prototype-symmetricdifference
+- es-x/no-set-prototype-union
+- es-x/no-string-prototype-iswellformed
+- es-x/no-string-prototype-towellformed
+- es-x/no-trailing-dynamic-import-commas
 - getter-return
 - import-x/default
 - import-x/named
@@ -9054,6 +9163,55 @@ exports[`reactMonorepo resolved rules > packages/widget/dist/bundle.js 1`] = `
 
 exports[`reactMonorepo resolved rules > packages/widget/docs/example.js 1`] = `
 
+- es-x/no-array-prototype-findlast-findlastindex
+- es-x/no-array-prototype-tosorted
+- es-x/no-array-prototype-tospliced
+- es-x/no-array-prototype-with
+- es-x/no-arraybuffer-prototype-transfer
+- es-x/no-atomics-waitasync
+- es-x/no-dataview-prototype-getfloat16-setfloat16
+- es-x/no-dynamic-import-options
+- es-x/no-float16array
+- es-x/no-hashbang
+- es-x/no-import-attributes
+- es-x/no-intl-durationformat
+- es-x/no-intl-numberformat-prototype-formatrange
+- es-x/no-intl-numberformat-prototype-formatrangetoparts
+- es-x/no-intl-pluralrules-prototype-selectrange
+- es-x/no-iterator
+- es-x/no-iterator-prototype-drop
+- es-x/no-iterator-prototype-every
+- es-x/no-iterator-prototype-filter
+- es-x/no-iterator-prototype-find
+- es-x/no-iterator-prototype-flatmap
+- es-x/no-iterator-prototype-foreach
+- es-x/no-iterator-prototype-map
+- es-x/no-iterator-prototype-reduce
+- es-x/no-iterator-prototype-some
+- es-x/no-iterator-prototype-take
+- es-x/no-iterator-prototype-toarray
+- es-x/no-json-modules
+- es-x/no-map-groupby
+- es-x/no-math-f16round
+- es-x/no-object-groupby
+- es-x/no-promise-try
+- es-x/no-promise-withresolvers
+- es-x/no-regexp-duplicate-named-capturing-groups
+- es-x/no-regexp-escape
+- es-x/no-regexp-modifiers
+- es-x/no-regexp-unicode-property-escapes-2023
+- es-x/no-regexp-v-flag
+- es-x/no-resizable-and-growable-arraybuffers
+- es-x/no-set-prototype-difference
+- es-x/no-set-prototype-intersection
+- es-x/no-set-prototype-isdisjointfrom
+- es-x/no-set-prototype-issubsetof
+- es-x/no-set-prototype-issupersetof
+- es-x/no-set-prototype-symmetricdifference
+- es-x/no-set-prototype-union
+- es-x/no-string-prototype-iswellformed
+- es-x/no-string-prototype-towellformed
+- es-x/no-trailing-dynamic-import-commas
 ~ import-x/no-extraneous-dependencies = error [{"devDependencies":true,"packageDir":["<fixtures>/packages/widget","<fixtures>"],"includeTypes":true}]
 - max-depth
 - max-lines
@@ -9068,6 +9226,55 @@ exports[`reactMonorepo resolved rules > packages/widget/docs/example.js 1`] = `
 
 exports[`reactMonorepo resolved rules > packages/widget/eslint.config.js 1`] = `
 
+- es-x/no-array-prototype-findlast-findlastindex
+- es-x/no-array-prototype-tosorted
+- es-x/no-array-prototype-tospliced
+- es-x/no-array-prototype-with
+- es-x/no-arraybuffer-prototype-transfer
+- es-x/no-atomics-waitasync
+- es-x/no-dataview-prototype-getfloat16-setfloat16
+- es-x/no-dynamic-import-options
+- es-x/no-float16array
+- es-x/no-hashbang
+- es-x/no-import-attributes
+- es-x/no-intl-durationformat
+- es-x/no-intl-numberformat-prototype-formatrange
+- es-x/no-intl-numberformat-prototype-formatrangetoparts
+- es-x/no-intl-pluralrules-prototype-selectrange
+- es-x/no-iterator
+- es-x/no-iterator-prototype-drop
+- es-x/no-iterator-prototype-every
+- es-x/no-iterator-prototype-filter
+- es-x/no-iterator-prototype-find
+- es-x/no-iterator-prototype-flatmap
+- es-x/no-iterator-prototype-foreach
+- es-x/no-iterator-prototype-map
+- es-x/no-iterator-prototype-reduce
+- es-x/no-iterator-prototype-some
+- es-x/no-iterator-prototype-take
+- es-x/no-iterator-prototype-toarray
+- es-x/no-json-modules
+- es-x/no-map-groupby
+- es-x/no-math-f16round
+- es-x/no-object-groupby
+- es-x/no-promise-try
+- es-x/no-promise-withresolvers
+- es-x/no-regexp-duplicate-named-capturing-groups
+- es-x/no-regexp-escape
+- es-x/no-regexp-modifiers
+- es-x/no-regexp-unicode-property-escapes-2023
+- es-x/no-regexp-v-flag
+- es-x/no-resizable-and-growable-arraybuffers
+- es-x/no-set-prototype-difference
+- es-x/no-set-prototype-intersection
+- es-x/no-set-prototype-isdisjointfrom
+- es-x/no-set-prototype-issubsetof
+- es-x/no-set-prototype-issupersetof
+- es-x/no-set-prototype-symmetricdifference
+- es-x/no-set-prototype-union
+- es-x/no-string-prototype-iswellformed
+- es-x/no-string-prototype-towellformed
+- es-x/no-trailing-dynamic-import-commas
 ~ import-x/no-extraneous-dependencies = error [{"devDependencies":true,"packageDir":["<fixtures>/packages/widget","<fixtures>"],"includeTypes":true}]
 - max-depth
 - max-lines
@@ -9083,7 +9290,7 @@ exports[`reactMonorepo resolved rules > packages/widget/eslint.config.js 1`] = `
 exports[`reactMonorepo resolved rules > packages/widget/package.json 1`] = `
 
 parser: json
-import-x/no-extraneous-dependencies = error [{"devDependencies":["packages/widget/**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/setupTests.{js,ts,jsx,tsx}","packages/widget/**/__mocks__/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/*.spec.{js,mjs,cjs,ts,mts,cts}","packages/widget/**/*.cy.{js,jsx,ts,tsx}","packages/widget/**/*.spec.{js,jsx,ts,tsx}","packages/widget/cypress/**/*.{js,jsx,ts,tsx}","packages/widget/**/*.stories.{js,jsx,ts,tsx}","packages/widget/**/*.config.{js,mjs,cjs,ts,mts,cts}","packages/widget/.storybook/**","packages/widget/**/demo/**","packages/widget/**/docs/**","packages/widget/**/fixtures/**","packages/widget/**/__mocks__/**","packages/widget/scripts/**","packages/widget/test/**"],"packageDir":"<fixtures>/packages/widget","includeTypes":true}]
+import-x/no-extraneous-dependencies = error [{"devDependencies":["packages/widget/**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/setupTests.{js,ts,jsx,tsx}","packages/widget/**/__mocks__/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/*.spec.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/*.cy.{js,jsx,ts,tsx}","packages/widget/**/*.spec.{js,jsx,ts,tsx}","packages/widget/cypress/**/*.{js,jsx,ts,tsx}","packages/widget/**/*.stories.{js,jsx,ts,tsx}","packages/widget/**/*.config.{js,mjs,cjs,ts,mts,cts}","packages/widget/.storybook/**","packages/widget/**/demo/**","packages/widget/**/docs/**","packages/widget/**/fixtures/**","packages/widget/**/__mocks__/**","packages/widget/scripts/**","packages/widget/test/**"],"packageDir":"<fixtures>/packages/widget","includeTypes":true}]
 json/no-duplicate-keys = error
 json/no-empty-keys = error
 json/no-unnormalized-keys = error [{"form":"NFC"}]
@@ -9093,6 +9300,55 @@ json/no-unsafe-values = error
 
 exports[`reactMonorepo resolved rules > packages/widget/scripts/build.js 1`] = `
 
+- es-x/no-array-prototype-findlast-findlastindex
+- es-x/no-array-prototype-tosorted
+- es-x/no-array-prototype-tospliced
+- es-x/no-array-prototype-with
+- es-x/no-arraybuffer-prototype-transfer
+- es-x/no-atomics-waitasync
+- es-x/no-dataview-prototype-getfloat16-setfloat16
+- es-x/no-dynamic-import-options
+- es-x/no-float16array
+- es-x/no-hashbang
+- es-x/no-import-attributes
+- es-x/no-intl-durationformat
+- es-x/no-intl-numberformat-prototype-formatrange
+- es-x/no-intl-numberformat-prototype-formatrangetoparts
+- es-x/no-intl-pluralrules-prototype-selectrange
+- es-x/no-iterator
+- es-x/no-iterator-prototype-drop
+- es-x/no-iterator-prototype-every
+- es-x/no-iterator-prototype-filter
+- es-x/no-iterator-prototype-find
+- es-x/no-iterator-prototype-flatmap
+- es-x/no-iterator-prototype-foreach
+- es-x/no-iterator-prototype-map
+- es-x/no-iterator-prototype-reduce
+- es-x/no-iterator-prototype-some
+- es-x/no-iterator-prototype-take
+- es-x/no-iterator-prototype-toarray
+- es-x/no-json-modules
+- es-x/no-map-groupby
+- es-x/no-math-f16round
+- es-x/no-object-groupby
+- es-x/no-promise-try
+- es-x/no-promise-withresolvers
+- es-x/no-regexp-duplicate-named-capturing-groups
+- es-x/no-regexp-escape
+- es-x/no-regexp-modifiers
+- es-x/no-regexp-unicode-property-escapes-2023
+- es-x/no-regexp-v-flag
+- es-x/no-resizable-and-growable-arraybuffers
+- es-x/no-set-prototype-difference
+- es-x/no-set-prototype-intersection
+- es-x/no-set-prototype-isdisjointfrom
+- es-x/no-set-prototype-issubsetof
+- es-x/no-set-prototype-issupersetof
+- es-x/no-set-prototype-symmetricdifference
+- es-x/no-set-prototype-union
+- es-x/no-string-prototype-iswellformed
+- es-x/no-string-prototype-towellformed
+- es-x/no-trailing-dynamic-import-commas
 ~ import-x/no-extraneous-dependencies = error [{"devDependencies":true,"packageDir":["<fixtures>/packages/widget","<fixtures>"],"includeTypes":true}]
 
 `;
@@ -9189,7 +9445,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/restrict-plus-operands = warn [{"allowAny":false,"allowBoolean":false,"allowNullish":false,"allowNumberAndString":false,"allowRegExp":false}]
 + @typescript-eslint/restrict-template-expressions = warn [{"allowNumber":true}]
 + @typescript-eslint/return-await = error ["error-handling-correctness-only"]
-+ @typescript-eslint/switch-exhaustiveness-check = warn [{"considerDefaultExhaustiveForUnions":true,"requireDefaultForNonUnion":false}]
++ @typescript-eslint/switch-exhaustiveness-check = warn [{"considerDefaultExhaustiveForUnions":false,"requireDefaultForNonUnion":true}]
 + @typescript-eslint/triple-slash-reference = error
 + @typescript-eslint/unbound-method = warn
 + @typescript-eslint/unified-signatures = error
@@ -9381,7 +9637,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/restrict-plus-operands = warn [{"allowAny":false,"allowBoolean":false,"allowNullish":false,"allowNumberAndString":false,"allowRegExp":false}]
 + @typescript-eslint/restrict-template-expressions = warn [{"allowNumber":true}]
 + @typescript-eslint/return-await = error ["error-handling-correctness-only"]
-+ @typescript-eslint/switch-exhaustiveness-check = warn [{"considerDefaultExhaustiveForUnions":true,"requireDefaultForNonUnion":false}]
++ @typescript-eslint/switch-exhaustiveness-check = warn [{"considerDefaultExhaustiveForUnions":false,"requireDefaultForNonUnion":true}]
 + @typescript-eslint/triple-slash-reference = error
 + @typescript-eslint/unbound-method = warn
 + @typescript-eslint/unified-signatures = error
@@ -9590,7 +9846,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/restrict-plus-operands = warn [{"allowAny":false,"allowBoolean":false,"allowNullish":false,"allowNumberAndString":false,"allowRegExp":false}]
 + @typescript-eslint/restrict-template-expressions = warn [{"allowNumber":true}]
 + @typescript-eslint/return-await = error ["error-handling-correctness-only"]
-+ @typescript-eslint/switch-exhaustiveness-check = warn [{"considerDefaultExhaustiveForUnions":true,"requireDefaultForNonUnion":false}]
++ @typescript-eslint/switch-exhaustiveness-check = warn [{"considerDefaultExhaustiveForUnions":false,"requireDefaultForNonUnion":true}]
 + @typescript-eslint/triple-slash-reference = error
 + @typescript-eslint/unified-signatures = error
 + @typescript-eslint/use-unknown-in-catch-callback-variable = error
@@ -9790,7 +10046,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/restrict-plus-operands = warn [{"allowAny":false,"allowBoolean":false,"allowNullish":false,"allowNumberAndString":false,"allowRegExp":false}]
 + @typescript-eslint/restrict-template-expressions = warn [{"allowNumber":true}]
 + @typescript-eslint/return-await = error ["error-handling-correctness-only"]
-+ @typescript-eslint/switch-exhaustiveness-check = warn [{"considerDefaultExhaustiveForUnions":true,"requireDefaultForNonUnion":false}]
++ @typescript-eslint/switch-exhaustiveness-check = warn [{"considerDefaultExhaustiveForUnions":false,"requireDefaultForNonUnion":true}]
 + @typescript-eslint/triple-slash-reference = error
 + @typescript-eslint/unbound-method = warn
 + @typescript-eslint/unified-signatures = error
@@ -9918,6 +10174,55 @@ default-case-last = error
 default-param-last = error
 dot-notation = error [{"allowKeywords":true,"allowPattern":""}]
 eqeqeq = error ["always",{"null":"ignore"}]
+es-x/no-array-prototype-findlast-findlastindex = error
+es-x/no-array-prototype-tosorted = error
+es-x/no-array-prototype-tospliced = error
+es-x/no-array-prototype-with = error
+es-x/no-arraybuffer-prototype-transfer = error
+es-x/no-atomics-waitasync = error
+es-x/no-dataview-prototype-getfloat16-setfloat16 = error
+es-x/no-dynamic-import-options = error
+es-x/no-float16array = error
+es-x/no-hashbang = error
+es-x/no-import-attributes = error
+es-x/no-intl-durationformat = error
+es-x/no-intl-numberformat-prototype-formatrange = error
+es-x/no-intl-numberformat-prototype-formatrangetoparts = error
+es-x/no-intl-pluralrules-prototype-selectrange = error
+es-x/no-iterator = error
+es-x/no-iterator-prototype-drop = error
+es-x/no-iterator-prototype-every = error
+es-x/no-iterator-prototype-filter = error
+es-x/no-iterator-prototype-find = error
+es-x/no-iterator-prototype-flatmap = error
+es-x/no-iterator-prototype-foreach = error
+es-x/no-iterator-prototype-map = error
+es-x/no-iterator-prototype-reduce = error
+es-x/no-iterator-prototype-some = error
+es-x/no-iterator-prototype-take = error
+es-x/no-iterator-prototype-toarray = error
+es-x/no-json-modules = error
+es-x/no-map-groupby = error
+es-x/no-math-f16round = error
+es-x/no-object-groupby = error
+es-x/no-promise-try = error
+es-x/no-promise-withresolvers = error
+es-x/no-regexp-duplicate-named-capturing-groups = error
+es-x/no-regexp-escape = error
+es-x/no-regexp-modifiers = error
+es-x/no-regexp-unicode-property-escapes-2023 = error
+es-x/no-regexp-v-flag = error
+es-x/no-resizable-and-growable-arraybuffers = error
+es-x/no-set-prototype-difference = error
+es-x/no-set-prototype-intersection = error
+es-x/no-set-prototype-isdisjointfrom = error
+es-x/no-set-prototype-issubsetof = error
+es-x/no-set-prototype-issupersetof = error
+es-x/no-set-prototype-symmetricdifference = error
+es-x/no-set-prototype-union = error
+es-x/no-string-prototype-iswellformed = error
+es-x/no-string-prototype-towellformed = error
+es-x/no-trailing-dynamic-import-commas = error
 for-direction = error
 func-names = warn ["as-needed",{}]
 getter-return = error [{"allowImplicit":false}]
@@ -9935,7 +10240,7 @@ import-x/no-amd = error
 import-x/no-cycle = error [{"ignoreExternal":true,"allowUnsafeDynamicCyclicDependency":false,"includeTypes":false}]
 import-x/no-duplicates = warn
 import-x/no-dynamic-require = error
-import-x/no-extraneous-dependencies = error [{"devDependencies":["packages/widget/**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/setupTests.{js,ts,jsx,tsx}","packages/widget/**/__mocks__/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/*.spec.{js,mjs,cjs,ts,mts,cts}","packages/widget/**/*.cy.{js,jsx,ts,tsx}","packages/widget/**/*.spec.{js,jsx,ts,tsx}","packages/widget/cypress/**/*.{js,jsx,ts,tsx}","packages/widget/**/*.stories.{js,jsx,ts,tsx}","packages/widget/**/*.config.{js,mjs,cjs,ts,mts,cts}","packages/widget/.storybook/**","packages/widget/**/demo/**","packages/widget/**/docs/**","packages/widget/**/fixtures/**","packages/widget/**/__mocks__/**","packages/widget/scripts/**","packages/widget/test/**"],"packageDir":"<fixtures>/packages/widget","includeTypes":true}]
+import-x/no-extraneous-dependencies = error [{"devDependencies":["packages/widget/**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/setupTests.{js,ts,jsx,tsx}","packages/widget/**/__mocks__/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/*.spec.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/*.cy.{js,jsx,ts,tsx}","packages/widget/**/*.spec.{js,jsx,ts,tsx}","packages/widget/cypress/**/*.{js,jsx,ts,tsx}","packages/widget/**/*.stories.{js,jsx,ts,tsx}","packages/widget/**/*.config.{js,mjs,cjs,ts,mts,cts}","packages/widget/.storybook/**","packages/widget/**/demo/**","packages/widget/**/docs/**","packages/widget/**/fixtures/**","packages/widget/**/__mocks__/**","packages/widget/scripts/**","packages/widget/test/**"],"packageDir":"<fixtures>/packages/widget","includeTypes":true}]
 import-x/no-import-module-exports = error
 import-x/no-mutable-exports = error
 import-x/no-named-as-default = warn
@@ -10498,7 +10803,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/restrict-plus-operands = warn [{"allowAny":false,"allowBoolean":false,"allowNullish":false,"allowNumberAndString":false,"allowRegExp":false}]
 + @typescript-eslint/restrict-template-expressions = warn [{"allowNumber":true}]
 + @typescript-eslint/return-await = error ["error-handling-correctness-only"]
-+ @typescript-eslint/switch-exhaustiveness-check = warn [{"considerDefaultExhaustiveForUnions":true,"requireDefaultForNonUnion":false}]
++ @typescript-eslint/switch-exhaustiveness-check = warn [{"considerDefaultExhaustiveForUnions":false,"requireDefaultForNonUnion":true}]
 + @typescript-eslint/triple-slash-reference = error
 + @typescript-eslint/unbound-method = warn
 + @typescript-eslint/unified-signatures = error
@@ -10638,7 +10943,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/restrict-plus-operands = warn [{"allowAny":false,"allowBoolean":false,"allowNullish":false,"allowNumberAndString":false,"allowRegExp":false}]
 + @typescript-eslint/restrict-template-expressions = warn [{"allowNumber":true}]
 + @typescript-eslint/return-await = error ["error-handling-correctness-only"]
-+ @typescript-eslint/switch-exhaustiveness-check = warn [{"considerDefaultExhaustiveForUnions":true,"requireDefaultForNonUnion":false}]
++ @typescript-eslint/switch-exhaustiveness-check = warn [{"considerDefaultExhaustiveForUnions":false,"requireDefaultForNonUnion":true}]
 + @typescript-eslint/triple-slash-reference = error
 + @typescript-eslint/unbound-method = warn
 + @typescript-eslint/unified-signatures = error
@@ -10682,20 +10987,117 @@ parser: typescript-eslint/parser
 
 exports[`reactMonorepo resolved rules > packages/widget/test/login-spec.js 1`] = `
 
+- es-x/no-array-prototype-findlast-findlastindex
+- es-x/no-array-prototype-tosorted
+- es-x/no-array-prototype-tospliced
+- es-x/no-array-prototype-with
+- es-x/no-arraybuffer-prototype-transfer
+- es-x/no-atomics-waitasync
+- es-x/no-dataview-prototype-getfloat16-setfloat16
+- es-x/no-dynamic-import-options
+- es-x/no-float16array
+- es-x/no-hashbang
+- es-x/no-import-attributes
+- es-x/no-intl-durationformat
+- es-x/no-intl-numberformat-prototype-formatrange
+- es-x/no-intl-numberformat-prototype-formatrangetoparts
+- es-x/no-intl-pluralrules-prototype-selectrange
+- es-x/no-iterator
+- es-x/no-iterator-prototype-drop
+- es-x/no-iterator-prototype-every
+- es-x/no-iterator-prototype-filter
+- es-x/no-iterator-prototype-find
+- es-x/no-iterator-prototype-flatmap
+- es-x/no-iterator-prototype-foreach
+- es-x/no-iterator-prototype-map
+- es-x/no-iterator-prototype-reduce
+- es-x/no-iterator-prototype-some
+- es-x/no-iterator-prototype-take
+- es-x/no-iterator-prototype-toarray
+- es-x/no-json-modules
+- es-x/no-map-groupby
+- es-x/no-math-f16round
+- es-x/no-object-groupby
+- es-x/no-promise-try
+- es-x/no-promise-withresolvers
+- es-x/no-regexp-duplicate-named-capturing-groups
+- es-x/no-regexp-escape
+- es-x/no-regexp-modifiers
+- es-x/no-regexp-unicode-property-escapes-2023
+- es-x/no-regexp-v-flag
+- es-x/no-resizable-and-growable-arraybuffers
+- es-x/no-set-prototype-difference
+- es-x/no-set-prototype-intersection
+- es-x/no-set-prototype-isdisjointfrom
+- es-x/no-set-prototype-issubsetof
+- es-x/no-set-prototype-issupersetof
+- es-x/no-set-prototype-symmetricdifference
+- es-x/no-set-prototype-union
+- es-x/no-string-prototype-iswellformed
+- es-x/no-string-prototype-towellformed
+- es-x/no-trailing-dynamic-import-commas
 ~ import-x/no-extraneous-dependencies = error [{"devDependencies":true,"packageDir":["<fixtures>/packages/widget","<fixtures>"],"includeTypes":true}]
 
 `;
 
 exports[`reactMonorepo resolved rules > packages/widget/tools/release.js 1`] = `
 
-(same as packages/widget/src/index.js)
+- es-x/no-array-prototype-findlast-findlastindex
+- es-x/no-array-prototype-tosorted
+- es-x/no-array-prototype-tospliced
+- es-x/no-array-prototype-with
+- es-x/no-arraybuffer-prototype-transfer
+- es-x/no-atomics-waitasync
+- es-x/no-dataview-prototype-getfloat16-setfloat16
+- es-x/no-dynamic-import-options
+- es-x/no-float16array
+- es-x/no-hashbang
+- es-x/no-import-attributes
+- es-x/no-intl-durationformat
+- es-x/no-intl-numberformat-prototype-formatrange
+- es-x/no-intl-numberformat-prototype-formatrangetoparts
+- es-x/no-intl-pluralrules-prototype-selectrange
+- es-x/no-iterator
+- es-x/no-iterator-prototype-drop
+- es-x/no-iterator-prototype-every
+- es-x/no-iterator-prototype-filter
+- es-x/no-iterator-prototype-find
+- es-x/no-iterator-prototype-flatmap
+- es-x/no-iterator-prototype-foreach
+- es-x/no-iterator-prototype-map
+- es-x/no-iterator-prototype-reduce
+- es-x/no-iterator-prototype-some
+- es-x/no-iterator-prototype-take
+- es-x/no-iterator-prototype-toarray
+- es-x/no-json-modules
+- es-x/no-map-groupby
+- es-x/no-math-f16round
+- es-x/no-object-groupby
+- es-x/no-promise-try
+- es-x/no-promise-withresolvers
+- es-x/no-regexp-duplicate-named-capturing-groups
+- es-x/no-regexp-escape
+- es-x/no-regexp-modifiers
+- es-x/no-regexp-unicode-property-escapes-2023
+- es-x/no-regexp-v-flag
+- es-x/no-resizable-and-growable-arraybuffers
+- es-x/no-set-prototype-difference
+- es-x/no-set-prototype-intersection
+- es-x/no-set-prototype-isdisjointfrom
+- es-x/no-set-prototype-issubsetof
+- es-x/no-set-prototype-issupersetof
+- es-x/no-set-prototype-symmetricdifference
+- es-x/no-set-prototype-union
+- es-x/no-string-prototype-iswellformed
+- es-x/no-string-prototype-towellformed
+- es-x/no-trailing-dynamic-import-commas
 
 `;
 
 exports[`reactMonorepo resolved rules > packages/widget/tsconfig.json 1`] = `
 
 parser: json {"allowTrailingCommas":true}
-import-x/no-extraneous-dependencies = error [{"devDependencies":["packages/widget/**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/setupTests.{js,ts,jsx,tsx}","packages/widget/**/__mocks__/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/*.spec.{js,mjs,cjs,ts,mts,cts}","packages/widget/**/*.cy.{js,jsx,ts,tsx}","packages/widget/**/*.spec.{js,jsx,ts,tsx}","packages/widget/cypress/**/*.{js,jsx,ts,tsx}","packages/widget/**/*.stories.{js,jsx,ts,tsx}","packages/widget/**/*.config.{js,mjs,cjs,ts,mts,cts}","packages/widget/.storybook/**","packages/widget/**/demo/**","packages/widget/**/docs/**","packages/widget/**/fixtures/**","packages/widget/**/__mocks__/**","packages/widget/scripts/**","packages/widget/test/**"],"packageDir":"<fixtures>/packages/widget","includeTypes":true}]
+import-x/no-extraneous-dependencies = error [{"devDependencies":["packages/widget/**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/setupTests.{js,ts,jsx,tsx}","packages/widget/**/__mocks__/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/*.spec.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/*.cy.{js,jsx,ts,tsx}","packages/widget/**/*.spec.{js,jsx,ts,tsx}","packages/widget/cypress/**/*.{js,jsx,ts,tsx}","packages/widget/**/*.stories.{js,jsx,ts,tsx}","packages/widget/**/*.config.{js,mjs,cjs,ts,mts,cts}","packages/widget/.storybook/**","packages/widget/**/demo/**","packages/widget/**/docs/**","packages/widget/**/fixtures/**","packages/widget/**/__mocks__/**","packages/widget/scripts/**","packages/widget/test/**"],"packageDir":"<fixtures>/packages/widget","includeTypes":true}]
 json/no-duplicate-keys = error
 json/no-empty-keys = error
 json/no-unnormalized-keys = error [{"form":"NFC"}]
@@ -10705,6 +11107,55 @@ json/no-unsafe-values = error
 
 exports[`reactMonorepo resolved rules > packages/widget/vite.config.mjs 1`] = `
 
+- es-x/no-array-prototype-findlast-findlastindex
+- es-x/no-array-prototype-tosorted
+- es-x/no-array-prototype-tospliced
+- es-x/no-array-prototype-with
+- es-x/no-arraybuffer-prototype-transfer
+- es-x/no-atomics-waitasync
+- es-x/no-dataview-prototype-getfloat16-setfloat16
+- es-x/no-dynamic-import-options
+- es-x/no-float16array
+- es-x/no-hashbang
+- es-x/no-import-attributes
+- es-x/no-intl-durationformat
+- es-x/no-intl-numberformat-prototype-formatrange
+- es-x/no-intl-numberformat-prototype-formatrangetoparts
+- es-x/no-intl-pluralrules-prototype-selectrange
+- es-x/no-iterator
+- es-x/no-iterator-prototype-drop
+- es-x/no-iterator-prototype-every
+- es-x/no-iterator-prototype-filter
+- es-x/no-iterator-prototype-find
+- es-x/no-iterator-prototype-flatmap
+- es-x/no-iterator-prototype-foreach
+- es-x/no-iterator-prototype-map
+- es-x/no-iterator-prototype-reduce
+- es-x/no-iterator-prototype-some
+- es-x/no-iterator-prototype-take
+- es-x/no-iterator-prototype-toarray
+- es-x/no-json-modules
+- es-x/no-map-groupby
+- es-x/no-math-f16round
+- es-x/no-object-groupby
+- es-x/no-promise-try
+- es-x/no-promise-withresolvers
+- es-x/no-regexp-duplicate-named-capturing-groups
+- es-x/no-regexp-escape
+- es-x/no-regexp-modifiers
+- es-x/no-regexp-unicode-property-escapes-2023
+- es-x/no-regexp-v-flag
+- es-x/no-resizable-and-growable-arraybuffers
+- es-x/no-set-prototype-difference
+- es-x/no-set-prototype-intersection
+- es-x/no-set-prototype-isdisjointfrom
+- es-x/no-set-prototype-issubsetof
+- es-x/no-set-prototype-issupersetof
+- es-x/no-set-prototype-symmetricdifference
+- es-x/no-set-prototype-union
+- es-x/no-string-prototype-iswellformed
+- es-x/no-string-prototype-towellformed
+- es-x/no-trailing-dynamic-import-commas
 ~ import-x/no-extraneous-dependencies = error [{"devDependencies":true,"packageDir":["<fixtures>/packages/widget","<fixtures>"],"includeTypes":true}]
 - max-depth
 - max-lines
@@ -10860,7 +11311,7 @@ import-x/no-amd = error
 import-x/no-cycle = error [{"ignoreExternal":true,"allowUnsafeDynamicCyclicDependency":false,"includeTypes":false}]
 import-x/no-duplicates = warn
 import-x/no-dynamic-require = error
-import-x/no-extraneous-dependencies = error [{"devDependencies":["**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/setupTests.{js,ts,jsx,tsx}","**/__mocks__/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.spec.{js,mjs,cjs,ts,mts,cts}","**/*.cy.{js,jsx,ts,tsx}","**/*.spec.{js,jsx,ts,tsx}","cypress/**/*.{js,jsx,ts,tsx}","**/*.stories.{js,jsx,ts,tsx}","**/*.config.{js,mjs,cjs,ts,mts,cts}",".storybook/**","**/demo/**","**/docs/**","**/fixtures/**","**/__mocks__/**","scripts/**","test/**"],"includeTypes":true}]
+import-x/no-extraneous-dependencies = error [{"devDependencies":["**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/setupTests.{js,ts,jsx,tsx}","**/__mocks__/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.spec.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.cy.{js,jsx,ts,tsx}","**/*.spec.{js,jsx,ts,tsx}","cypress/**/*.{js,jsx,ts,tsx}","**/*.stories.{js,jsx,ts,tsx}","**/*.config.{js,mjs,cjs,ts,mts,cts}",".storybook/**","**/demo/**","**/docs/**","**/fixtures/**","**/__mocks__/**","scripts/**","test/**"],"includeTypes":true}]
 import-x/no-import-module-exports = error
 import-x/no-mutable-exports = error
 import-x/no-named-as-default = warn
@@ -11187,7 +11638,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/restrict-plus-operands = warn [{"allowAny":false,"allowBoolean":false,"allowNullish":false,"allowNumberAndString":false,"allowRegExp":false}]
 + @typescript-eslint/restrict-template-expressions = warn [{"allowNumber":true}]
 + @typescript-eslint/return-await = error ["error-handling-correctness-only"]
-+ @typescript-eslint/switch-exhaustiveness-check = warn [{"considerDefaultExhaustiveForUnions":true,"requireDefaultForNonUnion":false}]
++ @typescript-eslint/switch-exhaustiveness-check = warn [{"considerDefaultExhaustiveForUnions":false,"requireDefaultForNonUnion":true}]
 + @typescript-eslint/triple-slash-reference = error
 + @typescript-eslint/unbound-method = warn
 + @typescript-eslint/unified-signatures = error
@@ -11385,7 +11836,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/restrict-plus-operands = warn [{"allowAny":false,"allowBoolean":false,"allowNullish":false,"allowNumberAndString":false,"allowRegExp":false}]
 + @typescript-eslint/restrict-template-expressions = warn [{"allowNumber":true}]
 + @typescript-eslint/return-await = error ["error-handling-correctness-only"]
-+ @typescript-eslint/switch-exhaustiveness-check = warn [{"considerDefaultExhaustiveForUnions":true,"requireDefaultForNonUnion":false}]
++ @typescript-eslint/switch-exhaustiveness-check = warn [{"considerDefaultExhaustiveForUnions":false,"requireDefaultForNonUnion":true}]
 + @typescript-eslint/triple-slash-reference = error
 + @typescript-eslint/unbound-method = warn
 + @typescript-eslint/unified-signatures = error
@@ -11566,7 +12017,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/restrict-plus-operands = warn [{"allowAny":false,"allowBoolean":false,"allowNullish":false,"allowNumberAndString":false,"allowRegExp":false}]
 + @typescript-eslint/restrict-template-expressions = warn [{"allowNumber":true}]
 + @typescript-eslint/return-await = error ["error-handling-correctness-only"]
-+ @typescript-eslint/switch-exhaustiveness-check = warn [{"considerDefaultExhaustiveForUnions":true,"requireDefaultForNonUnion":false}]
++ @typescript-eslint/switch-exhaustiveness-check = warn [{"considerDefaultExhaustiveForUnions":false,"requireDefaultForNonUnion":true}]
 + @typescript-eslint/triple-slash-reference = error
 + @typescript-eslint/unbound-method = warn
 + @typescript-eslint/unified-signatures = error
@@ -11741,7 +12192,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/restrict-plus-operands = warn [{"allowAny":false,"allowBoolean":false,"allowNullish":false,"allowNumberAndString":false,"allowRegExp":false}]
 + @typescript-eslint/restrict-template-expressions = warn [{"allowNumber":true}]
 + @typescript-eslint/return-await = error ["error-handling-correctness-only"]
-+ @typescript-eslint/switch-exhaustiveness-check = warn [{"considerDefaultExhaustiveForUnions":true,"requireDefaultForNonUnion":false}]
++ @typescript-eslint/switch-exhaustiveness-check = warn [{"considerDefaultExhaustiveForUnions":false,"requireDefaultForNonUnion":true}]
 + @typescript-eslint/triple-slash-reference = error
 + @typescript-eslint/unbound-method = warn
 + @typescript-eslint/unified-signatures = error
@@ -11908,7 +12359,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/restrict-plus-operands = warn [{"allowAny":false,"allowBoolean":false,"allowNullish":false,"allowNumberAndString":false,"allowRegExp":false}]
 + @typescript-eslint/restrict-template-expressions = warn [{"allowNumber":true}]
 + @typescript-eslint/return-await = error ["error-handling-correctness-only"]
-+ @typescript-eslint/switch-exhaustiveness-check = warn [{"considerDefaultExhaustiveForUnions":true,"requireDefaultForNonUnion":false}]
++ @typescript-eslint/switch-exhaustiveness-check = warn [{"considerDefaultExhaustiveForUnions":false,"requireDefaultForNonUnion":true}]
 + @typescript-eslint/triple-slash-reference = error
 + @typescript-eslint/unbound-method = warn
 + @typescript-eslint/unified-signatures = error
@@ -12001,7 +12452,7 @@ import-x/no-amd = error
 import-x/no-cycle = error [{"ignoreExternal":true,"allowUnsafeDynamicCyclicDependency":false,"includeTypes":false}]
 import-x/no-duplicates = warn
 import-x/no-dynamic-require = error
-import-x/no-extraneous-dependencies = error [{"devDependencies":["**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/setupTests.{js,ts,jsx,tsx}","**/__mocks__/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.spec.{js,mjs,cjs,ts,mts,cts}","**/*.cy.{js,jsx,ts,tsx}","**/*.spec.{js,jsx,ts,tsx}","cypress/**/*.{js,jsx,ts,tsx}","**/*.stories.{js,jsx,ts,tsx}","**/*.config.{js,mjs,cjs,ts,mts,cts}",".storybook/**","**/demo/**","**/docs/**","**/fixtures/**","**/__mocks__/**","scripts/**","test/**"],"includeTypes":true}]
+import-x/no-extraneous-dependencies = error [{"devDependencies":["**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/setupTests.{js,ts,jsx,tsx}","**/__mocks__/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.spec.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.cy.{js,jsx,ts,tsx}","**/*.spec.{js,jsx,ts,tsx}","cypress/**/*.{js,jsx,ts,tsx}","**/*.stories.{js,jsx,ts,tsx}","**/*.config.{js,mjs,cjs,ts,mts,cts}",".storybook/**","**/demo/**","**/docs/**","**/fixtures/**","**/__mocks__/**","scripts/**","test/**"],"includeTypes":true}]
 import-x/no-import-module-exports = error
 import-x/no-mutable-exports = error
 import-x/no-named-as-default = warn
@@ -12510,7 +12961,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/restrict-plus-operands = warn [{"allowAny":false,"allowBoolean":false,"allowNullish":false,"allowNumberAndString":false,"allowRegExp":false}]
 + @typescript-eslint/restrict-template-expressions = warn [{"allowNumber":true}]
 + @typescript-eslint/return-await = error ["error-handling-correctness-only"]
-+ @typescript-eslint/switch-exhaustiveness-check = warn [{"considerDefaultExhaustiveForUnions":true,"requireDefaultForNonUnion":false}]
++ @typescript-eslint/switch-exhaustiveness-check = warn [{"considerDefaultExhaustiveForUnions":false,"requireDefaultForNonUnion":true}]
 + @typescript-eslint/triple-slash-reference = error
 + @typescript-eslint/unbound-method = warn
 + @typescript-eslint/unified-signatures = error
@@ -12650,7 +13101,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/restrict-plus-operands = warn [{"allowAny":false,"allowBoolean":false,"allowNullish":false,"allowNumberAndString":false,"allowRegExp":false}]
 + @typescript-eslint/restrict-template-expressions = warn [{"allowNumber":true}]
 + @typescript-eslint/return-await = error ["error-handling-correctness-only"]
-+ @typescript-eslint/switch-exhaustiveness-check = warn [{"considerDefaultExhaustiveForUnions":true,"requireDefaultForNonUnion":false}]
++ @typescript-eslint/switch-exhaustiveness-check = warn [{"considerDefaultExhaustiveForUnions":false,"requireDefaultForNonUnion":true}]
 + @typescript-eslint/triple-slash-reference = error
 + @typescript-eslint/unbound-method = warn
 + @typescript-eslint/unified-signatures = error

@@ -124,11 +124,12 @@ ESLint doesn't report TypeScript's own errors, and the layer turns off the `impo
 
 Prettier runs on its own, not through ESLint: the `prettier` layer only turns off the ESLint rules that would fight
 it. On zion that makes `eslint` 27% faster (674 s → 489 s) for the same findings, and `prettier --check` takes 93 s
-as a separate CI job. In each repo:
+as a separate CI job. Prettier is an optional peer of this package, so each repo installs it itself:
 
 ```jsonc
 // package.json
 "prettier": "@fs/eslint-config-frontier-react/prettier-options",
+"devDependencies": { "prettier": "^3.6.2" },
 "scripts": {
   "lint": "eslint . --concurrency auto",
   "format": "prettier --write .",
