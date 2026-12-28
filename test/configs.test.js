@@ -56,7 +56,9 @@ describe('every layer resolves on its own', () => {
   }
   for (const [name, layer] of Object.entries(configs)) {
     it(name, async () => {
-      const rules = await enabledRules([...configs.base, ...layer], targets[name])
+      const config = [...configs.base, ...layer]
+      await lint(config, targets[name])
+      const rules = await enabledRules(config, targets[name])
       assert.ok(rules.length > 0, `${name} applies no rules to ${targets[name]}`)
     })
   }

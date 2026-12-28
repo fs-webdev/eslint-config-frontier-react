@@ -63,6 +63,7 @@
     "utils.js",
     "testing.js",
     "prettier-options.js",
-    "configs/"
+    "configs/",
+    "RULES.md"
   ]
 }

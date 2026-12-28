@@ -11,9 +11,9 @@ export const JEST_FILES = [
   '**/setupTests.{js,ts,jsx,tsx}',
   '**/__mocks__/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}',
 ]
-export const VITEST_FILES = ['**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}', '**/*.spec.{js,mjs,cjs,ts,mts,cts}']
-// `*.spec.*` is Cypress in frontier apps (as in the eslintrc config), and Vitest in services: the two presets
-// don't overlap.
+export const VITEST_FILES = ['**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}', '**/*.spec.{js,jsx,mjs,cjs,ts,tsx,mts,cts}']
+// `*.spec.*` is Cypress in reactApp (as in the eslintrc config), and Vitest in the presets without Cypress: no
+// preset has both layers.
 export const CYPRESS_FILES = ['**/*.cy.{js,jsx,ts,tsx}', '**/*.spec.{js,jsx,ts,tsx}', 'cypress/**/*.{js,jsx,ts,tsx}']
 export const STORY_FILES = ['**/*.stories.{js,jsx,ts,tsx}']
 
