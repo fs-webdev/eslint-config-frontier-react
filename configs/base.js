@@ -167,6 +167,8 @@ export default withPluginsEverywhere('fs/base', [
       ...style,
       ...variablesAndEs6,
       ...imports,
+      // A whole-file disable at the top of a script needs no closing enable; a mid-file disable must still be paired.
+      '@eslint-community/eslint-comments/disable-enable-pair': ['error', { allowWholeFile: true }],
       '@eslint-community/eslint-comments/require-description': 'error',
     },
   },

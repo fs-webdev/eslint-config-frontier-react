@@ -21,6 +21,7 @@ reference). Measured against tree-person-r9's resolved config on 2026-12-22.
 | Rule | 11.x | 12.0 | Why |
 | --- | --- | --- | --- |
 | `@eslint-community/eslint-comments/require-description` | warn (tree) | error | Every disable needs a reason a reviewer can check |
+| `@eslint-community/eslint-comments/disable-enable-pair` | error | error, `allowWholeFile` | A whole-file disable at the top of a script needs no closing `eslint-enable`; one that starts mid-file must still be paired (tree 7.1) |
 | `no-constant-condition` | warn | error | ESLint recommended |
 | `import-x/order` | airbnb groups | built-ins, packages and internal in one group | Keeps the order rule without fights over grouping |
 

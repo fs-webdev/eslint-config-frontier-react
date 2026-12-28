@@ -111,7 +111,7 @@ exports[`nodeService resolved rules > src/__mocks__/api.js 1`] = `
 exports[`nodeService resolved rules > src/index.js 1`] = `
 
 parser: espree
-@eslint-community/eslint-comments/disable-enable-pair = error
+@eslint-community/eslint-comments/disable-enable-pair = error [{"allowWholeFile":true}]
 @eslint-community/eslint-comments/no-aggregating-enable = error
 @eslint-community/eslint-comments/no-duplicate-disable = error
 @eslint-community/eslint-comments/no-unlimited-disable = error
@@ -423,15 +423,6 @@ tooling package.json: json=4
 tooling tsconfig.json: json=4
 tooling .vscode/settings.json: json=4
 tooling dist/bundle.js: (ignored)
-
-`;
-
-exports[`reactApp lint results > fixtures 1`] = `
-
-src/legacy.js
-  2:3 error no-var
-  3:13 error eqeqeq
-  3:21 warn no-console
 
 `;
 
@@ -836,7 +827,7 @@ exports[`reactApp resolved rules > src/__mocks__/api.js 1`] = `
 exports[`reactApp resolved rules > src/index.js 1`] = `
 
 parser: espree
-@eslint-community/eslint-comments/disable-enable-pair = error
+@eslint-community/eslint-comments/disable-enable-pair = error [{"allowWholeFile":true}]
 @eslint-community/eslint-comments/no-aggregating-enable = error
 @eslint-community/eslint-comments/no-duplicate-disable = error
 @eslint-community/eslint-comments/no-unlimited-disable = error
@@ -1373,7 +1364,7 @@ exports[`tooling resolved rules > src/__mocks__/api.js 1`] = `
 exports[`tooling resolved rules > src/index.js 1`] = `
 
 parser: espree
-@eslint-community/eslint-comments/disable-enable-pair = error
+@eslint-community/eslint-comments/disable-enable-pair = error [{"allowWholeFile":true}]
 @eslint-community/eslint-comments/no-aggregating-enable = error
 @eslint-community/eslint-comments/no-duplicate-disable = error
 @eslint-community/eslint-comments/no-unlimited-disable = error
