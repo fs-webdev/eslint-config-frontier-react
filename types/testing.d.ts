@@ -55,7 +55,7 @@ export function pluginCounts(rules: Record<string, unknown> | undefined): string
 /**
  * Formats lint results.
  * @param {import('eslint').ESLint.LintResult[]} results - What `ESLint#lintFiles` returned.
- * @param {string} root - Paths are shown relative to this directory.
+ * @param {string} root - Paths are shown relative to this directory, with `/` on every platform.
  * @returns {string[]} A line per file with problems, each followed by `line:column severity rule` lines.
  */
 export function lintLines(results: import('eslint').ESLint.LintResult[], root: string): string[]
