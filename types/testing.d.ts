@@ -60,6 +60,21 @@ export function pluginCounts(rules: Record<string, unknown> | undefined): string
  */
 export function lintLines(results: import('eslint').ESLint.LintResult[], root: string): string[]
 /**
+ * Lists the lines that differ between a saved snapshot and the current output, pairing lines about the same rule or
+ * file so a changed line reads as one entry instead of a removal and an addition.
+ * @param {string} saved - The saved snapshot.
+ * @param {string} now - The current output.
+ * @returns {string[]} One line per change.
+ */
+export function snapshotChanges(saved: string, now: string): string[]
+/**
+ * Compares lines with the saved snapshot. On a mismatch it fails with only the lines that changed, instead of
+ * node:test's dump of the whole saved and current text.
+ * @param {import('node:test').TestContext} t - The test context.
+ * @param {string[]} lines - The lines to snapshot.
+ */
+export function assertSnapshot(t: any, lines: string[]): void
+/**
  * An import resolver for fixtures that have no node_modules. It resolves the named packages to an install location
  * outside the fixtures, so import rules treat them as installed external packages. Nothing reads those files.
  * Put it first in `import-x/resolver-next`, ahead of the repo's own resolver.
