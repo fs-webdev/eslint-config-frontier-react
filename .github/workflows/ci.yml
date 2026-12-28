@@ -23,13 +23,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # `scope: '@fs'` matches the `@fs:registry=` line Travis hand-wrote.
+      # No `scope`, so every package installs through jfrog, as it does for consumers,
+      # not just @fs/* (a scope leaves the rest on registry.npmjs.org).
       # No `cache: npm` -- package-lock.json is gitignored, and the cache needs a lockfile.
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
           registry-url: https://familysearch.jfrog.io/artifactory/api/npm/fs-npm-prod-virtual/
-          scope: '@fs'
 
       # NODE_AUTH_TOKEN must be step-level env on every step that hits the registry.
       # setup-node exports it job-wide as a placeholder, so setting it only there means
