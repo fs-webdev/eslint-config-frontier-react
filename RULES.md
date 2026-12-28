@@ -14,10 +14,12 @@ reference). Measured against tree-person-r9's resolved config on 2026-12-22.
 | `strict` | ES modules and Babel output are already strict, so a `'use strict'` directive does nothing |
 | `global-require`, `no-buffer-constructor`, `no-new-require`, `no-path-concat`, `no-return-await`, `no-new-object`, `no-new-symbol` | Deprecated in ESLint 9; replacements (`no-object-constructor`, `return-await`, `no-new-native-nonconstructor`) are on |
 | `no-continue`, `no-underscore-dangle`, `class-methods-use-this`, `no-restricted-properties`, `for...of` in `no-restricted-syntax` | Style preferences with many disables and no bugs caught |
+| `import/no-unresolved`, `import/named`, `import/default`, `import/namespace` on TypeScript | TypeScript already checks these |
 | `@babel/no-unused-expressions` | `no-unused-expressions` / typescript-eslint's version replace it; no Babel parser any more |
 | `import-x/no-named-as-default`, `import-x/no-named-as-default-member` | Warnings in import-x `recommended` that flag packages exporting a default and a member of the same name, which is common and intended |
 | `import-x/named`, `import-x/namespace`, `import-x/export` | From import-x `recommended`, and already off for TypeScript. They give false positives on JavaScript (dynamic keys, `export *` they can't follow), and the way to get this safety is moving to TypeScript, where `tsc` reports missing and duplicate exports without them (zion trial: 23, 18 and 21 reports) |
 | `no-implicit-coercion` (was proposed from Vercel) | Off, as in 11.x. It only reads syntax, so it flags `1 * SECOND` where `SECOND` is already a number; the type-aware `restrict-plus-operands` and `restrict-template-expressions` catch the real string-number mix-ups (zion trial: 25 reports, no bugs) |
+| `@typescript-eslint/ban-types`, `no-empty-interface`, `no-var-requires`, `no-loss-of-precision` | Removed or renamed in typescript-eslint 8; the replacements are on |
 
 ## Changed
 
@@ -28,12 +30,15 @@ reference). Measured against tree-person-r9's resolved config on 2026-12-22.
 | `no-constant-condition` | warn | error | ESLint recommended |
 | `no-unused-vars` (and typescript-eslint's) | `args: 'after-used'` | `args: 'all'` | An unused parameter before a used one is reported too; name it `_event` to say it's unused on purpose |
 | `import-x/no-extraneous-dependencies` | `includeTypes: true` | `includeTypes: false` | Type-only imports (`import type` from `@types/*`) are erased from the build, so apps and services can take them from devDependencies |
+| `@typescript-eslint/consistent-type-definitions` | off | `type` | One way to declare object types |
 | `import-x/order` | airbnb groups | built-ins, packages and internal in one group | Keeps the order rule without fights over grouping |
 
 ## Added
 
 | Rule | From | Why |
 | --- | --- | --- |
+| typescript-eslint type-checked rules (`no-floating-promises`, `no-misused-promises`, `await-thenable`, `no-unnecessary-condition`, `no-unsafe-*`, `prefer-nullish-coalescing`, `prefer-optional-chain`, `switch-exhaustiveness-check`, `only-throw-error`, ...) | typescript-eslint strict | Catch bugs that need type information |
+| `@typescript-eslint/consistent-type-exports` | Vercel | Pairs with `consistent-type-imports` |
 | `no-useless-assignment`, `no-constant-binary-expression`, `no-empty-static-block`, `no-unused-private-class-members` | ESLint 9 | New core checks |
 | `no-restricted-globals` with confusing browser globals | airbnb, kept | `name`, `event`, `status` silently resolve to `window` |
 

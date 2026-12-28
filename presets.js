@@ -6,6 +6,7 @@ import esx from './configs/esx.js'
 import json from './configs/json.js'
 import node from './configs/node.js'
 import prettier from './configs/prettier.js'
+import typescript from './configs/typescript.js'
 import { CRA_IGNORES } from './files.js'
 import { scope } from './utils.js'
 
@@ -20,15 +21,23 @@ const createReactApp = [
  * @returns {import('eslint').Linter.Config[]} The preset.
  */
 export function reactApp() {
-  return [...createReactApp, ...base, ...browser, ...scope(esx, { files: ['src/**'] }), ...json, ...prettier]
+  return [
+    ...createReactApp,
+    ...base,
+    ...browser,
+    ...typescript,
+    ...scope(esx, { files: ['src/**'] }),
+    ...json,
+    ...prettier,
+  ]
 }
 
 /**
- * A Node service, CLI or GitHub Action written in JavaScript.
+ * A Node service, CLI or GitHub Action written in TypeScript or JavaScript.
  * @returns {import('eslint').Linter.Config[]} The preset.
  */
 export function nodeService() {
-  return [...base, ...node, ...json, ...prettier]
+  return [...base, ...node, ...typescript, ...json, ...prettier]
 }
 
 /**
