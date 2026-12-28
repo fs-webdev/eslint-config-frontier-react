@@ -6,6 +6,9 @@ const path = require('path')
 
 const SEVERITIES = ['off', 'warn', 'error']
 
+// Code-point order rather than localeCompare, so the snapshots are the same whatever the machine's locale.
+const byCodePoint = (a, b) => Number(a > b) - Number(a < b)
+
 /**
  * Names the severity of a rule setting.
  * @param {unknown} setting - A severity, or an array of [severity, ...options].
@@ -24,7 +27,7 @@ function severity(setting) {
 function enabledRules(rules) {
   return Object.entries(rules ?? {})
     .filter(([, setting]) => severity(setting) !== 'off')
-    .sort(([a], [b]) => a.localeCompare(b))
+    .sort(([a], [b]) => byCodePoint(a, b))
 }
 
 /**
@@ -56,7 +59,7 @@ function settingText(setting) {
 function ruleDelta(baseRules, rules) {
   const base = new Map(enabledRules(baseRules).map(([name, setting]) => [name, settingText(setting)]))
   const here = new Map(enabledRules(rules).map(([name, setting]) => [name, settingText(setting)]))
-  const names = [...new Set([...base.keys(), ...here.keys()])].sort((a, b) => a.localeCompare(b))
+  const names = [...new Set([...base.keys(), ...here.keys()])].sort(byCodePoint)
   return names.flatMap((name) => {
     if (!base.has(name)) return [`+ ${name} = ${here.get(name)}`]
     if (!here.has(name)) return [`- ${name}`]
@@ -82,20 +85,20 @@ function pluginCounts(rules) {
 /**
  * Formats lint results.
  * @param {import('eslint').ESLint.LintResult[]} results - What `ESLint#lintFiles` returned.
- * @param {string} root - Paths are shown relative to this directory.
+ * @param {string} root - Paths are shown relative to this directory, with `/` on every platform.
  * @returns {string[]} A line per file with problems, each followed by `line:column severity rule` lines.
  */
 function lintLines(results, root) {
   return results
     .filter((result) => result.messages.length)
     .map((result) => [
-      path.relative(root, result.filePath),
+      path.relative(root, result.filePath).split(path.sep).join('/'),
       ...result.messages.map(
         (message) =>
           `  ${message.line}:${message.column} ${severity(message.severity)} ${message.ruleId ?? message.message}`
       ),
     ])
-    .sort(([a], [b]) => a.localeCompare(b))
+    .sort(([a], [b]) => byCodePoint(a, b))
     .flat()
 }
 
