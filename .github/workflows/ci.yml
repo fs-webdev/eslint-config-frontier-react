@@ -79,13 +79,12 @@ jobs:
           - { node: '24', eslint: '^10.0.0' }
     name: compat (Node ${{ matrix.node }}, ESLint ${{ matrix.eslint }})
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node }}
           registry-url: https://familysearch.jfrog.io/artifactory/api/npm/fs-npm-prod-virtual/
-          scope: '@fs'
 
       - name: Install
         run: npm install && npm install --no-save "eslint@${{ matrix.eslint }}"
