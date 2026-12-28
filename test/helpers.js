@@ -129,6 +129,19 @@ function countChanges(saved, now) {
     .join(', ')
 }
 
+// Puts the file header in front of each indented line under it (lint results list messages under their file), so a
+// changed message says which file it's in.
+function withHeaders(lines) {
+  let header = ''
+  return lines.map((line) => {
+    if (!/^\s/.test(line)) {
+      header = line
+      return line
+    }
+    return `${header} ${line.trim()}`
+  })
+}
+
 // A rule line without its `+`, `-` or `~` marker: just the rule and its setting, with `-` (turned off) as `= off`.
 function inWords(line) {
   const marker = /^([+~-]) /.exec(line)?.[1]
@@ -144,7 +157,7 @@ function inWords(line) {
  * @returns {string[]} One line per change.
  */
 function snapshotChanges(saved, now) {
-  const [savedLines, nowLines] = [saved, now].map((text) => text.split('\n').filter(Boolean))
+  const [savedLines, nowLines] = [saved, now].map((text) => withHeaders(text.split('\n').filter(Boolean)))
   const gone = savedLines.filter((line) => !nowLines.includes(line))
   const added = nowLines.filter((line) => !savedLines.includes(line))
   const addedByKey = new Map(added.map((line) => [lineKey(line), line]))
