@@ -16,7 +16,7 @@ const { describe, it } = require('node:test')
 // The eslintrc API by its explicit name: under ESLint 9 (also in the peer range) `ESLint` is the flat-config class.
 // eslint-disable-next-line import/no-unresolved -- eslint-plugin-import doesn't read the `exports` map that defines it
 const { LegacyESLint } = require('eslint/use-at-your-own-risk')
-const { asText, block, linkSelfIntoNodeModules, lintLines, pluginCounts, ruleDelta, ruleLines } = require('./helpers')
+const { assertSnapshot, linkSelfIntoNodeModules, lintLines, pluginCounts, ruleDelta, ruleLines } = require('./helpers')
 const probes = require('./probes')
 
 const repoRoot = path.join(__dirname, '..')
@@ -75,7 +75,7 @@ describe('plugin counts per preset and file shape', () => {
         })
       )
     )
-    t.assert.snapshot(block(lines), { serializers: [asText] })
+    assertSnapshot(t, lines)
   })
 })
 
@@ -85,9 +85,7 @@ Object.entries(cases).forEach(([preset, { eslint }]) => {
 
     it(baseline.path, async (t) => {
       const resolved = await baseResolved
-      t.assert.snapshot(block([`parser: ${parserName(resolved)}`, ...ruleLines(resolved.rules)]), {
-        serializers: [asText],
-      })
+      assertSnapshot(t, [`parser: ${parserName(resolved)}`, ...ruleLines(resolved.rules)])
     })
 
     others.forEach(({ path: file }) => {
@@ -99,7 +97,7 @@ Object.entries(cases).forEach(([preset, { eslint }]) => {
           lines = [...parser, ...ruleDelta(base.rules, resolved.rules)]
           if (!lines.length) lines = [`(same as ${baseline.path})`]
         }
-        t.assert.snapshot(block(lines), { serializers: [asText] })
+        assertSnapshot(t, lines)
       })
     })
   })
@@ -110,8 +108,6 @@ describe('reactApp lint results', () => {
     const results = await cases.reactApp.eslint.lintFiles(['.'])
     const fatal = results.flatMap((result) => result.messages.filter((message) => message.fatal || !message.ruleId))
     assert.deepEqual(fatal, [], 'every fixture lints without a crash or parse error')
-    t.assert.snapshot(block(lintLines(results, fixtures)), {
-      serializers: [asText],
-    })
+    assertSnapshot(t, lintLines(results, fixtures))
   })
 })

@@ -1,5 +1,6 @@
 // Helpers for the snapshot tests. Each turns ESLint output into plain text with one rule or message per line, so a
 // rule change shows up as a short line diff in review instead of a diff of a full --print-config dump.
+const assert = require('node:assert/strict')
 const fs = require('fs')
 const path = require('path')
 
@@ -112,6 +113,77 @@ const asText = (value) => value
  */
 const block = (lines) => `\n${lines.join('\n')}\n`
 
+// The part of a snapshot line that names what it's about: the rule (after any `+`, `-` or `~` marker) or the
+// preset and file of a plugin-count line.
+const lineKey = (line) => line.replace(/^[+~-] /, '').split(/ = |: /)[0]
+
+const isCountList = (text) => text.split(' ').every((token) => /^\S+=\d+$/.test(token))
+
+// How a plugin-count line changed, naming only the plugins whose count differs: `jest rules on 20 → 19`.
+function countChanges(saved, now) {
+  const counts = (text) => new Map(text.split(' ').map((token) => token.split('=')))
+  const [before, after] = [counts(saved), counts(now)]
+  return [...new Set([...before.keys(), ...after.keys()])]
+    .filter((plugin) => before.get(plugin) !== after.get(plugin))
+    .map((plugin) => `${plugin} rules on ${before.get(plugin) ?? 0} → ${after.get(plugin) ?? 0}`)
+    .join(', ')
+}
+
+// A rule line without its `+`, `-` or `~` marker: just the rule and its setting, with `-` (turned off) as `= off`.
+function inWords(line) {
+  const marker = /^([+~-]) /.exec(line)?.[1]
+  if (!marker) return line
+  return marker === '-' ? `${line.slice(2)} = off` : line.slice(2)
+}
+
+/**
+ * Lists the lines that differ between a saved snapshot and the current output, pairing lines about the same rule or
+ * file so a changed line reads as one entry instead of a removal and an addition.
+ * @param {string} saved - The saved snapshot.
+ * @param {string} now - The current output.
+ * @returns {string[]} One line per change.
+ */
+function snapshotChanges(saved, now) {
+  const [savedLines, nowLines] = [saved, now].map((text) => text.split('\n').filter(Boolean))
+  const gone = savedLines.filter((line) => !nowLines.includes(line))
+  const added = nowLines.filter((line) => !savedLines.includes(line))
+  const addedByKey = new Map(added.map((line) => [lineKey(line), line]))
+  const changes = gone.map((line) => {
+    const replacement = addedByKey.get(lineKey(line))
+    if (replacement === undefined) return `  removed: ${inWords(line)}`
+    addedByKey.delete(lineKey(line))
+    const [savedRest, nowRest] = [line, replacement].map((text) => text.slice(text.indexOf(': ') + 2))
+    if (line.includes(': ') && isCountList(savedRest) && isCountList(nowRest)) {
+      return `  changed: ${lineKey(line)}: ${countChanges(savedRest, nowRest)}`
+    }
+    return `  changed: ${inWords(line)}\n       to: ${inWords(replacement)}`
+  })
+  return [...changes, ...[...addedByKey.values()].map((line) => `  added:   ${inWords(line)}`)]
+}
+
+/**
+ * Compares lines with the saved snapshot. On a mismatch it fails with only the lines that changed, instead of
+ * node:test's dump of the whole saved and current text.
+ * @param {import('node:test').TestContext} t - The test context.
+ * @param {string[]} lines - The lines to snapshot.
+ */
+function assertSnapshot(t, lines) {
+  try {
+    t.assert.snapshot(block(lines), { serializers: [asText] })
+  } catch (error) {
+    if (!(error instanceof assert.AssertionError)) throw error
+    const changes = snapshotChanges(String(error.expected), String(error.actual))
+    const mismatch = new Error()
+    mismatch.name = 'SnapshotChanged'
+    mismatch.stack = [
+      'SnapshotChanged: differs from the saved snapshot',
+      ...changes,
+      '  If the change is intended, run `npm run test:update` and review the snapshot diff.',
+    ].join('\n')
+    throw mismatch
+  }
+}
+
 /**
  * index.js extends its siblings by package name (`@fs/eslint-config-frontier-react/react`), which resolves in a
  * consuming app but not in this repo unless the package can find itself. Symlinks it into node_modules, as
@@ -127,6 +199,7 @@ function linkSelfIntoNodeModules(repoRoot) {
 }
 
 module.exports = {
+  assertSnapshot,
   asText,
   block,
   enabledRules,
@@ -136,4 +209,5 @@ module.exports = {
   ruleDelta,
   ruleLines,
   severity,
+  snapshotChanges,
 }
