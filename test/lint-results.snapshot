@@ -2,6 +2,12 @@ src/Banner.tsx
   4:10 error react/react-in-jsx-scope
   4:10 error jsx-a11y/alt-text
   4:41 warn @fs/zion/logical-over-directional
+src/FullName.tsx
+  9:5 warn react-hooks/set-state-in-effect
+  9:5 warn react-you-might-not-need-an-effect/no-derived-state
+  17:11 warn no-empty
+  20:12 error @typescript-eslint/no-unused-vars
+  21:5 warn preserve-caught-error
 src/Greeting.cy.tsx
   6:55 error @typescript-eslint/no-empty-function
 src/Greeting.stories.tsx
@@ -9,9 +15,10 @@ src/Greeting.stories.tsx
 src/Greeting.test.tsx
   6:51 error @typescript-eslint/no-empty-function
 src/Greeting.tsx
-  8:5 error @typescript-eslint/no-floating-promises
+  8:5 warn @typescript-eslint/no-floating-promises
   9:6 warn react-hooks/exhaustive-deps
-  10:17 error @typescript-eslint/no-unnecessary-type-assertion
+  10:17 warn @typescript-eslint/no-unnecessary-type-assertion
+  13:8 warn react/jsx-no-leaked-render
 src/legacy.js
   2:3 error no-var
   3:13 error eqeqeq

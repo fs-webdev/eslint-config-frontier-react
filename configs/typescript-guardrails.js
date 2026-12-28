@@ -42,10 +42,11 @@ export default withPluginsEverywhere('fs/guardrails/typescript', [
         { allowConstantLoopConditions: 'only-allowed-literals' },
       ],
       '@typescript-eslint/prefer-optional-chain': 'error',
-      // Every member of a union handled, so adding one is a compile-time to-do list.
+      // Every member of a union handled, even in a switch with a `default`, so adding one is a compile-time to-do list;
+      // switches over plain strings and numbers need a `default`.
       '@typescript-eslint/switch-exhaustiveness-check': [
         'error',
-        { considerDefaultExhaustiveForUnions: true, requireDefaultForNonUnion: false },
+        { considerDefaultExhaustiveForUnions: false, requireDefaultForNonUnion: true },
       ],
       // Suppressions need a reason a reviewer can check.
       '@typescript-eslint/ban-ts-comment': [

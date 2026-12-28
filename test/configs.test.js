@@ -235,13 +235,16 @@ describe('viteApp preset', () => {
 })
 
 describe('strictness levels', () => {
+  // The severity of each rule that reports on the FullName fixture, under a preset built for the given level.
+  const severities = async (preset, level) => {
+    const [result] = await eslintFor(preset(level)).lintFiles(['src/FullName.tsx'])
+    return new Map(result.messages.map((message) => [message.ruleId, message.severity]))
+  }
+
   it('reports the AI guardrails as warnings by default and errors when strict', async () => {
-    const severities = async (level) => {
-      const [result] = await eslintFor(presets.reactApp({ level })).lintFiles(['src/FullName.tsx'])
-      return new Map(result.messages.map((message) => [message.ruleId, message.severity]))
-    }
-    const byDefault = await severities('default')
-    const strict = await severities('strict')
+    const reactApp = (level) => presets.reactApp({ level })
+    const byDefault = await severities(reactApp, 'default')
+    const strict = await severities(reactApp, 'strict')
     for (const rule of [
       'react-you-might-not-need-an-effect/no-derived-state',
       'react-hooks/set-state-in-effect',
@@ -252,6 +255,22 @@ describe('strictness levels', () => {
       assert.equal(strict.get(rule), 2, `${rule} errors when strict`)
     }
   })
+
+  const otherPresets = {
+    viteApp: (level) => presets.viteApp({ level }),
+    nodeService: (level) => presets.nodeService({ level }),
+    reactMonorepo: (level) => presets.reactMonorepo({ root: fixtures, level }),
+  }
+  for (const [name, preset] of Object.entries(otherPresets)) {
+    it(`passes the level through in ${name}`, async () => {
+      const byDefault = await severities(preset, 'default')
+      const strict = await severities(preset, 'strict')
+      for (const rule of ['no-empty', 'preserve-caught-error']) {
+        assert.equal(byDefault.get(rule), 1, `${rule} warns by default`)
+        assert.equal(strict.get(rule), 2, `${rule} errors when strict`)
+      }
+    })
+  }
 
   it('rejects an unknown level', () => {
     assert.throws(() => presets.reactApp({ level: 'strcit' }), /Unknown level "strcit"/)
