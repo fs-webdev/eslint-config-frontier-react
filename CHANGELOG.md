@@ -11,6 +11,7 @@
 - `reactApp` skips CRA's `src/serviceWorker.js` and `fr-test`'s coverage (`coverage-*/`, `.nyc_output/`), and lets
   app code read `process.env`, which @fs/react-scripts' webpack defines.
 - Every plugin is now a dependency, so consumers no longer install plugins themselves.
+- New `guardrails` layer with rules aimed at AI-written code.
 - Jest and Cypress rules apply only to their own test files instead of every file. New `vitest` layer, the default for `nodeService()`.
   It turns `import-x/first` off, since tests put `vi.mock()` first.
 - New `configs/storybook` layer with eslint-plugin-storybook's recommended rules, which zion used on its own. The plugin is an optional peer, since its major follows Storybook's: repos with stories install it and import `@fs/eslint-config-frontier-react/configs/storybook`.

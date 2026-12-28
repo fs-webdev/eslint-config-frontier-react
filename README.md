@@ -42,6 +42,7 @@ Build your own list when no preset fits. Keep `base` first and `prettier` last.
 | `node` | Node globals, `console` allowed |
 | `typescript` | typescript-eslint `strictTypeChecked` + `stylisticTypeChecked` for `*.ts(x)`, via the project service |
 | `react` | eslint-plugin-react, react-hooks, jsx-a11y (strict), zion's `logical-over-directional` |
+| `guardrails` | Rules aimed at AI-written code: size limits, no `any`, no assertions, floating promises, deprecated APIs |
 | `esx` | ES2022 syntax and API limit for shipped browser code |
 | `lodash` | Native replacements for lodash calls |
 | `jest` / `vitest` | Unit-test rules (pick one): Jest for `*.test.*`, `setupTests.*` and `__mocks__/`; Vitest for `*.test.*` and `*.spec.*` |

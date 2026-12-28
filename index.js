@@ -12,6 +12,7 @@ import base from './configs/base.js'
 import browser from './configs/browser.js'
 import cypress from './configs/cypress.js'
 import esx from './configs/esx.js'
+import guardrails from './configs/guardrails.js'
 import jest from './configs/jest.js'
 import jsdoc from './configs/jsdoc.js'
 import json from './configs/json.js'
@@ -28,6 +29,7 @@ export const configs = {
   browser,
   cypress,
   esx,
+  guardrails,
   jest,
   jsdoc,
   json,

@@ -51,6 +51,7 @@ describe('every layer resolves on its own', () => {
     browser: 'src/legacy.js',
     node: 'src/legacy.js',
     typescript: 'src/Greeting.tsx',
+    guardrails: 'src/legacy.js',
     react: 'src/Greeting.tsx',
     esx: 'src/legacy.js',
     lodash: 'src/legacy.js',
@@ -121,7 +122,7 @@ describe('reactApp preset', () => {
     assert.deepEqual(lines, [2, 3, 4, 6])
   })
 
-  it('lints a component with type-aware, hooks and React rules', async () => {
+  it('lints a component with type-aware, hooks, React and guardrail rules', async () => {
     const fired = await lint(config, 'src/Greeting.tsx')
     for (const rule of ['react-hooks/exhaustive-deps', '@typescript-eslint/no-floating-promises']) {
       assert.ok(fired.has(rule), `expected ${rule} in ${[...fired].join(', ')}`)
