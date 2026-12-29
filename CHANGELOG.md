@@ -8,6 +8,8 @@
 - **Breaking: no more `eslint-config-airbnb`.** The base is `@eslint/js`, typescript-eslint 8 (type-checked),
   eslint-plugin-react, react-hooks 7, jsx-a11y and `import-x`, plus the airbnb rules we kept. Every change is in
   RULES.md.
+- `reactApp` skips CRA's `src/serviceWorker.js` and `fr-test`'s coverage (`coverage-*/`, `.nyc_output/`), and lets
+  app code read `process.env`, which @fs/react-scripts' webpack defines.
 - Every plugin is now a dependency, so consumers no longer install plugins themselves.
 - The package is ESM (`"type": "module"`).
 

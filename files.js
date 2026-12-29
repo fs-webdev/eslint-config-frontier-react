@@ -43,3 +43,7 @@ export const DEFAULT_IGNORES = [
   '**/storybook-static/**',
   '**/package-lock.json',
 ]
+
+// What @fs/react-scripts adds to an app that isn't the app's own code: CRA's service-worker registration boilerplate,
+// and the Cypress and Jest coverage `fr-test` writes (ESLint 9 doesn't read .gitignore).
+export const CRA_IGNORES = ['src/serviceWorker.{js,ts}', 'coverage-*/**', '.nyc_output/**']

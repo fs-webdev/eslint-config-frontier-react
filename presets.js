@@ -6,14 +6,21 @@ import esx from './configs/esx.js'
 import json from './configs/json.js'
 import node from './configs/node.js'
 import prettier from './configs/prettier.js'
+import { CRA_IGNORES } from './files.js'
 import { scope } from './utils.js'
+
+/** What @fs/react-scripts adds: files to skip, and `process.env`, which its webpack defines for the browser bundle. */
+const createReactApp = [
+  { name: 'fs/react-app/ignores', ignores: CRA_IGNORES },
+  { name: 'fs/react-app/process-env', files: ['src/**'], languageOptions: { globals: { process: 'readonly' } } },
+]
 
 /**
  * A React app or library built with @fs/react-scripts: browser code in `src/`.
  * @returns {import('eslint').Linter.Config[]} The preset.
  */
 export function reactApp() {
-  return [...base, ...browser, ...scope(esx, { files: ['src/**'] }), ...json, ...prettier]
+  return [...createReactApp, ...base, ...browser, ...scope(esx, { files: ['src/**'] }), ...json, ...prettier]
 }
 
 /**
