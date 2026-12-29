@@ -60,4 +60,10 @@ export default withPluginsEverywhere('fs/guardrails/typescript', [
     ],
     { files: TS_FILES }
   ),
+  {
+    // Fixtures copy what an API returns, deprecated fields included; it's reading them that should move on.
+    name: 'fs/guardrails/fixtures/typescript',
+    files: ['**/fixtures/**/*.{ts,tsx,mts,cts}'],
+    rules: { '@typescript-eslint/no-deprecated': 'off' },
+  },
 ])

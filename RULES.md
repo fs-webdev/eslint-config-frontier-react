@@ -73,7 +73,7 @@ set, and cypress recommended with the mocha structure rules.
 | `max-depth` 4, `max-params` 4 (not in test and dev files) | warn | Deep nesting and long parameter lists hide mistakes |
 | `@typescript-eslint/no-explicit-any`, `no-unsafe-*` (`no-unsafe-*` off in test and dev files) | error | `any` turns off every other type check |
 | `@typescript-eslint/no-non-null-assertion`, `consistent-type-assertions` (no object-literal assertions), `no-unnecessary-type-assertion` | error | Assertions silence the compiler instead of proving a type |
-| `@typescript-eslint/no-deprecated` | error | Models reach for older APIs |
+| `@typescript-eslint/no-deprecated` (off in `fixtures/`, which copy API responses) | error | Models reach for older APIs |
 | `@typescript-eslint/no-floating-promises`, `no-misused-promises` | error | Unawaited promises lose their errors |
 | `@typescript-eslint/no-unnecessary-condition` | error | Defensive checks for impossible values hide the real type |
 | `@typescript-eslint/ban-ts-comment` (`@ts-expect-error` with a 10+ character reason) | error | Suppressions need a reason |

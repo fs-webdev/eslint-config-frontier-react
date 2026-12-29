@@ -143,6 +143,11 @@ describe('reactApp preset', () => {
     await lint(config, 'tsconfig.json')
   })
 
+  it('flags deprecated APIs, except in fixtures', async () => {
+    assert.ok((await enabledRules(config, 'src/Greeting.tsx')).includes('@typescript-eslint/no-deprecated'))
+    assert.ok(!(await enabledRules(config, 'src/fixtures/person.ts')).includes('@typescript-eslint/no-deprecated'))
+  })
+
   it("skips CRA's service worker and fr-test's coverage, and lets app code read process.env", async () => {
     const eslint = eslintFor(config)
     for (const file of ['src/serviceWorker.js', 'coverage-cypress/lcov-report/prettify.js', '.nyc_output/out.json']) {
