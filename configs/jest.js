@@ -12,7 +12,7 @@ export default withPluginsEverywhere('fs/jest', [
   { ...jest.configs['flat/recommended'], name: 'fs/jest/recommended', files: JEST_FILES },
   { ...jestDom.configs['flat/recommended'], name: 'fs/jest/jest-dom', files: JEST_FILES },
   { ...testingLibrary.configs['flat/react'], name: 'fs/jest/testing-library', files: JEST_FILES },
-  // Jest runs in Node, so tests can use `global`, `process` and `require` (airbnb-base allowed them everywhere).
+  // Jest runs in Node, so tests can use `global`, `process` and `require`.
   { name: 'fs/jest/node-globals', files: JEST_FILES, languageOptions: { globals: globals.node } },
   {
     name: 'fs/jest/rules',
