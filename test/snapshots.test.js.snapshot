@@ -912,7 +912,7 @@ parser: espree
 @eslint-community/eslint-comments/no-restricted-disable = warn ["@typescript-eslint/no-explicit-any","@typescript-eslint/no-unsafe-*","@typescript-eslint/no-floating-promises","@typescript-eslint/ban-ts-comment","react-hooks/rules-of-hooks"]
 @eslint-community/eslint-comments/no-unlimited-disable = error
 @eslint-community/eslint-comments/no-unused-enable = error
-@eslint-community/eslint-comments/require-description = warn
+@eslint-community/eslint-comments/require-description = error
 array-callback-return = error [{"allowImplicit":true,"checkForEach":false,"allowVoid":false}]
 block-scoped-var = error
 constructor-super = error
@@ -3068,7 +3068,7 @@ parser: espree
 @eslint-community/eslint-comments/no-restricted-disable = warn ["@typescript-eslint/no-explicit-any","@typescript-eslint/no-unsafe-*","@typescript-eslint/no-floating-promises","@typescript-eslint/ban-ts-comment","react-hooks/rules-of-hooks"]
 @eslint-community/eslint-comments/no-unlimited-disable = error
 @eslint-community/eslint-comments/no-unused-enable = error
-@eslint-community/eslint-comments/require-description = warn
+@eslint-community/eslint-comments/require-description = error
 @fs/zion/logical-over-directional = warn
 array-callback-return = error [{"allowImplicit":true,"checkForEach":false,"allowVoid":false}]
 block-scoped-var = error
@@ -5446,7 +5446,7 @@ parser: espree
 @eslint-community/eslint-comments/no-restricted-disable = warn ["@typescript-eslint/no-explicit-any","@typescript-eslint/no-unsafe-*","@typescript-eslint/no-floating-promises","@typescript-eslint/ban-ts-comment","react-hooks/rules-of-hooks"]
 @eslint-community/eslint-comments/no-unlimited-disable = error
 @eslint-community/eslint-comments/no-unused-enable = error
-@eslint-community/eslint-comments/require-description = warn
+@eslint-community/eslint-comments/require-description = error
 @fs/zion/logical-over-directional = warn
 array-callback-return = error [{"allowImplicit":true,"checkForEach":false,"allowVoid":false}]
 block-scoped-var = error
@@ -10166,7 +10166,7 @@ parser: espree
 @eslint-community/eslint-comments/no-restricted-disable = warn ["@typescript-eslint/no-explicit-any","@typescript-eslint/no-unsafe-*","@typescript-eslint/no-floating-promises","@typescript-eslint/ban-ts-comment","react-hooks/rules-of-hooks"]
 @eslint-community/eslint-comments/no-unlimited-disable = error
 @eslint-community/eslint-comments/no-unused-enable = error
-@eslint-community/eslint-comments/require-description = warn
+@eslint-community/eslint-comments/require-description = error
 @fs/zion/logical-over-directional = warn
 array-callback-return = error [{"allowImplicit":true,"checkForEach":false,"allowVoid":false}]
 block-scoped-var = error
@@ -12429,7 +12429,7 @@ parser: espree
 @eslint-community/eslint-comments/no-restricted-disable = warn ["@typescript-eslint/no-explicit-any","@typescript-eslint/no-unsafe-*","@typescript-eslint/no-floating-promises","@typescript-eslint/ban-ts-comment","react-hooks/rules-of-hooks"]
 @eslint-community/eslint-comments/no-unlimited-disable = error
 @eslint-community/eslint-comments/no-unused-enable = error
-@eslint-community/eslint-comments/require-description = warn
+@eslint-community/eslint-comments/require-description = error
 @fs/zion/logical-over-directional = warn
 array-callback-return = error [{"allowImplicit":true,"checkForEach":false,"allowVoid":false}]
 block-scoped-var = error

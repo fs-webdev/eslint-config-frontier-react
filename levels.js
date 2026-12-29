@@ -47,7 +47,6 @@ export const DEFAULT_WARN_RULES = new Set([
   '@typescript-eslint/no-unnecessary-type-parameters',
   '@typescript-eslint/no-unsafe-enum-comparison',
   '@typescript-eslint/unbound-method',
-  '@eslint-community/eslint-comments/require-description',
 ])
 
 const isError = (setting) => {
