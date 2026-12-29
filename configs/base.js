@@ -9,6 +9,16 @@ import { createTypeScriptImportResolver } from 'eslint-import-resolver-typescrip
 import { CODE_FILES, DEFAULT_IGNORES, DEV_FILES } from '../files.js'
 import { withPluginsEverywhere } from '../utils.js'
 
+/**
+ * The syntax `no-restricted-syntax` bans in every file. Exported so a layer that adds its own selectors keeps these:
+ * setting the rule again replaces its options.
+ */
+export const restrictedSyntax = [
+  { selector: 'ForInStatement', message: 'Use Object.keys/values/entries instead of for...in.' },
+  { selector: 'LabeledStatement', message: 'Labels are a form of GOTO; restructure the loop instead.' },
+  { selector: 'WithStatement', message: '`with` is disallowed in strict mode.' },
+]
+
 // Number.isNaN and Number.isFinite don't coerce their argument first.
 export const restrictedGlobals = [
   { name: 'isNaN', message: 'Use Number.isNaN instead.' },
@@ -79,12 +89,7 @@ const style = {
   'no-lonely-if': 'error',
   'no-multi-assign': 'error',
   'no-nested-ternary': 'error',
-  'no-restricted-syntax': [
-    'error',
-    { selector: 'ForInStatement', message: 'Use Object.keys/values/entries instead of for...in.' },
-    { selector: 'LabeledStatement', message: 'Labels are a form of GOTO; restructure the loop instead.' },
-    { selector: 'WithStatement', message: '`with` is disallowed in strict mode.' },
-  ],
+  'no-restricted-syntax': ['error', ...restrictedSyntax],
   'no-unneeded-ternary': ['error', { defaultAssignment: false }],
   'one-var': ['error', 'never'],
   'operator-assignment': ['error', 'always'],
