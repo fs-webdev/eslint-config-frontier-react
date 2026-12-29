@@ -7,10 +7,11 @@
 //    then for every other shape how it differs from the baseline (`+` only there, `-` not there, `~` set
 //    differently). A rule change shows up once, under the shapes it affects. A shape that is shorter in full, such as
 //    JSON, lists its rules in full.
-// 3. Lint results: what the fixtures report under reactApp. The fixtures break rules on purpose, so this proves a
-//    rule fires (and doesn't crash) rather than just being set.
+// 3. Lint results: what the fixtures report under reactApp, saved on their own in lint-results.snapshot so they stay
+//    a short, readable diff next to the rule lists. The fixtures break rules on purpose, so this proves a rule fires
+//    (and doesn't crash) rather than just being set.
 //
-// After an intended change, run `npm run test:update` and review the snapshot diff.
+// After an intended change, run `npm run test:update` and review the snapshot diffs.
 const assert = require('node:assert/strict')
 const path = require('node:path')
 const { describe, it } = require('node:test')
@@ -113,6 +114,6 @@ describe('reactApp lint results', () => {
     const results = await cases.reactApp.eslint.lintFiles(['.'])
     const fatal = results.flatMap((result) => result.messages.filter((message) => message.fatal || !message.ruleId))
     assert.deepEqual(fatal, [], 'every fixture lints without a crash or parse error')
-    assertSnapshot(t, lintLines(results, fixtures))
+    assertSnapshot(t, lintLines(results, fixtures), path.join(__dirname, 'lint-results.snapshot'))
   })
 })

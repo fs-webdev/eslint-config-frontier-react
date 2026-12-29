@@ -1,0 +1,15 @@
+src/Greeting.cy.tsx
+  5:14 error react/react-in-jsx-scope
+  5:55 error @typescript-eslint/no-empty-function
+src/Greeting.test.tsx
+  5:10 error react/react-in-jsx-scope
+  5:51 error @typescript-eslint/no-empty-function
+src/Greeting.tsx
+  9:6 warn react-hooks/exhaustive-deps
+  12:5 error react/react-in-jsx-scope
+src/legacy.js
+  2:3 error no-var
+  3:13 error eqeqeq
+  3:21 warn no-console
+tsconfig.json
+  4:33 error json/*

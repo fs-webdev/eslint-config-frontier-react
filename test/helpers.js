@@ -186,10 +186,12 @@ function snapshotChanges(saved, now) {
  * node:test's dump of the whole saved and current text.
  * @param {import('node:test').TestContext} t - The test context.
  * @param {string[]} lines - The lines to snapshot.
+ * @param {string} [file] - Save the snapshot to this file of its own instead of the test file's `.snapshot`.
  */
-function assertSnapshot(t, lines) {
+function assertSnapshot(t, lines, file) {
   try {
-    t.assert.snapshot(block(lines), { serializers: [asText] })
+    if (file) t.assert.fileSnapshot(`${lines.join('\n')}\n`, file, { serializers: [asText] })
+    else t.assert.snapshot(block(lines), { serializers: [asText] })
   } catch (error) {
     if (!(error instanceof assert.AssertionError)) throw error
     const changes = snapshotChanges(String(error.expected), String(error.actual))

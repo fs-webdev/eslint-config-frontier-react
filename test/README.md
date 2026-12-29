@@ -11,13 +11,14 @@ npm run test:update  # accept the current output as the new snapshots
 
 ## Files
 
-| File                         | What it is                                                                         |
-| ---------------------------- | ---------------------------------------------------------------------------------- |
-| `snapshots.test.js`          | The tests. `cases` lists the setups: `reactApp` and `nodeService`                  |
-| `snapshots.test.js.snapshot` | The saved output. Its diff in a PR is the rule churn                               |
-| `probes.js`                  | The file shapes a config is resolved for (`src/App.tsx`, `src/App.test.js`, …)      |
-| `helpers.js`                 | Turns ESLint output into one line per rule or message, and compares with snapshots |
-| `fixtures/`                  | A small fake app whose files break rules on purpose                                |
+| File                         | What it is                                                                           |
+| ---------------------------- | ------------------------------------------------------------------------------------ |
+| `snapshots.test.js`          | The tests. `cases` lists the setups: `reactApp` and `nodeService`                    |
+| `snapshots.test.js.snapshot` | The saved output. Its diff in a PR is the rule churn                                 |
+| `lint-results.snapshot`      | What the fixtures report, one line per message. Its diff shows which problems change |
+| `probes.js`                  | The file shapes a config is resolved for (`src/App.tsx`, `src/App.test.js`, …)       |
+| `helpers.js`                 | Turns ESLint output into one line per rule or message, and compares with snapshots   |
+| `fixtures/`                  | A small fake app whose files break rules on purpose                                  |
 
 ## What the snapshots hold
 
@@ -32,8 +33,9 @@ npm run test:update  # accept the current output as the new snapshots
    - `(ignored)`: the setup doesn't lint this file
    - A probe that shares few rules with the baseline, such as `package.json`, lists its rules in full instead (no
      markers), when that is shorter than the diff.
-3. **Lint results**: what `reactApp` reports when it lints `fixtures/`. The probes only show that a rule is set; this
-   shows it really fires and that the files parse.
+3. **Lint results** (`lint-results.snapshot`, a file of its own so it stays a short diff next to the rule lists): what
+   `reactApp` reports when it lints `fixtures/`, as `file`, then `line:column severity rule` per message. The probes
+   only show that a rule is set; this shows it really fires and that the files parse.
 
 ## Probes
 
