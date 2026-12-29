@@ -46,6 +46,7 @@
   },
   "devDependencies": {
     "@fs/npm-publisher": "^1.6.0",
+    "@types/react": "^18.3.33",
     "eslint": "^9.39.0",
     "typescript": "^5.9.3"
   },
