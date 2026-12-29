@@ -14,4 +14,10 @@ export default [
     // disableTypeChecked goes by.
     rules: { 'jest/unbound-method': 'off' },
   },
+  {
+    name: 'fs/untyped/core',
+    files: CODE_FILES,
+    // The typescript layer swaps consistent-return for typescript-eslint's typed version; without types, use the core rule.
+    rules: { 'consistent-return': 'error' },
+  },
 ]

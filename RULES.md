@@ -116,6 +116,7 @@ Plugin pins for ESLint 9: unicorn `~65` (66+ needs ESLint 10), `@vitest/eslint-p
 | ------------------------------------------------------------------------------------------------------------------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Every typescript-eslint rule that needs type information (`tseslint.configs.disableTypeChecked`), and the project service | off          | Building TypeScript programs is too slow for repos like zion, whose packages import each other in cycles. Zion has never linted with types; it should once the cycles are gone |
 | `jest/unbound-method`                                                                                                     | off          | Needs type information but its metadata doesn't say so, so `disableTypeChecked` misses it                                                                                      |
+| `consistent-return`                                                                                                       | error (core) | `@typescript-eslint/consistent-return` needs type information; the core rule keeps the check                                                                                   |
 
 ## Open questions for FAWG
 
