@@ -31,6 +31,7 @@ reference). Measured against tree-person-r9's resolved config on 2026-12-22.
 | `no-unused-vars` (and typescript-eslint's) | `args: 'after-used'` | `args: 'all'` | An unused parameter before a used one is reported too; name it `_event` to say it's unused on purpose |
 | `import-x/no-extraneous-dependencies` | `includeTypes: true` | `includeTypes: false` | Type-only imports (`import type` from `@types/*`) are erased from the build, so apps and services can take them from devDependencies |
 | `@typescript-eslint/consistent-type-definitions` | off | `type` | One way to declare object types |
+| `consistent-return` | error | `@typescript-eslint/consistent-return` in TypeScript files | Knows `void` and `Promise<void>` returns; still checked when tsconfig lacks `noImplicitReturns` (not part of `strict`) |
 | `import-x/order` | airbnb groups | built-ins, packages and internal in one group | Keeps the order rule without fights over grouping |
 
 ## Added

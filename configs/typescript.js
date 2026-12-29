@@ -26,10 +26,12 @@ export default withPluginsEverywhere('fs/typescript', [
       'import-x/namespace': 'off',
       'import-x/no-named-as-default-member': 'off',
       'import-x/no-unresolved': 'off',
-      'consistent-return': 'off', // noImplicitReturns covers it
       'default-case': 'off', // switch-exhaustiveness-check below knows the union
 
       // Core rules that typescript-eslint extends with type awareness.
+      // consistent-return still applies without `noImplicitReturns` in tsconfig, which `strict` doesn't turn on.
+      'consistent-return': 'off',
+      '@typescript-eslint/consistent-return': 'error',
       'default-param-last': 'off',
       '@typescript-eslint/default-param-last': 'error',
       'dot-notation': 'off',

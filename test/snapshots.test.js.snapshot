@@ -31,6 +31,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/class-literal-property-style = error
 + @typescript-eslint/consistent-generic-constructors = error
 + @typescript-eslint/consistent-indexed-object-style = error
++ @typescript-eslint/consistent-return = error [{"treatUndefinedAsUnspecified":false}]
 + @typescript-eslint/consistent-type-assertions = error
 + @typescript-eslint/consistent-type-definitions = error ["type"]
 + @typescript-eslint/consistent-type-exports = error [{"fixMixedExportsWithInlineTypeSpecifier":true}]
@@ -205,6 +206,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/class-literal-property-style = error
 + @typescript-eslint/consistent-generic-constructors = error
 + @typescript-eslint/consistent-indexed-object-style = error
++ @typescript-eslint/consistent-return = error [{"treatUndefinedAsUnspecified":false}]
 + @typescript-eslint/consistent-type-assertions = error
 + @typescript-eslint/consistent-type-definitions = error ["type"]
 + @typescript-eslint/consistent-type-exports = error [{"fixMixedExportsWithInlineTypeSpecifier":true}]
@@ -357,6 +359,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/class-literal-property-style = error
 + @typescript-eslint/consistent-generic-constructors = error
 + @typescript-eslint/consistent-indexed-object-style = error
++ @typescript-eslint/consistent-return = error [{"treatUndefinedAsUnspecified":false}]
 + @typescript-eslint/consistent-type-assertions = error
 + @typescript-eslint/consistent-type-definitions = error ["type"]
 + @typescript-eslint/consistent-type-exports = error [{"fixMixedExportsWithInlineTypeSpecifier":true}]
@@ -503,6 +506,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/class-literal-property-style = error
 + @typescript-eslint/consistent-generic-constructors = error
 + @typescript-eslint/consistent-indexed-object-style = error
++ @typescript-eslint/consistent-return = error [{"treatUndefinedAsUnspecified":false}]
 + @typescript-eslint/consistent-type-assertions = error
 + @typescript-eslint/consistent-type-definitions = error ["type"]
 + @typescript-eslint/consistent-type-exports = error [{"fixMixedExportsWithInlineTypeSpecifier":true}]
@@ -643,6 +647,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/class-literal-property-style = error
 + @typescript-eslint/consistent-generic-constructors = error
 + @typescript-eslint/consistent-indexed-object-style = error
++ @typescript-eslint/consistent-return = error [{"treatUndefinedAsUnspecified":false}]
 + @typescript-eslint/consistent-type-assertions = error
 + @typescript-eslint/consistent-type-definitions = error ["type"]
 + @typescript-eslint/consistent-type-exports = error [{"fixMixedExportsWithInlineTypeSpecifier":true}]
@@ -979,6 +984,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/class-literal-property-style = error
 + @typescript-eslint/consistent-generic-constructors = error
 + @typescript-eslint/consistent-indexed-object-style = error
++ @typescript-eslint/consistent-return = error [{"treatUndefinedAsUnspecified":false}]
 + @typescript-eslint/consistent-type-assertions = error
 + @typescript-eslint/consistent-type-definitions = error ["type"]
 + @typescript-eslint/consistent-type-exports = error [{"fixMixedExportsWithInlineTypeSpecifier":true}]
@@ -1119,6 +1125,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/class-literal-property-style = error
 + @typescript-eslint/consistent-generic-constructors = error
 + @typescript-eslint/consistent-indexed-object-style = error
++ @typescript-eslint/consistent-return = error [{"treatUndefinedAsUnspecified":false}]
 + @typescript-eslint/consistent-type-assertions = error
 + @typescript-eslint/consistent-type-definitions = error ["type"]
 + @typescript-eslint/consistent-type-exports = error [{"fixMixedExportsWithInlineTypeSpecifier":true}]
@@ -1280,20 +1287,20 @@ exports[`plugin counts per preset and file shape > overview 1`] = `
 
 reactApp src/index.js: @eslint-community/eslint-comments=6 core=139 es-x=49 import-x=22 prettier=1
 reactApp src/App.jsx: @eslint-community/eslint-comments=6 core=139 es-x=49 import-x=22 prettier=1
-reactApp src/App.tsx: @eslint-community/eslint-comments=6 @typescript-eslint=101 core=110 es-x=49 import-x=18 prettier=1
-reactApp src/util.ts: @eslint-community/eslint-comments=6 @typescript-eslint=101 core=110 es-x=49 import-x=18 prettier=1
-reactApp src/types.d.ts: @eslint-community/eslint-comments=6 @typescript-eslint=101 core=110 es-x=49 import-x=18 prettier=1
+reactApp src/App.tsx: @eslint-community/eslint-comments=6 @typescript-eslint=102 core=110 es-x=49 import-x=18 prettier=1
+reactApp src/util.ts: @eslint-community/eslint-comments=6 @typescript-eslint=102 core=110 es-x=49 import-x=18 prettier=1
+reactApp src/types.d.ts: @eslint-community/eslint-comments=6 @typescript-eslint=102 core=110 es-x=49 import-x=18 prettier=1
 reactApp src/module.mjs: @eslint-community/eslint-comments=6 core=139 es-x=49 import-x=22 prettier=1
 reactApp src/legacy.cjs: @eslint-community/eslint-comments=6 core=139 es-x=49 import-x=22 prettier=1
 reactApp src/App.test.js: @eslint-community/eslint-comments=6 core=139 es-x=49 import-x=22 prettier=1
-reactApp src/App.test.tsx: @eslint-community/eslint-comments=6 @typescript-eslint=101 core=110 es-x=49 import-x=18 prettier=1
+reactApp src/App.test.tsx: @eslint-community/eslint-comments=6 @typescript-eslint=102 core=110 es-x=49 import-x=18 prettier=1
 reactApp src/setupTests.js: @eslint-community/eslint-comments=6 core=139 es-x=49 import-x=22 prettier=1
 reactApp src/__mocks__/api.js: @eslint-community/eslint-comments=6 core=139 es-x=49 import-x=22 prettier=1
 reactApp src/App.spec.js: @eslint-community/eslint-comments=6 core=139 es-x=49 import-x=22 prettier=1
-reactApp src/App.cy.tsx: @eslint-community/eslint-comments=6 @typescript-eslint=101 core=110 es-x=49 import-x=18 prettier=1
+reactApp src/App.cy.tsx: @eslint-community/eslint-comments=6 @typescript-eslint=102 core=110 es-x=49 import-x=18 prettier=1
 reactApp cypress/e2e/login.cy.js: @eslint-community/eslint-comments=6 core=139 import-x=22 prettier=1
-reactApp cypress/support/commands.ts: @eslint-community/eslint-comments=6 @typescript-eslint=101 core=110 import-x=18 prettier=1
-reactApp src/App.stories.tsx: @eslint-community/eslint-comments=6 @typescript-eslint=101 core=110 es-x=49 import-x=18 prettier=1
+reactApp cypress/support/commands.ts: @eslint-community/eslint-comments=6 @typescript-eslint=102 core=110 import-x=18 prettier=1
+reactApp src/App.stories.tsx: @eslint-community/eslint-comments=6 @typescript-eslint=102 core=110 es-x=49 import-x=18 prettier=1
 reactApp .storybook/main.js: @eslint-community/eslint-comments=6 core=139 import-x=22 prettier=1
 reactApp vite.config.mjs: @eslint-community/eslint-comments=6 core=139 import-x=22 prettier=1
 reactApp eslint.config.js: @eslint-community/eslint-comments=6 core=139 import-x=22 prettier=1
@@ -1307,20 +1314,20 @@ reactApp .vscode/settings.json: json=4
 reactApp dist/bundle.js: (ignored)
 nodeService src/index.js: @eslint-community/eslint-comments=6 core=138 import-x=21 prettier=1
 nodeService src/App.jsx: @eslint-community/eslint-comments=6 core=138 import-x=21 prettier=1
-nodeService src/App.tsx: @eslint-community/eslint-comments=6 @typescript-eslint=101 core=109 import-x=17 prettier=1
-nodeService src/util.ts: @eslint-community/eslint-comments=6 @typescript-eslint=101 core=109 import-x=17 prettier=1
-nodeService src/types.d.ts: @eslint-community/eslint-comments=6 @typescript-eslint=101 core=109 import-x=17 prettier=1
+nodeService src/App.tsx: @eslint-community/eslint-comments=6 @typescript-eslint=102 core=109 import-x=17 prettier=1
+nodeService src/util.ts: @eslint-community/eslint-comments=6 @typescript-eslint=102 core=109 import-x=17 prettier=1
+nodeService src/types.d.ts: @eslint-community/eslint-comments=6 @typescript-eslint=102 core=109 import-x=17 prettier=1
 nodeService src/module.mjs: @eslint-community/eslint-comments=6 core=138 import-x=21 prettier=1
 nodeService src/legacy.cjs: @eslint-community/eslint-comments=6 core=138 import-x=21 prettier=1
 nodeService src/App.test.js: @eslint-community/eslint-comments=6 core=138 import-x=21 prettier=1
-nodeService src/App.test.tsx: @eslint-community/eslint-comments=6 @typescript-eslint=101 core=109 import-x=17 prettier=1
+nodeService src/App.test.tsx: @eslint-community/eslint-comments=6 @typescript-eslint=102 core=109 import-x=17 prettier=1
 nodeService src/setupTests.js: @eslint-community/eslint-comments=6 core=138 import-x=21 prettier=1
 nodeService src/__mocks__/api.js: @eslint-community/eslint-comments=6 core=138 import-x=21 prettier=1
 nodeService src/App.spec.js: @eslint-community/eslint-comments=6 core=138 import-x=21 prettier=1
-nodeService src/App.cy.tsx: @eslint-community/eslint-comments=6 @typescript-eslint=101 core=109 import-x=17 prettier=1
+nodeService src/App.cy.tsx: @eslint-community/eslint-comments=6 @typescript-eslint=102 core=109 import-x=17 prettier=1
 nodeService cypress/e2e/login.cy.js: @eslint-community/eslint-comments=6 core=138 import-x=21 prettier=1
-nodeService cypress/support/commands.ts: @eslint-community/eslint-comments=6 @typescript-eslint=101 core=109 import-x=17 prettier=1
-nodeService src/App.stories.tsx: @eslint-community/eslint-comments=6 @typescript-eslint=101 core=109 import-x=17 prettier=1
+nodeService cypress/support/commands.ts: @eslint-community/eslint-comments=6 @typescript-eslint=102 core=109 import-x=17 prettier=1
+nodeService src/App.stories.tsx: @eslint-community/eslint-comments=6 @typescript-eslint=102 core=109 import-x=17 prettier=1
 nodeService .storybook/main.js: @eslint-community/eslint-comments=6 core=138 import-x=21 prettier=1
 nodeService vite.config.mjs: @eslint-community/eslint-comments=6 core=138 import-x=21 prettier=1
 nodeService eslint.config.js: @eslint-community/eslint-comments=6 core=138 import-x=21 prettier=1
@@ -1491,6 +1498,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/class-literal-property-style = error
 + @typescript-eslint/consistent-generic-constructors = error
 + @typescript-eslint/consistent-indexed-object-style = error
++ @typescript-eslint/consistent-return = error [{"treatUndefinedAsUnspecified":false}]
 + @typescript-eslint/consistent-type-assertions = error
 + @typescript-eslint/consistent-type-definitions = error ["type"]
 + @typescript-eslint/consistent-type-exports = error [{"fixMixedExportsWithInlineTypeSpecifier":true}]
@@ -1858,6 +1866,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/class-literal-property-style = error
 + @typescript-eslint/consistent-generic-constructors = error
 + @typescript-eslint/consistent-indexed-object-style = error
++ @typescript-eslint/consistent-return = error [{"treatUndefinedAsUnspecified":false}]
 + @typescript-eslint/consistent-type-assertions = error
 + @typescript-eslint/consistent-type-definitions = error ["type"]
 + @typescript-eslint/consistent-type-exports = error [{"fixMixedExportsWithInlineTypeSpecifier":true}]
@@ -2010,6 +2019,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/class-literal-property-style = error
 + @typescript-eslint/consistent-generic-constructors = error
 + @typescript-eslint/consistent-indexed-object-style = error
++ @typescript-eslint/consistent-return = error [{"treatUndefinedAsUnspecified":false}]
 + @typescript-eslint/consistent-type-assertions = error
 + @typescript-eslint/consistent-type-definitions = error ["type"]
 + @typescript-eslint/consistent-type-exports = error [{"fixMixedExportsWithInlineTypeSpecifier":true}]
@@ -2156,6 +2166,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/class-literal-property-style = error
 + @typescript-eslint/consistent-generic-constructors = error
 + @typescript-eslint/consistent-indexed-object-style = error
++ @typescript-eslint/consistent-return = error [{"treatUndefinedAsUnspecified":false}]
 + @typescript-eslint/consistent-type-assertions = error
 + @typescript-eslint/consistent-type-definitions = error ["type"]
 + @typescript-eslint/consistent-type-exports = error [{"fixMixedExportsWithInlineTypeSpecifier":true}]
@@ -2296,6 +2307,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/class-literal-property-style = error
 + @typescript-eslint/consistent-generic-constructors = error
 + @typescript-eslint/consistent-indexed-object-style = error
++ @typescript-eslint/consistent-return = error [{"treatUndefinedAsUnspecified":false}]
 + @typescript-eslint/consistent-type-assertions = error
 + @typescript-eslint/consistent-type-definitions = error ["type"]
 + @typescript-eslint/consistent-type-exports = error [{"fixMixedExportsWithInlineTypeSpecifier":true}]
@@ -2683,6 +2695,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/class-literal-property-style = error
 + @typescript-eslint/consistent-generic-constructors = error
 + @typescript-eslint/consistent-indexed-object-style = error
++ @typescript-eslint/consistent-return = error [{"treatUndefinedAsUnspecified":false}]
 + @typescript-eslint/consistent-type-assertions = error
 + @typescript-eslint/consistent-type-definitions = error ["type"]
 + @typescript-eslint/consistent-type-exports = error [{"fixMixedExportsWithInlineTypeSpecifier":true}]
@@ -2823,6 +2836,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/class-literal-property-style = error
 + @typescript-eslint/consistent-generic-constructors = error
 + @typescript-eslint/consistent-indexed-object-style = error
++ @typescript-eslint/consistent-return = error [{"treatUndefinedAsUnspecified":false}]
 + @typescript-eslint/consistent-type-assertions = error
 + @typescript-eslint/consistent-type-definitions = error ["type"]
 + @typescript-eslint/consistent-type-exports = error [{"fixMixedExportsWithInlineTypeSpecifier":true}]
