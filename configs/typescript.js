@@ -43,7 +43,7 @@ export default withPluginsEverywhere('fs/typescript', [
       '@typescript-eslint/no-unused-vars': [
         'error',
         {
-          args: 'after-used',
+          args: 'all',
           argsIgnorePattern: '^_',
           varsIgnorePattern: '^_',
           caughtErrorsIgnorePattern: '^_',
@@ -56,6 +56,7 @@ export default withPluginsEverywhere('fs/typescript', [
         'error',
         { allowExpressions: true, allowTypedFunctionExpressions: true, allowHigherOrderFunctions: true },
       ],
+      '@typescript-eslint/explicit-module-boundary-types': 'error',
 
       '@typescript-eslint/consistent-type-definitions': ['error', 'type'],
       '@typescript-eslint/consistent-type-exports': ['error', { fixMixedExportsWithInlineTypeSpecifier: true }],

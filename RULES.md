@@ -39,6 +39,7 @@ reference). Measured against tree-person-r9's resolved config on 2026-12-22.
 | --- | --- | --- |
 | typescript-eslint type-checked rules (`no-floating-promises`, `no-misused-promises`, `await-thenable`, `no-unnecessary-condition`, `no-unsafe-*`, `prefer-nullish-coalescing`, `prefer-optional-chain`, `switch-exhaustiveness-check`, `only-throw-error`, ...) | typescript-eslint strict | Catch bugs that need type information |
 | `@typescript-eslint/consistent-type-exports` | Vercel | Pairs with `consistent-type-imports` |
+| `@typescript-eslint/explicit-module-boundary-types` with `explicit-function-return-type` | typescript-eslint | Exported functions declare their parameter and return types, so a change inside one can't quietly change its API; both stay on because few repos have `noImplicitAny` yet |
 | `no-useless-assignment`, `no-constant-binary-expression`, `no-empty-static-block`, `no-unused-private-class-members` | ESLint 9 | New core checks |
 | `no-restricted-globals` with confusing browser globals | airbnb, kept | `name`, `event`, `status` silently resolve to `window` |
 
