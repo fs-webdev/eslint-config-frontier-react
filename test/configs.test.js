@@ -85,6 +85,20 @@ describe('reactApp preset', () => {
     assert.ok(rules.includes('you-dont-need-lodash-underscore/map'), `expected lodash/map in ${rules.join(', ')}`)
   })
 
+  it("bans the React namespace but keeps base's restricted syntax", async () => {
+    const code = [
+      "import React, { useState, type ReactNode } from 'react'",
+      'export const a: React.ReactNode = null',
+      'export const b = React.useState',
+      'export const c = <React.Fragment />',
+      'export const d: ReactNode = <>{String(useState)}</>',
+      'for (const key in {}) String(key)',
+    ].join('\n')
+    const [result] = await eslintFor(config).lintText(code, { filePath: 'src/Greeting.tsx' })
+    const lines = result.messages.filter((message) => message.ruleId === 'no-restricted-syntax').map(({ line }) => line)
+    assert.deepEqual(lines, [2, 3, 4, 6])
+  })
+
   it('lints a component with type-aware, hooks and React rules', async () => {
     const fired = await lint(config, 'src/Greeting.tsx')
     for (const rule of [

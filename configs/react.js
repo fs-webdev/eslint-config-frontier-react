@@ -6,6 +6,18 @@ import jsxA11y from 'eslint-plugin-jsx-a11y'
 import zion from '@fs/eslint-plugin-zion'
 import { CODE_FILES } from '../files.js'
 import { withPluginsEverywhere } from '../utils.js'
+import { restrictedSyntax } from './base.js'
+
+// One way to reach React's API, so code reads the same everywhere: named imports, not the `React.` namespace (types,
+// values and `<React.Fragment>`).
+const reactNamespace = [
+  'TSQualifiedName[left.name="React"]',
+  'MemberExpression[object.name="React"]',
+  'JSXMemberExpression[object.name="React"]',
+].map((selector) => ({
+  selector,
+  message: "Import it from 'react' instead (`import { useState, type ReactNode } from 'react'`), not `React.X`.",
+}))
 
 export default withPluginsEverywhere('fs/react', [
   { ...react.configs.flat.recommended, name: 'fs/react/recommended', files: CODE_FILES },
@@ -54,6 +66,9 @@ export default withPluginsEverywhere('fs/react', [
       'jsx-a11y/label-has-associated-control': ['error', { assert: 'either' }],
 
       '@fs/zion/logical-over-directional': 'warn',
+
+      // Classic-JSX files still import React itself for the transform; only the `React.` namespace is banned.
+      'no-restricted-syntax': ['error', ...restrictedSyntax, ...reactNamespace],
     },
   },
 ])
