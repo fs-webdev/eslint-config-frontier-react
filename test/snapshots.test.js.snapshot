@@ -774,16 +774,11 @@ parser: typescript-eslint/parser
 + @typescript-eslint/no-unnecessary-type-assertion = error
 + @typescript-eslint/no-unnecessary-type-constraint = error
 + @typescript-eslint/no-unnecessary-type-conversion = error
-+ @typescript-eslint/no-unsafe-argument = error
-+ @typescript-eslint/no-unsafe-assignment = error
-+ @typescript-eslint/no-unsafe-call = error
 + @typescript-eslint/no-unsafe-class-instance-assignment = error
 + @typescript-eslint/no-unsafe-declaration-merging = error
 + @typescript-eslint/no-unsafe-enum-assignment = error
 + @typescript-eslint/no-unsafe-enum-comparison = error
 + @typescript-eslint/no-unsafe-function-type = error
-+ @typescript-eslint/no-unsafe-member-access = error
-+ @typescript-eslint/no-unsafe-return = error
 + @typescript-eslint/no-unsafe-unary-minus = error
 + @typescript-eslint/no-unused-destructure-type-properties = error
 + @typescript-eslint/no-unused-expressions = error [{"allowShortCircuit":false,"allowTaggedTemplates":false,"allowTernary":false}]
@@ -1121,16 +1116,11 @@ parser: typescript-eslint/parser
 + @typescript-eslint/no-unnecessary-type-assertion = error
 + @typescript-eslint/no-unnecessary-type-constraint = error
 + @typescript-eslint/no-unnecessary-type-conversion = error
-+ @typescript-eslint/no-unsafe-argument = error
-+ @typescript-eslint/no-unsafe-assignment = error
-+ @typescript-eslint/no-unsafe-call = error
 + @typescript-eslint/no-unsafe-class-instance-assignment = error
 + @typescript-eslint/no-unsafe-declaration-merging = error
 + @typescript-eslint/no-unsafe-enum-assignment = error
 + @typescript-eslint/no-unsafe-enum-comparison = error
 + @typescript-eslint/no-unsafe-function-type = error
-+ @typescript-eslint/no-unsafe-member-access = error
-+ @typescript-eslint/no-unsafe-return = error
 + @typescript-eslint/no-unsafe-unary-minus = error
 + @typescript-eslint/no-unused-destructure-type-properties = error
 + @typescript-eslint/no-unused-expressions = error [{"allowShortCircuit":false,"allowTaggedTemplates":false,"allowTernary":false}]
@@ -1262,16 +1252,11 @@ parser: typescript-eslint/parser
 + @typescript-eslint/no-unnecessary-type-assertion = error
 + @typescript-eslint/no-unnecessary-type-constraint = error
 + @typescript-eslint/no-unnecessary-type-conversion = error
-+ @typescript-eslint/no-unsafe-argument = error
-+ @typescript-eslint/no-unsafe-assignment = error
-+ @typescript-eslint/no-unsafe-call = error
 + @typescript-eslint/no-unsafe-class-instance-assignment = error
 + @typescript-eslint/no-unsafe-declaration-merging = error
 + @typescript-eslint/no-unsafe-enum-assignment = error
 + @typescript-eslint/no-unsafe-enum-comparison = error
 + @typescript-eslint/no-unsafe-function-type = error
-+ @typescript-eslint/no-unsafe-member-access = error
-+ @typescript-eslint/no-unsafe-return = error
 + @typescript-eslint/no-unsafe-unary-minus = error
 + @typescript-eslint/no-unused-destructure-type-properties = error
 + @typescript-eslint/no-unused-expressions = error [{"allowShortCircuit":false,"allowTaggedTemplates":false,"allowTernary":false}]
@@ -1378,38 +1363,38 @@ exports[`nodeService resolved rules > vite.config.mjs 1`] = `
 
 exports[`plugin counts per preset and file shape > overview 1`] = `
 
-reactApp src/index.js: @eslint-community/eslint-comments=6 @fs/zion=1 core=143 es-x=49 import-x=22 jsx-a11y=31 prettier=1 react-hooks=2 react=34 you-dont-need-lodash-underscore=71
-reactApp src/App.jsx: @eslint-community/eslint-comments=6 @fs/zion=1 core=143 es-x=49 import-x=22 jsx-a11y=31 prettier=1 react-hooks=2 react=34 you-dont-need-lodash-underscore=71
-reactApp src/App.tsx: @eslint-community/eslint-comments=6 @fs/zion=1 @typescript-eslint=102 core=114 es-x=49 import-x=18 jsx-a11y=31 prettier=1 react-hooks=2 react=34 you-dont-need-lodash-underscore=71
-reactApp src/util.ts: @eslint-community/eslint-comments=6 @fs/zion=1 @typescript-eslint=102 core=114 es-x=49 import-x=18 jsx-a11y=31 prettier=1 react-hooks=2 react=34 you-dont-need-lodash-underscore=71
-reactApp src/types.d.ts: @eslint-community/eslint-comments=6 @fs/zion=1 @typescript-eslint=102 core=114 es-x=49 import-x=18 jsx-a11y=31 prettier=1 react-hooks=2 react=34 you-dont-need-lodash-underscore=71
-reactApp src/module.mjs: @eslint-community/eslint-comments=6 @fs/zion=1 core=143 es-x=49 import-x=22 jsx-a11y=31 prettier=1 react-hooks=2 react=34 you-dont-need-lodash-underscore=71
-reactApp src/legacy.cjs: @eslint-community/eslint-comments=6 @fs/zion=1 core=143 es-x=49 import-x=22 jsx-a11y=31 prettier=1 react-hooks=2 react=34 you-dont-need-lodash-underscore=71
-reactApp src/App.test.js: @eslint-community/eslint-comments=6 @fs/zion=1 core=138 es-x=49 import-x=22 jest-dom=11 jest=20 jsx-a11y=31 prettier=1 react-hooks=2 react=34 testing-library=20 you-dont-need-lodash-underscore=71
-reactApp src/App.test.tsx: @eslint-community/eslint-comments=6 @fs/zion=1 @typescript-eslint=96 core=109 es-x=49 import-x=18 jest-dom=11 jest=21 jsx-a11y=31 prettier=1 react-hooks=2 react=34 testing-library=20 you-dont-need-lodash-underscore=71
-reactApp src/setupTests.js: @eslint-community/eslint-comments=6 @fs/zion=1 core=138 es-x=49 import-x=22 jest-dom=11 jest=20 jsx-a11y=31 prettier=1 react-hooks=2 react=34 testing-library=20 you-dont-need-lodash-underscore=71
-reactApp src/__mocks__/api.js: @eslint-community/eslint-comments=6 @fs/zion=1 core=138 es-x=49 import-x=22 jest-dom=11 jest=20 jsx-a11y=31 prettier=1 react-hooks=2 react=34 testing-library=20 you-dont-need-lodash-underscore=71
-reactApp src/App.spec.js: @eslint-community/eslint-comments=6 @fs/zion=1 core=139 cypress=4 es-x=49 import-x=22 jsx-a11y=31 mocha=10 prettier=1 react-hooks=2 react=34 you-dont-need-lodash-underscore=71
-reactApp src/App.cy.tsx: @eslint-community/eslint-comments=6 @fs/zion=1 @typescript-eslint=96 core=110 cypress=4 es-x=49 import-x=18 jsx-a11y=31 mocha=10 prettier=1 react-hooks=2 react=34 you-dont-need-lodash-underscore=71
-reactApp cypress/e2e/login.cy.js: @eslint-community/eslint-comments=6 @fs/zion=1 core=139 cypress=4 import-x=22 jsx-a11y=31 mocha=10 prettier=1 react-hooks=2 react=34 you-dont-need-lodash-underscore=71
-reactApp cypress/support/commands.ts: @eslint-community/eslint-comments=6 @fs/zion=1 @typescript-eslint=96 core=110 cypress=4 import-x=18 jsx-a11y=31 mocha=10 prettier=1 react-hooks=2 react=34 you-dont-need-lodash-underscore=71
-reactApp src/App.stories.tsx: @eslint-community/eslint-comments=6 @fs/zion=1 @typescript-eslint=97 core=110 es-x=49 import-x=18 jsx-a11y=31 prettier=1 react-hooks=2 react=34 you-dont-need-lodash-underscore=71
-reactApp .storybook/main.js: @eslint-community/eslint-comments=6 @fs/zion=1 core=139 import-x=22 jsx-a11y=31 prettier=1 react-hooks=2 react=34 you-dont-need-lodash-underscore=71
-reactApp vite.config.mjs: @eslint-community/eslint-comments=6 @fs/zion=1 core=139 import-x=22 jsx-a11y=31 prettier=1 react-hooks=2 react=34 you-dont-need-lodash-underscore=71
-reactApp eslint.config.js: @eslint-community/eslint-comments=6 @fs/zion=1 core=139 import-x=22 jsx-a11y=31 prettier=1 react-hooks=2 react=34 you-dont-need-lodash-underscore=71
-reactApp scripts/build.js: @eslint-community/eslint-comments=6 @fs/zion=1 core=139 import-x=22 jsx-a11y=31 prettier=1 react-hooks=2 react=34 you-dont-need-lodash-underscore=71
-reactApp test/login-spec.js: @eslint-community/eslint-comments=6 @fs/zion=1 core=139 import-x=22 jsx-a11y=31 prettier=1 react-hooks=2 react=34 you-dont-need-lodash-underscore=71
-reactApp tools/release.js: @eslint-community/eslint-comments=6 @fs/zion=1 core=143 import-x=22 jsx-a11y=31 prettier=1 react-hooks=2 react=34 you-dont-need-lodash-underscore=71
-reactApp docs/example.js: @eslint-community/eslint-comments=6 @fs/zion=1 core=139 import-x=22 jsx-a11y=31 prettier=1 react-hooks=2 react=34 you-dont-need-lodash-underscore=71
+reactApp src/index.js: @eslint-community/eslint-comments=6 @fs/zion=1 core=143 es-x=49 import-x=22 jsx-a11y=31 prettier=1 react-hooks=2 react=33 you-dont-need-lodash-underscore=71
+reactApp src/App.jsx: @eslint-community/eslint-comments=6 @fs/zion=1 core=143 es-x=49 import-x=22 jsx-a11y=31 prettier=1 react-hooks=2 react=33 you-dont-need-lodash-underscore=71
+reactApp src/App.tsx: @eslint-community/eslint-comments=6 @fs/zion=1 @typescript-eslint=97 core=114 es-x=49 import-x=18 jsx-a11y=31 prettier=1 react-hooks=2 react=33 you-dont-need-lodash-underscore=71
+reactApp src/util.ts: @eslint-community/eslint-comments=6 @fs/zion=1 @typescript-eslint=97 core=114 es-x=49 import-x=18 jsx-a11y=31 prettier=1 react-hooks=2 react=33 you-dont-need-lodash-underscore=71
+reactApp src/types.d.ts: @eslint-community/eslint-comments=6 @fs/zion=1 @typescript-eslint=97 core=114 es-x=49 import-x=18 jsx-a11y=31 prettier=1 react-hooks=2 react=33 you-dont-need-lodash-underscore=71
+reactApp src/module.mjs: @eslint-community/eslint-comments=6 @fs/zion=1 core=143 es-x=49 import-x=22 jsx-a11y=31 prettier=1 react-hooks=2 react=33 you-dont-need-lodash-underscore=71
+reactApp src/legacy.cjs: @eslint-community/eslint-comments=6 @fs/zion=1 core=143 es-x=49 import-x=22 jsx-a11y=31 prettier=1 react-hooks=2 react=33 you-dont-need-lodash-underscore=71
+reactApp src/App.test.js: @eslint-community/eslint-comments=6 @fs/zion=1 core=138 es-x=49 import-x=22 jest-dom=11 jest=20 jsx-a11y=31 prettier=1 react-hooks=2 react=33 testing-library=20 you-dont-need-lodash-underscore=71
+reactApp src/App.test.tsx: @eslint-community/eslint-comments=6 @fs/zion=1 @typescript-eslint=96 core=109 es-x=49 import-x=18 jest-dom=11 jest=21 jsx-a11y=31 prettier=1 react-hooks=2 react=33 testing-library=20 you-dont-need-lodash-underscore=71
+reactApp src/setupTests.js: @eslint-community/eslint-comments=6 @fs/zion=1 core=138 es-x=49 import-x=22 jest-dom=11 jest=20 jsx-a11y=31 prettier=1 react-hooks=2 react=33 testing-library=20 you-dont-need-lodash-underscore=71
+reactApp src/__mocks__/api.js: @eslint-community/eslint-comments=6 @fs/zion=1 core=138 es-x=49 import-x=22 jest-dom=11 jest=20 jsx-a11y=31 prettier=1 react-hooks=2 react=33 testing-library=20 you-dont-need-lodash-underscore=71
+reactApp src/App.spec.js: @eslint-community/eslint-comments=6 @fs/zion=1 core=139 cypress=4 es-x=49 import-x=22 jsx-a11y=31 mocha=10 prettier=1 react-hooks=2 react=33 you-dont-need-lodash-underscore=71
+reactApp src/App.cy.tsx: @eslint-community/eslint-comments=6 @fs/zion=1 @typescript-eslint=96 core=110 cypress=4 es-x=49 import-x=18 jsx-a11y=31 mocha=10 prettier=1 react-hooks=2 react=33 you-dont-need-lodash-underscore=71
+reactApp cypress/e2e/login.cy.js: @eslint-community/eslint-comments=6 @fs/zion=1 core=139 cypress=4 import-x=22 jsx-a11y=31 mocha=10 prettier=1 react-hooks=2 react=33 you-dont-need-lodash-underscore=71
+reactApp cypress/support/commands.ts: @eslint-community/eslint-comments=6 @fs/zion=1 @typescript-eslint=96 core=110 cypress=4 import-x=18 jsx-a11y=31 mocha=10 prettier=1 react-hooks=2 react=33 you-dont-need-lodash-underscore=71
+reactApp src/App.stories.tsx: @eslint-community/eslint-comments=6 @fs/zion=1 @typescript-eslint=97 core=110 es-x=49 import-x=18 jsx-a11y=31 prettier=1 react-hooks=2 react=33 you-dont-need-lodash-underscore=71
+reactApp .storybook/main.js: @eslint-community/eslint-comments=6 @fs/zion=1 core=139 import-x=22 jsx-a11y=31 prettier=1 react-hooks=2 react=33 you-dont-need-lodash-underscore=71
+reactApp vite.config.mjs: @eslint-community/eslint-comments=6 @fs/zion=1 core=139 import-x=22 jsx-a11y=31 prettier=1 react-hooks=2 react=33 you-dont-need-lodash-underscore=71
+reactApp eslint.config.js: @eslint-community/eslint-comments=6 @fs/zion=1 core=139 import-x=22 jsx-a11y=31 prettier=1 react-hooks=2 react=33 you-dont-need-lodash-underscore=71
+reactApp scripts/build.js: @eslint-community/eslint-comments=6 @fs/zion=1 core=139 import-x=22 jsx-a11y=31 prettier=1 react-hooks=2 react=33 you-dont-need-lodash-underscore=71
+reactApp test/login-spec.js: @eslint-community/eslint-comments=6 @fs/zion=1 core=139 import-x=22 jsx-a11y=31 prettier=1 react-hooks=2 react=33 you-dont-need-lodash-underscore=71
+reactApp tools/release.js: @eslint-community/eslint-comments=6 @fs/zion=1 core=143 import-x=22 jsx-a11y=31 prettier=1 react-hooks=2 react=33 you-dont-need-lodash-underscore=71
+reactApp docs/example.js: @eslint-community/eslint-comments=6 @fs/zion=1 core=139 import-x=22 jsx-a11y=31 prettier=1 react-hooks=2 react=33 you-dont-need-lodash-underscore=71
 reactApp package.json: json=4
 reactApp tsconfig.json: json=4
 reactApp .vscode/settings.json: json=4
 reactApp dist/bundle.js: (ignored)
 nodeService src/index.js: @eslint-community/eslint-comments=6 core=142 import-x=21 prettier=1
 nodeService src/App.jsx: @eslint-community/eslint-comments=6 core=142 import-x=21 prettier=1
-nodeService src/App.tsx: @eslint-community/eslint-comments=6 @typescript-eslint=102 core=113 import-x=17 prettier=1
-nodeService src/util.ts: @eslint-community/eslint-comments=6 @typescript-eslint=102 core=113 import-x=17 prettier=1
-nodeService src/types.d.ts: @eslint-community/eslint-comments=6 @typescript-eslint=102 core=113 import-x=17 prettier=1
+nodeService src/App.tsx: @eslint-community/eslint-comments=6 @typescript-eslint=97 core=113 import-x=17 prettier=1
+nodeService src/util.ts: @eslint-community/eslint-comments=6 @typescript-eslint=97 core=113 import-x=17 prettier=1
+nodeService src/types.d.ts: @eslint-community/eslint-comments=6 @typescript-eslint=97 core=113 import-x=17 prettier=1
 nodeService src/module.mjs: @eslint-community/eslint-comments=6 core=142 import-x=21 prettier=1
 nodeService src/legacy.cjs: @eslint-community/eslint-comments=6 core=142 import-x=21 prettier=1
 nodeService src/App.test.js: @eslint-community/eslint-comments=6 core=137 import-x=21 prettier=1 vitest=19
@@ -2630,16 +2615,11 @@ parser: typescript-eslint/parser
 + @typescript-eslint/no-unnecessary-type-assertion = error
 + @typescript-eslint/no-unnecessary-type-constraint = error
 + @typescript-eslint/no-unnecessary-type-conversion = error
-+ @typescript-eslint/no-unsafe-argument = error
-+ @typescript-eslint/no-unsafe-assignment = error
-+ @typescript-eslint/no-unsafe-call = error
 + @typescript-eslint/no-unsafe-class-instance-assignment = error
 + @typescript-eslint/no-unsafe-declaration-merging = error
 + @typescript-eslint/no-unsafe-enum-assignment = error
 + @typescript-eslint/no-unsafe-enum-comparison = error
 + @typescript-eslint/no-unsafe-function-type = error
-+ @typescript-eslint/no-unsafe-member-access = error
-+ @typescript-eslint/no-unsafe-return = error
 + @typescript-eslint/no-unsafe-unary-minus = error
 + @typescript-eslint/no-unused-destructure-type-properties = error
 + @typescript-eslint/no-unused-expressions = error [{"allowShortCircuit":false,"allowTaggedTemplates":false,"allowTernary":false}]
@@ -3034,7 +3014,6 @@ react/jsx-no-bind = error [{"ignoreRefs":true,"allowArrowFunctions":true,"allowF
 react/jsx-no-comment-textnodes = error
 react/jsx-no-constructed-context-values = error
 react/jsx-no-duplicate-props = error
-react/jsx-no-leaked-render = error [{"validStrategies":["coerce","ternary"]}]
 react/jsx-no-script-url = error
 react/jsx-no-target-blank = error
 react/jsx-no-undef = error
@@ -3271,16 +3250,11 @@ parser: typescript-eslint/parser
 + @typescript-eslint/no-unnecessary-type-assertion = error
 + @typescript-eslint/no-unnecessary-type-constraint = error
 + @typescript-eslint/no-unnecessary-type-conversion = error
-+ @typescript-eslint/no-unsafe-argument = error
-+ @typescript-eslint/no-unsafe-assignment = error
-+ @typescript-eslint/no-unsafe-call = error
 + @typescript-eslint/no-unsafe-class-instance-assignment = error
 + @typescript-eslint/no-unsafe-declaration-merging = error
 + @typescript-eslint/no-unsafe-enum-assignment = error
 + @typescript-eslint/no-unsafe-enum-comparison = error
 + @typescript-eslint/no-unsafe-function-type = error
-+ @typescript-eslint/no-unsafe-member-access = error
-+ @typescript-eslint/no-unsafe-return = error
 + @typescript-eslint/no-unsafe-unary-minus = error
 + @typescript-eslint/no-unused-destructure-type-properties = error
 + @typescript-eslint/no-unused-expressions = error [{"allowShortCircuit":false,"allowTaggedTemplates":false,"allowTernary":false}]
@@ -3412,16 +3386,11 @@ parser: typescript-eslint/parser
 + @typescript-eslint/no-unnecessary-type-assertion = error
 + @typescript-eslint/no-unnecessary-type-constraint = error
 + @typescript-eslint/no-unnecessary-type-conversion = error
-+ @typescript-eslint/no-unsafe-argument = error
-+ @typescript-eslint/no-unsafe-assignment = error
-+ @typescript-eslint/no-unsafe-call = error
 + @typescript-eslint/no-unsafe-class-instance-assignment = error
 + @typescript-eslint/no-unsafe-declaration-merging = error
 + @typescript-eslint/no-unsafe-enum-assignment = error
 + @typescript-eslint/no-unsafe-enum-comparison = error
 + @typescript-eslint/no-unsafe-function-type = error
-+ @typescript-eslint/no-unsafe-member-access = error
-+ @typescript-eslint/no-unsafe-return = error
 + @typescript-eslint/no-unsafe-unary-minus = error
 + @typescript-eslint/no-unused-destructure-type-properties = error
 + @typescript-eslint/no-unused-expressions = error [{"allowShortCircuit":false,"allowTaggedTemplates":false,"allowTernary":false}]

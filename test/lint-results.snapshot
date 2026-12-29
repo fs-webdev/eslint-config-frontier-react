@@ -3,6 +3,8 @@ src/Banner.tsx
   4:41 warn @fs/zion/logical-over-directional
 src/Greeting.cy.tsx
   5:55 error @typescript-eslint/no-empty-function
+src/Greeting.stories.tsx
+  5:64 error @typescript-eslint/explicit-module-boundary-types
 src/Greeting.test.tsx
   5:51 error @typescript-eslint/no-empty-function
 src/Greeting.tsx
