@@ -9,7 +9,6 @@
     "types": ["node"],
     "strict": true,
     "noEmit": true,
-    "skipLibCheck": true,
     "allowImportingTsExtensions": true,
     "rewriteRelativeImportExtensions": true,
     "erasableSyntaxOnly": true,
