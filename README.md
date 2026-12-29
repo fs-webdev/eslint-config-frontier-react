@@ -43,7 +43,7 @@ Every preset except `tooling` takes `level`:
 - `'default'`: adoptable without a cleanup sprint. Rules that catch real bugs are errors; the AI guardrails, the
   React Compiler checks and the stricter type-checked rules are warnings (`DEFAULT_WARN_RULES` in `levels.js`).
   Run CI with `--max-warnings <today's count>` and lower it over time.
-- `'strict'`: those rules at error too (rules that are warnings in every level, such as
+- `'strict'`: those rules at error too, including `no-unsafe-*` in test and dev files, which `default` turns off there (rules that are warnings in every level, such as
   `react-hooks/exhaustive-deps`, stay warnings). Where repos should end up, and what agents need, since a zero exit code is how an
   agent knows it's done and agents ignore warnings. To adopt it without fixing everything first:
 

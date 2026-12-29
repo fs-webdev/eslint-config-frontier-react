@@ -52,6 +52,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/default-param-last = error
 + @typescript-eslint/dot-notation = error [{"allowIndexSignaturePropertyAccess":false,"allowKeywords":true,"allowPattern":"","allowPrivateClassPropertyAccess":false,"allowProtectedClassPropertyAccess":false}]
 + @typescript-eslint/explicit-function-return-type = error [{"allowExpressions":true,"allowTypedFunctionExpressions":true,"allowHigherOrderFunctions":true}]
++ @typescript-eslint/explicit-module-boundary-types = warn
 + @typescript-eslint/no-array-constructor = error
 + @typescript-eslint/no-array-delete = error
 + @typescript-eslint/no-base-to-string = error
@@ -101,7 +102,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/no-unsafe-unary-minus = error
 + @typescript-eslint/no-unused-destructure-type-properties = error
 + @typescript-eslint/no-unused-expressions = error [{"allowShortCircuit":false,"allowTaggedTemplates":false,"allowTernary":false}]
-+ @typescript-eslint/no-unused-vars = error [{"args":"after-used","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
++ @typescript-eslint/no-unused-vars = error [{"args":"all","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
 + @typescript-eslint/no-use-before-define = error [{"functions":false,"classes":true,"variables":true}]
 + @typescript-eslint/no-useless-constructor = error
 + @typescript-eslint/no-useless-default-assignment = error
@@ -250,6 +251,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/default-param-last = error
 + @typescript-eslint/dot-notation = error [{"allowIndexSignaturePropertyAccess":false,"allowKeywords":true,"allowPattern":"","allowPrivateClassPropertyAccess":false,"allowProtectedClassPropertyAccess":false}]
 + @typescript-eslint/explicit-function-return-type = error [{"allowExpressions":true,"allowTypedFunctionExpressions":true,"allowHigherOrderFunctions":true}]
++ @typescript-eslint/explicit-module-boundary-types = warn
 + @typescript-eslint/no-array-constructor = error
 + @typescript-eslint/no-array-delete = error
 + @typescript-eslint/no-base-to-string = error
@@ -299,7 +301,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/no-unsafe-unary-minus = error
 + @typescript-eslint/no-unused-destructure-type-properties = error
 + @typescript-eslint/no-unused-expressions = error [{"allowShortCircuit":false,"allowTaggedTemplates":false,"allowTernary":false}]
-+ @typescript-eslint/no-unused-vars = error [{"args":"after-used","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
++ @typescript-eslint/no-unused-vars = error [{"args":"all","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
 + @typescript-eslint/no-use-before-define = error [{"functions":false,"classes":true,"variables":true}]
 + @typescript-eslint/no-useless-constructor = error
 + @typescript-eslint/no-useless-default-assignment = error
@@ -383,6 +385,7 @@ exports[`nodeService resolved rules > src/App.jsx 1`] = `
 
 exports[`nodeService resolved rules > src/App.spec.js 1`] = `
 
+- max-classes-per-file
 - max-depth
 - max-lines
 - max-lines-per-function
@@ -431,6 +434,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/default-param-last = error
 + @typescript-eslint/dot-notation = error [{"allowIndexSignaturePropertyAccess":false,"allowKeywords":true,"allowPattern":"","allowPrivateClassPropertyAccess":false,"allowProtectedClassPropertyAccess":false}]
 + @typescript-eslint/explicit-function-return-type = error [{"allowExpressions":true,"allowTypedFunctionExpressions":true,"allowHigherOrderFunctions":true}]
++ @typescript-eslint/explicit-module-boundary-types = warn
 + @typescript-eslint/no-array-constructor = error
 + @typescript-eslint/no-array-delete = error
 + @typescript-eslint/no-base-to-string = error
@@ -480,7 +484,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/no-unsafe-unary-minus = error
 + @typescript-eslint/no-unused-destructure-type-properties = error
 + @typescript-eslint/no-unused-expressions = error [{"allowShortCircuit":false,"allowTaggedTemplates":false,"allowTernary":false}]
-+ @typescript-eslint/no-unused-vars = error [{"args":"after-used","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
++ @typescript-eslint/no-unused-vars = error [{"args":"all","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
 + @typescript-eslint/no-use-before-define = error [{"functions":false,"classes":true,"variables":true}]
 + @typescript-eslint/no-useless-constructor = error
 + @typescript-eslint/no-useless-default-assignment = error
@@ -558,6 +562,7 @@ parser: typescript-eslint/parser
 
 exports[`nodeService resolved rules > src/App.test.js 1`] = `
 
+- max-classes-per-file
 - max-depth
 - max-lines
 - max-lines-per-function
@@ -606,6 +611,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/default-param-last = error
 + @typescript-eslint/dot-notation = error [{"allowIndexSignaturePropertyAccess":false,"allowKeywords":true,"allowPattern":"","allowPrivateClassPropertyAccess":false,"allowProtectedClassPropertyAccess":false}]
 + @typescript-eslint/explicit-function-return-type = error [{"allowExpressions":true,"allowTypedFunctionExpressions":true,"allowHigherOrderFunctions":true}]
++ @typescript-eslint/explicit-module-boundary-types = warn
 + @typescript-eslint/no-array-constructor = error
 + @typescript-eslint/no-array-delete = error
 + @typescript-eslint/no-base-to-string = error
@@ -655,7 +661,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/no-unsafe-unary-minus = error
 + @typescript-eslint/no-unused-destructure-type-properties = error
 + @typescript-eslint/no-unused-expressions = error [{"allowShortCircuit":false,"allowTaggedTemplates":false,"allowTernary":false}]
-+ @typescript-eslint/no-unused-vars = error [{"args":"after-used","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
++ @typescript-eslint/no-unused-vars = error [{"args":"all","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
 + @typescript-eslint/no-use-before-define = error [{"functions":false,"classes":true,"variables":true}]
 + @typescript-eslint/no-useless-constructor = error
 + @typescript-eslint/no-useless-default-assignment = error
@@ -696,6 +702,7 @@ parser: typescript-eslint/parser
 - import-x/namespace
 - import-x/no-named-as-default-member
 - import-x/no-unresolved
+- max-classes-per-file
 - max-depth
 - max-lines
 - max-lines-per-function
@@ -768,6 +775,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/default-param-last = error
 + @typescript-eslint/dot-notation = error [{"allowIndexSignaturePropertyAccess":false,"allowKeywords":true,"allowPattern":"","allowPrivateClassPropertyAccess":false,"allowProtectedClassPropertyAccess":false}]
 + @typescript-eslint/explicit-function-return-type = error [{"allowExpressions":true,"allowTypedFunctionExpressions":true,"allowHigherOrderFunctions":true}]
++ @typescript-eslint/explicit-module-boundary-types = warn
 + @typescript-eslint/no-array-constructor = error
 + @typescript-eslint/no-array-delete = error
 + @typescript-eslint/no-base-to-string = error
@@ -822,7 +830,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/no-unsafe-unary-minus = error
 + @typescript-eslint/no-unused-destructure-type-properties = error
 + @typescript-eslint/no-unused-expressions = error [{"allowShortCircuit":false,"allowTaggedTemplates":false,"allowTernary":false}]
-+ @typescript-eslint/no-unused-vars = error [{"args":"after-used","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
++ @typescript-eslint/no-unused-vars = error [{"args":"all","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
 + @typescript-eslint/no-use-before-define = error [{"functions":false,"classes":true,"variables":true}]
 + @typescript-eslint/no-useless-constructor = error
 + @typescript-eslint/no-useless-default-assignment = error
@@ -1212,6 +1220,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/default-param-last = error
 + @typescript-eslint/dot-notation = error [{"allowIndexSignaturePropertyAccess":false,"allowKeywords":true,"allowPattern":"","allowPrivateClassPropertyAccess":false,"allowProtectedClassPropertyAccess":false}]
 + @typescript-eslint/explicit-function-return-type = error [{"allowExpressions":true,"allowTypedFunctionExpressions":true,"allowHigherOrderFunctions":true}]
++ @typescript-eslint/explicit-module-boundary-types = warn
 + @typescript-eslint/no-array-constructor = error
 + @typescript-eslint/no-array-delete = error
 + @typescript-eslint/no-base-to-string = error
@@ -1266,7 +1275,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/no-unsafe-unary-minus = error
 + @typescript-eslint/no-unused-destructure-type-properties = error
 + @typescript-eslint/no-unused-expressions = error [{"allowShortCircuit":false,"allowTaggedTemplates":false,"allowTernary":false}]
-+ @typescript-eslint/no-unused-vars = error [{"args":"after-used","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
++ @typescript-eslint/no-unused-vars = error [{"args":"all","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
 + @typescript-eslint/no-use-before-define = error [{"functions":false,"classes":true,"variables":true}]
 + @typescript-eslint/no-useless-constructor = error
 + @typescript-eslint/no-useless-default-assignment = error
@@ -1352,6 +1361,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/default-param-last = error
 + @typescript-eslint/dot-notation = error [{"allowIndexSignaturePropertyAccess":false,"allowKeywords":true,"allowPattern":"","allowPrivateClassPropertyAccess":false,"allowProtectedClassPropertyAccess":false}]
 + @typescript-eslint/explicit-function-return-type = error [{"allowExpressions":true,"allowTypedFunctionExpressions":true,"allowHigherOrderFunctions":true}]
++ @typescript-eslint/explicit-module-boundary-types = warn
 + @typescript-eslint/no-array-constructor = error
 + @typescript-eslint/no-array-delete = error
 + @typescript-eslint/no-base-to-string = error
@@ -1406,7 +1416,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/no-unsafe-unary-minus = error
 + @typescript-eslint/no-unused-destructure-type-properties = error
 + @typescript-eslint/no-unused-expressions = error [{"allowShortCircuit":false,"allowTaggedTemplates":false,"allowTernary":false}]
-+ @typescript-eslint/no-unused-vars = error [{"args":"after-used","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
++ @typescript-eslint/no-unused-vars = error [{"args":"all","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
 + @typescript-eslint/no-use-before-define = error [{"functions":false,"classes":true,"variables":true}]
 + @typescript-eslint/no-useless-constructor = error
 + @typescript-eslint/no-useless-default-assignment = error
@@ -1520,20 +1530,20 @@ exports[`plugin counts per preset and file shape > overview 1`] = `
 
 reactApp src/index.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=141 de-morgan=2 es-x=49 import-x=24 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
 reactApp src/App.jsx: @eslint-community/eslint-comments=7 @fs/zion=1 core=141 de-morgan=2 es-x=49 import-x=24 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
-reactApp src/App.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=100 core=112 de-morgan=2 es-x=49 import-x=19 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
-reactApp src/util.ts: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=100 core=112 de-morgan=2 es-x=49 import-x=19 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
-reactApp src/types.d.ts: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=100 core=112 de-morgan=2 es-x=49 import-x=19 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
+reactApp src/App.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=101 core=112 de-morgan=2 es-x=49 import-x=19 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
+reactApp src/util.ts: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=101 core=112 de-morgan=2 es-x=49 import-x=19 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
+reactApp src/types.d.ts: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=101 core=112 de-morgan=2 es-x=49 import-x=19 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
 reactApp src/module.mjs: @eslint-community/eslint-comments=7 @fs/zion=1 core=141 de-morgan=2 es-x=49 import-x=24 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
 reactApp src/legacy.cjs: @eslint-community/eslint-comments=7 @fs/zion=1 core=141 de-morgan=2 es-x=49 import-x=24 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
-reactApp src/App.test.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 es-x=49 import-x=24 jest-dom=11 jest=20 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 testing-library=20 unicorn=13 you-dont-need-lodash-underscore=71
-reactApp src/App.test.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=94 core=108 de-morgan=2 es-x=49 import-x=19 jest-dom=11 jest=21 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 testing-library=20 unicorn=13 you-dont-need-lodash-underscore=71
-reactApp src/setupTests.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 es-x=49 import-x=24 jest-dom=11 jest=20 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 testing-library=20 unicorn=13 you-dont-need-lodash-underscore=71
-reactApp src/__mocks__/api.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 es-x=49 import-x=24 jest-dom=11 jest=20 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 testing-library=20 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp src/App.test.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=136 de-morgan=2 es-x=49 import-x=24 jest-dom=11 jest=20 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 testing-library=20 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp src/App.test.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=95 core=107 de-morgan=2 es-x=49 import-x=19 jest-dom=11 jest=21 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 testing-library=20 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp src/setupTests.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=136 de-morgan=2 es-x=49 import-x=24 jest-dom=11 jest=20 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 testing-library=20 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp src/__mocks__/api.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=136 de-morgan=2 es-x=49 import-x=24 jest-dom=11 jest=20 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 testing-library=20 unicorn=13 you-dont-need-lodash-underscore=71
 reactApp src/App.spec.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 cypress=4 de-morgan=2 es-x=49 import-x=24 jsx-a11y=31 mocha=10 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
-reactApp src/App.cy.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=94 core=108 cypress=4 de-morgan=2 es-x=49 import-x=19 jsx-a11y=31 mocha=10 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp src/App.cy.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=95 core=108 cypress=4 de-morgan=2 es-x=49 import-x=19 jsx-a11y=31 mocha=10 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
 reactApp cypress/e2e/login.cy.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 cypress=4 de-morgan=2 import-x=24 jsx-a11y=31 mocha=10 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
-reactApp cypress/support/commands.ts: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=94 core=108 cypress=4 de-morgan=2 import-x=19 jsx-a11y=31 mocha=10 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
-reactApp src/App.stories.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=95 core=108 de-morgan=2 es-x=49 import-x=19 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp cypress/support/commands.ts: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=95 core=108 cypress=4 de-morgan=2 import-x=19 jsx-a11y=31 mocha=10 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp src/App.stories.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=96 core=108 de-morgan=2 es-x=49 import-x=19 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
 reactApp .storybook/main.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=24 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
 reactApp vite.config.mjs: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=24 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
 reactApp eslint.config.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=24 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
@@ -1547,20 +1557,20 @@ reactApp .vscode/settings.json: json=4
 reactApp dist/bundle.js: (ignored)
 reactApp strict src/index.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=141 de-morgan=2 es-x=49 import-x=24 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
 reactApp strict src/App.jsx: @eslint-community/eslint-comments=7 @fs/zion=1 core=141 de-morgan=2 es-x=49 import-x=24 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
-reactApp strict src/App.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=100 core=112 de-morgan=2 es-x=49 import-x=19 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
-reactApp strict src/util.ts: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=100 core=112 de-morgan=2 es-x=49 import-x=19 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
-reactApp strict src/types.d.ts: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=100 core=112 de-morgan=2 es-x=49 import-x=19 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
+reactApp strict src/App.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=101 core=112 de-morgan=2 es-x=49 import-x=19 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
+reactApp strict src/util.ts: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=101 core=112 de-morgan=2 es-x=49 import-x=19 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
+reactApp strict src/types.d.ts: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=101 core=112 de-morgan=2 es-x=49 import-x=19 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
 reactApp strict src/module.mjs: @eslint-community/eslint-comments=7 @fs/zion=1 core=141 de-morgan=2 es-x=49 import-x=24 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
 reactApp strict src/legacy.cjs: @eslint-community/eslint-comments=7 @fs/zion=1 core=141 de-morgan=2 es-x=49 import-x=24 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
-reactApp strict src/App.test.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 es-x=49 import-x=24 jest-dom=11 jest=20 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 testing-library=20 unicorn=13 you-dont-need-lodash-underscore=71
-reactApp strict src/App.test.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=94 core=108 de-morgan=2 es-x=49 import-x=19 jest-dom=11 jest=21 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 testing-library=20 unicorn=13 you-dont-need-lodash-underscore=71
-reactApp strict src/setupTests.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 es-x=49 import-x=24 jest-dom=11 jest=20 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 testing-library=20 unicorn=13 you-dont-need-lodash-underscore=71
-reactApp strict src/__mocks__/api.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 es-x=49 import-x=24 jest-dom=11 jest=20 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 testing-library=20 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp strict src/App.test.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=136 de-morgan=2 es-x=49 import-x=24 jest-dom=11 jest=20 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 testing-library=20 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp strict src/App.test.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=100 core=107 de-morgan=2 es-x=49 import-x=19 jest-dom=11 jest=21 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 testing-library=20 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp strict src/setupTests.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=136 de-morgan=2 es-x=49 import-x=24 jest-dom=11 jest=20 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 testing-library=20 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp strict src/__mocks__/api.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=136 de-morgan=2 es-x=49 import-x=24 jest-dom=11 jest=20 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 testing-library=20 unicorn=13 you-dont-need-lodash-underscore=71
 reactApp strict src/App.spec.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 cypress=4 de-morgan=2 es-x=49 import-x=24 jsx-a11y=31 mocha=10 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
-reactApp strict src/App.cy.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=94 core=108 cypress=4 de-morgan=2 es-x=49 import-x=19 jsx-a11y=31 mocha=10 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp strict src/App.cy.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=100 core=108 cypress=4 de-morgan=2 es-x=49 import-x=19 jsx-a11y=31 mocha=10 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
 reactApp strict cypress/e2e/login.cy.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 cypress=4 de-morgan=2 import-x=24 jsx-a11y=31 mocha=10 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
-reactApp strict cypress/support/commands.ts: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=94 core=108 cypress=4 de-morgan=2 import-x=19 jsx-a11y=31 mocha=10 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
-reactApp strict src/App.stories.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=95 core=108 de-morgan=2 es-x=49 import-x=19 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp strict cypress/support/commands.ts: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=100 core=108 cypress=4 de-morgan=2 import-x=19 jsx-a11y=31 mocha=10 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp strict src/App.stories.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=101 core=108 de-morgan=2 es-x=49 import-x=19 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
 reactApp strict .storybook/main.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=24 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
 reactApp strict vite.config.mjs: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=24 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
 reactApp strict eslint.config.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=24 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
@@ -1574,20 +1584,20 @@ reactApp strict .vscode/settings.json: json=4
 reactApp strict dist/bundle.js: (ignored)
 reactApp automatic JSX src/index.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=141 de-morgan=2 es-x=49 import-x=24 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
 reactApp automatic JSX src/App.jsx: @eslint-community/eslint-comments=7 @fs/zion=1 core=141 de-morgan=2 es-x=49 import-x=24 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
-reactApp automatic JSX src/App.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=100 core=112 de-morgan=2 es-x=49 import-x=19 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
-reactApp automatic JSX src/util.ts: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=100 core=112 de-morgan=2 es-x=49 import-x=19 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
-reactApp automatic JSX src/types.d.ts: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=100 core=112 de-morgan=2 es-x=49 import-x=19 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
+reactApp automatic JSX src/App.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=101 core=112 de-morgan=2 es-x=49 import-x=19 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
+reactApp automatic JSX src/util.ts: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=101 core=112 de-morgan=2 es-x=49 import-x=19 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
+reactApp automatic JSX src/types.d.ts: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=101 core=112 de-morgan=2 es-x=49 import-x=19 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
 reactApp automatic JSX src/module.mjs: @eslint-community/eslint-comments=7 @fs/zion=1 core=141 de-morgan=2 es-x=49 import-x=24 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
 reactApp automatic JSX src/legacy.cjs: @eslint-community/eslint-comments=7 @fs/zion=1 core=141 de-morgan=2 es-x=49 import-x=24 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
-reactApp automatic JSX src/App.test.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 es-x=49 import-x=24 jest-dom=11 jest=20 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=10 testing-library=20 unicorn=13 you-dont-need-lodash-underscore=71
-reactApp automatic JSX src/App.test.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=94 core=108 de-morgan=2 es-x=49 import-x=19 jest-dom=11 jest=21 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=10 testing-library=20 unicorn=13 you-dont-need-lodash-underscore=71
-reactApp automatic JSX src/setupTests.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 es-x=49 import-x=24 jest-dom=11 jest=20 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=10 testing-library=20 unicorn=13 you-dont-need-lodash-underscore=71
-reactApp automatic JSX src/__mocks__/api.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 es-x=49 import-x=24 jest-dom=11 jest=20 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=10 testing-library=20 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp automatic JSX src/App.test.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=136 de-morgan=2 es-x=49 import-x=24 jest-dom=11 jest=20 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=10 testing-library=20 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp automatic JSX src/App.test.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=95 core=107 de-morgan=2 es-x=49 import-x=19 jest-dom=11 jest=21 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=10 testing-library=20 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp automatic JSX src/setupTests.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=136 de-morgan=2 es-x=49 import-x=24 jest-dom=11 jest=20 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=10 testing-library=20 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp automatic JSX src/__mocks__/api.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=136 de-morgan=2 es-x=49 import-x=24 jest-dom=11 jest=20 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=10 testing-library=20 unicorn=13 you-dont-need-lodash-underscore=71
 reactApp automatic JSX src/App.spec.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 cypress=4 de-morgan=2 es-x=49 import-x=24 jsx-a11y=31 mocha=10 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
-reactApp automatic JSX src/App.cy.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=94 core=108 cypress=4 de-morgan=2 es-x=49 import-x=19 jsx-a11y=31 mocha=10 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp automatic JSX src/App.cy.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=95 core=108 cypress=4 de-morgan=2 es-x=49 import-x=19 jsx-a11y=31 mocha=10 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
 reactApp automatic JSX cypress/e2e/login.cy.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 cypress=4 de-morgan=2 import-x=24 jsx-a11y=31 mocha=10 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
-reactApp automatic JSX cypress/support/commands.ts: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=94 core=108 cypress=4 de-morgan=2 import-x=19 jsx-a11y=31 mocha=10 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
-reactApp automatic JSX src/App.stories.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=95 core=108 de-morgan=2 es-x=49 import-x=19 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp automatic JSX cypress/support/commands.ts: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=95 core=108 cypress=4 de-morgan=2 import-x=19 jsx-a11y=31 mocha=10 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp automatic JSX src/App.stories.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=96 core=108 de-morgan=2 es-x=49 import-x=19 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
 reactApp automatic JSX .storybook/main.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=24 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
 reactApp automatic JSX vite.config.mjs: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=24 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
 reactApp automatic JSX eslint.config.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=24 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
@@ -1601,20 +1611,20 @@ reactApp automatic JSX .vscode/settings.json: json=4
 reactApp automatic JSX dist/bundle.js: (ignored)
 reactMonorepo packages/widget/src/index.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=141 de-morgan=2 es-x=49 import-x=24 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
 reactMonorepo packages/widget/src/App.jsx: @eslint-community/eslint-comments=7 @fs/zion=1 core=141 de-morgan=2 es-x=49 import-x=24 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
-reactMonorepo packages/widget/src/App.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=100 core=112 de-morgan=2 es-x=49 import-x=19 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
-reactMonorepo packages/widget/src/util.ts: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=100 core=112 de-morgan=2 es-x=49 import-x=19 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
-reactMonorepo packages/widget/src/types.d.ts: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=100 core=112 de-morgan=2 es-x=49 import-x=19 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
+reactMonorepo packages/widget/src/App.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=101 core=112 de-morgan=2 es-x=49 import-x=19 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
+reactMonorepo packages/widget/src/util.ts: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=101 core=112 de-morgan=2 es-x=49 import-x=19 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
+reactMonorepo packages/widget/src/types.d.ts: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=101 core=112 de-morgan=2 es-x=49 import-x=19 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
 reactMonorepo packages/widget/src/module.mjs: @eslint-community/eslint-comments=7 @fs/zion=1 core=141 de-morgan=2 es-x=49 import-x=24 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
 reactMonorepo packages/widget/src/legacy.cjs: @eslint-community/eslint-comments=7 @fs/zion=1 core=141 de-morgan=2 es-x=49 import-x=24 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
-reactMonorepo packages/widget/src/App.test.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 es-x=49 import-x=24 jest-dom=11 jest=20 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 testing-library=20 unicorn=13 you-dont-need-lodash-underscore=71
-reactMonorepo packages/widget/src/App.test.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=94 core=108 de-morgan=2 es-x=49 import-x=19 jest-dom=11 jest=21 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 testing-library=20 unicorn=13 you-dont-need-lodash-underscore=71
-reactMonorepo packages/widget/src/setupTests.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 es-x=49 import-x=24 jest-dom=11 jest=20 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 testing-library=20 unicorn=13 you-dont-need-lodash-underscore=71
-reactMonorepo packages/widget/src/__mocks__/api.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 es-x=49 import-x=24 jest-dom=11 jest=20 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 testing-library=20 unicorn=13 you-dont-need-lodash-underscore=71
+reactMonorepo packages/widget/src/App.test.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=136 de-morgan=2 es-x=49 import-x=24 jest-dom=11 jest=20 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 testing-library=20 unicorn=13 you-dont-need-lodash-underscore=71
+reactMonorepo packages/widget/src/App.test.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=95 core=107 de-morgan=2 es-x=49 import-x=19 jest-dom=11 jest=21 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 testing-library=20 unicorn=13 you-dont-need-lodash-underscore=71
+reactMonorepo packages/widget/src/setupTests.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=136 de-morgan=2 es-x=49 import-x=24 jest-dom=11 jest=20 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 testing-library=20 unicorn=13 you-dont-need-lodash-underscore=71
+reactMonorepo packages/widget/src/__mocks__/api.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=136 de-morgan=2 es-x=49 import-x=24 jest-dom=11 jest=20 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 testing-library=20 unicorn=13 you-dont-need-lodash-underscore=71
 reactMonorepo packages/widget/src/App.spec.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 cypress=4 de-morgan=2 es-x=49 import-x=24 jsx-a11y=31 mocha=10 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
-reactMonorepo packages/widget/src/App.cy.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=94 core=108 cypress=4 de-morgan=2 es-x=49 import-x=19 jsx-a11y=31 mocha=10 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
+reactMonorepo packages/widget/src/App.cy.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=95 core=108 cypress=4 de-morgan=2 es-x=49 import-x=19 jsx-a11y=31 mocha=10 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
 reactMonorepo packages/widget/cypress/e2e/login.cy.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 cypress=4 de-morgan=2 import-x=24 jsx-a11y=31 mocha=10 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
-reactMonorepo packages/widget/cypress/support/commands.ts: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=100 core=112 de-morgan=2 import-x=19 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
-reactMonorepo packages/widget/src/App.stories.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=95 core=108 de-morgan=2 es-x=49 import-x=19 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
+reactMonorepo packages/widget/cypress/support/commands.ts: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=101 core=112 de-morgan=2 import-x=19 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
+reactMonorepo packages/widget/src/App.stories.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=96 core=108 de-morgan=2 es-x=49 import-x=19 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
 reactMonorepo packages/widget/.storybook/main.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=141 de-morgan=2 import-x=24 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
 reactMonorepo packages/widget/vite.config.mjs: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=24 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
 reactMonorepo packages/widget/eslint.config.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=24 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=36 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
@@ -1628,20 +1638,20 @@ reactMonorepo packages/widget/.vscode/settings.json: import-x=1 json=4
 reactMonorepo packages/widget/dist/bundle.js: (ignored)
 viteApp src/index.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=141 de-morgan=2 import-x=24 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
 viteApp src/App.jsx: @eslint-community/eslint-comments=7 @fs/zion=1 core=141 de-morgan=2 import-x=24 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
-viteApp src/App.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=100 core=112 de-morgan=2 import-x=19 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
-viteApp src/util.ts: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=100 core=112 de-morgan=2 import-x=19 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
-viteApp src/types.d.ts: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=100 core=112 de-morgan=2 import-x=19 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
+viteApp src/App.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=101 core=112 de-morgan=2 import-x=19 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
+viteApp src/util.ts: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=101 core=112 de-morgan=2 import-x=19 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
+viteApp src/types.d.ts: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=101 core=112 de-morgan=2 import-x=19 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
 viteApp src/module.mjs: @eslint-community/eslint-comments=7 @fs/zion=1 core=141 de-morgan=2 import-x=24 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
 viteApp src/legacy.cjs: @eslint-community/eslint-comments=7 @fs/zion=1 core=141 de-morgan=2 import-x=24 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=13 unicorn=14 you-dont-need-lodash-underscore=71
-viteApp src/App.test.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=24 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=10 unicorn=13 vitest=19 you-dont-need-lodash-underscore=71
-viteApp src/App.test.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=95 core=108 de-morgan=2 import-x=19 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=10 unicorn=13 vitest=19 you-dont-need-lodash-underscore=71
+viteApp src/App.test.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=136 de-morgan=2 import-x=24 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=10 unicorn=13 vitest=19 you-dont-need-lodash-underscore=71
+viteApp src/App.test.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=96 core=107 de-morgan=2 import-x=19 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=10 unicorn=13 vitest=19 you-dont-need-lodash-underscore=71
 viteApp src/setupTests.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=24 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
 viteApp src/__mocks__/api.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=24 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
-viteApp src/App.spec.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=24 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=10 unicorn=13 vitest=19 you-dont-need-lodash-underscore=71
-viteApp src/App.cy.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=95 core=108 de-morgan=2 import-x=19 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
+viteApp src/App.spec.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=136 de-morgan=2 import-x=24 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=10 unicorn=13 vitest=19 you-dont-need-lodash-underscore=71
+viteApp src/App.cy.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=96 core=108 de-morgan=2 import-x=19 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
 viteApp cypress/e2e/login.cy.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=24 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
-viteApp cypress/support/commands.ts: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=95 core=108 de-morgan=2 import-x=19 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
-viteApp src/App.stories.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=95 core=108 de-morgan=2 import-x=19 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
+viteApp cypress/support/commands.ts: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=96 core=108 de-morgan=2 import-x=19 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
+viteApp src/App.stories.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=96 core=108 de-morgan=2 import-x=19 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
 viteApp .storybook/main.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=24 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
 viteApp vite.config.mjs: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=24 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
 viteApp eslint.config.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=24 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=10 unicorn=13 you-dont-need-lodash-underscore=71
@@ -1655,20 +1665,20 @@ viteApp .vscode/settings.json: json=4
 viteApp dist/bundle.js: (ignored)
 nodeService src/index.js: @eslint-community/eslint-comments=7 core=140 de-morgan=2 import-x=23 prettier=1 regexp=60 sonarjs=13 unicorn=14
 nodeService src/App.jsx: @eslint-community/eslint-comments=7 core=140 de-morgan=2 import-x=23 prettier=1 regexp=60 sonarjs=13 unicorn=14
-nodeService src/App.tsx: @eslint-community/eslint-comments=7 @typescript-eslint=100 core=111 de-morgan=2 import-x=18 prettier=1 regexp=60 sonarjs=13 unicorn=14
-nodeService src/util.ts: @eslint-community/eslint-comments=7 @typescript-eslint=100 core=111 de-morgan=2 import-x=18 prettier=1 regexp=60 sonarjs=13 unicorn=14
-nodeService src/types.d.ts: @eslint-community/eslint-comments=7 @typescript-eslint=100 core=111 de-morgan=2 import-x=18 prettier=1 regexp=60 sonarjs=13 unicorn=14
+nodeService src/App.tsx: @eslint-community/eslint-comments=7 @typescript-eslint=101 core=111 de-morgan=2 import-x=18 prettier=1 regexp=60 sonarjs=13 unicorn=14
+nodeService src/util.ts: @eslint-community/eslint-comments=7 @typescript-eslint=101 core=111 de-morgan=2 import-x=18 prettier=1 regexp=60 sonarjs=13 unicorn=14
+nodeService src/types.d.ts: @eslint-community/eslint-comments=7 @typescript-eslint=101 core=111 de-morgan=2 import-x=18 prettier=1 regexp=60 sonarjs=13 unicorn=14
 nodeService src/module.mjs: @eslint-community/eslint-comments=7 core=140 de-morgan=2 import-x=23 prettier=1 regexp=60 sonarjs=13 unicorn=14
 nodeService src/legacy.cjs: @eslint-community/eslint-comments=7 core=140 de-morgan=2 import-x=23 prettier=1 regexp=60 sonarjs=13 unicorn=14
-nodeService src/App.test.js: @eslint-community/eslint-comments=7 core=136 de-morgan=2 import-x=23 prettier=1 regexp=60 sonarjs=10 unicorn=13 vitest=19
-nodeService src/App.test.tsx: @eslint-community/eslint-comments=7 @typescript-eslint=95 core=107 de-morgan=2 import-x=18 prettier=1 regexp=60 sonarjs=10 unicorn=13 vitest=19
+nodeService src/App.test.js: @eslint-community/eslint-comments=7 core=135 de-morgan=2 import-x=23 prettier=1 regexp=60 sonarjs=10 unicorn=13 vitest=19
+nodeService src/App.test.tsx: @eslint-community/eslint-comments=7 @typescript-eslint=96 core=106 de-morgan=2 import-x=18 prettier=1 regexp=60 sonarjs=10 unicorn=13 vitest=19
 nodeService src/setupTests.js: @eslint-community/eslint-comments=7 core=136 de-morgan=2 import-x=23 prettier=1 regexp=60 sonarjs=10 unicorn=13
 nodeService src/__mocks__/api.js: @eslint-community/eslint-comments=7 core=136 de-morgan=2 import-x=23 prettier=1 regexp=60 sonarjs=10 unicorn=13
-nodeService src/App.spec.js: @eslint-community/eslint-comments=7 core=136 de-morgan=2 import-x=23 prettier=1 regexp=60 sonarjs=10 unicorn=13 vitest=19
-nodeService src/App.cy.tsx: @eslint-community/eslint-comments=7 @typescript-eslint=95 core=107 de-morgan=2 import-x=18 prettier=1 regexp=60 sonarjs=10 unicorn=13
+nodeService src/App.spec.js: @eslint-community/eslint-comments=7 core=135 de-morgan=2 import-x=23 prettier=1 regexp=60 sonarjs=10 unicorn=13 vitest=19
+nodeService src/App.cy.tsx: @eslint-community/eslint-comments=7 @typescript-eslint=96 core=107 de-morgan=2 import-x=18 prettier=1 regexp=60 sonarjs=10 unicorn=13
 nodeService cypress/e2e/login.cy.js: @eslint-community/eslint-comments=7 core=136 de-morgan=2 import-x=23 prettier=1 regexp=60 sonarjs=10 unicorn=13
-nodeService cypress/support/commands.ts: @eslint-community/eslint-comments=7 @typescript-eslint=95 core=107 de-morgan=2 import-x=18 prettier=1 regexp=60 sonarjs=10 unicorn=13
-nodeService src/App.stories.tsx: @eslint-community/eslint-comments=7 @typescript-eslint=95 core=107 de-morgan=2 import-x=18 prettier=1 regexp=60 sonarjs=10 unicorn=13
+nodeService cypress/support/commands.ts: @eslint-community/eslint-comments=7 @typescript-eslint=96 core=107 de-morgan=2 import-x=18 prettier=1 regexp=60 sonarjs=10 unicorn=13
+nodeService src/App.stories.tsx: @eslint-community/eslint-comments=7 @typescript-eslint=96 core=107 de-morgan=2 import-x=18 prettier=1 regexp=60 sonarjs=10 unicorn=13
 nodeService .storybook/main.js: @eslint-community/eslint-comments=7 core=136 de-morgan=2 import-x=23 prettier=1 regexp=60 sonarjs=10 unicorn=13
 nodeService vite.config.mjs: @eslint-community/eslint-comments=7 core=136 de-morgan=2 import-x=23 prettier=1 regexp=60 sonarjs=10 unicorn=13
 nodeService eslint.config.js: @eslint-community/eslint-comments=7 core=136 de-morgan=2 import-x=23 prettier=1 regexp=60 sonarjs=10 unicorn=13
@@ -1876,6 +1886,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/default-param-last = error
 + @typescript-eslint/dot-notation = error [{"allowIndexSignaturePropertyAccess":false,"allowKeywords":true,"allowPattern":"","allowPrivateClassPropertyAccess":false,"allowProtectedClassPropertyAccess":false}]
 + @typescript-eslint/explicit-function-return-type = error [{"allowExpressions":true,"allowTypedFunctionExpressions":true,"allowHigherOrderFunctions":true}]
++ @typescript-eslint/explicit-module-boundary-types = warn
 + @typescript-eslint/no-array-constructor = error
 + @typescript-eslint/no-array-delete = error
 + @typescript-eslint/no-base-to-string = error
@@ -1924,7 +1935,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/no-unsafe-function-type = error
 + @typescript-eslint/no-unsafe-unary-minus = error
 + @typescript-eslint/no-unused-destructure-type-properties = error
-+ @typescript-eslint/no-unused-vars = error [{"args":"after-used","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
++ @typescript-eslint/no-unused-vars = error [{"args":"all","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
 + @typescript-eslint/no-use-before-define = error [{"functions":false,"classes":true,"variables":true}]
 + @typescript-eslint/no-useless-constructor = error
 + @typescript-eslint/no-useless-default-assignment = error
@@ -2283,6 +2294,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/default-param-last = error
 + @typescript-eslint/dot-notation = error [{"allowIndexSignaturePropertyAccess":false,"allowKeywords":true,"allowPattern":"","allowPrivateClassPropertyAccess":false,"allowProtectedClassPropertyAccess":false}]
 + @typescript-eslint/explicit-function-return-type = error [{"allowExpressions":true,"allowTypedFunctionExpressions":true,"allowHigherOrderFunctions":true}]
++ @typescript-eslint/explicit-module-boundary-types = warn
 + @typescript-eslint/no-array-constructor = error
 + @typescript-eslint/no-array-delete = error
 + @typescript-eslint/no-base-to-string = error
@@ -2331,7 +2343,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/no-unsafe-function-type = error
 + @typescript-eslint/no-unsafe-unary-minus = error
 + @typescript-eslint/no-unused-destructure-type-properties = error
-+ @typescript-eslint/no-unused-vars = error [{"args":"after-used","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
++ @typescript-eslint/no-unused-vars = error [{"args":"all","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
 + @typescript-eslint/no-use-before-define = error [{"functions":false,"classes":true,"variables":true}]
 + @typescript-eslint/no-useless-constructor = error
 + @typescript-eslint/no-useless-default-assignment = error
@@ -2472,6 +2484,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/default-param-last = error
 + @typescript-eslint/dot-notation = error [{"allowIndexSignaturePropertyAccess":false,"allowKeywords":true,"allowPattern":"","allowPrivateClassPropertyAccess":false,"allowProtectedClassPropertyAccess":false}]
 + @typescript-eslint/explicit-function-return-type = error [{"allowExpressions":true,"allowTypedFunctionExpressions":true,"allowHigherOrderFunctions":true}]
++ @typescript-eslint/explicit-module-boundary-types = warn
 + @typescript-eslint/no-array-constructor = error
 + @typescript-eslint/no-array-delete = error
 + @typescript-eslint/no-base-to-string = error
@@ -2521,7 +2534,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/no-unsafe-unary-minus = error
 + @typescript-eslint/no-unused-destructure-type-properties = error
 + @typescript-eslint/no-unused-expressions = error [{"allowShortCircuit":false,"allowTaggedTemplates":false,"allowTernary":false}]
-+ @typescript-eslint/no-unused-vars = error [{"args":"after-used","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
++ @typescript-eslint/no-unused-vars = error [{"args":"all","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
 + @typescript-eslint/no-use-before-define = error [{"functions":false,"classes":true,"variables":true}]
 + @typescript-eslint/no-useless-constructor = error
 + @typescript-eslint/no-useless-default-assignment = error
@@ -2630,6 +2643,7 @@ exports[`reactApp automatic JSX resolved rules > src/App.test.js 1`] = `
 + jest/valid-expect = error
 + jest/valid-expect-in-promise = error
 + jest/valid-title = error
+- max-classes-per-file
 - max-depth
 - max-lines
 - max-lines-per-function
@@ -2679,6 +2693,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/default-param-last = error
 + @typescript-eslint/dot-notation = error [{"allowIndexSignaturePropertyAccess":false,"allowKeywords":true,"allowPattern":"","allowPrivateClassPropertyAccess":false,"allowProtectedClassPropertyAccess":false}]
 + @typescript-eslint/explicit-function-return-type = error [{"allowExpressions":true,"allowTypedFunctionExpressions":true,"allowHigherOrderFunctions":true}]
++ @typescript-eslint/explicit-module-boundary-types = warn
 + @typescript-eslint/no-array-constructor = error
 + @typescript-eslint/no-array-delete = error
 + @typescript-eslint/no-base-to-string = error
@@ -2728,7 +2743,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/no-unsafe-unary-minus = error
 + @typescript-eslint/no-unused-destructure-type-properties = error
 + @typescript-eslint/no-unused-expressions = error [{"allowShortCircuit":false,"allowTaggedTemplates":false,"allowTernary":false}]
-+ @typescript-eslint/no-unused-vars = error [{"args":"after-used","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
++ @typescript-eslint/no-unused-vars = error [{"args":"all","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
 + @typescript-eslint/no-use-before-define = error [{"functions":false,"classes":true,"variables":true}]
 + @typescript-eslint/no-useless-constructor = error
 + @typescript-eslint/no-useless-default-assignment = error
@@ -2800,6 +2815,7 @@ parser: typescript-eslint/parser
 + jest/valid-expect = error
 + jest/valid-expect-in-promise = error
 + jest/valid-title = error
+- max-classes-per-file
 - max-depth
 - max-lines
 - max-lines-per-function
@@ -2873,6 +2889,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/default-param-last = error
 + @typescript-eslint/dot-notation = error [{"allowIndexSignaturePropertyAccess":false,"allowKeywords":true,"allowPattern":"","allowPrivateClassPropertyAccess":false,"allowProtectedClassPropertyAccess":false}]
 + @typescript-eslint/explicit-function-return-type = error [{"allowExpressions":true,"allowTypedFunctionExpressions":true,"allowHigherOrderFunctions":true}]
++ @typescript-eslint/explicit-module-boundary-types = warn
 + @typescript-eslint/no-array-constructor = error
 + @typescript-eslint/no-array-delete = error
 + @typescript-eslint/no-base-to-string = error
@@ -2927,7 +2944,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/no-unsafe-unary-minus = error
 + @typescript-eslint/no-unused-destructure-type-properties = error
 + @typescript-eslint/no-unused-expressions = error [{"allowShortCircuit":false,"allowTaggedTemplates":false,"allowTernary":false}]
-+ @typescript-eslint/no-unused-vars = error [{"args":"after-used","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
++ @typescript-eslint/no-unused-vars = error [{"args":"all","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
 + @typescript-eslint/no-use-before-define = error [{"functions":false,"classes":true,"variables":true}]
 + @typescript-eslint/no-useless-constructor = error
 + @typescript-eslint/no-useless-default-assignment = error
@@ -3028,6 +3045,7 @@ exports[`reactApp automatic JSX resolved rules > src/__mocks__/api.js 1`] = `
 + jest/valid-expect = error
 + jest/valid-expect-in-promise = error
 + jest/valid-title = error
+- max-classes-per-file
 - max-depth
 - max-lines
 - max-lines-per-function
@@ -3283,7 +3301,7 @@ no-unsafe-negation = error [{"enforceForOrderingRelations":false}]
 no-unsafe-optional-chaining = error [{"disallowArithmeticOperators":false}]
 no-unused-labels = error
 no-unused-private-class-members = error
-no-unused-vars = error [{"args":"after-used","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
+no-unused-vars = error [{"args":"all","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
 no-use-before-define = error [{"classes":true,"functions":false,"variables":true,"allowNamedExports":false,"enums":true,"typedefs":true,"ignoreTypeReferences":true}]
 no-useless-assignment = error
 no-useless-catch = error
@@ -3578,6 +3596,7 @@ exports[`reactApp automatic JSX resolved rules > src/setupTests.js 1`] = `
 + jest/valid-expect = error
 + jest/valid-expect-in-promise = error
 + jest/valid-title = error
+- max-classes-per-file
 - max-depth
 - max-lines
 - max-lines-per-function
@@ -3627,6 +3646,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/default-param-last = error
 + @typescript-eslint/dot-notation = error [{"allowIndexSignaturePropertyAccess":false,"allowKeywords":true,"allowPattern":"","allowPrivateClassPropertyAccess":false,"allowProtectedClassPropertyAccess":false}]
 + @typescript-eslint/explicit-function-return-type = error [{"allowExpressions":true,"allowTypedFunctionExpressions":true,"allowHigherOrderFunctions":true}]
++ @typescript-eslint/explicit-module-boundary-types = warn
 + @typescript-eslint/no-array-constructor = error
 + @typescript-eslint/no-array-delete = error
 + @typescript-eslint/no-base-to-string = error
@@ -3681,7 +3701,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/no-unsafe-unary-minus = error
 + @typescript-eslint/no-unused-destructure-type-properties = error
 + @typescript-eslint/no-unused-expressions = error [{"allowShortCircuit":false,"allowTaggedTemplates":false,"allowTernary":false}]
-+ @typescript-eslint/no-unused-vars = error [{"args":"after-used","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
++ @typescript-eslint/no-unused-vars = error [{"args":"all","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
 + @typescript-eslint/no-use-before-define = error [{"functions":false,"classes":true,"variables":true}]
 + @typescript-eslint/no-useless-constructor = error
 + @typescript-eslint/no-useless-default-assignment = error
@@ -3767,6 +3787,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/default-param-last = error
 + @typescript-eslint/dot-notation = error [{"allowIndexSignaturePropertyAccess":false,"allowKeywords":true,"allowPattern":"","allowPrivateClassPropertyAccess":false,"allowProtectedClassPropertyAccess":false}]
 + @typescript-eslint/explicit-function-return-type = error [{"allowExpressions":true,"allowTypedFunctionExpressions":true,"allowHigherOrderFunctions":true}]
++ @typescript-eslint/explicit-module-boundary-types = warn
 + @typescript-eslint/no-array-constructor = error
 + @typescript-eslint/no-array-delete = error
 + @typescript-eslint/no-base-to-string = error
@@ -3821,7 +3842,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/no-unsafe-unary-minus = error
 + @typescript-eslint/no-unused-destructure-type-properties = error
 + @typescript-eslint/no-unused-expressions = error [{"allowShortCircuit":false,"allowTaggedTemplates":false,"allowTernary":false}]
-+ @typescript-eslint/no-unused-vars = error [{"args":"after-used","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
++ @typescript-eslint/no-unused-vars = error [{"args":"all","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
 + @typescript-eslint/no-use-before-define = error [{"functions":false,"classes":true,"variables":true}]
 + @typescript-eslint/no-useless-constructor = error
 + @typescript-eslint/no-useless-default-assignment = error
@@ -4254,6 +4275,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/default-param-last = error
 + @typescript-eslint/dot-notation = error [{"allowIndexSignaturePropertyAccess":false,"allowKeywords":true,"allowPattern":"","allowPrivateClassPropertyAccess":false,"allowProtectedClassPropertyAccess":false}]
 + @typescript-eslint/explicit-function-return-type = error [{"allowExpressions":true,"allowTypedFunctionExpressions":true,"allowHigherOrderFunctions":true}]
++ @typescript-eslint/explicit-module-boundary-types = warn
 + @typescript-eslint/no-array-constructor = error
 + @typescript-eslint/no-array-delete = error
 + @typescript-eslint/no-base-to-string = error
@@ -4302,7 +4324,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/no-unsafe-function-type = error
 + @typescript-eslint/no-unsafe-unary-minus = error
 + @typescript-eslint/no-unused-destructure-type-properties = error
-+ @typescript-eslint/no-unused-vars = error [{"args":"after-used","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
++ @typescript-eslint/no-unused-vars = error [{"args":"all","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
 + @typescript-eslint/no-use-before-define = error [{"functions":false,"classes":true,"variables":true}]
 + @typescript-eslint/no-useless-constructor = error
 + @typescript-eslint/no-useless-default-assignment = error
@@ -4661,6 +4683,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/default-param-last = error
 + @typescript-eslint/dot-notation = error [{"allowIndexSignaturePropertyAccess":false,"allowKeywords":true,"allowPattern":"","allowPrivateClassPropertyAccess":false,"allowProtectedClassPropertyAccess":false}]
 + @typescript-eslint/explicit-function-return-type = error [{"allowExpressions":true,"allowTypedFunctionExpressions":true,"allowHigherOrderFunctions":true}]
++ @typescript-eslint/explicit-module-boundary-types = warn
 + @typescript-eslint/no-array-constructor = error
 + @typescript-eslint/no-array-delete = error
 + @typescript-eslint/no-base-to-string = error
@@ -4709,7 +4732,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/no-unsafe-function-type = error
 + @typescript-eslint/no-unsafe-unary-minus = error
 + @typescript-eslint/no-unused-destructure-type-properties = error
-+ @typescript-eslint/no-unused-vars = error [{"args":"after-used","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
++ @typescript-eslint/no-unused-vars = error [{"args":"all","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
 + @typescript-eslint/no-use-before-define = error [{"functions":false,"classes":true,"variables":true}]
 + @typescript-eslint/no-useless-constructor = error
 + @typescript-eslint/no-useless-default-assignment = error
@@ -4850,6 +4873,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/default-param-last = error
 + @typescript-eslint/dot-notation = error [{"allowIndexSignaturePropertyAccess":false,"allowKeywords":true,"allowPattern":"","allowPrivateClassPropertyAccess":false,"allowProtectedClassPropertyAccess":false}]
 + @typescript-eslint/explicit-function-return-type = error [{"allowExpressions":true,"allowTypedFunctionExpressions":true,"allowHigherOrderFunctions":true}]
++ @typescript-eslint/explicit-module-boundary-types = warn
 + @typescript-eslint/no-array-constructor = error
 + @typescript-eslint/no-array-delete = error
 + @typescript-eslint/no-base-to-string = error
@@ -4899,7 +4923,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/no-unsafe-unary-minus = error
 + @typescript-eslint/no-unused-destructure-type-properties = error
 + @typescript-eslint/no-unused-expressions = error [{"allowShortCircuit":false,"allowTaggedTemplates":false,"allowTernary":false}]
-+ @typescript-eslint/no-unused-vars = error [{"args":"after-used","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
++ @typescript-eslint/no-unused-vars = error [{"args":"all","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
 + @typescript-eslint/no-use-before-define = error [{"functions":false,"classes":true,"variables":true}]
 + @typescript-eslint/no-useless-constructor = error
 + @typescript-eslint/no-useless-default-assignment = error
@@ -5008,6 +5032,7 @@ exports[`reactApp resolved rules > src/App.test.js 1`] = `
 + jest/valid-expect = error
 + jest/valid-expect-in-promise = error
 + jest/valid-title = error
+- max-classes-per-file
 - max-depth
 - max-lines
 - max-lines-per-function
@@ -5057,6 +5082,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/default-param-last = error
 + @typescript-eslint/dot-notation = error [{"allowIndexSignaturePropertyAccess":false,"allowKeywords":true,"allowPattern":"","allowPrivateClassPropertyAccess":false,"allowProtectedClassPropertyAccess":false}]
 + @typescript-eslint/explicit-function-return-type = error [{"allowExpressions":true,"allowTypedFunctionExpressions":true,"allowHigherOrderFunctions":true}]
++ @typescript-eslint/explicit-module-boundary-types = warn
 + @typescript-eslint/no-array-constructor = error
 + @typescript-eslint/no-array-delete = error
 + @typescript-eslint/no-base-to-string = error
@@ -5106,7 +5132,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/no-unsafe-unary-minus = error
 + @typescript-eslint/no-unused-destructure-type-properties = error
 + @typescript-eslint/no-unused-expressions = error [{"allowShortCircuit":false,"allowTaggedTemplates":false,"allowTernary":false}]
-+ @typescript-eslint/no-unused-vars = error [{"args":"after-used","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
++ @typescript-eslint/no-unused-vars = error [{"args":"all","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
 + @typescript-eslint/no-use-before-define = error [{"functions":false,"classes":true,"variables":true}]
 + @typescript-eslint/no-useless-constructor = error
 + @typescript-eslint/no-useless-default-assignment = error
@@ -5178,6 +5204,7 @@ parser: typescript-eslint/parser
 + jest/valid-expect = error
 + jest/valid-expect-in-promise = error
 + jest/valid-title = error
+- max-classes-per-file
 - max-depth
 - max-lines
 - max-lines-per-function
@@ -5251,6 +5278,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/default-param-last = error
 + @typescript-eslint/dot-notation = error [{"allowIndexSignaturePropertyAccess":false,"allowKeywords":true,"allowPattern":"","allowPrivateClassPropertyAccess":false,"allowProtectedClassPropertyAccess":false}]
 + @typescript-eslint/explicit-function-return-type = error [{"allowExpressions":true,"allowTypedFunctionExpressions":true,"allowHigherOrderFunctions":true}]
++ @typescript-eslint/explicit-module-boundary-types = warn
 + @typescript-eslint/no-array-constructor = error
 + @typescript-eslint/no-array-delete = error
 + @typescript-eslint/no-base-to-string = error
@@ -5305,7 +5333,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/no-unsafe-unary-minus = error
 + @typescript-eslint/no-unused-destructure-type-properties = error
 + @typescript-eslint/no-unused-expressions = error [{"allowShortCircuit":false,"allowTaggedTemplates":false,"allowTernary":false}]
-+ @typescript-eslint/no-unused-vars = error [{"args":"after-used","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
++ @typescript-eslint/no-unused-vars = error [{"args":"all","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
 + @typescript-eslint/no-use-before-define = error [{"functions":false,"classes":true,"variables":true}]
 + @typescript-eslint/no-useless-constructor = error
 + @typescript-eslint/no-useless-default-assignment = error
@@ -5406,6 +5434,7 @@ exports[`reactApp resolved rules > src/__mocks__/api.js 1`] = `
 + jest/valid-expect = error
 + jest/valid-expect-in-promise = error
 + jest/valid-title = error
+- max-classes-per-file
 - max-depth
 - max-lines
 - max-lines-per-function
@@ -5958,6 +5987,7 @@ exports[`reactApp resolved rules > src/setupTests.js 1`] = `
 + jest/valid-expect = error
 + jest/valid-expect-in-promise = error
 + jest/valid-title = error
+- max-classes-per-file
 - max-depth
 - max-lines
 - max-lines-per-function
@@ -6007,6 +6037,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/default-param-last = error
 + @typescript-eslint/dot-notation = error [{"allowIndexSignaturePropertyAccess":false,"allowKeywords":true,"allowPattern":"","allowPrivateClassPropertyAccess":false,"allowProtectedClassPropertyAccess":false}]
 + @typescript-eslint/explicit-function-return-type = error [{"allowExpressions":true,"allowTypedFunctionExpressions":true,"allowHigherOrderFunctions":true}]
++ @typescript-eslint/explicit-module-boundary-types = warn
 + @typescript-eslint/no-array-constructor = error
 + @typescript-eslint/no-array-delete = error
 + @typescript-eslint/no-base-to-string = error
@@ -6061,7 +6092,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/no-unsafe-unary-minus = error
 + @typescript-eslint/no-unused-destructure-type-properties = error
 + @typescript-eslint/no-unused-expressions = error [{"allowShortCircuit":false,"allowTaggedTemplates":false,"allowTernary":false}]
-+ @typescript-eslint/no-unused-vars = error [{"args":"after-used","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
++ @typescript-eslint/no-unused-vars = error [{"args":"all","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
 + @typescript-eslint/no-use-before-define = error [{"functions":false,"classes":true,"variables":true}]
 + @typescript-eslint/no-useless-constructor = error
 + @typescript-eslint/no-useless-default-assignment = error
@@ -6147,6 +6178,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/default-param-last = error
 + @typescript-eslint/dot-notation = error [{"allowIndexSignaturePropertyAccess":false,"allowKeywords":true,"allowPattern":"","allowPrivateClassPropertyAccess":false,"allowProtectedClassPropertyAccess":false}]
 + @typescript-eslint/explicit-function-return-type = error [{"allowExpressions":true,"allowTypedFunctionExpressions":true,"allowHigherOrderFunctions":true}]
++ @typescript-eslint/explicit-module-boundary-types = warn
 + @typescript-eslint/no-array-constructor = error
 + @typescript-eslint/no-array-delete = error
 + @typescript-eslint/no-base-to-string = error
@@ -6201,7 +6233,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/no-unsafe-unary-minus = error
 + @typescript-eslint/no-unused-destructure-type-properties = error
 + @typescript-eslint/no-unused-expressions = error [{"allowShortCircuit":false,"allowTaggedTemplates":false,"allowTernary":false}]
-+ @typescript-eslint/no-unused-vars = error [{"args":"after-used","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
++ @typescript-eslint/no-unused-vars = error [{"args":"all","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
 + @typescript-eslint/no-use-before-define = error [{"functions":false,"classes":true,"variables":true}]
 + @typescript-eslint/no-useless-constructor = error
 + @typescript-eslint/no-useless-default-assignment = error
@@ -6623,6 +6655,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/default-param-last = error
 + @typescript-eslint/dot-notation = error [{"allowIndexSignaturePropertyAccess":false,"allowKeywords":true,"allowPattern":"","allowPrivateClassPropertyAccess":false,"allowProtectedClassPropertyAccess":false}]
 + @typescript-eslint/explicit-function-return-type = error [{"allowExpressions":true,"allowTypedFunctionExpressions":true,"allowHigherOrderFunctions":true}]
++ @typescript-eslint/explicit-module-boundary-types = error
 + @typescript-eslint/no-array-constructor = error
 + @typescript-eslint/no-array-delete = error
 + @typescript-eslint/no-base-to-string = error
@@ -6652,7 +6685,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/no-namespace = error
 + @typescript-eslint/no-non-null-asserted-nullish-coalescing = error
 + @typescript-eslint/no-non-null-asserted-optional-chain = error
-+ @typescript-eslint/no-non-null-assertion = warn
++ @typescript-eslint/no-non-null-assertion = error
 + @typescript-eslint/no-redundant-type-constituents = error
 + @typescript-eslint/no-require-imports = error
 + @typescript-eslint/no-shadow = error
@@ -6664,14 +6697,19 @@ parser: typescript-eslint/parser
 + @typescript-eslint/no-unnecessary-type-assertion = error
 + @typescript-eslint/no-unnecessary-type-constraint = error
 + @typescript-eslint/no-unnecessary-type-conversion = error
++ @typescript-eslint/no-unsafe-argument = error
++ @typescript-eslint/no-unsafe-assignment = error
++ @typescript-eslint/no-unsafe-call = error
 + @typescript-eslint/no-unsafe-class-instance-assignment = error
 + @typescript-eslint/no-unsafe-declaration-merging = error
 + @typescript-eslint/no-unsafe-enum-assignment = error
 + @typescript-eslint/no-unsafe-enum-comparison = error
 + @typescript-eslint/no-unsafe-function-type = error
++ @typescript-eslint/no-unsafe-member-access = error
++ @typescript-eslint/no-unsafe-return = error
 + @typescript-eslint/no-unsafe-unary-minus = error
 + @typescript-eslint/no-unused-destructure-type-properties = error
-+ @typescript-eslint/no-unused-vars = error [{"args":"after-used","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
++ @typescript-eslint/no-unused-vars = error [{"args":"all","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
 + @typescript-eslint/no-use-before-define = error [{"functions":false,"classes":true,"variables":true}]
 + @typescript-eslint/no-useless-constructor = error
 + @typescript-eslint/no-useless-default-assignment = error
@@ -7030,6 +7068,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/default-param-last = error
 + @typescript-eslint/dot-notation = error [{"allowIndexSignaturePropertyAccess":false,"allowKeywords":true,"allowPattern":"","allowPrivateClassPropertyAccess":false,"allowProtectedClassPropertyAccess":false}]
 + @typescript-eslint/explicit-function-return-type = error [{"allowExpressions":true,"allowTypedFunctionExpressions":true,"allowHigherOrderFunctions":true}]
++ @typescript-eslint/explicit-module-boundary-types = error
 + @typescript-eslint/no-array-constructor = error
 + @typescript-eslint/no-array-delete = error
 + @typescript-eslint/no-base-to-string = error
@@ -7059,7 +7098,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/no-namespace = error
 + @typescript-eslint/no-non-null-asserted-nullish-coalescing = error
 + @typescript-eslint/no-non-null-asserted-optional-chain = error
-+ @typescript-eslint/no-non-null-assertion = warn
++ @typescript-eslint/no-non-null-assertion = error
 + @typescript-eslint/no-redundant-type-constituents = error
 + @typescript-eslint/no-require-imports = error
 + @typescript-eslint/no-shadow = error
@@ -7071,14 +7110,19 @@ parser: typescript-eslint/parser
 + @typescript-eslint/no-unnecessary-type-assertion = error
 + @typescript-eslint/no-unnecessary-type-constraint = error
 + @typescript-eslint/no-unnecessary-type-conversion = error
++ @typescript-eslint/no-unsafe-argument = error
++ @typescript-eslint/no-unsafe-assignment = error
++ @typescript-eslint/no-unsafe-call = error
 + @typescript-eslint/no-unsafe-class-instance-assignment = error
 + @typescript-eslint/no-unsafe-declaration-merging = error
 + @typescript-eslint/no-unsafe-enum-assignment = error
 + @typescript-eslint/no-unsafe-enum-comparison = error
 + @typescript-eslint/no-unsafe-function-type = error
++ @typescript-eslint/no-unsafe-member-access = error
++ @typescript-eslint/no-unsafe-return = error
 + @typescript-eslint/no-unsafe-unary-minus = error
 + @typescript-eslint/no-unused-destructure-type-properties = error
-+ @typescript-eslint/no-unused-vars = error [{"args":"after-used","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
++ @typescript-eslint/no-unused-vars = error [{"args":"all","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
 + @typescript-eslint/no-use-before-define = error [{"functions":false,"classes":true,"variables":true}]
 + @typescript-eslint/no-useless-constructor = error
 + @typescript-eslint/no-useless-default-assignment = error
@@ -7219,6 +7263,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/default-param-last = error
 + @typescript-eslint/dot-notation = error [{"allowIndexSignaturePropertyAccess":false,"allowKeywords":true,"allowPattern":"","allowPrivateClassPropertyAccess":false,"allowProtectedClassPropertyAccess":false}]
 + @typescript-eslint/explicit-function-return-type = error [{"allowExpressions":true,"allowTypedFunctionExpressions":true,"allowHigherOrderFunctions":true}]
++ @typescript-eslint/explicit-module-boundary-types = error
 + @typescript-eslint/no-array-constructor = error
 + @typescript-eslint/no-array-delete = error
 + @typescript-eslint/no-base-to-string = error
@@ -7248,7 +7293,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/no-namespace = error
 + @typescript-eslint/no-non-null-asserted-nullish-coalescing = error
 + @typescript-eslint/no-non-null-asserted-optional-chain = error
-+ @typescript-eslint/no-non-null-assertion = warn
++ @typescript-eslint/no-non-null-assertion = error
 + @typescript-eslint/no-redundant-type-constituents = error
 + @typescript-eslint/no-require-imports = error
 + @typescript-eslint/no-shadow = error
@@ -7260,15 +7305,20 @@ parser: typescript-eslint/parser
 + @typescript-eslint/no-unnecessary-type-assertion = error
 + @typescript-eslint/no-unnecessary-type-constraint = error
 + @typescript-eslint/no-unnecessary-type-conversion = error
++ @typescript-eslint/no-unsafe-argument = error
++ @typescript-eslint/no-unsafe-assignment = error
++ @typescript-eslint/no-unsafe-call = error
 + @typescript-eslint/no-unsafe-class-instance-assignment = error
 + @typescript-eslint/no-unsafe-declaration-merging = error
 + @typescript-eslint/no-unsafe-enum-assignment = error
 + @typescript-eslint/no-unsafe-enum-comparison = error
 + @typescript-eslint/no-unsafe-function-type = error
++ @typescript-eslint/no-unsafe-member-access = error
++ @typescript-eslint/no-unsafe-return = error
 + @typescript-eslint/no-unsafe-unary-minus = error
 + @typescript-eslint/no-unused-destructure-type-properties = error
 + @typescript-eslint/no-unused-expressions = error [{"allowShortCircuit":false,"allowTaggedTemplates":false,"allowTernary":false}]
-+ @typescript-eslint/no-unused-vars = error [{"args":"after-used","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
++ @typescript-eslint/no-unused-vars = error [{"args":"all","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
 + @typescript-eslint/no-use-before-define = error [{"functions":false,"classes":true,"variables":true}]
 + @typescript-eslint/no-useless-constructor = error
 + @typescript-eslint/no-useless-default-assignment = error
@@ -7377,6 +7427,7 @@ exports[`reactApp strict resolved rules > src/App.test.js 1`] = `
 + jest/valid-expect = error
 + jest/valid-expect-in-promise = error
 + jest/valid-title = error
+- max-classes-per-file
 - max-depth
 - max-lines
 - max-lines-per-function
@@ -7426,6 +7477,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/default-param-last = error
 + @typescript-eslint/dot-notation = error [{"allowIndexSignaturePropertyAccess":false,"allowKeywords":true,"allowPattern":"","allowPrivateClassPropertyAccess":false,"allowProtectedClassPropertyAccess":false}]
 + @typescript-eslint/explicit-function-return-type = error [{"allowExpressions":true,"allowTypedFunctionExpressions":true,"allowHigherOrderFunctions":true}]
++ @typescript-eslint/explicit-module-boundary-types = error
 + @typescript-eslint/no-array-constructor = error
 + @typescript-eslint/no-array-delete = error
 + @typescript-eslint/no-base-to-string = error
@@ -7455,7 +7507,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/no-namespace = error
 + @typescript-eslint/no-non-null-asserted-nullish-coalescing = error
 + @typescript-eslint/no-non-null-asserted-optional-chain = error
-+ @typescript-eslint/no-non-null-assertion = warn
++ @typescript-eslint/no-non-null-assertion = error
 + @typescript-eslint/no-redundant-type-constituents = error
 + @typescript-eslint/no-require-imports = error
 + @typescript-eslint/no-shadow = error
@@ -7467,15 +7519,20 @@ parser: typescript-eslint/parser
 + @typescript-eslint/no-unnecessary-type-assertion = error
 + @typescript-eslint/no-unnecessary-type-constraint = error
 + @typescript-eslint/no-unnecessary-type-conversion = error
++ @typescript-eslint/no-unsafe-argument = error
++ @typescript-eslint/no-unsafe-assignment = error
++ @typescript-eslint/no-unsafe-call = error
 + @typescript-eslint/no-unsafe-class-instance-assignment = error
 + @typescript-eslint/no-unsafe-declaration-merging = error
 + @typescript-eslint/no-unsafe-enum-assignment = error
 + @typescript-eslint/no-unsafe-enum-comparison = error
 + @typescript-eslint/no-unsafe-function-type = error
++ @typescript-eslint/no-unsafe-member-access = error
++ @typescript-eslint/no-unsafe-return = error
 + @typescript-eslint/no-unsafe-unary-minus = error
 + @typescript-eslint/no-unused-destructure-type-properties = error
 + @typescript-eslint/no-unused-expressions = error [{"allowShortCircuit":false,"allowTaggedTemplates":false,"allowTernary":false}]
-+ @typescript-eslint/no-unused-vars = error [{"args":"after-used","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
++ @typescript-eslint/no-unused-vars = error [{"args":"all","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
 + @typescript-eslint/no-use-before-define = error [{"functions":false,"classes":true,"variables":true}]
 + @typescript-eslint/no-useless-constructor = error
 + @typescript-eslint/no-useless-default-assignment = error
@@ -7547,6 +7604,7 @@ parser: typescript-eslint/parser
 + jest/valid-expect = error
 + jest/valid-expect-in-promise = error
 + jest/valid-title = error
+- max-classes-per-file
 - max-depth
 - max-lines
 - max-lines-per-function
@@ -7620,6 +7678,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/default-param-last = error
 + @typescript-eslint/dot-notation = error [{"allowIndexSignaturePropertyAccess":false,"allowKeywords":true,"allowPattern":"","allowPrivateClassPropertyAccess":false,"allowProtectedClassPropertyAccess":false}]
 + @typescript-eslint/explicit-function-return-type = error [{"allowExpressions":true,"allowTypedFunctionExpressions":true,"allowHigherOrderFunctions":true}]
++ @typescript-eslint/explicit-module-boundary-types = error
 + @typescript-eslint/no-array-constructor = error
 + @typescript-eslint/no-array-delete = error
 + @typescript-eslint/no-base-to-string = error
@@ -7674,7 +7733,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/no-unsafe-unary-minus = error
 + @typescript-eslint/no-unused-destructure-type-properties = error
 + @typescript-eslint/no-unused-expressions = error [{"allowShortCircuit":false,"allowTaggedTemplates":false,"allowTernary":false}]
-+ @typescript-eslint/no-unused-vars = error [{"args":"after-used","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
++ @typescript-eslint/no-unused-vars = error [{"args":"all","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
 + @typescript-eslint/no-use-before-define = error [{"functions":false,"classes":true,"variables":true}]
 + @typescript-eslint/no-useless-constructor = error
 + @typescript-eslint/no-useless-default-assignment = error
@@ -7775,6 +7834,7 @@ exports[`reactApp strict resolved rules > src/__mocks__/api.js 1`] = `
 + jest/valid-expect = error
 + jest/valid-expect-in-promise = error
 + jest/valid-title = error
+- max-classes-per-file
 - max-depth
 - max-lines
 - max-lines-per-function
@@ -8030,7 +8090,7 @@ no-unsafe-negation = error [{"enforceForOrderingRelations":false}]
 no-unsafe-optional-chaining = error [{"disallowArithmeticOperators":false}]
 no-unused-labels = error
 no-unused-private-class-members = error
-no-unused-vars = error [{"args":"after-used","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
+no-unused-vars = error [{"args":"all","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
 no-use-before-define = error [{"classes":true,"functions":false,"variables":true,"allowNamedExports":false,"enums":true,"typedefs":true,"ignoreTypeReferences":true}]
 no-useless-assignment = error
 no-useless-catch = error
@@ -8327,6 +8387,7 @@ exports[`reactApp strict resolved rules > src/setupTests.js 1`] = `
 + jest/valid-expect = error
 + jest/valid-expect-in-promise = error
 + jest/valid-title = error
+- max-classes-per-file
 - max-depth
 - max-lines
 - max-lines-per-function
@@ -8376,6 +8437,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/default-param-last = error
 + @typescript-eslint/dot-notation = error [{"allowIndexSignaturePropertyAccess":false,"allowKeywords":true,"allowPattern":"","allowPrivateClassPropertyAccess":false,"allowProtectedClassPropertyAccess":false}]
 + @typescript-eslint/explicit-function-return-type = error [{"allowExpressions":true,"allowTypedFunctionExpressions":true,"allowHigherOrderFunctions":true}]
++ @typescript-eslint/explicit-module-boundary-types = error
 + @typescript-eslint/no-array-constructor = error
 + @typescript-eslint/no-array-delete = error
 + @typescript-eslint/no-base-to-string = error
@@ -8430,7 +8492,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/no-unsafe-unary-minus = error
 + @typescript-eslint/no-unused-destructure-type-properties = error
 + @typescript-eslint/no-unused-expressions = error [{"allowShortCircuit":false,"allowTaggedTemplates":false,"allowTernary":false}]
-+ @typescript-eslint/no-unused-vars = error [{"args":"after-used","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
++ @typescript-eslint/no-unused-vars = error [{"args":"all","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
 + @typescript-eslint/no-use-before-define = error [{"functions":false,"classes":true,"variables":true}]
 + @typescript-eslint/no-useless-constructor = error
 + @typescript-eslint/no-useless-default-assignment = error
@@ -8516,6 +8578,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/default-param-last = error
 + @typescript-eslint/dot-notation = error [{"allowIndexSignaturePropertyAccess":false,"allowKeywords":true,"allowPattern":"","allowPrivateClassPropertyAccess":false,"allowProtectedClassPropertyAccess":false}]
 + @typescript-eslint/explicit-function-return-type = error [{"allowExpressions":true,"allowTypedFunctionExpressions":true,"allowHigherOrderFunctions":true}]
++ @typescript-eslint/explicit-module-boundary-types = error
 + @typescript-eslint/no-array-constructor = error
 + @typescript-eslint/no-array-delete = error
 + @typescript-eslint/no-base-to-string = error
@@ -8570,7 +8633,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/no-unsafe-unary-minus = error
 + @typescript-eslint/no-unused-destructure-type-properties = error
 + @typescript-eslint/no-unused-expressions = error [{"allowShortCircuit":false,"allowTaggedTemplates":false,"allowTernary":false}]
-+ @typescript-eslint/no-unused-vars = error [{"args":"after-used","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
++ @typescript-eslint/no-unused-vars = error [{"args":"all","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
 + @typescript-eslint/no-use-before-define = error [{"functions":false,"classes":true,"variables":true}]
 + @typescript-eslint/no-useless-constructor = error
 + @typescript-eslint/no-useless-default-assignment = error
@@ -8987,6 +9050,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/default-param-last = error
 + @typescript-eslint/dot-notation = error [{"allowIndexSignaturePropertyAccess":false,"allowKeywords":true,"allowPattern":"","allowPrivateClassPropertyAccess":false,"allowProtectedClassPropertyAccess":false}]
 + @typescript-eslint/explicit-function-return-type = error [{"allowExpressions":true,"allowTypedFunctionExpressions":true,"allowHigherOrderFunctions":true}]
++ @typescript-eslint/explicit-module-boundary-types = warn
 + @typescript-eslint/no-array-constructor = error
 + @typescript-eslint/no-array-delete = error
 + @typescript-eslint/no-base-to-string = error
@@ -9041,7 +9105,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/no-unsafe-unary-minus = error
 + @typescript-eslint/no-unused-destructure-type-properties = error
 + @typescript-eslint/no-unused-expressions = error [{"allowShortCircuit":false,"allowTaggedTemplates":false,"allowTernary":false}]
-+ @typescript-eslint/no-unused-vars = error [{"args":"after-used","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
++ @typescript-eslint/no-unused-vars = error [{"args":"all","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
 + @typescript-eslint/no-use-before-define = error [{"functions":false,"classes":true,"variables":true}]
 + @typescript-eslint/no-useless-constructor = error
 + @typescript-eslint/no-useless-default-assignment = error
@@ -9375,6 +9439,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/default-param-last = error
 + @typescript-eslint/dot-notation = error [{"allowIndexSignaturePropertyAccess":false,"allowKeywords":true,"allowPattern":"","allowPrivateClassPropertyAccess":false,"allowProtectedClassPropertyAccess":false}]
 + @typescript-eslint/explicit-function-return-type = error [{"allowExpressions":true,"allowTypedFunctionExpressions":true,"allowHigherOrderFunctions":true}]
++ @typescript-eslint/explicit-module-boundary-types = warn
 + @typescript-eslint/no-array-constructor = error
 + @typescript-eslint/no-array-delete = error
 + @typescript-eslint/no-base-to-string = error
@@ -9423,7 +9488,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/no-unsafe-function-type = error
 + @typescript-eslint/no-unsafe-unary-minus = error
 + @typescript-eslint/no-unused-destructure-type-properties = error
-+ @typescript-eslint/no-unused-vars = error [{"args":"after-used","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
++ @typescript-eslint/no-unused-vars = error [{"args":"all","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
 + @typescript-eslint/no-use-before-define = error [{"functions":false,"classes":true,"variables":true}]
 + @typescript-eslint/no-useless-constructor = error
 + @typescript-eslint/no-useless-default-assignment = error
@@ -9566,6 +9631,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/default-param-last = error
 + @typescript-eslint/dot-notation = error [{"allowIndexSignaturePropertyAccess":false,"allowKeywords":true,"allowPattern":"","allowPrivateClassPropertyAccess":false,"allowProtectedClassPropertyAccess":false}]
 + @typescript-eslint/explicit-function-return-type = error [{"allowExpressions":true,"allowTypedFunctionExpressions":true,"allowHigherOrderFunctions":true}]
++ @typescript-eslint/explicit-module-boundary-types = warn
 + @typescript-eslint/no-array-constructor = error
 + @typescript-eslint/no-array-delete = error
 + @typescript-eslint/no-base-to-string = error
@@ -9615,7 +9681,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/no-unsafe-unary-minus = error
 + @typescript-eslint/no-unused-destructure-type-properties = error
 + @typescript-eslint/no-unused-expressions = error [{"allowShortCircuit":false,"allowTaggedTemplates":false,"allowTernary":false}]
-+ @typescript-eslint/no-unused-vars = error [{"args":"after-used","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
++ @typescript-eslint/no-unused-vars = error [{"args":"all","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
 + @typescript-eslint/no-use-before-define = error [{"functions":false,"classes":true,"variables":true}]
 + @typescript-eslint/no-useless-constructor = error
 + @typescript-eslint/no-useless-default-assignment = error
@@ -9726,6 +9792,7 @@ exports[`reactMonorepo resolved rules > packages/widget/src/App.test.js 1`] = `
 + jest/valid-expect = error
 + jest/valid-expect-in-promise = error
 + jest/valid-title = error
+- max-classes-per-file
 - max-depth
 - max-lines
 - max-lines-per-function
@@ -9775,6 +9842,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/default-param-last = error
 + @typescript-eslint/dot-notation = error [{"allowIndexSignaturePropertyAccess":false,"allowKeywords":true,"allowPattern":"","allowPrivateClassPropertyAccess":false,"allowProtectedClassPropertyAccess":false}]
 + @typescript-eslint/explicit-function-return-type = error [{"allowExpressions":true,"allowTypedFunctionExpressions":true,"allowHigherOrderFunctions":true}]
++ @typescript-eslint/explicit-module-boundary-types = warn
 + @typescript-eslint/no-array-constructor = error
 + @typescript-eslint/no-array-delete = error
 + @typescript-eslint/no-base-to-string = error
@@ -9824,7 +9892,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/no-unsafe-unary-minus = error
 + @typescript-eslint/no-unused-destructure-type-properties = error
 + @typescript-eslint/no-unused-expressions = error [{"allowShortCircuit":false,"allowTaggedTemplates":false,"allowTernary":false}]
-+ @typescript-eslint/no-unused-vars = error [{"args":"after-used","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
++ @typescript-eslint/no-unused-vars = error [{"args":"all","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
 + @typescript-eslint/no-use-before-define = error [{"functions":false,"classes":true,"variables":true}]
 + @typescript-eslint/no-useless-constructor = error
 + @typescript-eslint/no-useless-default-assignment = error
@@ -9897,6 +9965,7 @@ parser: typescript-eslint/parser
 + jest/valid-expect = error
 + jest/valid-expect-in-promise = error
 + jest/valid-title = error
+- max-classes-per-file
 - max-depth
 - max-lines
 - max-lines-per-function
@@ -9970,6 +10039,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/default-param-last = error
 + @typescript-eslint/dot-notation = error [{"allowIndexSignaturePropertyAccess":false,"allowKeywords":true,"allowPattern":"","allowPrivateClassPropertyAccess":false,"allowProtectedClassPropertyAccess":false}]
 + @typescript-eslint/explicit-function-return-type = error [{"allowExpressions":true,"allowTypedFunctionExpressions":true,"allowHigherOrderFunctions":true}]
++ @typescript-eslint/explicit-module-boundary-types = warn
 + @typescript-eslint/no-array-constructor = error
 + @typescript-eslint/no-array-delete = error
 + @typescript-eslint/no-base-to-string = error
@@ -10024,7 +10094,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/no-unsafe-unary-minus = error
 + @typescript-eslint/no-unused-destructure-type-properties = error
 + @typescript-eslint/no-unused-expressions = error [{"allowShortCircuit":false,"allowTaggedTemplates":false,"allowTernary":false}]
-+ @typescript-eslint/no-unused-vars = error [{"args":"after-used","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
++ @typescript-eslint/no-unused-vars = error [{"args":"all","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
 + @typescript-eslint/no-use-before-define = error [{"functions":false,"classes":true,"variables":true}]
 + @typescript-eslint/no-useless-constructor = error
 + @typescript-eslint/no-useless-default-assignment = error
@@ -10126,6 +10196,7 @@ exports[`reactMonorepo resolved rules > packages/widget/src/__mocks__/api.js 1`]
 + jest/valid-expect = error
 + jest/valid-expect-in-promise = error
 + jest/valid-title = error
+- max-classes-per-file
 - max-depth
 - max-lines
 - max-lines-per-function
@@ -10381,7 +10452,7 @@ no-unsafe-negation = error [{"enforceForOrderingRelations":false}]
 no-unsafe-optional-chaining = error [{"disallowArithmeticOperators":false}]
 no-unused-labels = error
 no-unused-private-class-members = error
-no-unused-vars = error [{"args":"after-used","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
+no-unused-vars = error [{"args":"all","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
 no-use-before-define = error [{"classes":true,"functions":false,"variables":true,"allowNamedExports":false,"enums":true,"typedefs":true,"ignoreTypeReferences":true}]
 no-useless-assignment = error
 no-useless-catch = error
@@ -10679,6 +10750,7 @@ exports[`reactMonorepo resolved rules > packages/widget/src/setupTests.js 1`] = 
 + jest/valid-expect = error
 + jest/valid-expect-in-promise = error
 + jest/valid-title = error
+- max-classes-per-file
 - max-depth
 - max-lines
 - max-lines-per-function
@@ -10728,6 +10800,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/default-param-last = error
 + @typescript-eslint/dot-notation = error [{"allowIndexSignaturePropertyAccess":false,"allowKeywords":true,"allowPattern":"","allowPrivateClassPropertyAccess":false,"allowProtectedClassPropertyAccess":false}]
 + @typescript-eslint/explicit-function-return-type = error [{"allowExpressions":true,"allowTypedFunctionExpressions":true,"allowHigherOrderFunctions":true}]
++ @typescript-eslint/explicit-module-boundary-types = warn
 + @typescript-eslint/no-array-constructor = error
 + @typescript-eslint/no-array-delete = error
 + @typescript-eslint/no-base-to-string = error
@@ -10782,7 +10855,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/no-unsafe-unary-minus = error
 + @typescript-eslint/no-unused-destructure-type-properties = error
 + @typescript-eslint/no-unused-expressions = error [{"allowShortCircuit":false,"allowTaggedTemplates":false,"allowTernary":false}]
-+ @typescript-eslint/no-unused-vars = error [{"args":"after-used","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
++ @typescript-eslint/no-unused-vars = error [{"args":"all","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
 + @typescript-eslint/no-use-before-define = error [{"functions":false,"classes":true,"variables":true}]
 + @typescript-eslint/no-useless-constructor = error
 + @typescript-eslint/no-useless-default-assignment = error
@@ -10868,6 +10941,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/default-param-last = error
 + @typescript-eslint/dot-notation = error [{"allowIndexSignaturePropertyAccess":false,"allowKeywords":true,"allowPattern":"","allowPrivateClassPropertyAccess":false,"allowProtectedClassPropertyAccess":false}]
 + @typescript-eslint/explicit-function-return-type = error [{"allowExpressions":true,"allowTypedFunctionExpressions":true,"allowHigherOrderFunctions":true}]
++ @typescript-eslint/explicit-module-boundary-types = warn
 + @typescript-eslint/no-array-constructor = error
 + @typescript-eslint/no-array-delete = error
 + @typescript-eslint/no-base-to-string = error
@@ -10922,7 +10996,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/no-unsafe-unary-minus = error
 + @typescript-eslint/no-unused-destructure-type-properties = error
 + @typescript-eslint/no-unused-expressions = error [{"allowShortCircuit":false,"allowTaggedTemplates":false,"allowTernary":false}]
-+ @typescript-eslint/no-unused-vars = error [{"args":"after-used","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
++ @typescript-eslint/no-unused-vars = error [{"args":"all","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
 + @typescript-eslint/no-use-before-define = error [{"functions":false,"classes":true,"variables":true}]
 + @typescript-eslint/no-useless-constructor = error
 + @typescript-eslint/no-useless-default-assignment = error
@@ -11569,6 +11643,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/default-param-last = error
 + @typescript-eslint/dot-notation = error [{"allowIndexSignaturePropertyAccess":false,"allowKeywords":true,"allowPattern":"","allowPrivateClassPropertyAccess":false,"allowProtectedClassPropertyAccess":false}]
 + @typescript-eslint/explicit-function-return-type = error [{"allowExpressions":true,"allowTypedFunctionExpressions":true,"allowHigherOrderFunctions":true}]
++ @typescript-eslint/explicit-module-boundary-types = warn
 + @typescript-eslint/no-array-constructor = error
 + @typescript-eslint/no-array-delete = error
 + @typescript-eslint/no-base-to-string = error
@@ -11618,7 +11693,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/no-unsafe-unary-minus = error
 + @typescript-eslint/no-unused-destructure-type-properties = error
 + @typescript-eslint/no-unused-expressions = error [{"allowShortCircuit":false,"allowTaggedTemplates":false,"allowTernary":false}]
-+ @typescript-eslint/no-unused-vars = error [{"args":"after-used","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
++ @typescript-eslint/no-unused-vars = error [{"args":"all","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
 + @typescript-eslint/no-use-before-define = error [{"functions":false,"classes":true,"variables":true}]
 + @typescript-eslint/no-useless-constructor = error
 + @typescript-eslint/no-useless-default-assignment = error
@@ -11767,6 +11842,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/default-param-last = error
 + @typescript-eslint/dot-notation = error [{"allowIndexSignaturePropertyAccess":false,"allowKeywords":true,"allowPattern":"","allowPrivateClassPropertyAccess":false,"allowProtectedClassPropertyAccess":false}]
 + @typescript-eslint/explicit-function-return-type = error [{"allowExpressions":true,"allowTypedFunctionExpressions":true,"allowHigherOrderFunctions":true}]
++ @typescript-eslint/explicit-module-boundary-types = warn
 + @typescript-eslint/no-array-constructor = error
 + @typescript-eslint/no-array-delete = error
 + @typescript-eslint/no-base-to-string = error
@@ -11816,7 +11892,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/no-unsafe-unary-minus = error
 + @typescript-eslint/no-unused-destructure-type-properties = error
 + @typescript-eslint/no-unused-expressions = error [{"allowShortCircuit":false,"allowTaggedTemplates":false,"allowTernary":false}]
-+ @typescript-eslint/no-unused-vars = error [{"args":"after-used","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
++ @typescript-eslint/no-unused-vars = error [{"args":"all","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
 + @typescript-eslint/no-use-before-define = error [{"functions":false,"classes":true,"variables":true}]
 + @typescript-eslint/no-useless-constructor = error
 + @typescript-eslint/no-useless-default-assignment = error
@@ -11900,6 +11976,7 @@ exports[`viteApp resolved rules > src/App.jsx 1`] = `
 
 exports[`viteApp resolved rules > src/App.spec.js 1`] = `
 
+- max-classes-per-file
 - max-depth
 - max-lines
 - max-lines-per-function
@@ -11948,6 +12025,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/default-param-last = error
 + @typescript-eslint/dot-notation = error [{"allowIndexSignaturePropertyAccess":false,"allowKeywords":true,"allowPattern":"","allowPrivateClassPropertyAccess":false,"allowProtectedClassPropertyAccess":false}]
 + @typescript-eslint/explicit-function-return-type = error [{"allowExpressions":true,"allowTypedFunctionExpressions":true,"allowHigherOrderFunctions":true}]
++ @typescript-eslint/explicit-module-boundary-types = warn
 + @typescript-eslint/no-array-constructor = error
 + @typescript-eslint/no-array-delete = error
 + @typescript-eslint/no-base-to-string = error
@@ -11997,7 +12075,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/no-unsafe-unary-minus = error
 + @typescript-eslint/no-unused-destructure-type-properties = error
 + @typescript-eslint/no-unused-expressions = error [{"allowShortCircuit":false,"allowTaggedTemplates":false,"allowTernary":false}]
-+ @typescript-eslint/no-unused-vars = error [{"args":"after-used","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
++ @typescript-eslint/no-unused-vars = error [{"args":"all","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
 + @typescript-eslint/no-use-before-define = error [{"functions":false,"classes":true,"variables":true}]
 + @typescript-eslint/no-useless-constructor = error
 + @typescript-eslint/no-useless-default-assignment = error
@@ -12075,6 +12153,7 @@ parser: typescript-eslint/parser
 
 exports[`viteApp resolved rules > src/App.test.js 1`] = `
 
+- max-classes-per-file
 - max-depth
 - max-lines
 - max-lines-per-function
@@ -12123,6 +12202,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/default-param-last = error
 + @typescript-eslint/dot-notation = error [{"allowIndexSignaturePropertyAccess":false,"allowKeywords":true,"allowPattern":"","allowPrivateClassPropertyAccess":false,"allowProtectedClassPropertyAccess":false}]
 + @typescript-eslint/explicit-function-return-type = error [{"allowExpressions":true,"allowTypedFunctionExpressions":true,"allowHigherOrderFunctions":true}]
++ @typescript-eslint/explicit-module-boundary-types = warn
 + @typescript-eslint/no-array-constructor = error
 + @typescript-eslint/no-array-delete = error
 + @typescript-eslint/no-base-to-string = error
@@ -12172,7 +12252,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/no-unsafe-unary-minus = error
 + @typescript-eslint/no-unused-destructure-type-properties = error
 + @typescript-eslint/no-unused-expressions = error [{"allowShortCircuit":false,"allowTaggedTemplates":false,"allowTernary":false}]
-+ @typescript-eslint/no-unused-vars = error [{"args":"after-used","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
++ @typescript-eslint/no-unused-vars = error [{"args":"all","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
 + @typescript-eslint/no-use-before-define = error [{"functions":false,"classes":true,"variables":true}]
 + @typescript-eslint/no-useless-constructor = error
 + @typescript-eslint/no-useless-default-assignment = error
@@ -12213,6 +12293,7 @@ parser: typescript-eslint/parser
 - import-x/namespace
 - import-x/no-named-as-default-member
 - import-x/no-unresolved
+- max-classes-per-file
 - max-depth
 - max-lines
 - max-lines-per-function
@@ -12285,6 +12366,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/default-param-last = error
 + @typescript-eslint/dot-notation = error [{"allowIndexSignaturePropertyAccess":false,"allowKeywords":true,"allowPattern":"","allowPrivateClassPropertyAccess":false,"allowProtectedClassPropertyAccess":false}]
 + @typescript-eslint/explicit-function-return-type = error [{"allowExpressions":true,"allowTypedFunctionExpressions":true,"allowHigherOrderFunctions":true}]
++ @typescript-eslint/explicit-module-boundary-types = warn
 + @typescript-eslint/no-array-constructor = error
 + @typescript-eslint/no-array-delete = error
 + @typescript-eslint/no-base-to-string = error
@@ -12339,7 +12421,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/no-unsafe-unary-minus = error
 + @typescript-eslint/no-unused-destructure-type-properties = error
 + @typescript-eslint/no-unused-expressions = error [{"allowShortCircuit":false,"allowTaggedTemplates":false,"allowTernary":false}]
-+ @typescript-eslint/no-unused-vars = error [{"args":"after-used","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
++ @typescript-eslint/no-unused-vars = error [{"args":"all","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
 + @typescript-eslint/no-use-before-define = error [{"functions":false,"classes":true,"variables":true}]
 + @typescript-eslint/no-useless-constructor = error
 + @typescript-eslint/no-useless-default-assignment = error
@@ -12595,7 +12677,7 @@ no-unsafe-negation = error [{"enforceForOrderingRelations":false}]
 no-unsafe-optional-chaining = error [{"disallowArithmeticOperators":false}]
 no-unused-labels = error
 no-unused-private-class-members = error
-no-unused-vars = error [{"args":"after-used","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
+no-unused-vars = error [{"args":"all","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
 no-use-before-define = error [{"classes":true,"functions":false,"variables":true,"allowNamedExports":false,"enums":true,"typedefs":true,"ignoreTypeReferences":true}]
 no-useless-assignment = error
 no-useless-catch = error
@@ -12888,6 +12970,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/default-param-last = error
 + @typescript-eslint/dot-notation = error [{"allowIndexSignaturePropertyAccess":false,"allowKeywords":true,"allowPattern":"","allowPrivateClassPropertyAccess":false,"allowProtectedClassPropertyAccess":false}]
 + @typescript-eslint/explicit-function-return-type = error [{"allowExpressions":true,"allowTypedFunctionExpressions":true,"allowHigherOrderFunctions":true}]
++ @typescript-eslint/explicit-module-boundary-types = warn
 + @typescript-eslint/no-array-constructor = error
 + @typescript-eslint/no-array-delete = error
 + @typescript-eslint/no-base-to-string = error
@@ -12942,7 +13025,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/no-unsafe-unary-minus = error
 + @typescript-eslint/no-unused-destructure-type-properties = error
 + @typescript-eslint/no-unused-expressions = error [{"allowShortCircuit":false,"allowTaggedTemplates":false,"allowTernary":false}]
-+ @typescript-eslint/no-unused-vars = error [{"args":"after-used","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
++ @typescript-eslint/no-unused-vars = error [{"args":"all","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
 + @typescript-eslint/no-use-before-define = error [{"functions":false,"classes":true,"variables":true}]
 + @typescript-eslint/no-useless-constructor = error
 + @typescript-eslint/no-useless-default-assignment = error
@@ -13028,6 +13111,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/default-param-last = error
 + @typescript-eslint/dot-notation = error [{"allowIndexSignaturePropertyAccess":false,"allowKeywords":true,"allowPattern":"","allowPrivateClassPropertyAccess":false,"allowProtectedClassPropertyAccess":false}]
 + @typescript-eslint/explicit-function-return-type = error [{"allowExpressions":true,"allowTypedFunctionExpressions":true,"allowHigherOrderFunctions":true}]
++ @typescript-eslint/explicit-module-boundary-types = warn
 + @typescript-eslint/no-array-constructor = error
 + @typescript-eslint/no-array-delete = error
 + @typescript-eslint/no-base-to-string = error
@@ -13082,7 +13166,7 @@ parser: typescript-eslint/parser
 + @typescript-eslint/no-unsafe-unary-minus = error
 + @typescript-eslint/no-unused-destructure-type-properties = error
 + @typescript-eslint/no-unused-expressions = error [{"allowShortCircuit":false,"allowTaggedTemplates":false,"allowTernary":false}]
-+ @typescript-eslint/no-unused-vars = error [{"args":"after-used","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
++ @typescript-eslint/no-unused-vars = error [{"args":"all","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
 + @typescript-eslint/no-use-before-define = error [{"functions":false,"classes":true,"variables":true}]
 + @typescript-eslint/no-useless-constructor = error
 + @typescript-eslint/no-useless-default-assignment = error

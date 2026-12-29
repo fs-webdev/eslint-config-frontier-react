@@ -3,7 +3,7 @@
 // - `default`: what a repo can adopt without a cleanup sprint. Rules that catch real bugs stay errors; the
 //   guardrails, React Compiler checks and the stricter type-checked rules are warnings, so they show in editors and
 //   in agents' lint output without failing CI. Lower `--max-warnings` over time.
-// - `strict`: those warnings at error too; rules that are warnings at every level (`react-hooks/exhaustive-deps`,
+// - `strict`: those warnings at error too, and test and dev files lose their `no-unsafe-*` relaxation; rules that are warnings at every level (`react-hooks/exhaustive-deps`,
 //   `no-alert`) stay warnings. Where repos should end up, and what agents need: a zero exit code is how an
 //   agent knows it is done, and agents ignore warnings. Adopt it with `eslint --suppress-all`, which freezes the
 //   current violations in eslint-suppressions.json; CI then fails only on new ones, and the file shrinks as code is
@@ -11,6 +11,9 @@
 
 /** Config names (prefixes) whose rules are all warnings at the default level. */
 const DEFAULT_WARN_CONFIGS = ['fs/guardrails/']
+
+/** Configs that only apply at the default level: relaxations for test and dev files that `strict` drops. */
+const DEFAULT_ONLY_CONFIGS = new Set(['fs/guardrails/tests/typescript'])
 
 /** Rules from other layers that are warnings at the default level: many hits in zion and the apps today. */
 export const DEFAULT_WARN_RULES = new Set([
@@ -47,6 +50,7 @@ export const DEFAULT_WARN_RULES = new Set([
   '@typescript-eslint/no-unnecessary-type-parameters',
   '@typescript-eslint/no-unsafe-enum-comparison',
   '@typescript-eslint/unbound-method',
+  '@typescript-eslint/explicit-module-boundary-types',
 ])
 
 const isError = (setting) => {
@@ -63,7 +67,7 @@ const asWarning = (setting) => (Array.isArray(setting) ? ['warn', ...setting.sli
  * @returns {import('eslint').Linter.Config[]} The configs at that level.
  */
 export function atLevel(configs, level) {
-  if (level === 'strict') return configs
+  if (level === 'strict') return configs.filter((config) => !DEFAULT_ONLY_CONFIGS.has(config.name))
   if (level !== 'default') throw new Error(`Unknown level ${JSON.stringify(level)}: use 'default' or 'strict'`)
   return configs.map((config) => {
     if (!config.rules) return config
