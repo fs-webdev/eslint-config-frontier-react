@@ -272,14 +272,12 @@ describe('strictness levels', () => {
     })
   }
 
-  it('turns off no-unsafe-* in TypeScript tests only by default, and keeps non-null assertions at the guardrail level', async () => {
+  it('keeps non-null assertions in TypeScript tests at the guardrail level', async () => {
     const rules = async (level) =>
       (await eslintFor(presets.reactApp({ level })).calculateConfigForFile('src/Greeting.test.tsx')).rules
     const severity = (setting) => (Array.isArray(setting) ? setting[0] : setting)
     const byDefault = await rules('default')
     const strict = await rules('strict')
-    assert.equal(severity(byDefault['@typescript-eslint/no-unsafe-assignment']), 0)
-    assert.equal(severity(strict['@typescript-eslint/no-unsafe-assignment']), 2)
     assert.equal(severity(byDefault['@typescript-eslint/no-non-null-assertion']), 1)
     assert.equal(severity(strict['@typescript-eslint/no-non-null-assertion']), 2)
   })

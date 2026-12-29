@@ -3,17 +3,14 @@
 // - `default`: what a repo can adopt without a cleanup sprint. Rules that catch real bugs stay errors; the
 //   guardrails, React Compiler checks and the stricter type-checked rules are warnings, so they show in editors and
 //   in agents' lint output without failing CI. Lower `--max-warnings` over time.
-// - `strict`: errors only. Those warnings and every other warning become errors, except `no-warning-comments` and
-//   the JSDoc rules, and test and dev files lose their `no-unsafe-*` relaxation. Where repos should end up, and what
-//   agents need: a zero exit code is how an agent knows it is done, and agents ignore warnings. Adopt it with
-//   `eslint --suppress-all`, which freezes the current violations in eslint-suppressions.json; CI then fails only on
-//   new ones, and the file shrinks as code is fixed (`--prune-suppressions`).
+// - `strict`: errors only. Those warnings and every other warning become errors, except `no-warning-comments` and the
+//   JSDoc rules. Where repos should end up, and what agents need: a zero exit code is how an agent knows it is done,
+//   and agents ignore warnings. Adopt it with `eslint --suppress-all`, which freezes the current violations in
+//   eslint-suppressions.json; CI then fails only on new ones, and the file shrinks as code is fixed
+//   (`--prune-suppressions`).
 
 /** Config names (prefixes) whose rules are all warnings at the default level. */
 const DEFAULT_WARN_CONFIGS = ['fs/guardrails/']
-
-/** Configs that only apply at the default level: relaxations for test and dev files that `strict` drops. */
-const DEFAULT_ONLY_CONFIGS = new Set(['fs/guardrails/tests/typescript'])
 
 /** Rules from other layers that are warnings at the default level: many hits in zion and the apps today. */
 export const DEFAULT_WARN_RULES = new Set([
@@ -71,23 +68,21 @@ const staysWarning = (rule) =>
   WARN_AT_EVERY_LEVEL.some((name) => (name.endsWith('/') ? rule.startsWith(name) : rule === name))
 
 /**
- * At `strict`: drops the default-only relaxations and raises the remaining warnings to errors.
+ * At `strict`: raises the remaining warnings to errors.
  * @param {import('eslint').Linter.Config[]} configs - A preset or list of layers.
  * @returns {import('eslint').Linter.Config[]} The configs at the strict level.
  */
 const atStrict = (configs) =>
-  configs
-    .filter((config) => !DEFAULT_ONLY_CONFIGS.has(config.name))
-    .map((config) => {
-      if (!config.rules) return config
-      const rules = Object.fromEntries(
-        Object.entries(config.rules).map(([rule, setting]) => [
-          rule,
-          isWarning(setting) && !staysWarning(rule) ? asError(setting) : setting,
-        ])
-      )
-      return { ...config, rules }
-    })
+  configs.map((config) => {
+    if (!config.rules) return config
+    const rules = Object.fromEntries(
+      Object.entries(config.rules).map(([rule, setting]) => [
+        rule,
+        isWarning(setting) && !staysWarning(rule) ? asError(setting) : setting,
+      ])
+    )
+    return { ...config, rules }
+  })
 
 /**
  * Applies a strictness level to a list of configs. At `strict` every warning becomes an error except the rules in

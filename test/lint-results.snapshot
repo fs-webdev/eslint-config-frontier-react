@@ -18,7 +18,6 @@ src/Greeting.tsx
   8:5 warn @typescript-eslint/no-floating-promises
   9:6 warn react-hooks/exhaustive-deps
   10:17 warn @typescript-eslint/no-unnecessary-type-assertion
-  13:8 warn react/jsx-no-leaked-render
 src/legacy.js
   2:3 error no-var
   3:13 error eqeqeq

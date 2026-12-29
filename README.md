@@ -44,7 +44,7 @@ Every preset except `tooling` takes `level`:
   React Compiler checks and the stricter type-checked rules are warnings (`DEFAULT_WARN_RULES` in `levels.js`).
   Run CI with `--max-warnings <today's count>` and lower it over time.
 - `'strict'`: errors only. Those rules and every other warning become errors, except `no-warning-comments` and the
-  JSDoc rules, and `no-unsafe-*` applies in test and dev files too (`default` turns it off there). Where repos should end up, and what agents need, since a zero exit code is how an
+  JSDoc rules. Where repos should end up, and what agents need, since a zero exit code is how an
   agent knows it's done and agents ignore warnings. To adopt it without fixing everything first:
 
   ```bash
