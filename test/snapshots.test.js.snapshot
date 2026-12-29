@@ -1540,8 +1540,8 @@ reactApp src/App.spec.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=13
 reactApp src/App.cy.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=96 core=108 cypress=4 de-morgan=2 es-x=49 import-x=18 jsx-a11y=31 mocha=10 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=17 unicorn=14 you-dont-need-lodash-underscore=71
 reactApp cypress/e2e/login.cy.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 cypress=4 de-morgan=2 import-x=22 jsx-a11y=31 mocha=10 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=16 unicorn=14 you-dont-need-lodash-underscore=71
 reactApp cypress/support/commands.ts: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=96 core=108 cypress=4 de-morgan=2 import-x=18 jsx-a11y=31 mocha=10 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=17 unicorn=14 you-dont-need-lodash-underscore=71
-reactApp src/App.stories.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=97 core=108 de-morgan=2 es-x=49 import-x=18 jsx-a11y=31 prettier=1 react-hooks=10 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=17 storybook=9 unicorn=14 you-dont-need-lodash-underscore=71
-reactApp .storybook/main.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=22 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=16 storybook=1 unicorn=14 you-dont-need-lodash-underscore=71
+reactApp src/App.stories.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=97 core=108 de-morgan=2 es-x=49 import-x=18 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=17 unicorn=14 you-dont-need-lodash-underscore=71
+reactApp .storybook/main.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=22 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=16 unicorn=14 you-dont-need-lodash-underscore=71
 reactApp vite.config.mjs: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=22 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=16 unicorn=14 you-dont-need-lodash-underscore=71
 reactApp eslint.config.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=22 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=16 unicorn=14 you-dont-need-lodash-underscore=71
 reactApp scripts/build.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=22 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=16 unicorn=14 you-dont-need-lodash-underscore=71
@@ -1567,8 +1567,8 @@ reactApp strict src/App.spec.js: @eslint-community/eslint-comments=7 @fs/zion=1 
 reactApp strict src/App.cy.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=96 core=108 cypress=4 de-morgan=2 es-x=49 import-x=18 jsx-a11y=31 mocha=10 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=17 unicorn=14 you-dont-need-lodash-underscore=71
 reactApp strict cypress/e2e/login.cy.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 cypress=4 de-morgan=2 import-x=22 jsx-a11y=31 mocha=10 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=16 unicorn=14 you-dont-need-lodash-underscore=71
 reactApp strict cypress/support/commands.ts: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=96 core=108 cypress=4 de-morgan=2 import-x=18 jsx-a11y=31 mocha=10 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=17 unicorn=14 you-dont-need-lodash-underscore=71
-reactApp strict src/App.stories.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=97 core=108 de-morgan=2 es-x=49 import-x=18 jsx-a11y=31 prettier=1 react-hooks=10 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=17 storybook=9 unicorn=14 you-dont-need-lodash-underscore=71
-reactApp strict .storybook/main.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=22 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=16 storybook=1 unicorn=14 you-dont-need-lodash-underscore=71
+reactApp strict src/App.stories.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=97 core=108 de-morgan=2 es-x=49 import-x=18 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=17 unicorn=14 you-dont-need-lodash-underscore=71
+reactApp strict .storybook/main.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=22 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=16 unicorn=14 you-dont-need-lodash-underscore=71
 reactApp strict vite.config.mjs: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=22 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=16 unicorn=14 you-dont-need-lodash-underscore=71
 reactApp strict eslint.config.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=22 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=16 unicorn=14 you-dont-need-lodash-underscore=71
 reactApp strict scripts/build.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=22 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=16 unicorn=14 you-dont-need-lodash-underscore=71
@@ -1594,8 +1594,8 @@ reactApp automatic JSX src/App.spec.js: @eslint-community/eslint-comments=7 @fs/
 reactApp automatic JSX src/App.cy.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=96 core=108 cypress=4 de-morgan=2 es-x=49 import-x=18 jsx-a11y=31 mocha=10 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=33 regexp=60 sonarjs=17 unicorn=14 you-dont-need-lodash-underscore=71
 reactApp automatic JSX cypress/e2e/login.cy.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 cypress=4 de-morgan=2 import-x=22 jsx-a11y=31 mocha=10 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=33 regexp=60 sonarjs=16 unicorn=14 you-dont-need-lodash-underscore=71
 reactApp automatic JSX cypress/support/commands.ts: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=96 core=108 cypress=4 de-morgan=2 import-x=18 jsx-a11y=31 mocha=10 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=33 regexp=60 sonarjs=17 unicorn=14 you-dont-need-lodash-underscore=71
-reactApp automatic JSX src/App.stories.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=97 core=108 de-morgan=2 es-x=49 import-x=18 jsx-a11y=31 prettier=1 react-hooks=10 react-you-might-not-need-an-effect=9 react=33 regexp=60 sonarjs=17 storybook=9 unicorn=14 you-dont-need-lodash-underscore=71
-reactApp automatic JSX .storybook/main.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=22 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=33 regexp=60 sonarjs=16 storybook=1 unicorn=14 you-dont-need-lodash-underscore=71
+reactApp automatic JSX src/App.stories.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=97 core=108 de-morgan=2 es-x=49 import-x=18 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=33 regexp=60 sonarjs=17 unicorn=14 you-dont-need-lodash-underscore=71
+reactApp automatic JSX .storybook/main.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=22 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=33 regexp=60 sonarjs=16 unicorn=14 you-dont-need-lodash-underscore=71
 reactApp automatic JSX vite.config.mjs: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=22 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=33 regexp=60 sonarjs=16 unicorn=14 you-dont-need-lodash-underscore=71
 reactApp automatic JSX eslint.config.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=22 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=33 regexp=60 sonarjs=16 unicorn=14 you-dont-need-lodash-underscore=71
 reactApp automatic JSX scripts/build.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=22 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=33 regexp=60 sonarjs=16 unicorn=14 you-dont-need-lodash-underscore=71
@@ -1621,8 +1621,8 @@ reactMonorepo packages/widget/src/App.spec.js: @eslint-community/eslint-comments
 reactMonorepo packages/widget/src/App.cy.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=96 core=108 cypress=4 de-morgan=2 es-x=49 import-x=18 jsx-a11y=31 mocha=10 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=17 unicorn=14 you-dont-need-lodash-underscore=71
 reactMonorepo packages/widget/cypress/e2e/login.cy.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 cypress=4 de-morgan=2 import-x=22 jsx-a11y=31 mocha=10 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=16 unicorn=14 you-dont-need-lodash-underscore=71
 reactMonorepo packages/widget/cypress/support/commands.ts: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=97 core=112 de-morgan=2 import-x=18 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=20 unicorn=15 you-dont-need-lodash-underscore=71
-reactMonorepo packages/widget/src/App.stories.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=97 core=108 de-morgan=2 es-x=49 import-x=18 jsx-a11y=31 prettier=1 react-hooks=10 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=17 storybook=9 unicorn=14 you-dont-need-lodash-underscore=71
-reactMonorepo packages/widget/.storybook/main.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=141 de-morgan=2 import-x=22 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=19 storybook=1 unicorn=15 you-dont-need-lodash-underscore=71
+reactMonorepo packages/widget/src/App.stories.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=97 core=108 de-morgan=2 es-x=49 import-x=18 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=17 unicorn=14 you-dont-need-lodash-underscore=71
+reactMonorepo packages/widget/.storybook/main.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=141 de-morgan=2 import-x=22 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=19 unicorn=15 you-dont-need-lodash-underscore=71
 reactMonorepo packages/widget/vite.config.mjs: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=22 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=16 unicorn=14 you-dont-need-lodash-underscore=71
 reactMonorepo packages/widget/eslint.config.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=22 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=16 unicorn=14 you-dont-need-lodash-underscore=71
 reactMonorepo packages/widget/scripts/build.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=141 de-morgan=2 import-x=22 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=19 unicorn=15 you-dont-need-lodash-underscore=71
@@ -1648,8 +1648,8 @@ viteApp src/App.spec.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=136
 viteApp src/App.cy.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=97 core=108 de-morgan=2 import-x=18 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=33 regexp=60 sonarjs=17 unicorn=14 you-dont-need-lodash-underscore=71
 viteApp cypress/e2e/login.cy.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=22 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=33 regexp=60 sonarjs=16 unicorn=14 you-dont-need-lodash-underscore=71
 viteApp cypress/support/commands.ts: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=97 core=108 de-morgan=2 import-x=18 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=33 regexp=60 sonarjs=17 unicorn=14 you-dont-need-lodash-underscore=71
-viteApp src/App.stories.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=97 core=108 de-morgan=2 import-x=18 jsx-a11y=31 prettier=1 react-hooks=10 react-you-might-not-need-an-effect=9 react=33 regexp=60 sonarjs=17 storybook=9 unicorn=14 you-dont-need-lodash-underscore=71
-viteApp .storybook/main.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=22 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=33 regexp=60 sonarjs=16 storybook=1 unicorn=14 you-dont-need-lodash-underscore=71
+viteApp src/App.stories.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=97 core=108 de-morgan=2 import-x=18 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=33 regexp=60 sonarjs=17 unicorn=14 you-dont-need-lodash-underscore=71
+viteApp .storybook/main.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=22 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=33 regexp=60 sonarjs=16 unicorn=14 you-dont-need-lodash-underscore=71
 viteApp vite.config.mjs: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=22 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=33 regexp=60 sonarjs=16 unicorn=14 you-dont-need-lodash-underscore=71
 viteApp eslint.config.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=22 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=33 regexp=60 sonarjs=16 unicorn=14 you-dont-need-lodash-underscore=71
 viteApp scripts/build.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=22 jsx-a11y=31 prettier=1 react-hooks=11 react-you-might-not-need-an-effect=9 react=33 regexp=60 sonarjs=16 unicorn=14 you-dont-need-lodash-underscore=71
@@ -1775,7 +1775,6 @@ exports[`reactApp automatic JSX resolved rules > .storybook/main.js 1`] = `
 - sonarjs/cognitive-complexity
 - sonarjs/no-commented-code
 - sonarjs/no-identical-functions
-+ storybook/no-uninstalled-addons = error
 - unicorn/consistent-function-scoping
 
 `;
@@ -2603,20 +2602,10 @@ parser: typescript-eslint/parser
 - no-useless-constructor
 - no-with
 - prefer-promise-reject-errors
-- react-hooks/rules-of-hooks
 - sonarjs/cognitive-complexity
 + sonarjs/no-collection-size-mischeck = error
 - sonarjs/no-commented-code
 - sonarjs/no-identical-functions
-+ storybook/await-interactions = error
-+ storybook/context-in-play-function = error
-+ storybook/default-exports = error
-+ storybook/hierarchy-separator = warn
-+ storybook/no-redundant-story-name = warn
-+ storybook/prefer-pascal-case = warn
-+ storybook/story-exports = error
-+ storybook/use-storybook-expect = error
-+ storybook/use-storybook-testing-library = error
 - unicorn/consistent-function-scoping
 
 `;
@@ -4171,7 +4160,6 @@ exports[`reactApp resolved rules > .storybook/main.js 1`] = `
 - sonarjs/cognitive-complexity
 - sonarjs/no-commented-code
 - sonarjs/no-identical-functions
-+ storybook/no-uninstalled-addons = error
 - unicorn/consistent-function-scoping
 
 `;
@@ -4999,20 +4987,10 @@ parser: typescript-eslint/parser
 - no-useless-constructor
 - no-with
 - prefer-promise-reject-errors
-- react-hooks/rules-of-hooks
 - sonarjs/cognitive-complexity
 + sonarjs/no-collection-size-mischeck = error
 - sonarjs/no-commented-code
 - sonarjs/no-identical-functions
-+ storybook/await-interactions = error
-+ storybook/context-in-play-function = error
-+ storybook/default-exports = error
-+ storybook/hierarchy-separator = warn
-+ storybook/no-redundant-story-name = warn
-+ storybook/prefer-pascal-case = warn
-+ storybook/story-exports = error
-+ storybook/use-storybook-expect = error
-+ storybook/use-storybook-testing-library = error
 - unicorn/consistent-function-scoping
 
 `;
@@ -6558,7 +6536,6 @@ exports[`reactApp strict resolved rules > .storybook/main.js 1`] = `
 - sonarjs/cognitive-complexity
 - sonarjs/no-commented-code
 - sonarjs/no-identical-functions
-+ storybook/no-uninstalled-addons = error
 - unicorn/consistent-function-scoping
 
 `;
@@ -7386,20 +7363,10 @@ parser: typescript-eslint/parser
 - no-useless-constructor
 - no-with
 - prefer-promise-reject-errors
-- react-hooks/rules-of-hooks
 - sonarjs/cognitive-complexity
 + sonarjs/no-collection-size-mischeck = error
 - sonarjs/no-commented-code
 - sonarjs/no-identical-functions
-+ storybook/await-interactions = error
-+ storybook/context-in-play-function = error
-+ storybook/default-exports = error
-+ storybook/hierarchy-separator = error
-+ storybook/no-redundant-story-name = error
-+ storybook/prefer-pascal-case = error
-+ storybook/story-exports = error
-+ storybook/use-storybook-expect = error
-+ storybook/use-storybook-testing-library = error
 - unicorn/consistent-function-scoping
 
 `;
@@ -8939,7 +8906,6 @@ exports[`reactMonorepo resolved rules > packages/widget/.storybook/main.js 1`] =
 - es-x/no-string-prototype-towellformed
 - es-x/no-trailing-dynamic-import-commas
 ~ import-x/no-extraneous-dependencies = error [{"devDependencies":true,"packageDir":["<fixtures>/packages/widget","<fixtures>"],"includeTypes":true}]
-+ storybook/no-uninstalled-addons = error
 
 `;
 
@@ -9747,20 +9713,10 @@ parser: typescript-eslint/parser
 - no-useless-constructor
 - no-with
 - prefer-promise-reject-errors
-- react-hooks/rules-of-hooks
 - sonarjs/cognitive-complexity
 + sonarjs/no-collection-size-mischeck = error
 - sonarjs/no-commented-code
 - sonarjs/no-identical-functions
-+ storybook/await-interactions = error
-+ storybook/context-in-play-function = error
-+ storybook/default-exports = error
-+ storybook/hierarchy-separator = warn
-+ storybook/no-redundant-story-name = warn
-+ storybook/prefer-pascal-case = warn
-+ storybook/story-exports = error
-+ storybook/use-storybook-expect = error
-+ storybook/use-storybook-testing-library = error
 - unicorn/consistent-function-scoping
 
 `;
@@ -11596,7 +11552,6 @@ exports[`viteApp resolved rules > .storybook/main.js 1`] = `
 - sonarjs/cognitive-complexity
 - sonarjs/no-commented-code
 - sonarjs/no-identical-functions
-+ storybook/no-uninstalled-addons = error
 - unicorn/consistent-function-scoping
 
 `;
@@ -12145,20 +12100,10 @@ parser: typescript-eslint/parser
 - no-useless-constructor
 - no-with
 - prefer-promise-reject-errors
-- react-hooks/rules-of-hooks
 - sonarjs/cognitive-complexity
 + sonarjs/no-collection-size-mischeck = error
 - sonarjs/no-commented-code
 - sonarjs/no-identical-functions
-+ storybook/await-interactions = error
-+ storybook/context-in-play-function = error
-+ storybook/default-exports = error
-+ storybook/hierarchy-separator = warn
-+ storybook/no-redundant-story-name = warn
-+ storybook/prefer-pascal-case = warn
-+ storybook/story-exports = error
-+ storybook/use-storybook-expect = error
-+ storybook/use-storybook-testing-library = error
 - unicorn/consistent-function-scoping
 
 `;

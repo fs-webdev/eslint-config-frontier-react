@@ -11,7 +11,6 @@ src/FullName.tsx
 src/Greeting.cy.tsx
   6:55 error @typescript-eslint/no-empty-function
 src/Greeting.stories.tsx
-  5:26 warn storybook/no-redundant-story-name
   5:64 warn @typescript-eslint/explicit-module-boundary-types
 src/Greeting.test.tsx
   6:51 error @typescript-eslint/no-empty-function

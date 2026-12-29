@@ -272,6 +272,16 @@ describe('strictness levels', () => {
     })
   }
 
+  it('applies the level to the layers reactMonorepo adds after reactApp', async () => {
+    const config = presets.reactMonorepo({ root: fixtures, level: 'strict' })
+    const { rules } = await eslintFor(config).calculateConfigForFile('packages/widget/src/Widget.jsx')
+    const warnings = Object.entries(rules)
+      .filter(([, setting]) => (Array.isArray(setting) ? setting[0] : setting) === 1)
+      .map(([rule]) => rule)
+      .filter((rule) => rule !== 'no-warning-comments' && !rule.startsWith('jsdoc/'))
+    assert.deepEqual(warnings, [])
+  })
+
   it('keeps non-null assertions in TypeScript tests at the guardrail level', async () => {
     const rules = async (level) =>
       (await eslintFor(presets.reactApp({ level })).calculateConfigForFile('src/Greeting.test.tsx')).rules
