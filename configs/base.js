@@ -1,8 +1,7 @@
-// The environment-agnostic base every other layer builds on: ESLint's recommended rules, the airbnb rules we
-// kept, import hygiene, and eslint-comments. Formatting rules are absent on purpose; Prettier owns formatting.
+// The environment-agnostic base every other layer builds on: ESLint's recommended rules, the extra bug-catching rules
+// in RULES.md, import hygiene, and eslint-comments. Formatting rules are absent on purpose; Prettier owns formatting.
 //
-// Rule choices are documented in RULES.md, with where each one came from (airbnb, Vercel's archived style guide,
-// or our own).
+// RULES.md says why each rule is set.
 import js from '@eslint/js'
 import comments from '@eslint-community/eslint-plugin-eslint-comments/configs'
 import { importX } from 'eslint-plugin-import-x'

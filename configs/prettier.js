@@ -1,5 +1,5 @@
-// Runs Prettier as a lint rule on code files and turns off every rule that fights it. Compose last. JSON is left
-// to the repo's own Prettier run, as in 11.x.
+// Runs Prettier as a lint rule on code files and turns off every rule that fights it. Compose last. JSON is left to the
+// repo's own Prettier run.
 import prettierRecommended from 'eslint-plugin-prettier/recommended'
 import { CODE_FILES } from '../files.js'
 import prettierOptions from '../prettier-options.js'
