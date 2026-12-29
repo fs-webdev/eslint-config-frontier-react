@@ -1,5 +1,5 @@
-// React components: eslint-plugin-react, react-hooks, jsx-a11y (strict) and the zion RTL rule. The airbnb react
-// rules for prop-types and class components are gone; the ones kept are listed in RULES.md.
+// React components: eslint-plugin-react, react-hooks, jsx-a11y (strict) and the zion RTL rule. RULES.md says why each
+// rule is set.
 import react from 'eslint-plugin-react'
 import reactHooks from 'eslint-plugin-react-hooks'
 import jsxA11y from 'eslint-plugin-jsx-a11y'
