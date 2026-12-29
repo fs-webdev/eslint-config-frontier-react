@@ -11,7 +11,7 @@ import deMorgan from 'eslint-plugin-de-morgan'
 import regexp from 'eslint-plugin-regexp'
 import sonarjs from 'eslint-plugin-sonarjs'
 import unicorn from 'eslint-plugin-unicorn'
-import { CODE_FILES, DEV_FILES } from '../files.js'
+import { CODE_FILES, DEV_FILES, TS_FILES } from '../files.js'
 import { withPluginsEverywhere } from '../utils.js'
 
 // Rules an agent must not switch off with an eslint-disable comment: they guard the type system and React's rules.
@@ -91,6 +91,24 @@ export default withPluginsEverywhere('fs/guardrails', [
       '@eslint-community/eslint-comments/no-restricted-disable': ['error', ...UNDISABLEABLE_RULES],
     },
   },
+  {
+    // Not under fs/guardrails/: these are bugs, so they stay errors at the default level too. zion had them from
+    // SonarJS's recommended set. (A loop that only runs once is core's `no-unreachable-loop`, in `base`.)
+    name: 'fs/bug-checks',
+    files: CODE_FILES,
+    rules: {
+      'sonarjs/no-element-overwrite': 'error',
+      'sonarjs/no-empty-collection': 'error',
+      'sonarjs/no-use-of-empty-return-value': 'error',
+      'sonarjs/non-existent-operator': 'error',
+      'sonarjs/no-same-line-conditional': 'error',
+      'sonarjs/prefer-while': 'error',
+      // `keyCode` and `which` are deprecated; `key` reads the same in every keyboard layout.
+      'unicorn/prefer-keyboard-event-key': 'error',
+    },
+  },
+  // Needs type information, so TypeScript files only.
+  { name: 'fs/bug-checks/typed', files: TS_FILES, rules: { 'sonarjs/no-collection-size-mischeck': 'error' } },
   { ...regexp.configs['flat/recommended'], name: 'fs/guardrails/regexp', files: CODE_FILES },
   {
     name: 'fs/guardrails/tests',
