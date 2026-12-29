@@ -14,13 +14,13 @@ blocks ESLint 9. The rules that were kept, dropped and added are listed in [RULE
 
 ```js
 // eslint.config.mjs in a React app
-import { defineConfig } from "eslint/config";
-import { presets } from "@fs/eslint-config-frontier-react";
+import { defineConfig } from 'eslint/config'
+import { presets } from '@fs/eslint-config-frontier-react'
 
 export default defineConfig([
   ...presets.reactApp(),
   // your own entries last
-]);
+])
 ```
 
 Every plugin is a dependency of this package, so a repo installs only `eslint`, this package and `typescript` 5.x or
@@ -92,12 +92,12 @@ export default defineConfig([...presets.reactApp(), ...storybook])
 `files` exports the globs the layers use, and `scope(layer, { files, ignores })` narrows a layer to part of a repo:
 
 ```js
-import { configs, scope } from "@fs/eslint-config-frontier-react";
+import { configs, scope } from '@fs/eslint-config-frontier-react'
 
 export default [
   ...configs.base,
-  ...scope(configs.jest, { ignores: ["test/**"] }), // Jest files outside the acceptance tests
-];
+  ...scope(configs.jest, { ignores: ['test/**'] }), // Jest files outside the acceptance tests
+]
 ```
 
 ### TypeScript
