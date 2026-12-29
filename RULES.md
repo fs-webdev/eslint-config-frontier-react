@@ -25,6 +25,7 @@ reference). Measured against tree-person-r9's resolved config on 2026-12-22.
 | `@eslint-community/eslint-comments/disable-enable-pair` | error | error, `allowWholeFile` | A whole-file disable at the top of a script needs no closing `eslint-enable`; one that starts mid-file must still be paired (tree 7.1) |
 | `no-constant-condition` | warn | error | ESLint recommended |
 | `no-unused-vars` (and typescript-eslint's) | `args: 'after-used'` | `args: 'all'` | An unused parameter before a used one is reported too; name it `_event` to say it's unused on purpose |
+| `import-x/no-extraneous-dependencies` | `includeTypes: true` | `includeTypes: false` | Type-only imports (`import type` from `@types/*`) are erased from the build, so apps and services can take them from devDependencies |
 | `import-x/order` | airbnb groups | built-ins, packages and internal in one group | Keeps the order rule without fights over grouping |
 
 ## Added

@@ -130,7 +130,8 @@ const imports = {
   'import-x/no-amd': 'error',
   'import-x/no-cycle': ['error', { ignoreExternal: true }],
   'import-x/no-dynamic-require': 'error',
-  'import-x/no-extraneous-dependencies': ['error', { devDependencies: DEV_FILES, includeTypes: true }],
+  // Type-only imports are erased from the build, so an app or service may take them from devDependencies.
+  'import-x/no-extraneous-dependencies': ['error', { devDependencies: DEV_FILES, includeTypes: false }],
   'import-x/no-import-module-exports': 'error',
   'import-x/no-mutable-exports': 'error',
   'import-x/no-named-default': 'error',
