@@ -24,33 +24,33 @@ Every plugin is a dependency of this package, so a repo installs only `eslint`, 
 
 ### Presets
 
-| Preset | For |
-| --- | --- |
-| `presets.reactApp()` | React apps and libraries on @fs/react-scripts: browser code, Jest, Cypress, ES2022 in `src/` |
+| Preset                           | For                                                                                           |
+| -------------------------------- | --------------------------------------------------------------------------------------------- |
+| `presets.reactApp()`             | React apps and libraries on @fs/react-scripts: browser code, Jest, Cypress, ES2022 in `src/`  |
 | `presets.nodeService({ tests })` | Node services, CLIs and GitHub Actions; `tests` is `'vitest'` (default), `'jest'` or `'none'` |
-| `presets.tooling()` | Config files and scripts in any repo, no type information |
+| `presets.tooling()`              | Config files and scripts in any repo, no type information                                     |
 
 ### Layers
 
 Presets are arrays of these layers, exported from `configs` (or `@fs/eslint-config-frontier-react/configs/<name>`).
 Build your own list when no preset fits. Keep `base` first and `prettier` last.
 
-| Layer | What it adds |
-| --- | --- |
-| `base` | `@eslint/js` recommended, kept airbnb rules, `import-x`, eslint-comments; default ignores |
-| `browser` | Browser globals, confusing-globals guard, extensionless imports |
-| `node` | Node globals, `console` allowed |
-| `typescript` | typescript-eslint `strictTypeChecked` + `stylisticTypeChecked` for `*.ts(x)`, via the project service |
-| `react` | eslint-plugin-react, react-hooks, jsx-a11y (strict), zion's `logical-over-directional` |
-| `guardrails` | Rules aimed at AI-written code: size limits |
+| Layer                  | What it adds                                                                                                                                      |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `base`                 | `@eslint/js` recommended, kept airbnb rules, `import-x`, eslint-comments; default ignores                                                         |
+| `browser`              | Browser globals, confusing-globals guard, extensionless imports                                                                                   |
+| `node`                 | Node globals, `console` allowed                                                                                                                   |
+| `typescript`           | typescript-eslint `strictTypeChecked` + `stylisticTypeChecked` for `*.ts(x)`, via the project service                                             |
+| `react`                | eslint-plugin-react, react-hooks, jsx-a11y (strict), zion's `logical-over-directional`                                                            |
+| `guardrails`           | Rules aimed at AI-written code: size limits                                                                                                       |
 | `typescriptGuardrails` | The same for TypeScript files: no `any`, no non-null or object-literal assertions, floating promises, deprecated APIs. Compose after `typescript` |
-| `esx` | ES2022 syntax and API limit for shipped browser code |
-| `lodash` | Native replacements for lodash calls |
-| `jest` / `vitest` | Unit-test rules (pick one): Jest for `*.test.*`, `setupTests.*` and `__mocks__/`; Vitest for `*.test.*` and `*.spec.*` |
-| `cypress` | Cypress and mocha structure rules for `*.cy.*`, `*.spec.*` and `cypress/` |
-| `json` | JSON, and JSONC for tsconfig and editor settings |
-| `jsdoc` | Optional JSDoc checks for JavaScript |
-| `prettier` | Prettier as a lint rule with the shared options |
+| `esx`                  | ES2022 syntax and API limit for shipped browser code                                                                                              |
+| `lodash`               | Native replacements for lodash calls                                                                                                              |
+| `jest` / `vitest`      | Unit-test rules (pick one): Jest for `*.test.*`, `setupTests.*` and `__mocks__/`; Vitest for `*.test.*` and `*.spec.*`                            |
+| `cypress`              | Cypress and mocha structure rules for `*.cy.*`, `*.spec.*` and `cypress/`                                                                         |
+| `json`                 | JSON, and JSONC for tsconfig and editor settings                                                                                                  |
+| `jsdoc`                | Optional JSDoc checks for JavaScript                                                                                                              |
+| `prettier`             | Prettier as a lint rule with the shared options                                                                                                   |
 
 `configs/storybook` is the one layer outside `configs` and the presets: eslint-plugin-storybook is an optional peer whose
 major follows Storybook's, so a repo with stories installs the version that matches its Storybook and adds the layer

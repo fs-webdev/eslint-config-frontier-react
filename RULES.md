@@ -72,7 +72,7 @@ set, and cypress recommended with the mocha structure rules.
 | `max-lines` 400, `max-lines-per-function` 150 (not in test and dev files) | warn | Agents grow one file instead of adding a new one |
 | `max-depth` 4, `max-params` 4 (not in test and dev files) | warn | Deep nesting and long parameter lists hide mistakes |
 | `@typescript-eslint/no-explicit-any` | error | `any` turns off every other type check |
-| `@typescript-eslint/no-unsafe-*` | off for now | An untyped dependency makes every value from it unsafe, so today's apps report thousands that no app change can fix; `@fs/eslint-config-tree` turns them on |
+| `@typescript-eslint/no-unsafe-argument`, `no-unsafe-assignment`, `no-unsafe-call`, `no-unsafe-member-access`, `no-unsafe-return` | off for now | An untyped dependency makes every value from it unsafe, so today's apps report thousands that no app change can fix; `@fs/eslint-config-tree` turns them on. The other `no-unsafe-*` rules (`no-unsafe-enum-comparison`, `no-unsafe-function-type`, ...) stay on |
 | `@typescript-eslint/no-non-null-assertion`, `consistent-type-assertions` (no object-literal assertions), `no-unnecessary-type-assertion` | error | Assertions silence the compiler instead of proving a type |
 | `@typescript-eslint/no-deprecated` (off in `fixtures/`, which copy API responses) | error | Models reach for older APIs |
 | `@typescript-eslint/no-floating-promises`, `no-misused-promises` | error | Unawaited promises lose their errors |
