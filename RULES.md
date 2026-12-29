@@ -65,7 +65,7 @@ and `cloneDeep`, since `structuredClone` isn't in every supported browser.
 The `jest` and `cypress` layers start from the same plugin sets as 11.x: jest, jest-dom and testing-library's React
 set, and cypress recommended with the mocha structure rules.
 
-## Guardrails for AI-written code (`configs/guardrails.js`)
+## Guardrails for AI-written code (`configs/guardrails.js`, `configs/typescript-guardrails.js`)
 
 | Rule | Level | Why |
 | --- | --- | --- |

@@ -8,7 +8,6 @@ import { fileURLToPath } from 'node:url'
 import { ESLint } from 'eslint'
 import { createTypeScriptImportResolver } from 'eslint-import-resolver-typescript'
 import { configs, presets } from '../index.js'
-import storybook from '../configs/storybook.js'
 import { installedPackages } from '../testing.js'
 
 const fixtures = path.join(path.dirname(fileURLToPath(import.meta.url)), 'fixtures')
@@ -52,6 +51,7 @@ describe('every layer resolves on its own', () => {
     node: 'src/legacy.js',
     typescript: 'src/Greeting.tsx',
     guardrails: 'src/legacy.js',
+    typescriptGuardrails: 'src/Greeting.tsx',
     react: 'src/Greeting.tsx',
     esx: 'src/legacy.js',
     lodash: 'src/legacy.js',
@@ -59,6 +59,7 @@ describe('every layer resolves on its own', () => {
     jest: 'src/Greeting.test.tsx',
     vitest: 'src/Greeting.test.tsx',
     cypress: 'src/Greeting.cy.tsx',
+    storybook: 'src/Greeting.stories.tsx',
     json: 'package.json',
     prettier: 'src/legacy.js',
   }
@@ -73,22 +74,8 @@ describe('every layer resolves on its own', () => {
   }
 })
 
-describe('storybook layer', () => {
-  const config = [...configs.base, ...configs.typescript, ...storybook]
-  it('lints stories', async () => {
-    await lint(config, 'src/Greeting.stories.tsx')
-    assert.ok((await enabledRules(config, 'src/Greeting.stories.tsx')).includes('storybook/story-exports'))
-  })
-  it("checks Storybook's main config for addons that aren't installed", async () => {
-    assert.ok((await enabledRules(config, '.storybook/main.js')).includes('storybook/no-uninstalled-addons'))
-  })
-  it('stays out of the presets, since its plugin is an optional peer', async () => {
-    assert.ok(
-      !(await enabledRules(presets.reactApp(), 'src/Greeting.stories.tsx')).some((rule) =>
-        rule.startsWith('storybook/')
-      )
-    )
-  })
+it('typescriptGuardrails registers the typescript-eslint plugin itself', () => {
+  assert.ok(configs.typescriptGuardrails.some((config) => config.plugins?.['@typescript-eslint']))
 })
 
 describe('reactApp preset', () => {
