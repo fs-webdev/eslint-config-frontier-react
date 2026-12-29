@@ -72,8 +72,9 @@ export function snapshotChanges(saved: string, now: string): string[]
  * node:test's dump of the whole saved and current text.
  * @param {import('node:test').TestContext} t - The test context.
  * @param {string[]} lines - The lines to snapshot.
+ * @param {string} [file] - Save the snapshot to this file of its own instead of the test file's `.snapshot`.
  */
-export function assertSnapshot(t: any, lines: string[]): void
+export function assertSnapshot(t: any, lines: string[], file?: string): void
 /**
  * An import resolver for fixtures that have no node_modules. It resolves the named packages to an install location
  * outside the fixtures, so import rules treat them as installed external packages. Nothing reads those files.
