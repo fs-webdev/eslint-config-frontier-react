@@ -99,7 +99,7 @@ const variablesAndEs6 = {
   'no-unused-vars': [
     'error',
     {
-      args: 'after-used',
+      args: 'all',
       argsIgnorePattern: '^_',
       varsIgnorePattern: '^_',
       caughtErrorsIgnorePattern: '^_',
