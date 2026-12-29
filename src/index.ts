@@ -32,6 +32,7 @@ import * as presets from './presets.ts'
 export type LayerName =
   | 'base'
   | 'browser'
+  | 'createReactApp'
   | 'cypress'
   | 'esx'
   | 'guardrails'
