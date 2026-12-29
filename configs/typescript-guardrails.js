@@ -1,6 +1,6 @@
 import tseslint from 'typescript-eslint'
-import { DEV_FILES, TS_FILES } from '../files.js'
-import { scope, withPluginsEverywhere } from '../utils.js'
+import { TS_FILES } from '../files.js'
+import { withPluginsEverywhere } from '../utils.js'
 
 /**
  * The guardrails for TypeScript files: no `any` or unchecked assertions, no floating promises or deprecated APIs.
@@ -17,11 +17,13 @@ const typescriptGuardrailsConfig = /** @type {import('eslint').Linter.Config[]} 
       rules: {
         // `any` switches off the checks the rest of this list depends on.
         '@typescript-eslint/no-explicit-any': 'error',
-        '@typescript-eslint/no-unsafe-argument': 'error',
-        '@typescript-eslint/no-unsafe-assignment': 'error',
-        '@typescript-eslint/no-unsafe-call': 'error',
-        '@typescript-eslint/no-unsafe-member-access': 'error',
-        '@typescript-eslint/no-unsafe-return': 'error',
+        // Off until our dependencies ship types: an untyped package makes every value from it unsafe, so these report
+        // thousands of errors in today's apps that no app change can fix. @fs/eslint-config-tree turns them on.
+        '@typescript-eslint/no-unsafe-argument': 'off',
+        '@typescript-eslint/no-unsafe-assignment': 'off',
+        '@typescript-eslint/no-unsafe-call': 'off',
+        '@typescript-eslint/no-unsafe-member-access': 'off',
+        '@typescript-eslint/no-unsafe-return': 'off',
         // Assertions silence the compiler instead of proving a type; narrow or validate instead.
         '@typescript-eslint/no-non-null-assertion': 'error',
         '@typescript-eslint/consistent-type-assertions': [
@@ -56,24 +58,6 @@ const typescriptGuardrailsConfig = /** @type {import('eslint').Linter.Config[]} 
         ],
       },
     },
-    ...scope(
-      [
-        {
-          name: 'fs/guardrails/tests/typescript',
-          files: DEV_FILES,
-          rules: {
-            // Test doubles and matcher libraries are often loosely typed (jest-dom's matchers aren't typed on
-            // `expect` from @jest/globals, for one); keep the rest of the guardrails.
-            '@typescript-eslint/no-unsafe-argument': 'off',
-            '@typescript-eslint/no-unsafe-assignment': 'off',
-            '@typescript-eslint/no-unsafe-call': 'off',
-            '@typescript-eslint/no-unsafe-member-access': 'off',
-            '@typescript-eslint/no-unsafe-return': 'off',
-          },
-        },
-      ],
-      { files: TS_FILES }
-    ),
     {
       // Fixtures copy what an API returns, deprecated fields included; it's reading them that should move on.
       name: 'fs/guardrails/fixtures/typescript',
