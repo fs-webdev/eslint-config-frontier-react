@@ -19,7 +19,7 @@ import { CRA_IGNORES } from './files.js'
 import { scope } from './utils.js'
 
 /** What @fs/react-scripts adds: files to skip, and `process.env`, which its webpack defines for the browser bundle. */
-const createReactApp = [
+export const createReactApp = [
   { name: 'fs/react-app/ignores', ignores: CRA_IGNORES },
   { name: 'fs/react-app/process-env', files: ['src/**'], languageOptions: { globals: { process: 'readonly' } } },
 ]

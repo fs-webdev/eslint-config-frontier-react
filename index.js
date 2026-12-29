@@ -29,6 +29,7 @@ import * as presets from './presets.js'
 export const configs = {
   base,
   browser,
+  createReactApp: presets.createReactApp,
   cypress,
   esx,
   guardrails,

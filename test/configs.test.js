@@ -65,6 +65,8 @@ describe('every layer resolves on its own', () => {
     prettier: 'src/legacy.js',
   }
   for (const [name, layer] of Object.entries(configs)) {
+    // createReactApp adds globals and ignores, not rules; its own test below covers it.
+    if (name === 'createReactApp') continue
     it(name, async () => {
       // Layers that name typescript-eslint rules need its plugin, so give them the typescript layer underneath.
       const config = [...configs.base, ...configs.typescript, ...layer]
@@ -126,6 +128,13 @@ describe('reactApp preset', () => {
     const [result] = await eslintFor(config).lintText(code, { filePath: 'src/Greeting.tsx' })
     const lines = result.messages.filter((message) => message.ruleId === 'no-restricted-syntax').map(({ line }) => line)
     assert.deepEqual(lines, [2, 3, 4, 6])
+  })
+
+  it('createReactApp defines process.env in src/ and skips the service worker', async () => {
+    const eslint = eslintFor([...configs.base, ...configs.browser, ...configs.createReactApp])
+    const resolved = await eslint.calculateConfigForFile('src/legacy.js')
+    assert.equal(resolved.languageOptions.globals.process, 'readonly')
+    assert.ok(await eslint.isPathIgnored('src/serviceWorker.js'))
   })
 
   it('lints a component with type-aware, hooks, React and guardrail rules', async () => {
