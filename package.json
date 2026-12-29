@@ -8,7 +8,8 @@
   },
   "scripts": {
     "lint": "eslint .",
-    "test": "node scripts/validateConfigs.js",
+    "test": "node scripts/validateConfigs.js && node --test test/*.test.js",
+    "test:update": "node --test --test-update-snapshots test/*.test.js",
     "publish": "npmPublish"
   },
   "repository": {
@@ -23,6 +24,9 @@
     "extends": [
       "./es6.js",
       "./prettierSetup.js"
+    ],
+    "ignorePatterns": [
+      "test/fixtures/"
     ]
   },
   "author": "",
