@@ -40,7 +40,8 @@ reference). Measured against tree-person-r9's resolved config on 2026-12-22.
 | `consistent-return`                                     | error                | `@typescript-eslint/consistent-return` in TypeScript files                                | Knows `void` and `Promise<void>` returns; still checked when tsconfig lacks `noImplicitReturns` (not part of `strict`)                 |
 | `react/react-in-jsx-scope`, `react/jsx-uses-react`      | error                | error with `jsxRuntime: 'classic'` (the default), off with `'automatic'` and in `viteApp` | Only the classic transform needs React in scope                                                                                        |
 | `import-x/order`                                        | airbnb groups        | built-ins, packages and internal in one group                                             | Keeps the order rule without fights over grouping                                                                                      |
-| `no-console` in build and tool files of React presets   | warn                 | off, with Node globals                                                                    | `*.config.*`, `.storybook/`, `scripts/` and `cypress/plugins/` run in Node, where logging is how they report                           |
+| `no-console` in build and tool files of React presets   | warn                 | off, with Node globals                                                                    | `*.config.*`, `.storybook/`, `scripts/`, `cypress/plugins/` and CRA's `setupProxy.js` run in Node, where logging is how they report    |
+| `no-extraneous-dependencies` in `*.d.ts`, `setupProxy`  | error                | devDependencies allowed                                                                   | Declarations never run; CRA's proxy runs only in the dev server                                                                        |
 
 ## Added
 
