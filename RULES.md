@@ -66,6 +66,7 @@ reference). Measured against tree-person-r9's resolved config on 2026-12-22.
 | `jsx-a11y/autocomplete-valid` | jsx-a11y strict | Valid `autocomplete` values |
 | `no-restricted-globals` with confusing browser globals | airbnb, kept | `name`, `event`, `status` silently resolve to `window` |
 | `@vitest/eslint-plugin` recommended (`vitest` layer, for `*.test.*` and `*.spec.*`) | new | Services and Vite apps test with Vitest; 11.x had no Vitest config |
+| eslint-plugin-storybook recommended (`storybook` layer, for `*.stories.*` and `.storybook/main.*`) | new, from zion | Stories Storybook can't index, play functions that don't await, addons that aren't installed |
 
 The `lodash` layer keeps 11.x's `dont-need-lodash` rules as they were: the plugin's `compatible` set, minus the
 replacements that have no native equivalent or a worse one (`chunk`, `debounce`, `throttle`, `groupBy`, `sortBy`, ...)

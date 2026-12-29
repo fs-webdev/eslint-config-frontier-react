@@ -57,6 +57,7 @@ describe('every layer resolves on its own', () => {
     jest: 'src/Greeting.test.tsx',
     vitest: 'src/Greeting.test.tsx',
     cypress: 'src/Greeting.cy.tsx',
+    storybook: 'src/Greeting.stories.tsx',
     json: 'package.json',
     prettier: 'src/legacy.js',
   }

@@ -46,6 +46,7 @@ Build your own list when no preset fits. Keep `base` first and `prettier` last.
 | `lodash` | Native replacements for lodash calls |
 | `jest` / `vitest` | Unit-test rules (pick one): Jest for `*.test.*`, `setupTests.*` and `__mocks__/`; Vitest for `*.test.*` and `*.spec.*` |
 | `cypress` | Cypress and mocha structure rules for `*.cy.*`, `*.spec.*` and `cypress/` |
+| `storybook` | eslint-plugin-storybook's recommended rules for `*.stories.*` and `.storybook/main.*` |
 | `json` | JSON, and JSONC for tsconfig and editor settings |
 | `jsdoc` | Optional JSDoc checks for JavaScript |
 | `prettier` | Prettier as a lint rule with the shared options |

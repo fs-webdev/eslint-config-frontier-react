@@ -11,6 +11,8 @@ src/Greeting.cy.tsx
   6:5 error @typescript-eslint/no-unsafe-call
   6:8 error @typescript-eslint/no-unsafe-member-access
   6:24 error @typescript-eslint/no-unsafe-member-access
+src/Greeting.stories.tsx
+  5:64 error @typescript-eslint/explicit-module-boundary-types
 src/Greeting.test.tsx
   4:1 error @typescript-eslint/no-unsafe-call
   5:3 error @typescript-eslint/no-unsafe-call
