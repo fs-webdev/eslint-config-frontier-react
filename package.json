@@ -120,6 +120,5 @@
   "files": [
     "dist/",
     "RULES.md"
-  ],
-  "prettier": "./src/prettier-options.ts"
+  ]
 }
