@@ -29,6 +29,7 @@ jobs:
           cache: npm
           registry-url: https://familysearch.jfrog.io/artifactory/api/npm/fs-npm-prod-virtual/
 
+      # `prepare` builds dist/ from src/.
       # NODE_AUTH_TOKEN must be step-level env on every step that hits the registry.
       # setup-node exports it job-wide as a placeholder, so setting it only there means
       # npm sends the placeholder and jfrog answers E401.
@@ -43,9 +44,16 @@ jobs:
       - name: Format
         run: npm run format:check
 
+      - name: Type-check
+        run: npm run typecheck
+
       # Catches configs that fail to resolve before consumers do.
       - name: Test
         run: npm test
+
+      # A TypeScript consumer's eslint.config.ts against the declarations in dist/.
+      - name: Consumer types
+        run: npm run types:check
 
       - name: Publish
         if: github.event_name == 'push'

@@ -1,6 +1,6 @@
 import storybook from 'eslint-plugin-storybook'
-import { STORY_FILES } from '../files.js'
-import { withPluginsEverywhere } from '../utils.js'
+import { STORY_FILES } from '../files.ts'
+import { withPluginsEverywhere } from '../utils.ts'
 
 const [, stories, main] = storybook.configs['flat/recommended']
 

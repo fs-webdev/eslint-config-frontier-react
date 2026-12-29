@@ -7,9 +7,9 @@ import { describe, it } from 'node:test'
 import { fileURLToPath } from 'node:url'
 import { ESLint } from 'eslint'
 import { createTypeScriptImportResolver } from 'eslint-import-resolver-typescript'
-import { configs, presets } from '../index.js'
-import storybook from '../configs/storybook.js'
-import { installedPackages } from '../testing.js'
+import { configs, presets } from '@fs/eslint-config-frontier-react'
+import storybook from '@fs/eslint-config-frontier-react/configs/storybook'
+import { installedPackages } from '@fs/eslint-config-frontier-react/testing'
 
 const fixtures = path.join(path.dirname(fileURLToPath(import.meta.url)), 'fixtures')
 // The fixtures have no node_modules: point type info at their tsconfig, and tell the Jest plugin which version a

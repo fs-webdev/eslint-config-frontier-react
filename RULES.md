@@ -123,7 +123,7 @@ what to use instead (e.g. `date-fns-tz` → `@fs/zion-locale/date-fns`). They ar
 
 Plugin pins for ESLint 9: unicorn `~65` (66+ needs ESLint 10), `@vitest/eslint-plugin` `<1.6.28` (needs TS 6).
 
-## Opt-out for repos that can't type-check (`configs/untyped.js`)
+## Opt-out for repos that can't type-check (`src/configs/untyped.ts`)
 
 | Rule                                                                                                                      | In `untyped` | Why                                                                                                                                                                            |
 | ------------------------------------------------------------------------------------------------------------------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |

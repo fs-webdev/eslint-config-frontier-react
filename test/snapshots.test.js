@@ -18,7 +18,7 @@ import { describe, it } from 'node:test'
 import { fileURLToPath } from 'node:url'
 import { ESLint } from 'eslint'
 import { createTypeScriptImportResolver } from 'eslint-import-resolver-typescript'
-import { configs, presets } from '../index.js'
+import { configs, presets } from '@fs/eslint-config-frontier-react'
 import {
   assertSnapshot,
   globalSets,
@@ -28,7 +28,7 @@ import {
   pluginCounts,
   ruleDelta,
   ruleLines,
-} from '../testing.js'
+} from '@fs/eslint-config-frontier-react/testing'
 import probes from './probes.js'
 
 const fixtures = path.join(path.dirname(fileURLToPath(import.meta.url)), 'fixtures')

@@ -1,0 +1,20 @@
+{
+  // Type-checks the source and the tests: `npm run typecheck`. tsconfig.build.json emits dist/ from src/.
+  // Imports use `.ts` extensions so Node runs src/ directly (type stripping); tsc rewrites them to `.js` in dist/.
+  "compilerOptions": {
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "target": "es2022",
+    "lib": ["es2023"],
+    "types": ["node"],
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "allowImportingTsExtensions": true,
+    "rewriteRelativeImportExtensions": true,
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true,
+    "isolatedDeclarations": false
+  },
+  "include": ["src", "test/*.js", "eslint.config.js"]
+}

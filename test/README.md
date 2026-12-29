@@ -19,7 +19,7 @@ npm run test:update  # accept the current output as the new snapshots
 | `configs.test.js`            | Checks for specific rules we care about, such as a layer applying only to its files                                                                                                  |
 | `probes.js`                  | The file shapes a preset is resolved for (`src/App.tsx`, `src/App.test.js`, …)                                                                                                       |
 | `fixtures/`                  | A small fake app whose files break rules on purpose                                                                                                                                  |
-| `../testing.js`              | Turns ESLint output into one line per rule or message, and compares with snapshots. Exported as `@fs/eslint-config-frontier-react/testing`, so eslint-config-tree's tests use it too |
+| `../src/testing.ts`          | Turns ESLint output into one line per rule or message, and compares with snapshots. Exported as `@fs/eslint-config-frontier-react/testing`, so eslint-config-tree's tests use it too |
 
 ## What the snapshots hold
 

@@ -6,6 +6,8 @@
   `cypress`, `esx`, `json`, `jsdoc`, `node`, `dont-need-lodash`, `noFixRules`, `prettierSetup`) are replaced by
   flat-config layers in `configs/` and presets (`reactApp`, `reactMonorepo`, `viteApp`, `nodeService`, `tooling`).
   See the README.
+- Written in TypeScript and published as JavaScript with declarations, so `eslint.config.ts` files type-check against
+  it.
 - TypeScript 5.x and 6.0 are supported (typescript-eslint 8), so apps can move to TypeScript 6 with this version.
 - `reactApp` keeps the classic JSX transform by default, as CRA apps and zion use; `reactApp({ jsxRuntime:
   'automatic' })` and `viteApp` use the automatic one. `reactMonorepo` checks each package's imports against its own
