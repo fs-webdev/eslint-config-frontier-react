@@ -33,7 +33,6 @@ export const DEFAULT_WARN_RULES = new Set([
   'react-you-might-not-need-an-effect/no-pass-data-to-parent',
   'react-you-might-not-need-an-effect/no-external-store-subscription',
   'react-you-might-not-need-an-effect/no-initialize-state',
-  'react/jsx-no-leaked-render',
   'react/display-name',
   // typescript-eslint strict and stylistic rules beyond its recommended set
   '@typescript-eslint/prefer-nullish-coalescing',
