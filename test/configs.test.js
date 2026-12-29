@@ -104,7 +104,6 @@ describe('reactApp preset', () => {
     for (const rule of [
       'react-hooks/exhaustive-deps',
       '@typescript-eslint/no-floating-promises',
-      'react/jsx-no-leaked-render',
     ]) {
       assert.ok(fired.has(rule), `expected ${rule} in ${[...fired].join(', ')}`)
     }

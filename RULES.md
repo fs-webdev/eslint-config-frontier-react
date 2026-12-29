@@ -55,7 +55,6 @@ reference). Measured against tree-person-r9's resolved config on 2026-12-22.
 | `@typescript-eslint/consistent-type-exports` | Vercel | Pairs with `consistent-type-imports` |
 | `@typescript-eslint/explicit-module-boundary-types` with `explicit-function-return-type` | typescript-eslint | Exported functions declare their parameter and return types, so a change inside one can't quietly change its API; both stay on because few repos have `noImplicitAny` yet |
 | `no-useless-assignment`, `no-constant-binary-expression`, `no-empty-static-block`, `no-unused-private-class-members` | ESLint 9 | New core checks |
-| `react/jsx-no-leaked-render` (coerce first) | Vercel | `{count && <X />}` renders `0`; the fix writes `!!count && <X />`, not a ternary that wraps a long element |
 | `react/hook-use-state` | Vercel | `[value, setValue]` naming |
 | `no-restricted-syntax` on the `React.` namespace (`React.useState`, `React.ReactNode`, `<React.Fragment>`) | Team convention | One way to reach React's API: named imports, so code reads the same everywhere |
 | `react/jsx-key`, `react/display-name`, `react/no-direct-mutation-state` | react recommended | Were off under airbnb's list |

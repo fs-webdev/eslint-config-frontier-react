@@ -1285,29 +1285,29 @@ exports[`nodeService resolved rules > vite.config.mjs 1`] = `
 
 exports[`plugin counts per preset and file shape > overview 1`] = `
 
-reactApp src/index.js: @eslint-community/eslint-comments=6 @fs/zion=1 core=139 es-x=49 import-x=22 jsx-a11y=31 prettier=1 react-hooks=2 react=34 you-dont-need-lodash-underscore=71
-reactApp src/App.jsx: @eslint-community/eslint-comments=6 @fs/zion=1 core=139 es-x=49 import-x=22 jsx-a11y=31 prettier=1 react-hooks=2 react=34 you-dont-need-lodash-underscore=71
-reactApp src/App.tsx: @eslint-community/eslint-comments=6 @fs/zion=1 @typescript-eslint=102 core=110 es-x=49 import-x=18 jsx-a11y=31 prettier=1 react-hooks=2 react=34 you-dont-need-lodash-underscore=71
-reactApp src/util.ts: @eslint-community/eslint-comments=6 @fs/zion=1 @typescript-eslint=102 core=110 es-x=49 import-x=18 jsx-a11y=31 prettier=1 react-hooks=2 react=34 you-dont-need-lodash-underscore=71
-reactApp src/types.d.ts: @eslint-community/eslint-comments=6 @fs/zion=1 @typescript-eslint=102 core=110 es-x=49 import-x=18 jsx-a11y=31 prettier=1 react-hooks=2 react=34 you-dont-need-lodash-underscore=71
-reactApp src/module.mjs: @eslint-community/eslint-comments=6 @fs/zion=1 core=139 es-x=49 import-x=22 jsx-a11y=31 prettier=1 react-hooks=2 react=34 you-dont-need-lodash-underscore=71
-reactApp src/legacy.cjs: @eslint-community/eslint-comments=6 @fs/zion=1 core=139 es-x=49 import-x=22 jsx-a11y=31 prettier=1 react-hooks=2 react=34 you-dont-need-lodash-underscore=71
-reactApp src/App.test.js: @eslint-community/eslint-comments=6 @fs/zion=1 core=139 es-x=49 import-x=22 jsx-a11y=31 prettier=1 react-hooks=2 react=34 you-dont-need-lodash-underscore=71
-reactApp src/App.test.tsx: @eslint-community/eslint-comments=6 @fs/zion=1 @typescript-eslint=102 core=110 es-x=49 import-x=18 jsx-a11y=31 prettier=1 react-hooks=2 react=34 you-dont-need-lodash-underscore=71
-reactApp src/setupTests.js: @eslint-community/eslint-comments=6 @fs/zion=1 core=139 es-x=49 import-x=22 jsx-a11y=31 prettier=1 react-hooks=2 react=34 you-dont-need-lodash-underscore=71
-reactApp src/__mocks__/api.js: @eslint-community/eslint-comments=6 @fs/zion=1 core=139 es-x=49 import-x=22 jsx-a11y=31 prettier=1 react-hooks=2 react=34 you-dont-need-lodash-underscore=71
-reactApp src/App.spec.js: @eslint-community/eslint-comments=6 @fs/zion=1 core=139 es-x=49 import-x=22 jsx-a11y=31 prettier=1 react-hooks=2 react=34 you-dont-need-lodash-underscore=71
-reactApp src/App.cy.tsx: @eslint-community/eslint-comments=6 @fs/zion=1 @typescript-eslint=102 core=110 es-x=49 import-x=18 jsx-a11y=31 prettier=1 react-hooks=2 react=34 you-dont-need-lodash-underscore=71
-reactApp cypress/e2e/login.cy.js: @eslint-community/eslint-comments=6 @fs/zion=1 core=139 import-x=22 jsx-a11y=31 prettier=1 react-hooks=2 react=34 you-dont-need-lodash-underscore=71
-reactApp cypress/support/commands.ts: @eslint-community/eslint-comments=6 @fs/zion=1 @typescript-eslint=102 core=110 import-x=18 jsx-a11y=31 prettier=1 react-hooks=2 react=34 you-dont-need-lodash-underscore=71
-reactApp src/App.stories.tsx: @eslint-community/eslint-comments=6 @fs/zion=1 @typescript-eslint=102 core=110 es-x=49 import-x=18 jsx-a11y=31 prettier=1 react-hooks=2 react=34 you-dont-need-lodash-underscore=71
-reactApp .storybook/main.js: @eslint-community/eslint-comments=6 @fs/zion=1 core=139 import-x=22 jsx-a11y=31 prettier=1 react-hooks=2 react=34 you-dont-need-lodash-underscore=71
-reactApp vite.config.mjs: @eslint-community/eslint-comments=6 @fs/zion=1 core=139 import-x=22 jsx-a11y=31 prettier=1 react-hooks=2 react=34 you-dont-need-lodash-underscore=71
-reactApp eslint.config.js: @eslint-community/eslint-comments=6 @fs/zion=1 core=139 import-x=22 jsx-a11y=31 prettier=1 react-hooks=2 react=34 you-dont-need-lodash-underscore=71
-reactApp scripts/build.js: @eslint-community/eslint-comments=6 @fs/zion=1 core=139 import-x=22 jsx-a11y=31 prettier=1 react-hooks=2 react=34 you-dont-need-lodash-underscore=71
-reactApp test/login-spec.js: @eslint-community/eslint-comments=6 @fs/zion=1 core=139 import-x=22 jsx-a11y=31 prettier=1 react-hooks=2 react=34 you-dont-need-lodash-underscore=71
-reactApp tools/release.js: @eslint-community/eslint-comments=6 @fs/zion=1 core=139 import-x=22 jsx-a11y=31 prettier=1 react-hooks=2 react=34 you-dont-need-lodash-underscore=71
-reactApp docs/example.js: @eslint-community/eslint-comments=6 @fs/zion=1 core=139 import-x=22 jsx-a11y=31 prettier=1 react-hooks=2 react=34 you-dont-need-lodash-underscore=71
+reactApp src/index.js: @eslint-community/eslint-comments=6 @fs/zion=1 core=139 es-x=49 import-x=22 jsx-a11y=31 prettier=1 react-hooks=2 react=33 you-dont-need-lodash-underscore=71
+reactApp src/App.jsx: @eslint-community/eslint-comments=6 @fs/zion=1 core=139 es-x=49 import-x=22 jsx-a11y=31 prettier=1 react-hooks=2 react=33 you-dont-need-lodash-underscore=71
+reactApp src/App.tsx: @eslint-community/eslint-comments=6 @fs/zion=1 @typescript-eslint=102 core=110 es-x=49 import-x=18 jsx-a11y=31 prettier=1 react-hooks=2 react=33 you-dont-need-lodash-underscore=71
+reactApp src/util.ts: @eslint-community/eslint-comments=6 @fs/zion=1 @typescript-eslint=102 core=110 es-x=49 import-x=18 jsx-a11y=31 prettier=1 react-hooks=2 react=33 you-dont-need-lodash-underscore=71
+reactApp src/types.d.ts: @eslint-community/eslint-comments=6 @fs/zion=1 @typescript-eslint=102 core=110 es-x=49 import-x=18 jsx-a11y=31 prettier=1 react-hooks=2 react=33 you-dont-need-lodash-underscore=71
+reactApp src/module.mjs: @eslint-community/eslint-comments=6 @fs/zion=1 core=139 es-x=49 import-x=22 jsx-a11y=31 prettier=1 react-hooks=2 react=33 you-dont-need-lodash-underscore=71
+reactApp src/legacy.cjs: @eslint-community/eslint-comments=6 @fs/zion=1 core=139 es-x=49 import-x=22 jsx-a11y=31 prettier=1 react-hooks=2 react=33 you-dont-need-lodash-underscore=71
+reactApp src/App.test.js: @eslint-community/eslint-comments=6 @fs/zion=1 core=139 es-x=49 import-x=22 jsx-a11y=31 prettier=1 react-hooks=2 react=33 you-dont-need-lodash-underscore=71
+reactApp src/App.test.tsx: @eslint-community/eslint-comments=6 @fs/zion=1 @typescript-eslint=102 core=110 es-x=49 import-x=18 jsx-a11y=31 prettier=1 react-hooks=2 react=33 you-dont-need-lodash-underscore=71
+reactApp src/setupTests.js: @eslint-community/eslint-comments=6 @fs/zion=1 core=139 es-x=49 import-x=22 jsx-a11y=31 prettier=1 react-hooks=2 react=33 you-dont-need-lodash-underscore=71
+reactApp src/__mocks__/api.js: @eslint-community/eslint-comments=6 @fs/zion=1 core=139 es-x=49 import-x=22 jsx-a11y=31 prettier=1 react-hooks=2 react=33 you-dont-need-lodash-underscore=71
+reactApp src/App.spec.js: @eslint-community/eslint-comments=6 @fs/zion=1 core=139 es-x=49 import-x=22 jsx-a11y=31 prettier=1 react-hooks=2 react=33 you-dont-need-lodash-underscore=71
+reactApp src/App.cy.tsx: @eslint-community/eslint-comments=6 @fs/zion=1 @typescript-eslint=102 core=110 es-x=49 import-x=18 jsx-a11y=31 prettier=1 react-hooks=2 react=33 you-dont-need-lodash-underscore=71
+reactApp cypress/e2e/login.cy.js: @eslint-community/eslint-comments=6 @fs/zion=1 core=139 import-x=22 jsx-a11y=31 prettier=1 react-hooks=2 react=33 you-dont-need-lodash-underscore=71
+reactApp cypress/support/commands.ts: @eslint-community/eslint-comments=6 @fs/zion=1 @typescript-eslint=102 core=110 import-x=18 jsx-a11y=31 prettier=1 react-hooks=2 react=33 you-dont-need-lodash-underscore=71
+reactApp src/App.stories.tsx: @eslint-community/eslint-comments=6 @fs/zion=1 @typescript-eslint=102 core=110 es-x=49 import-x=18 jsx-a11y=31 prettier=1 react-hooks=2 react=33 you-dont-need-lodash-underscore=71
+reactApp .storybook/main.js: @eslint-community/eslint-comments=6 @fs/zion=1 core=139 import-x=22 jsx-a11y=31 prettier=1 react-hooks=2 react=33 you-dont-need-lodash-underscore=71
+reactApp vite.config.mjs: @eslint-community/eslint-comments=6 @fs/zion=1 core=139 import-x=22 jsx-a11y=31 prettier=1 react-hooks=2 react=33 you-dont-need-lodash-underscore=71
+reactApp eslint.config.js: @eslint-community/eslint-comments=6 @fs/zion=1 core=139 import-x=22 jsx-a11y=31 prettier=1 react-hooks=2 react=33 you-dont-need-lodash-underscore=71
+reactApp scripts/build.js: @eslint-community/eslint-comments=6 @fs/zion=1 core=139 import-x=22 jsx-a11y=31 prettier=1 react-hooks=2 react=33 you-dont-need-lodash-underscore=71
+reactApp test/login-spec.js: @eslint-community/eslint-comments=6 @fs/zion=1 core=139 import-x=22 jsx-a11y=31 prettier=1 react-hooks=2 react=33 you-dont-need-lodash-underscore=71
+reactApp tools/release.js: @eslint-community/eslint-comments=6 @fs/zion=1 core=139 import-x=22 jsx-a11y=31 prettier=1 react-hooks=2 react=33 you-dont-need-lodash-underscore=71
+reactApp docs/example.js: @eslint-community/eslint-comments=6 @fs/zion=1 core=139 import-x=22 jsx-a11y=31 prettier=1 react-hooks=2 react=33 you-dont-need-lodash-underscore=71
 reactApp package.json: json=4
 reactApp tsconfig.json: json=4
 reactApp .vscode/settings.json: json=4
@@ -2702,7 +2702,6 @@ react/jsx-no-bind = error [{"ignoreRefs":true,"allowArrowFunctions":true,"allowF
 react/jsx-no-comment-textnodes = error
 react/jsx-no-constructed-context-values = error
 react/jsx-no-duplicate-props = error
-react/jsx-no-leaked-render = error [{"validStrategies":["coerce","ternary"]}]
 react/jsx-no-script-url = error
 react/jsx-no-target-blank = error
 react/jsx-no-undef = error
