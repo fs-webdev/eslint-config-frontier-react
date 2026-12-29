@@ -122,6 +122,8 @@ const variablesAndEs6 = {
 }
 
 const imports = {
+  'import-x/no-named-as-default': 'off',
+  'import-x/no-named-as-default-member': 'off',
   'import-x/first': 'error',
   'import-x/newline-after-import': 'error',
   'import-x/no-absolute-path': 'error',
