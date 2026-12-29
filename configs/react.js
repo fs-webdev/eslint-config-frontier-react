@@ -39,7 +39,8 @@ export default withPluginsEverywhere('fs/react', [
         },
       ],
       'react/jsx-no-constructed-context-values': 'error',
-      'react/jsx-no-leaked-render': ['error', { validStrategies: ['ternary', 'coerce'] }],
+      // Coerce first: the autofix writes `!!cond && <X />`, which stays readable when <X /> is long, not a ternary.
+      'react/jsx-no-leaked-render': ['error', { validStrategies: ['coerce', 'ternary'] }],
       'react/jsx-no-script-url': 'error',
       'react/jsx-no-useless-fragment': ['error', { allowExpressions: true }],
       'react/jsx-pascal-case': 'error',

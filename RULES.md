@@ -55,7 +55,7 @@ reference). Measured against tree-person-r9's resolved config on 2026-12-22.
 | `@typescript-eslint/consistent-type-exports` | Vercel | Pairs with `consistent-type-imports` |
 | `@typescript-eslint/explicit-module-boundary-types` with `explicit-function-return-type` | typescript-eslint | Exported functions declare their parameter and return types, so a change inside one can't quietly change its API; both stay on because few repos have `noImplicitAny` yet |
 | `no-useless-assignment`, `no-constant-binary-expression`, `no-empty-static-block`, `no-unused-private-class-members` | ESLint 9 | New core checks |
-| `react/jsx-no-leaked-render` | Vercel | `{count && <X />}` renders `0` |
+| `react/jsx-no-leaked-render` (coerce first) | Vercel | `{count && <X />}` renders `0`; the fix writes `!!count && <X />`, not a ternary that wraps a long element |
 | `react/hook-use-state` | Vercel | `[value, setValue]` naming |
 | `react/jsx-key`, `react/display-name`, `react/no-direct-mutation-state` | react recommended | Were off under airbnb's list |
 | `jsx-a11y/autocomplete-valid` | jsx-a11y strict | Valid `autocomplete` values |
