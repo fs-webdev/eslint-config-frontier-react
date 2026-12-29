@@ -5,8 +5,7 @@ export const JSX_FILES: string[]
 export const JEST_FILES: string[]
 export const VITEST_FILES: string[]
 /**
- * `*.spec.*` is Cypress in reactApp (as in the eslintrc config), and Vitest in the presets without Cypress: no preset
- * has both layers.
+ * `*.spec.*` is Cypress in reactApp and Vitest in the presets without Cypress: no preset has both layers.
  */
 export const CYPRESS_FILES: string[]
 export const STORY_FILES: string[]

@@ -5,8 +5,8 @@
 export const jsxRuntime: import('eslint').Linter.Config[]
 export default reactConfig
 /**
- * React components: eslint-plugin-react, react-hooks, jsx-a11y (strict) and the zion RTL rule. The airbnb react rules
- * for prop-types and class components are gone; the ones kept are listed in RULES.md.
+ * React components: eslint-plugin-react, react-hooks, jsx-a11y (strict) and the zion RTL rule. RULES.md says why each
+ * rule is set.
  *
  * This layer assumes the classic JSX transform, where every file with JSX imports React: that is what zion and the
  * apps extending `@fs/zion-global-types/tsconfig.base.json` (`"jsx": "react"`) use. Add `jsxRuntime` after it for the
