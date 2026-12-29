@@ -22,8 +22,8 @@
   app code read `process.env`, which @fs/react-scripts' webpack defines; `reactMonorepo` lets each package's `src/` read
   it too.
 - Every plugin is now a dependency, so consumers no longer install plugins themselves.
-- New `guardrails` layer and React rules aimed at AI-written code: swallowed errors, duplicate code, unnecessary
-  effects, `any` and assertions, disabled guards. New plugins: sonarjs, unicorn (subset), regexp, de-morgan,
+- New `guardrails` and `typescriptGuardrails` layers and React rules aimed at AI-written code: swallowed errors,
+  duplicate code, unnecessary effects, `any` and assertions, disabled guards. New plugins: sonarjs, unicorn (subset), regexp, de-morgan,
   react-you-might-not-need-an-effect.
 - `untyped` layer: lints without type information, for repos that can't afford type-aware linting yet.
 - `reactApp`, `reactMonorepo` and `viteApp` give build and tool files (`*.config.*`, `.storybook/`, `scripts/`,

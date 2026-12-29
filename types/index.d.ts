@@ -13,6 +13,7 @@ export namespace configs {
   export { prettier }
   export { react }
   export { typescript }
+  export { typescriptGuardrails }
   export { untyped }
   export { vitest }
 }
@@ -34,6 +35,7 @@ import node from './configs/node.js'
 import prettier from './configs/prettier.js'
 import react from './configs/react.js'
 import typescript from './configs/typescript.js'
+import typescriptGuardrails from './configs/typescript-guardrails.js'
 import untyped from './configs/untyped.js'
 import vitest from './configs/vitest.js'
 import * as presets from './presets.js'
