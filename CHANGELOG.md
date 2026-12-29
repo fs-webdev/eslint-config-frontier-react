@@ -12,7 +12,7 @@
   app code read `process.env`, which @fs/react-scripts' webpack defines.
 - Every plugin is now a dependency, so consumers no longer install plugins themselves.
 - Jest and Cypress rules apply only to their own test files instead of every file. New `vitest` layer, the default for `nodeService()`.
-- New `storybook` layer with eslint-plugin-storybook's recommended rules, which zion used on its own.
+- New `configs/storybook` layer with eslint-plugin-storybook's recommended rules, which zion used on its own. The plugin is an optional peer, since its major follows Storybook's: repos with stories install it and import `@fs/eslint-config-frontier-react/configs/storybook`.
 - The package is ESM (`"type": "module"`).
 - Rule changes from the zion trial: `import-x/named`, `namespace` and `export` are off (TypeScript covers them without
   the false positives), `no-implicit-coercion` stays off as in 11.x, and `prefer-const` keeps airbnb's

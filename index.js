@@ -19,7 +19,6 @@ import lodash from './configs/lodash.js'
 import node from './configs/node.js'
 import prettier from './configs/prettier.js'
 import react from './configs/react.js'
-import storybook from './configs/storybook.js'
 import typescript from './configs/typescript.js'
 import vitest from './configs/vitest.js'
 import * as presets from './presets.js'
@@ -36,7 +35,6 @@ export const configs = {
   node,
   prettier,
   react,
-  storybook,
   typescript,
   vitest,
 }
