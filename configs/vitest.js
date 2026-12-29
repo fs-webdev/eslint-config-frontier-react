@@ -9,6 +9,7 @@ export default withPluginsEverywhere('fs/vitest', [
     name: 'fs/vitest/rules',
     files: VITEST_FILES,
     rules: {
+      'max-classes-per-file': 'off', // test doubles are often small classes
       'vitest/no-conditional-expect': 'error',
       'vitest/no-disabled-tests': 'error',
       'vitest/no-duplicate-hooks': 'error',

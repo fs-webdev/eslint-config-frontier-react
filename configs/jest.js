@@ -18,6 +18,7 @@ export default withPluginsEverywhere('fs/jest', [
     name: 'fs/jest/rules',
     files: JEST_FILES,
     rules: {
+      'max-classes-per-file': 'off', // test doubles are often small classes
       'jest/expect-expect': ['warn', { assertFunctionNames: ['expect', '*expect*'] }],
       'jest/no-disabled-tests': 'error',
       'jest/no-large-snapshots': 'error',
