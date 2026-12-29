@@ -10,9 +10,8 @@ export default [
   {
     name: 'fs/untyped/plugins',
     files: CODE_FILES,
-    // Rules from other plugins that need type information without saying so in their metadata, which is what
-    // disableTypeChecked goes by.
-    rules: { 'jest/unbound-method': 'off' },
+    // Rules from other plugins that need type information: disableTypeChecked covers only typescript-eslint's.
+    rules: { 'jest/unbound-method': 'off', 'sonarjs/no-collection-size-mischeck': 'off' },
   },
   {
     name: 'fs/untyped/core',
