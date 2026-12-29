@@ -90,7 +90,13 @@ the `strict` level and warnings at `default` (see the README).
 | `eslint-comments/no-restricted-disable` for `no-explicit-any`, `no-unsafe-*`, `no-floating-promises`, `ban-ts-comment`, `rules-of-hooks`                                                                                                                                             | Agents disable a rule when that's the quickest way to green                                                                             |
 | `react-hooks` compiler checks: `set-state-in-effect`, `set-state-in-render`, `refs`, `purity`, `immutability`, `globals`, `static-components`, `use-memo`, `error-boundaries`                                                                                                        | The effect and state mistakes generated React code makes most; they don't need the React Compiler itself                                |
 | `react-you-might-not-need-an-effect` recommended (derived state, chained updates, event logic in effects, ...)                                                                                                                                                                       | Unnecessary `useEffect` is the most common LLM React mistake                                                                            |
-| `react-hooks/exhaustive-deps`                                                                                                                                                                                                                                                        | warn at both levels until apps are clean                                                                                                |
+| `react-hooks/exhaustive-deps`                                                                                                                                                                                                                                                        | warn by default, error at `strict`                                                                                                      |
+
+At `strict` every other warning is an error too: `no-alert`, `no-console`, `func-names`, `import-x/no-duplicates`,
+`react/hook-use-state`, `react/no-array-index-key`, `react/no-danger`, `@fs/zion/logical-over-directional`, the
+lodash suggestions, the `regexp` rules its `recommended` set warns on, `jest/expect-expect` and
+`jest/no-commented-out-tests`. Only `no-warning-comments` and the JSDoc rules stay warnings, so a clean `strict` run
+has nothing left to ignore.
 
 Considered and left out: `react/jsx-no-leaked-render` (its `!!` fix also lands on booleans, which `@typescript-eslint/no-unnecessary-type-conversion` then reports; `@eslint-react`'s type-aware version can replace it with ESLint 10), `@typescript-eslint/no-magic-numbers` (noisy; encode specific constants with
 `no-restricted-syntax` instead), `strict-boolean-expressions` (noisy), `@eslint-react` (its 2.x line is the last on
@@ -107,7 +113,6 @@ Plugin pins for ESLint 9: unicorn `~65` (66+ needs ESLint 10), `@vitest/eslint-p
 
 - ESLint 9 is already out of support. eslint-plugin-react and eslint-plugin-jsx-a11y don't support ESLint 10 yet;
   the alternatives are `@eslint-react/eslint-plugin` and the `eslint-plugin-jsx-a11y-x` fork.
-- Whether `react-hooks/exhaustive-deps` should become an error.
 - Whether Prettier should keep running through ESLint or run on its own (faster, and what Vercel did).
 
 ## Known churn from the zion trial run

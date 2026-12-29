@@ -284,6 +284,19 @@ describe('strictness levels', () => {
     assert.equal(severity(strict['@typescript-eslint/no-non-null-assertion']), 2)
   })
 
+  it('raises the remaining warnings to errors at strict, except no-warning-comments and JSDoc', async () => {
+    const rules = async (level) =>
+      (await eslintFor(presets.reactApp({ level })).calculateConfigForFile('src/Greeting.tsx')).rules
+    const severity = (setting) => (Array.isArray(setting) ? setting[0] : setting)
+    const byDefault = await rules('default')
+    const strict = await rules('strict')
+    for (const rule of ['react-hooks/exhaustive-deps', 'no-alert', 'regexp/no-useless-flag']) {
+      assert.equal(severity(byDefault[rule]), 1, `${rule} warns by default`)
+      assert.equal(severity(strict[rule]), 2, `${rule} errors when strict`)
+    }
+    assert.equal(severity(strict['no-warning-comments']), 1, 'no-warning-comments warns at strict')
+  })
+
   it('rejects an unknown level', () => {
     assert.throws(() => presets.reactApp({ level: 'strcit' }), /Unknown level "strcit"/)
   })

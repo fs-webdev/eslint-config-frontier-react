@@ -16,8 +16,8 @@ import react, { jsxRuntime as automaticJsx } from './configs/react.js'
 import typescript from './configs/typescript.js'
 import typescriptGuardrails from './configs/typescript-guardrails.js'
 import vitest from './configs/vitest.js'
-import { atLevel } from './levels.js'
 import { CRA_IGNORES } from './files.js'
+import { atLevel } from './levels.js'
 import { scope } from './utils.js'
 
 /** What @fs/react-scripts adds: files to skip, and `process.env`, which its webpack defines for the browser bundle. */
