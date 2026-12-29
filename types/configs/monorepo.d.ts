@@ -18,6 +18,6 @@ export default function monorepoPackages({
   extraDevFiles,
 }: {
   root: string
-  packagesDir?: string
-  extraDevFiles?: Record<string, string[]>
+  packagesDir?: string | undefined
+  extraDevFiles?: Record<string, string[]> | undefined
 }): import('eslint').Linter.Config[]
