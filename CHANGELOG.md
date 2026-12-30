@@ -22,8 +22,19 @@
   react-you-might-not-need-an-effect.
 - `testing.js` (`@fs/eslint-config-frontier-react/testing`): helpers for plain-text snapshot tests of a config.
 - Jest and Cypress rules apply only to their own test files instead of every file. New `vitest` layer, the default for `nodeService()`.
+  It turns `import-x/first` off, since tests put `vi.mock()` first.
 - New `configs/storybook` layer with eslint-plugin-storybook's recommended rules, which zion used on its own. The plugin is an optional peer, since its major follows Storybook's: repos with stories install it and import `@fs/eslint-config-frontier-react/configs/storybook`.
 - The package is ESM (`"type": "module"`).
+- Rule changes from the zion trial: `import-x/named`, `namespace` and `export` are off (TypeScript covers them without
+  the false positives), `no-implicit-coercion` stays off as in 11.x, and `prefer-const` keeps airbnb's
+  `ignoreReadBeforeAssign`. See RULES.md.
+- `package-lock.json` is committed, for reproducible CI. It doesn't change what consumers install.
+- TypeScript: `@typescript-eslint/no-unused-expressions` allows short-circuits and ternaries, and
+  `@typescript-eslint/unified-signatures` and `no-unnecessary-type-annotations` are off. See RULES.md.
+- React: `react/jsx-pascal-case`, `jsx-a11y/no-autofocus` and the jsx-a11y interaction rules keep airbnb's options.
+- Cypress: `mocha/no-exports` is off in `cypress/support/`, where helper modules export on purpose.
+- `react/display-name` is off in test files, where `jest.mock()` factories define components inline.
+- `unicorn/no-useless-undefined` is off: it contradicts `consistent-return`, which requires the `return undefined` it removes.
 - CRA apps need an @fs/react-scripts release that allows 12.0: 8.x extends the removed eslintrc files from
   webpack.
 

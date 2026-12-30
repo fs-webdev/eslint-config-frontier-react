@@ -1,4 +1,4 @@
-// Strictness levels. Every preset takes `{ level }`:
+// Strictness levels. Every preset but `tooling` takes `{ level }`:
 //
 // - `default`: what a repo can adopt without a cleanup sprint. Rules that catch real bugs stay errors; the
 //   guardrails, React Compiler checks and the stricter type-checked rules are warnings, so they show in editors and

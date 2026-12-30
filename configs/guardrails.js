@@ -2,7 +2,7 @@
 // copy-pasted helpers, old idioms next to new ones, and blanket eslint-disable comments. Each one has a message an
 // agent can act on without asking.
 //
-// The presets set every rule here to `warn` at the default level and `error` at the strict level (see levels.js):
+// The presets set the `fs/guardrails/*` rules here to `warn` at the default level and `error` at the strict level (see levels.js):
 // agents treat a zero exit code as done, so strict is where a repo should end up, and bulk suppressions
 // (`eslint --suppress-all`) get it there without a big-bang cleanup.
 //
@@ -78,8 +78,6 @@ export default withPluginsEverywhere('fs/guardrails', [
       // One modern idiom instead of a mix of old and new.
       'unicorn/no-instanceof-builtins': 'error',
       'unicorn/no-useless-spread': 'error',
-      // Not arrow bodies: the fix turns `() => undefined` into `() => {}`, which no-empty-function then reports.
-      'unicorn/no-useless-undefined': ['error', { checkArguments: false, checkArrowFunctionBody: false }],
       'unicorn/prefer-array-find': 'error',
       'unicorn/prefer-array-flat-map': 'error',
       'unicorn/prefer-array-some': 'error',
