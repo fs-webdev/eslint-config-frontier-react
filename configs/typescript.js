@@ -34,6 +34,12 @@ export default withPluginsEverywhere('fs/typescript', [
       '@typescript-eslint/consistent-return': 'error',
       'default-param-last': 'off',
       '@typescript-eslint/default-param-last': 'error',
+      // `value && setPreference(key, true)` and `cond ? a() : b()` are calls for their side effects.
+      '@typescript-eslint/no-unused-expressions': ['error', { allowShortCircuit: true, allowTernary: true }],
+      // Overloads type-check each call against one signature; a merged union lets mixed props through.
+      '@typescript-eslint/unified-signatures': 'off',
+      // Its autofix drops the annotations `tsc` needs to emit declarations for exported values.
+      '@typescript-eslint/no-unnecessary-type-annotations': 'off',
       'dot-notation': 'off',
       '@typescript-eslint/dot-notation': 'error',
       'no-loop-func': 'off',

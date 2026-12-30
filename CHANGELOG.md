@@ -16,6 +16,8 @@
   the false positives), `no-implicit-coercion` stays off as in 11.x, and `prefer-const` keeps airbnb's
   `ignoreReadBeforeAssign`. See RULES.md.
 - `package-lock.json` is committed, for reproducible CI. It doesn't change what consumers install.
+- TypeScript: `@typescript-eslint/no-unused-expressions` allows short-circuits and ternaries, and
+  `@typescript-eslint/unified-signatures` and `no-unnecessary-type-annotations` are off. See RULES.md.
 
 ## 11.8.0 - 2026-09-09
 
