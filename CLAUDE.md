@@ -8,13 +8,13 @@ A shared ESLint package (`@fs/eslint-config-frontier-react`) of composable **fla
 
 ## CI and validation
 
-PRs run `npm install` (which builds `dist/`) → `npm run lint` → `npm run typecheck` → `npm test`; pushes to `master` also run `npm run publish`.
+PRs run `npm ci` (which builds `dist/`) → `npm run lint` → `npm run typecheck` → `npm test`; pushes to `master` also run `npm run publish`.
 
 `npm test` builds `dist/` and runs `node --test test/*.test.js`, which loads every layer in `src/configs/` and every preset the way a consumer does, resolves them for every file shape in `test/probes.js` (paths that need not exist; the snapshot holds the full rule list for the baseline shape and a `+`/`-`/`~` diff against it for each other shape, or the full list when that is shorter, as for JSON files), and lints the fixtures in `test/fixtures/` (results in `test/lint-results.snapshot`). Add a shape to `probes.js` when a layer starts treating a new kind of file differently. `test/README.md` explains the snapshots, probes and fixtures, and how to read a failure. That catches typo'd rule names, plugins that don't load, and rules that crash on this ESLint version. The fixtures have no `node_modules`, so the test sets the Jest and React versions in `settings`.
 
 The source is TypeScript in `src/`. `npm run build` (`tsconfig.build.json`) compiles it to `dist/`, JavaScript and declarations, which is what `exports` points at and what the tests import through the package name. `dist/` is gitignored: `prepare` builds it, and npm runs `prepare` when it installs a git dependency, so branch installs get it too. Imports use `.ts` extensions, so Node runs `src/` as is (this repo's eslint.config.js and Prettier config load it without a build), and tsc rewrites them to `.js` in `dist/`; that also means only erasable syntax (no enums or namespaces). `npm run typecheck` checks `src/` and the tests, and `npm run types:check` type-checks `test/types/` as a TypeScript consumer would, including every public subpath. Describe a new layer in a doc comment on a `const` typed `Linter.Config[]` that the file then exports: the description then shows in editors and in its declaration, and without the type the declaration spells out every rule. A `compat` job runs `test/configs.test.js` on Node 22 with ESLint 9 and on Node 24 with ESLint 10 (not the snapshots: ESLint 10 changes some rules' default options).
 
-`npm install`, not `npm ci`, and no `cache: npm` — `package-lock.json` is gitignored here.
+`package-lock.json` is committed so CI is reproducible and dependency updates show up as a diff. It doesn't pin anything for consumers: npm ignores a dependency's lockfile, so they get the ranges in `package.json`. Lockfile entries must resolve through jfrog, not `registry.npmjs.org`.
 
 ## Publishing
 

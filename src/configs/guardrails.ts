@@ -23,7 +23,7 @@ export const UNDISABLEABLE_RULES = [
  * copy-pasted helpers, old idioms next to new ones, and blanket eslint-disable comments. Each one has a message an
  * agent can act on without asking.
  *
- * The presets set every rule here to `warn` at the default level and `error` at the strict level (see levels.ts):
+ * The presets set the `fs/guardrails/*` rules here to `warn` at the default level and `error` at the strict level (see levels.ts):
  * agents treat a zero exit code as done, so strict is where a repo should end up, and bulk suppressions (`eslint
  * --suppress-all`) get it there without a big-bang cleanup.
  *
