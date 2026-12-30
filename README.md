@@ -55,6 +55,16 @@ Build your own list when no preset fits. Keep `base` first and `prettier` last.
 | `jsdoc`                | Optional JSDoc checks for JavaScript                                                                                                              |
 | `prettier`             | Prettier as a lint rule with the shared options                                                                                                   |
 
+`configs/storybook` is the one layer outside `configs` and the presets: eslint-plugin-storybook is an optional peer whose
+major follows Storybook's, so a repo with stories installs the version that matches its Storybook and adds the layer
+itself. It checks `*.stories.*` and `.storybook/main.*`.
+
+```js
+import storybook from '@fs/eslint-config-frontier-react/configs/storybook'
+
+export default defineConfig([...presets.reactApp(), ...storybook])
+```
+
 `files` exports the globs the layers use, and `scope(layer, { files, ignores })` narrows a layer to part of a repo:
 
 ```js
@@ -62,7 +72,7 @@ import { configs, scope } from '@fs/eslint-config-frontier-react'
 
 export default [
   ...configs.base,
-  ...scope(configs.jest, { ignores: ['test/**'] }), // Jest everywhere except the acceptance tests
+  ...scope(configs.jest, { ignores: ['test/**'] }), // Jest files outside the acceptance tests
 ]
 ```
 
