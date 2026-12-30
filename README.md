@@ -5,8 +5,8 @@ frontier apps, Node services, GitHub Actions, tests and tooling. Requires ESLint
 24.15+. Written in TypeScript and published as JavaScript with declarations, so an `eslint.config.ts` type-checks.
 
 **CRA apps need a matching @fs/react-scripts.** @fs/react-scripts 8.x lints inside webpack with ESLint 8 and
-extends this package's eslintrc files, which 12.0 removes. Apps can move to 12.0 only with an @fs/react-scripts
-release that allows it (ESLint 9 with a flat config, or no webpack lint step).
+extends this package's eslintrc files, which 12.0 removes. Until a release allows 12.0, turn the webpack lint step off
+(see [Moving from 11](#moving-from-11)).
 
 12.0 replaces the eslintrc configs built on `eslint-config-airbnb`, which hasn't been released since 2021 and
 blocks ESLint 9. The rules that were kept, dropped and added are listed in [RULES.md](RULES.md).
@@ -22,6 +22,15 @@ export default defineConfig([
   ...presets.reactApp(),
   // your own entries last
 ])
+```
+
+Give your own entries `files`. An entry without it applies to every file, so a rule you turn on there also overrides
+the relaxations the layers make for tests, stories and tooling files. The globs the layers use are exported:
+
+```js
+import { files } from '@fs/eslint-config-frontier-react'
+
+export default defineConfig([...presets.reactApp(), { files: files.CODE_FILES, rules: { 'no-console': 'off' } }])
 ```
 
 Every plugin is a dependency of this package, so a repo installs only `eslint`, this package and `typescript` 5.x or
@@ -49,11 +58,21 @@ Every preset except `tooling` takes `level`:
   agent knows it's done and agents ignore warnings. To adopt it without fixing everything first:
 
   ```bash
+  npx eslint . --fix            # autofix first, so nothing fixable gets frozen
   npx eslint . --suppress-all   # writes eslint-suppressions.json; commit it
   ```
 
   CI then fails only on new violations. When code gets fixed, `eslint --prune-suppressions` shrinks the file (ESLint
-  exits non-zero while there are suppressions left to prune).
+  exits non-zero while there are suppressions left to prune). A few things keep the file right:
+  - Run both commands once, from the repo root: the file's paths are relative to the working directory, so running
+    them per package or through `xargs` writes partial files.
+  - Install every workspace's and test suite's dependencies first. A missing package turns into
+    `import-x/no-unresolved` errors that get frozen and then vanish on CI.
+  - Prune on commit, so fixed code doesn't leave stale entries. With lint-staged, run
+    `eslint --fix --prune-suppressions` on staged files and `git add eslint-suppressions.json` after it. A hook that runs
+    `--fix` also autofixes suppressed errors in the files it touches.
+  - Add `eslint-suppressions.json` to `.prettierignore`, and in a monorepo give it no owner in CODEOWNERS so every
+    team can update it.
 
 `atLevel(configs, level)` applies a level to your own list of layers.
 
@@ -72,7 +91,7 @@ which goes at the very end when you use it.
 | `typescript`           | typescript-eslint `strictTypeChecked` + `stylisticTypeChecked` for `*.ts(x)`, via the project service                                             |
 | `react`                | eslint-plugin-react, react-hooks, jsx-a11y (strict), zion's `logical-over-directional`                                                            |
 | `guardrails`           | Rules aimed at AI-written code: size limits                                                                                                       |
-| `quality`              | Promise misuse and SonarJS's dead- or confusing-code rules; in every preset, warnings by default and errors at `strict`                           |
+| `quality`              | Promise misuse and SonarJS's dead- or confusing-code rules; in every preset but `tooling`, warnings by default and errors at `strict`             |
 | `typescriptGuardrails` | The same for TypeScript files: no `any`, no non-null or object-literal assertions, floating promises, deprecated APIs. Compose after `typescript` |
 | `esx`                  | ES2022 syntax and API limit for shipped browser code                                                                                              |
 | `lodash`               | Native replacements for lodash calls                                                                                                              |
@@ -153,6 +172,30 @@ as a separate CI job. Prettier is an optional peer of this package, so each repo
 
 Run `lint` and `format:check` as separate CI steps (or jobs, so they run in parallel). The shared options are
 `printWidth` 120, single quotes, no semicolons and `es5` trailing commas.
+
+## Moving from 11
+
+1. Install `eslint@^9.39.0` and this package as devDependencies, and replace `eslintConfig`, `eslintIgnore` and any
+   `.eslintrc*` or `.eslintignore` with an `eslint.config.mjs` that spreads a preset.
+2. CRA apps on @fs/react-scripts 8.x: webpack's ESLint 8 can't read a flat config, so set `DISABLE_ESLINT_PLUGIN=true`
+   in the `start` and `build` scripts and lint through `npm run lint` and the commit hook instead. 8.x's peer range
+   stops at 11, so add an override and regenerate the lockfile:
+
+   ```json
+   "overrides": {
+     "@fs/react-scripts": { "@fs/eslint-config-frontier-react": "$@fs/eslint-config-frontier-react" }
+   }
+   ```
+
+3. Rename rules in `eslint-disable` comments: eslint-plugin-import is now eslint-plugin-import-x, so a comment naming
+   `import/no-unresolved` reports that the rule doesn't exist. Delete comments naming plugins 12.0 dropped (such as
+   `@babel/`).
+
+   ```bash
+   git grep -lE 'eslint-(disable|enable).*[ ,]import/' | xargs sed -i -E '/eslint-(disable|enable)/s#([ ,])import/#\1import-x/#g'
+   ```
+
+4. Run `npx eslint . --fix`, then freeze what's left with `--suppress-all` (see [Strictness levels](#strictness-levels)).
 
 ## Developing
 

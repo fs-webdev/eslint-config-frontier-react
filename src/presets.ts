@@ -13,7 +13,7 @@ import lodash from './configs/lodash.ts'
 import monorepoPackages, { type MonorepoOptions } from './configs/monorepo.ts'
 import node from './configs/node.ts'
 import prettier from './configs/prettier.ts'
-import quality from './configs/quality.ts'
+import quality, { qualityCypress } from './configs/quality.ts'
 import react, { jsxRuntime as automaticJsx } from './configs/react.ts'
 import typescript from './configs/typescript.ts'
 import typescriptGuardrails from './configs/typescript-guardrails.ts'
@@ -121,6 +121,7 @@ function reactAppLayers({
     ...json,
     ...guardrails,
     ...quality,
+    ...awayFrom(qualityCypress, acceptanceTests),
     ...typescriptGuardrails,
     ...prettier,
   ]

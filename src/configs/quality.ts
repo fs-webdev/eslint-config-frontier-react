@@ -1,7 +1,7 @@
 import type { Linter } from 'eslint'
 import promise from 'eslint-plugin-promise'
 import sonarjs from 'eslint-plugin-sonarjs'
-import { CODE_FILES, DEV_FILES } from '../files.ts'
+import { CODE_FILES, CYPRESS_FILES, DEV_FILES } from '../files.ts'
 import { withPluginsEverywhere } from '../utils.ts'
 
 /**
@@ -15,7 +15,8 @@ const qualityConfig: Linter.Config[] = withPluginsEverywhere('fs/guardrails/qual
     files: CODE_FILES,
     plugins: { promise, sonarjs },
     rules: {
-      'promise/always-return': 'error',
+      // A last `.then()` in a chain has no one to return to.
+      'promise/always-return': ['error', { ignoreLastCallback: true }],
       'promise/catch-or-return': ['error', { allowFinally: true }],
       'promise/no-callback-in-promise': 'error',
       'promise/no-nesting': 'error',
@@ -49,5 +50,20 @@ const qualityConfig: Linter.Config[] = withPluginsEverywhere('fs/guardrails/qual
     },
   },
 ])
+
+/**
+ * Cypress chains `.then()` on commands, which aren't promises: nothing to return or un-nest. Only for presets with the
+ * Cypress layer: elsewhere `*.spec.*` is Vitest, whose `.then()` is a real promise.
+ */
+export const qualityCypress: Linter.Config[] = [
+  {
+    name: 'fs/guardrails/quality/cypress',
+    files: CYPRESS_FILES,
+    rules: {
+      'promise/always-return': 'off',
+      'promise/no-nesting': 'off',
+    },
+  },
+]
 
 export default qualityConfig
