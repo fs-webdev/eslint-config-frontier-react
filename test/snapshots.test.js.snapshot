@@ -440,6 +440,7 @@ exports[`archesService resolved rules > src/App.jsx 1`] = `
 
 exports[`archesService resolved rules > src/App.spec.js 1`] = `
 
+- import-x/first
 - max-classes-per-file
 - max-depth
 - max-lines
@@ -621,6 +622,7 @@ parser: typescript-eslint/parser
 
 exports[`archesService resolved rules > src/App.test.js 1`] = `
 
+- import-x/first
 - max-classes-per-file
 - max-depth
 - max-lines
@@ -761,6 +763,7 @@ parser: typescript-eslint/parser
 - dot-notation
 - getter-return
 - import-x/default
+- import-x/first
 - import-x/no-unresolved
 - max-classes-per-file
 - max-depth
@@ -1878,6 +1881,7 @@ parser: typescript-eslint/parser
 exports[`archesService resolved rules > test/login-spec.js 1`] = `
 
 globals: node vitest
+- import-x/first
 ~ import-x/no-extraneous-dependencies = error [{"devDependencies":true,"includeTypes":false}]
 - max-classes-per-file
 - max-depth
@@ -2020,6 +2024,7 @@ globals: node vitest
 - dot-notation
 - getter-return
 - import-x/default
+- import-x/first
 ~ import-x/no-extraneous-dependencies = error [{"devDependencies":true,"includeTypes":false}]
 - import-x/no-unresolved
 - max-classes-per-file
@@ -4113,11 +4118,11 @@ archesService src/util.ts: @eslint-community/eslint-comments=7 @typescript-eslin
 archesService src/types.d.ts: @eslint-community/eslint-comments=7 @typescript-eslint=98 core=106 de-morgan=2 import-x=15 promise=9 regexp=60 sonarjs=27 unicorn=13
 archesService src/module.mjs: @eslint-community/eslint-comments=7 core=139 de-morgan=2 import-x=17 promise=10 regexp=60 sonarjs=30 unicorn=14
 archesService src/legacy.cjs: @eslint-community/eslint-comments=7 core=139 de-morgan=2 import-x=17 promise=10 regexp=60 sonarjs=30 unicorn=14
-archesService src/App.test.js: @eslint-community/eslint-comments=7 core=134 de-morgan=2 import-x=17 promise=9 regexp=60 sonarjs=26 unicorn=13 vitest=19
-archesService src/App.test.tsx: @eslint-community/eslint-comments=7 @typescript-eslint=98 core=105 de-morgan=2 import-x=15 promise=9 regexp=60 sonarjs=27 unicorn=13 vitest=19
+archesService src/App.test.js: @eslint-community/eslint-comments=7 core=134 de-morgan=2 import-x=16 promise=9 regexp=60 sonarjs=26 unicorn=13 vitest=19
+archesService src/App.test.tsx: @eslint-community/eslint-comments=7 @typescript-eslint=98 core=105 de-morgan=2 import-x=14 promise=9 regexp=60 sonarjs=27 unicorn=13 vitest=19
 archesService src/setupTests.js: @eslint-community/eslint-comments=7 core=135 de-morgan=2 import-x=17 promise=9 regexp=60 sonarjs=26 unicorn=13
 archesService src/__mocks__/api.js: @eslint-community/eslint-comments=7 core=135 de-morgan=2 import-x=17 promise=9 regexp=60 sonarjs=26 unicorn=13
-archesService src/App.spec.js: @eslint-community/eslint-comments=7 core=134 de-morgan=2 import-x=17 promise=9 regexp=60 sonarjs=26 unicorn=13 vitest=19
+archesService src/App.spec.js: @eslint-community/eslint-comments=7 core=134 de-morgan=2 import-x=16 promise=9 regexp=60 sonarjs=26 unicorn=13 vitest=19
 archesService src/App.cy.tsx: @eslint-community/eslint-comments=7 @typescript-eslint=98 core=106 de-morgan=2 import-x=15 promise=9 regexp=60 sonarjs=27 unicorn=13
 archesService cypress/e2e/login.cy.js: @eslint-community/eslint-comments=7 core=135 de-morgan=2 import-x=17 promise=9 regexp=60 sonarjs=26 unicorn=13
 archesService cypress/support/commands.ts: @eslint-community/eslint-comments=7 @typescript-eslint=98 core=106 de-morgan=2 import-x=15 promise=9 regexp=60 sonarjs=27 unicorn=13
@@ -4131,14 +4136,14 @@ archesService src/setupProxy.js: @eslint-community/eslint-comments=7 core=135 de
 archesService server.js: @eslint-community/eslint-comments=7 core=139 de-morgan=2 import-x=17 promise=10 regexp=60 sonarjs=30 unicorn=14
 archesService lib/handler.js: @eslint-community/eslint-comments=7 core=139 de-morgan=2 import-x=17 promise=10 regexp=60 sonarjs=30 unicorn=14
 archesService src/globals.d.ts: @eslint-community/eslint-comments=7 @typescript-eslint=98 core=106 de-morgan=2 import-x=15 promise=9 regexp=60 sonarjs=27 unicorn=13
-archesService test/login-spec.js: @eslint-community/eslint-comments=7 core=134 de-morgan=2 import-x=17 promise=9 regexp=60 sonarjs=26 unicorn=13 vitest=19
+archesService test/login-spec.js: @eslint-community/eslint-comments=7 core=134 de-morgan=2 import-x=16 promise=9 regexp=60 sonarjs=26 unicorn=13 vitest=19
 archesService tools/release.js: @eslint-community/eslint-comments=7 core=139 de-morgan=2 import-x=17 promise=10 regexp=60 sonarjs=30 unicorn=14
 archesService docs/example.js: (ignored)
 archesService package.json: json=4
 archesService tsconfig.json: json=4
 archesService .vscode/settings.json: json=4
 archesService dist/bundle.js: (ignored)
-archesService test/smoke/health-spec.ts: @eslint-community/eslint-comments=7 @typescript-eslint=98 core=105 de-morgan=2 import-x=15 promise=9 regexp=60 sonarjs=27 unicorn=13 vitest=19
+archesService test/smoke/health-spec.ts: @eslint-community/eslint-comments=7 @typescript-eslint=98 core=105 de-morgan=2 import-x=14 promise=9 regexp=60 sonarjs=27 unicorn=13 vitest=19
 archesService scripts/test/drift.test.mjs: @eslint-community/eslint-comments=7 core=135 de-morgan=2 import-x=17 promise=9 regexp=60 sonarjs=26 unicorn=13
 archesService src/types/index.ts: @eslint-community/eslint-comments=7 @typescript-eslint=98 core=110 de-morgan=2 import-x=15 promise=10 regexp=60 sonarjs=31 unicorn=14
 archesService src/types/index.js: (ignored)
