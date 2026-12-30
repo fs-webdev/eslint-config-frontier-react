@@ -8,11 +8,11 @@ A shared ESLint package (`@fs/eslint-config-frontier-react`) of composable **fla
 
 ## CI and validation
 
-PRs run `npm install` → `npm run lint` → `npm test`; pushes to `master` also run `npm run publish`.
+PRs run `npm ci` → `npm run lint` → `npm test`; pushes to `master` also run `npm run publish`.
 
 `npm test` (`node --test test/*.test.js`) loads every layer in `configs/` and every preset the way a consumer does, resolves them for every file shape in `test/probes.js` (paths that need not exist; the snapshot holds the full rule list for the baseline shape and a `+`/`-`/`~` diff against it for each other shape, or the full list when that is shorter, as for JSON files), and lints the fixtures in `test/fixtures/` (results in `test/lint-results.snapshot`). Add a shape to `probes.js` when a layer starts treating a new kind of file differently. `test/README.md` explains the snapshots, probes and fixtures, and how to read a failure. That catches typo'd rule names, plugins that don't load, and rules that crash on this ESLint version. The fixtures have no `node_modules`, so the test sets the Jest and React versions in `settings`.
 
-`npm install`, not `npm ci`, and no `cache: npm` — `package-lock.json` is gitignored here.
+`package-lock.json` is committed so CI is reproducible and dependency updates show up as a diff. It doesn't pin anything for consumers: npm ignores a dependency's lockfile, so they get the ranges in `package.json`. Lockfile entries must resolve through jfrog, not `registry.npmjs.org`.
 
 ## Publishing
 

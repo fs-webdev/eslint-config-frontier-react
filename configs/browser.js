@@ -15,7 +15,14 @@ export default [
       'import-x/extensions': [
         'error',
         'ignorePackages',
-        { js: 'never', jsx: 'never', ts: 'never', tsx: 'never', mjs: 'never', mts: 'never' },
+        {
+          pattern: { js: 'never', jsx: 'never', ts: 'never', tsx: 'never', mjs: 'never', mts: 'never' },
+          // Imports of a package's built output. minimatch's `**` never matches `..`, so the parent hops are spelled
+          // out; imports from packages are already exempt through `ignorePackages`.
+          pathGroupOverrides: [
+            { pattern: '{.,..,../..,../../..,../../../..,../../../../..}/**/dist/**', action: 'ignore' },
+          ],
+        },
       ],
     },
   },

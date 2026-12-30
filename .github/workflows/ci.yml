@@ -23,19 +23,17 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      # No `cache: npm` -- package-lock.json is gitignored, and the cache needs a lockfile.
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
+          cache: npm
           registry-url: https://familysearch.jfrog.io/artifactory/api/npm/fs-npm-prod-virtual/
 
       # NODE_AUTH_TOKEN must be step-level env on every step that hits the registry.
       # setup-node exports it job-wide as a placeholder, so setting it only there means
       # npm sends the placeholder and jfrog answers E401.
-      #
-      # `npm install`, not `npm ci` -- no committed lockfile.
       - name: Install
-        run: npm install
+        run: npm ci
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_PUBLISH_TOKEN }}
 

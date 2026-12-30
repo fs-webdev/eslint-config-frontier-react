@@ -131,10 +131,7 @@ getter-return = error [{"allowImplicit":false}]
 grouped-accessor-pairs = error ["anyOrder",{"enforceForTSTypes":false}]
 guard-for-in = error
 import-x/default = error
-import-x/export = error
 import-x/first = error
-import-x/named = error
-import-x/namespace = error
 import-x/newline-after-import = error
 import-x/no-absolute-path = error
 import-x/no-amd = error
@@ -188,7 +185,6 @@ no-extra-label = error
 no-fallthrough = error [{"allowEmptyCase":false,"reportUnusedFallthroughComment":false}]
 no-func-assign = error
 no-global-assign = error [{"exceptions":[]}]
-no-implicit-coercion = error [{"allow":["!!"],"boolean":true,"disallowTemplateShorthand":false,"number":true,"string":true}]
 no-implied-eval = error
 no-import-assign = error
 no-invalid-regexp = error [{}]
@@ -260,7 +256,7 @@ no-with = error
 object-shorthand = error ["always",{"avoidQuotes":true,"ignoreConstructors":false}]
 one-var = error ["never"]
 operator-assignment = error ["always"]
-prefer-const = error [{"destructuring":"all","ignoreReadBeforeAssign":false}]
+prefer-const = error [{"destructuring":"all","ignoreReadBeforeAssign":true}]
 prefer-exponentiation-operator = error
 prefer-numeric-literals = error
 prefer-object-spread = error
@@ -340,83 +336,83 @@ exports[`nodeService resolved rules > vite.config.mjs 1`] = `
 
 exports[`plugin counts per preset and file shape > overview 1`] = `
 
-reactApp src/index.js: @eslint-community/eslint-comments=6 core=139 es-x=49 import-x=22 prettier=1
-reactApp src/App.jsx: @eslint-community/eslint-comments=6 core=139 es-x=49 import-x=22 prettier=1
-reactApp src/App.tsx: @eslint-community/eslint-comments=6 core=139 es-x=49 import-x=22 prettier=1
-reactApp src/util.ts: @eslint-community/eslint-comments=6 core=139 es-x=49 import-x=22 prettier=1
-reactApp src/types.d.ts: @eslint-community/eslint-comments=6 core=139 es-x=49 import-x=22 prettier=1
-reactApp src/module.mjs: @eslint-community/eslint-comments=6 core=139 es-x=49 import-x=22 prettier=1
-reactApp src/legacy.cjs: @eslint-community/eslint-comments=6 core=139 es-x=49 import-x=22 prettier=1
-reactApp src/App.test.js: @eslint-community/eslint-comments=6 core=139 es-x=49 import-x=22 prettier=1
-reactApp src/App.test.tsx: @eslint-community/eslint-comments=6 core=139 es-x=49 import-x=22 prettier=1
-reactApp src/setupTests.js: @eslint-community/eslint-comments=6 core=139 es-x=49 import-x=22 prettier=1
-reactApp src/__mocks__/api.js: @eslint-community/eslint-comments=6 core=139 es-x=49 import-x=22 prettier=1
-reactApp src/App.spec.js: @eslint-community/eslint-comments=6 core=139 es-x=49 import-x=22 prettier=1
-reactApp src/App.cy.tsx: @eslint-community/eslint-comments=6 core=139 es-x=49 import-x=22 prettier=1
-reactApp cypress/e2e/login.cy.js: @eslint-community/eslint-comments=6 core=139 import-x=22 prettier=1
-reactApp cypress/support/commands.ts: @eslint-community/eslint-comments=6 core=139 import-x=22 prettier=1
-reactApp src/App.stories.tsx: @eslint-community/eslint-comments=6 core=139 es-x=49 import-x=22 prettier=1
-reactApp .storybook/main.js: @eslint-community/eslint-comments=6 core=139 import-x=22 prettier=1
-reactApp vite.config.mjs: @eslint-community/eslint-comments=6 core=139 import-x=22 prettier=1
-reactApp eslint.config.js: @eslint-community/eslint-comments=6 core=139 import-x=22 prettier=1
-reactApp scripts/build.js: @eslint-community/eslint-comments=6 core=139 import-x=22 prettier=1
-reactApp test/login-spec.js: @eslint-community/eslint-comments=6 core=139 import-x=22 prettier=1
-reactApp tools/release.js: @eslint-community/eslint-comments=6 core=139 import-x=22 prettier=1
-reactApp docs/example.js: @eslint-community/eslint-comments=6 core=139 import-x=22 prettier=1
+reactApp src/index.js: @eslint-community/eslint-comments=6 core=138 es-x=49 import-x=19 prettier=1
+reactApp src/App.jsx: @eslint-community/eslint-comments=6 core=138 es-x=49 import-x=19 prettier=1
+reactApp src/App.tsx: @eslint-community/eslint-comments=6 core=138 es-x=49 import-x=19 prettier=1
+reactApp src/util.ts: @eslint-community/eslint-comments=6 core=138 es-x=49 import-x=19 prettier=1
+reactApp src/types.d.ts: @eslint-community/eslint-comments=6 core=138 es-x=49 import-x=19 prettier=1
+reactApp src/module.mjs: @eslint-community/eslint-comments=6 core=138 es-x=49 import-x=19 prettier=1
+reactApp src/legacy.cjs: @eslint-community/eslint-comments=6 core=138 es-x=49 import-x=19 prettier=1
+reactApp src/App.test.js: @eslint-community/eslint-comments=6 core=138 es-x=49 import-x=19 prettier=1
+reactApp src/App.test.tsx: @eslint-community/eslint-comments=6 core=138 es-x=49 import-x=19 prettier=1
+reactApp src/setupTests.js: @eslint-community/eslint-comments=6 core=138 es-x=49 import-x=19 prettier=1
+reactApp src/__mocks__/api.js: @eslint-community/eslint-comments=6 core=138 es-x=49 import-x=19 prettier=1
+reactApp src/App.spec.js: @eslint-community/eslint-comments=6 core=138 es-x=49 import-x=19 prettier=1
+reactApp src/App.cy.tsx: @eslint-community/eslint-comments=6 core=138 es-x=49 import-x=19 prettier=1
+reactApp cypress/e2e/login.cy.js: @eslint-community/eslint-comments=6 core=138 import-x=19 prettier=1
+reactApp cypress/support/commands.ts: @eslint-community/eslint-comments=6 core=138 import-x=19 prettier=1
+reactApp src/App.stories.tsx: @eslint-community/eslint-comments=6 core=138 es-x=49 import-x=19 prettier=1
+reactApp .storybook/main.js: @eslint-community/eslint-comments=6 core=138 import-x=19 prettier=1
+reactApp vite.config.mjs: @eslint-community/eslint-comments=6 core=138 import-x=19 prettier=1
+reactApp eslint.config.js: @eslint-community/eslint-comments=6 core=138 import-x=19 prettier=1
+reactApp scripts/build.js: @eslint-community/eslint-comments=6 core=138 import-x=19 prettier=1
+reactApp test/login-spec.js: @eslint-community/eslint-comments=6 core=138 import-x=19 prettier=1
+reactApp tools/release.js: @eslint-community/eslint-comments=6 core=138 import-x=19 prettier=1
+reactApp docs/example.js: @eslint-community/eslint-comments=6 core=138 import-x=19 prettier=1
 reactApp package.json: json=4
 reactApp tsconfig.json: json=4
 reactApp .vscode/settings.json: json=4
 reactApp dist/bundle.js: (ignored)
-nodeService src/index.js: @eslint-community/eslint-comments=6 core=138 import-x=21 prettier=1
-nodeService src/App.jsx: @eslint-community/eslint-comments=6 core=138 import-x=21 prettier=1
-nodeService src/App.tsx: @eslint-community/eslint-comments=6 core=138 import-x=21 prettier=1
-nodeService src/util.ts: @eslint-community/eslint-comments=6 core=138 import-x=21 prettier=1
-nodeService src/types.d.ts: @eslint-community/eslint-comments=6 core=138 import-x=21 prettier=1
-nodeService src/module.mjs: @eslint-community/eslint-comments=6 core=138 import-x=21 prettier=1
-nodeService src/legacy.cjs: @eslint-community/eslint-comments=6 core=138 import-x=21 prettier=1
-nodeService src/App.test.js: @eslint-community/eslint-comments=6 core=138 import-x=21 prettier=1
-nodeService src/App.test.tsx: @eslint-community/eslint-comments=6 core=138 import-x=21 prettier=1
-nodeService src/setupTests.js: @eslint-community/eslint-comments=6 core=138 import-x=21 prettier=1
-nodeService src/__mocks__/api.js: @eslint-community/eslint-comments=6 core=138 import-x=21 prettier=1
-nodeService src/App.spec.js: @eslint-community/eslint-comments=6 core=138 import-x=21 prettier=1
-nodeService src/App.cy.tsx: @eslint-community/eslint-comments=6 core=138 import-x=21 prettier=1
-nodeService cypress/e2e/login.cy.js: @eslint-community/eslint-comments=6 core=138 import-x=21 prettier=1
-nodeService cypress/support/commands.ts: @eslint-community/eslint-comments=6 core=138 import-x=21 prettier=1
-nodeService src/App.stories.tsx: @eslint-community/eslint-comments=6 core=138 import-x=21 prettier=1
-nodeService .storybook/main.js: @eslint-community/eslint-comments=6 core=138 import-x=21 prettier=1
-nodeService vite.config.mjs: @eslint-community/eslint-comments=6 core=138 import-x=21 prettier=1
-nodeService eslint.config.js: @eslint-community/eslint-comments=6 core=138 import-x=21 prettier=1
-nodeService scripts/build.js: @eslint-community/eslint-comments=6 core=138 import-x=21 prettier=1
-nodeService test/login-spec.js: @eslint-community/eslint-comments=6 core=138 import-x=21 prettier=1
-nodeService tools/release.js: @eslint-community/eslint-comments=6 core=138 import-x=21 prettier=1
-nodeService docs/example.js: @eslint-community/eslint-comments=6 core=138 import-x=21 prettier=1
+nodeService src/index.js: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
+nodeService src/App.jsx: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
+nodeService src/App.tsx: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
+nodeService src/util.ts: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
+nodeService src/types.d.ts: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
+nodeService src/module.mjs: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
+nodeService src/legacy.cjs: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
+nodeService src/App.test.js: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
+nodeService src/App.test.tsx: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
+nodeService src/setupTests.js: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
+nodeService src/__mocks__/api.js: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
+nodeService src/App.spec.js: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
+nodeService src/App.cy.tsx: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
+nodeService cypress/e2e/login.cy.js: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
+nodeService cypress/support/commands.ts: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
+nodeService src/App.stories.tsx: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
+nodeService .storybook/main.js: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
+nodeService vite.config.mjs: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
+nodeService eslint.config.js: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
+nodeService scripts/build.js: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
+nodeService test/login-spec.js: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
+nodeService tools/release.js: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
+nodeService docs/example.js: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
 nodeService package.json: json=4
 nodeService tsconfig.json: json=4
 nodeService .vscode/settings.json: json=4
 nodeService dist/bundle.js: (ignored)
-tooling src/index.js: @eslint-community/eslint-comments=6 core=138 import-x=21 prettier=1
-tooling src/App.jsx: @eslint-community/eslint-comments=6 core=138 import-x=21 prettier=1
-tooling src/App.tsx: @eslint-community/eslint-comments=6 core=138 import-x=21 prettier=1
-tooling src/util.ts: @eslint-community/eslint-comments=6 core=138 import-x=21 prettier=1
-tooling src/types.d.ts: @eslint-community/eslint-comments=6 core=138 import-x=21 prettier=1
-tooling src/module.mjs: @eslint-community/eslint-comments=6 core=138 import-x=21 prettier=1
-tooling src/legacy.cjs: @eslint-community/eslint-comments=6 core=138 import-x=21 prettier=1
-tooling src/App.test.js: @eslint-community/eslint-comments=6 core=138 import-x=21 prettier=1
-tooling src/App.test.tsx: @eslint-community/eslint-comments=6 core=138 import-x=21 prettier=1
-tooling src/setupTests.js: @eslint-community/eslint-comments=6 core=138 import-x=21 prettier=1
-tooling src/__mocks__/api.js: @eslint-community/eslint-comments=6 core=138 import-x=21 prettier=1
-tooling src/App.spec.js: @eslint-community/eslint-comments=6 core=138 import-x=21 prettier=1
-tooling src/App.cy.tsx: @eslint-community/eslint-comments=6 core=138 import-x=21 prettier=1
-tooling cypress/e2e/login.cy.js: @eslint-community/eslint-comments=6 core=138 import-x=21 prettier=1
-tooling cypress/support/commands.ts: @eslint-community/eslint-comments=6 core=138 import-x=21 prettier=1
-tooling src/App.stories.tsx: @eslint-community/eslint-comments=6 core=138 import-x=21 prettier=1
-tooling .storybook/main.js: @eslint-community/eslint-comments=6 core=138 import-x=21 prettier=1
-tooling vite.config.mjs: @eslint-community/eslint-comments=6 core=138 import-x=21 prettier=1
-tooling eslint.config.js: @eslint-community/eslint-comments=6 core=138 import-x=21 prettier=1
-tooling scripts/build.js: @eslint-community/eslint-comments=6 core=138 import-x=21 prettier=1
-tooling test/login-spec.js: @eslint-community/eslint-comments=6 core=138 import-x=21 prettier=1
-tooling tools/release.js: @eslint-community/eslint-comments=6 core=138 import-x=21 prettier=1
-tooling docs/example.js: @eslint-community/eslint-comments=6 core=138 import-x=21 prettier=1
+tooling src/index.js: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
+tooling src/App.jsx: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
+tooling src/App.tsx: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
+tooling src/util.ts: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
+tooling src/types.d.ts: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
+tooling src/module.mjs: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
+tooling src/legacy.cjs: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
+tooling src/App.test.js: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
+tooling src/App.test.tsx: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
+tooling src/setupTests.js: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
+tooling src/__mocks__/api.js: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
+tooling src/App.spec.js: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
+tooling src/App.cy.tsx: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
+tooling cypress/e2e/login.cy.js: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
+tooling cypress/support/commands.ts: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
+tooling src/App.stories.tsx: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
+tooling .storybook/main.js: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
+tooling vite.config.mjs: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
+tooling eslint.config.js: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
+tooling scripts/build.js: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
+tooling test/login-spec.js: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
+tooling tools/release.js: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
+tooling docs/example.js: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
 tooling package.json: json=4
 tooling tsconfig.json: json=4
 tooling .vscode/settings.json: json=4
@@ -894,11 +890,8 @@ getter-return = error [{"allowImplicit":false}]
 grouped-accessor-pairs = error ["anyOrder",{"enforceForTSTypes":false}]
 guard-for-in = error
 import-x/default = error
-import-x/export = error
-import-x/extensions = error ["ignorePackages",{"js":"never","jsx":"never","ts":"never","tsx":"never","mjs":"never","mts":"never"}]
+import-x/extensions = error ["ignorePackages",{"pattern":{"js":"never","jsx":"never","ts":"never","tsx":"never","mjs":"never","mts":"never"},"pathGroupOverrides":[{"pattern":"{.,..,../..,../../..,../../../..,../../../../..}/**/dist/**","action":"ignore"}]}]
 import-x/first = error
-import-x/named = error
-import-x/namespace = error
 import-x/newline-after-import = error
 import-x/no-absolute-path = error
 import-x/no-amd = error
@@ -953,7 +946,6 @@ no-extra-label = error
 no-fallthrough = error [{"allowEmptyCase":false,"reportUnusedFallthroughComment":false}]
 no-func-assign = error
 no-global-assign = error [{"exceptions":[]}]
-no-implicit-coercion = error [{"allow":["!!"],"boolean":true,"disallowTemplateShorthand":false,"number":true,"string":true}]
 no-implied-eval = error
 no-import-assign = error
 no-invalid-regexp = error [{}]
@@ -1025,7 +1017,7 @@ no-with = error
 object-shorthand = error ["always",{"avoidQuotes":true,"ignoreConstructors":false}]
 one-var = error ["never"]
 operator-assignment = error ["always"]
-prefer-const = error [{"destructuring":"all","ignoreReadBeforeAssign":false}]
+prefer-const = error [{"destructuring":"all","ignoreReadBeforeAssign":true}]
 prefer-exponentiation-operator = error
 prefer-numeric-literals = error
 prefer-object-spread = error
@@ -1380,10 +1372,7 @@ getter-return = error [{"allowImplicit":false}]
 grouped-accessor-pairs = error ["anyOrder",{"enforceForTSTypes":false}]
 guard-for-in = error
 import-x/default = error
-import-x/export = error
 import-x/first = error
-import-x/named = error
-import-x/namespace = error
 import-x/newline-after-import = error
 import-x/no-absolute-path = error
 import-x/no-amd = error
@@ -1437,7 +1426,6 @@ no-extra-label = error
 no-fallthrough = error [{"allowEmptyCase":false,"reportUnusedFallthroughComment":false}]
 no-func-assign = error
 no-global-assign = error [{"exceptions":[]}]
-no-implicit-coercion = error [{"allow":["!!"],"boolean":true,"disallowTemplateShorthand":false,"number":true,"string":true}]
 no-implied-eval = error
 no-import-assign = error
 no-invalid-regexp = error [{}]
@@ -1509,7 +1497,7 @@ no-with = error
 object-shorthand = error ["always",{"avoidQuotes":true,"ignoreConstructors":false}]
 one-var = error ["never"]
 operator-assignment = error ["always"]
-prefer-const = error [{"destructuring":"all","ignoreReadBeforeAssign":false}]
+prefer-const = error [{"destructuring":"all","ignoreReadBeforeAssign":true}]
 prefer-exponentiation-operator = error
 prefer-numeric-literals = error
 prefer-object-spread = error

@@ -16,6 +16,8 @@ reference). Measured against tree-person-r9's resolved config on 2026-12-22.
 | `no-continue`, `no-underscore-dangle`, `class-methods-use-this`, `no-restricted-properties`, `for...of` in `no-restricted-syntax` | Style preferences with many disables and no bugs caught |
 | `@babel/no-unused-expressions` | `no-unused-expressions` / typescript-eslint's version replace it; no Babel parser any more |
 | `import-x/no-named-as-default`, `import-x/no-named-as-default-member` | Warnings in import-x `recommended` that flag packages exporting a default and a member of the same name, which is common and intended |
+| `import-x/named`, `import-x/namespace`, `import-x/export` | From import-x `recommended`, and already off for TypeScript. They give false positives on JavaScript (dynamic keys, `export *` they can't follow), and the way to get this safety is moving to TypeScript, where `tsc` reports missing and duplicate exports without them (zion trial: 23, 18 and 21 reports) |
+| `no-implicit-coercion` (was proposed from Vercel) | Off, as in 11.x. It only reads syntax, so it flags `1 * SECOND` where `SECOND` is already a number; the type-aware `restrict-plus-operands` and `restrict-template-expressions` catch the real string-number mix-ups (zion trial: 25 reports, no bugs) |
 
 ## Changed
 
@@ -27,14 +29,22 @@ reference). Measured against tree-person-r9's resolved config on 2026-12-22.
 | `no-unused-vars` (and typescript-eslint's) | `args: 'after-used'` | `args: 'all'` | An unused parameter before a used one is reported too; name it `_event` to say it's unused on purpose |
 | `import-x/no-extraneous-dependencies` | `includeTypes: true` | `includeTypes: false` | Type-only imports (`import type` from `@types/*`) are erased from the build, so apps and services can take them from devDependencies |
 | `import-x/order` | airbnb groups | built-ins, packages and internal in one group | Keeps the order rule without fights over grouping |
+| `import-x/extensions` | airbnb's `never` for script extensions | the same, but relative imports of a built `dist/` are skipped | import-x 4.20 reports an extensionless import that resolves to a `.d.ts` next to a `.js` (any built `dist/`) as "cannot be determined", because it only tries `always` extensions; when `dist/` isn't built it reports the same (zion trial: 2) |
 
 ## Added
 
 | Rule | From | Why |
 | --- | --- | --- |
-| `no-implicit-coercion` (allows `!!`) | Vercel | `+x` and `'' + x` hide conversions |
 | `no-useless-assignment`, `no-constant-binary-expression`, `no-empty-static-block`, `no-unused-private-class-members` | ESLint 9 | New core checks |
 | `no-restricted-globals` with confusing browser globals | airbnb, kept | `name`, `event`, `status` silently resolve to `window` |
+
+## Kept from airbnb with airbnb's options
+
+These rules keep the options airbnb gave them in 11.x; without them, the zion trial reported code that is fine.
+
+| Rule | Option | Why |
+| --- | --- | --- |
+| `prefer-const` | `ignoreReadBeforeAssign: true` | `let timer` declared first, read in a closure (`clearTimeout(timer)`) and assigned later can't become `const` without reordering (zion trial: 5) |
 
 ## Open questions for FAWG
 
