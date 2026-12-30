@@ -4,7 +4,7 @@ import react from 'eslint-plugin-react'
 import reactHooks from 'eslint-plugin-react-hooks'
 import jsxA11y from 'eslint-plugin-jsx-a11y'
 import zion from '@fs/eslint-plugin-zion'
-import { CODE_FILES } from '../files.js'
+import { CODE_FILES, CYPRESS_FILES, JEST_FILES, VITEST_FILES } from '../files.js'
 import { withPluginsEverywhere } from '../utils.js'
 import { restrictedSyntax } from './base.js'
 
@@ -23,6 +23,12 @@ export default withPluginsEverywhere('fs/react', [
   { ...react.configs.flat.recommended, name: 'fs/react/recommended', files: CODE_FILES },
   { ...react.configs.flat['jsx-runtime'], name: 'fs/react/jsx-runtime', files: CODE_FILES },
   { ...jsxA11y.flatConfigs.strict, name: 'fs/react/jsx-a11y', files: CODE_FILES },
+  {
+    // Test files define components inline, as `jest.mock()` factories and wrappers, where a display name adds nothing.
+    name: 'fs/react/tests',
+    files: [...JEST_FILES, ...VITEST_FILES, ...CYPRESS_FILES],
+    rules: { 'react/display-name': 'off' },
+  },
   {
     name: 'fs/react/rules',
     files: CODE_FILES,

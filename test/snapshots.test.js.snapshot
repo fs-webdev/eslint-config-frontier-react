@@ -1281,14 +1281,14 @@ reactApp src/util.ts: @eslint-community/eslint-comments=6 @fs/zion=1 @typescript
 reactApp src/types.d.ts: @eslint-community/eslint-comments=6 @fs/zion=1 @typescript-eslint=103 core=109 es-x=49 import-x=17 jsx-a11y=31 prettier=1 react-hooks=2 react=33 you-dont-need-lodash-underscore=71
 reactApp src/module.mjs: @eslint-community/eslint-comments=6 @fs/zion=1 core=138 es-x=49 import-x=19 jsx-a11y=31 prettier=1 react-hooks=2 react=33 you-dont-need-lodash-underscore=71
 reactApp src/legacy.cjs: @eslint-community/eslint-comments=6 @fs/zion=1 core=138 es-x=49 import-x=19 jsx-a11y=31 prettier=1 react-hooks=2 react=33 you-dont-need-lodash-underscore=71
-reactApp src/App.test.js: @eslint-community/eslint-comments=6 @fs/zion=1 core=138 es-x=49 import-x=19 jsx-a11y=31 prettier=1 react-hooks=2 react=33 you-dont-need-lodash-underscore=71
-reactApp src/App.test.tsx: @eslint-community/eslint-comments=6 @fs/zion=1 @typescript-eslint=103 core=109 es-x=49 import-x=17 jsx-a11y=31 prettier=1 react-hooks=2 react=33 you-dont-need-lodash-underscore=71
-reactApp src/setupTests.js: @eslint-community/eslint-comments=6 @fs/zion=1 core=138 es-x=49 import-x=19 jsx-a11y=31 prettier=1 react-hooks=2 react=33 you-dont-need-lodash-underscore=71
-reactApp src/__mocks__/api.js: @eslint-community/eslint-comments=6 @fs/zion=1 core=138 es-x=49 import-x=19 jsx-a11y=31 prettier=1 react-hooks=2 react=33 you-dont-need-lodash-underscore=71
-reactApp src/App.spec.js: @eslint-community/eslint-comments=6 @fs/zion=1 core=138 es-x=49 import-x=19 jsx-a11y=31 prettier=1 react-hooks=2 react=33 you-dont-need-lodash-underscore=71
-reactApp src/App.cy.tsx: @eslint-community/eslint-comments=6 @fs/zion=1 @typescript-eslint=103 core=109 es-x=49 import-x=17 jsx-a11y=31 prettier=1 react-hooks=2 react=33 you-dont-need-lodash-underscore=71
-reactApp cypress/e2e/login.cy.js: @eslint-community/eslint-comments=6 @fs/zion=1 core=138 import-x=19 jsx-a11y=31 prettier=1 react-hooks=2 react=33 you-dont-need-lodash-underscore=71
-reactApp cypress/support/commands.ts: @eslint-community/eslint-comments=6 @fs/zion=1 @typescript-eslint=103 core=109 import-x=17 jsx-a11y=31 prettier=1 react-hooks=2 react=33 you-dont-need-lodash-underscore=71
+reactApp src/App.test.js: @eslint-community/eslint-comments=6 @fs/zion=1 core=138 es-x=49 import-x=19 jsx-a11y=31 prettier=1 react-hooks=2 react=32 you-dont-need-lodash-underscore=71
+reactApp src/App.test.tsx: @eslint-community/eslint-comments=6 @fs/zion=1 @typescript-eslint=103 core=109 es-x=49 import-x=17 jsx-a11y=31 prettier=1 react-hooks=2 react=32 you-dont-need-lodash-underscore=71
+reactApp src/setupTests.js: @eslint-community/eslint-comments=6 @fs/zion=1 core=138 es-x=49 import-x=19 jsx-a11y=31 prettier=1 react-hooks=2 react=32 you-dont-need-lodash-underscore=71
+reactApp src/__mocks__/api.js: @eslint-community/eslint-comments=6 @fs/zion=1 core=138 es-x=49 import-x=19 jsx-a11y=31 prettier=1 react-hooks=2 react=32 you-dont-need-lodash-underscore=71
+reactApp src/App.spec.js: @eslint-community/eslint-comments=6 @fs/zion=1 core=138 es-x=49 import-x=19 jsx-a11y=31 prettier=1 react-hooks=2 react=32 you-dont-need-lodash-underscore=71
+reactApp src/App.cy.tsx: @eslint-community/eslint-comments=6 @fs/zion=1 @typescript-eslint=103 core=109 es-x=49 import-x=17 jsx-a11y=31 prettier=1 react-hooks=2 react=32 you-dont-need-lodash-underscore=71
+reactApp cypress/e2e/login.cy.js: @eslint-community/eslint-comments=6 @fs/zion=1 core=138 import-x=19 jsx-a11y=31 prettier=1 react-hooks=2 react=32 you-dont-need-lodash-underscore=71
+reactApp cypress/support/commands.ts: @eslint-community/eslint-comments=6 @fs/zion=1 @typescript-eslint=103 core=109 import-x=17 jsx-a11y=31 prettier=1 react-hooks=2 react=32 you-dont-need-lodash-underscore=71
 reactApp src/App.stories.tsx: @eslint-community/eslint-comments=6 @fs/zion=1 @typescript-eslint=103 core=109 es-x=49 import-x=17 jsx-a11y=31 prettier=1 react-hooks=2 react=33 you-dont-need-lodash-underscore=71
 reactApp .storybook/main.js: @eslint-community/eslint-comments=6 @fs/zion=1 core=138 import-x=19 jsx-a11y=31 prettier=1 react-hooks=2 react=33 you-dont-need-lodash-underscore=71
 reactApp vite.config.mjs: @eslint-community/eslint-comments=6 @fs/zion=1 core=138 import-x=19 jsx-a11y=31 prettier=1 react-hooks=2 react=33 you-dont-need-lodash-underscore=71
@@ -1473,6 +1473,7 @@ exports[`reactApp resolved rules > cypress/e2e/login.cy.js 1`] = `
 - es-x/no-string-prototype-iswellformed
 - es-x/no-string-prototype-towellformed
 - es-x/no-trailing-dynamic-import-commas
+- react/display-name
 
 `;
 
@@ -1662,6 +1663,7 @@ parser: typescript-eslint/parser
 - no-useless-constructor
 - no-with
 - prefer-promise-reject-errors
+- react/display-name
 
 `;
 
@@ -1980,6 +1982,7 @@ parser: typescript-eslint/parser
 - no-useless-constructor
 - no-with
 - prefer-promise-reject-errors
+- react/display-name
 
 `;
 
@@ -1991,7 +1994,7 @@ exports[`reactApp resolved rules > src/App.jsx 1`] = `
 
 exports[`reactApp resolved rules > src/App.spec.js 1`] = `
 
-(same as src/index.js)
+- react/display-name
 
 `;
 
@@ -2137,7 +2140,7 @@ parser: typescript-eslint/parser
 
 exports[`reactApp resolved rules > src/App.test.js 1`] = `
 
-(same as src/index.js)
+- react/display-name
 
 `;
 
@@ -2278,6 +2281,7 @@ parser: typescript-eslint/parser
 - no-useless-constructor
 - no-with
 - prefer-promise-reject-errors
+- react/display-name
 
 `;
 
@@ -2423,7 +2427,7 @@ parser: typescript-eslint/parser
 
 exports[`reactApp resolved rules > src/__mocks__/api.js 1`] = `
 
-(same as src/index.js)
+- react/display-name
 
 `;
 
@@ -2500,7 +2504,7 @@ getter-return = error [{"allowImplicit":false}]
 grouped-accessor-pairs = error ["anyOrder",{"enforceForTSTypes":false}]
 guard-for-in = error
 import-x/default = error
-import-x/extensions = error ["ignorePackages",{"pattern":{"js":"never","jsx":"never","ts":"never","tsx":"never","mjs":"never","mts":"never"},"pathGroupOverrides":[{"pattern":"{.,..,../..,../../..,../../../..,../../../../..}/**/dist/**","action":"ignore"}]}]
+import-x/extensions = error ["ignorePackages",{"js":"never","jsx":"never","ts":"never","tsx":"never","mjs":"never","mts":"never"}]
 import-x/first = error
 import-x/newline-after-import = error
 import-x/no-absolute-path = error
@@ -2798,7 +2802,7 @@ exports[`reactApp resolved rules > src/module.mjs 1`] = `
 
 exports[`reactApp resolved rules > src/setupTests.js 1`] = `
 
-(same as src/index.js)
+- react/display-name
 
 `;
 
