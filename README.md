@@ -90,7 +90,9 @@ the repo pins; a repo that uses the tool installs the matching plugin version an
 - `configs/storybook`: eslint-plugin-storybook's rules for `*.stories.*` and `.storybook/main.*`.
 - `configs/wdio`: WebdriverIO acceptance suites (eslint-plugin-wdio, mocha structure, chai-friendly, Node and Mocha
   globals). The default export covers `test/**`; `wdioFor(globs)` covers other folders. Pass the same globs to the
-  preset's `acceptanceTests` option so its Jest, Vitest and Cypress layers stay off the suites.
+  preset's `acceptanceTests` option so its Jest, Vitest and Cypress layers stay off the suites. With the `untyped`
+  layer, use `wdioFor(globs, { typed: false })`: TypeScript suites then keep `wdio/await-expect` instead of the
+  type-aware `wdio/no-floating-promise`.
 
 ```js
 import storybook from '@fs/eslint-config-frontier-react/configs/storybook'

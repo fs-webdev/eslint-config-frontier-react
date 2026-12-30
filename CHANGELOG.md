@@ -38,8 +38,9 @@
 - Rules @fs/eslint-config-tree had on its own move here: a `quality` layer in every preset (eslint-plugin-promise and
   more SonarJS rules, warnings by default and errors at `strict`), a `testSelectors` layer an app adds itself
   (`data-testid` on interactive elements), and an opt-in `configs/wdio` layer for WebdriverIO acceptance suites
-  (eslint-plugin-wdio is an optional peer). Presets take `acceptanceTests` globs to keep their Jest, Vitest and Cypress
-  layers off those suites.
+  (eslint-plugin-wdio is an optional peer; `wdioFor(globs, { typed: false })` for repos using `untyped`). Presets
+  take `acceptanceTests` globs to keep their Jest, Vitest and Cypress layers off those suites. Jest's `__fixtures__`
+  folders count as dev files.
 - The package is ESM (`"type": "module"`).
 - Rule changes from the zion trial: `import-x/named`, `namespace` and `export` are off (TypeScript covers them without
   the false positives), `no-implicit-coercion` stays off as in 11.x, and `prefer-const` keeps airbnb's

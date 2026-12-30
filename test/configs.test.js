@@ -90,6 +90,23 @@ describe('storybook layer', () => {
   it("checks Storybook's main config for addons that aren't installed", async () => {
     assert.ok((await enabledRules(config, '.storybook/main.js')).includes('storybook/no-uninstalled-addons'))
   })
+  it('swaps await-expect for the type-aware no-floating-promise in TypeScript suites, unless untyped', async () => {
+    const tsSuite = 'test/login.spec.ts'
+    const typed = await enabledRules([...presets.reactApp({ acceptanceTests: ['test/**'] }), ...wdio], tsSuite)
+    assert.ok(typed.includes('wdio/no-floating-promise'))
+    assert.ok(!typed.includes('wdio/await-expect'))
+    const untyped = await enabledRules(
+      [
+        ...presets.reactApp({ acceptanceTests: ['test/**'] }),
+        ...wdioFor(['test/**'], { typed: false }),
+        ...configs.untyped,
+      ],
+      tsSuite
+    )
+    assert.ok(untyped.includes('wdio/await-expect'))
+    assert.ok(!untyped.includes('wdio/no-floating-promise'))
+  })
+
   it('stays out of the presets, since its plugin is an optional peer', async () => {
     assert.ok(
       !(await enabledRules(presets.reactApp(), 'src/Greeting.stories.tsx')).some((rule) =>
@@ -134,6 +151,12 @@ describe('quality and testSelectors layers', () => {
     const setting = (await eslintFor(config).calculateConfigForFile(file)).rules?.[rule]
     return Array.isArray(setting) ? setting[0] : setting
   }
+
+  it("relaxes no-duplicate-string in Jest's __fixtures__ folders", async () => {
+    const config = presets.reactApp({ level: 'strict' })
+    assert.equal(await severity(config, 'src/legacy.js', 'sonarjs/no-duplicate-string'), 2)
+    assert.equal(await severity(config, 'packages/a/src/__fixtures__/person.js', 'sonarjs/no-duplicate-string'), 0)
+  })
 
   it('quality is in every preset, a warning by default and an error when strict', async () => {
     for (const preset of [presets.reactApp, presets.viteApp, presets.nodeService]) {

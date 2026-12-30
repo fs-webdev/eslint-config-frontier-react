@@ -1136,7 +1136,7 @@ import-x/no-amd = error
 import-x/no-cycle = error [{"ignoreExternal":true,"allowUnsafeDynamicCyclicDependency":false,"includeTypes":false}]
 import-x/no-duplicates = warn
 import-x/no-dynamic-require = error
-import-x/no-extraneous-dependencies = error [{"devDependencies":["**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/setupTests.{js,ts,jsx,tsx}","**/__mocks__/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.spec.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.cy.{js,jsx,ts,tsx}","**/*.spec.{js,jsx,ts,tsx}","cypress/**/*.{js,jsx,ts,tsx}","**/*.stories.{js,jsx,ts,tsx}","**/*.config.{js,mjs,cjs,ts,mts,cts}",".storybook/**","**/demo/**","**/docs/**","**/fixtures/**","**/__mocks__/**","scripts/**","test/**","**/setupProxy.{js,ts}","**/*.d.ts"],"includeTypes":false}]
+import-x/no-extraneous-dependencies = error [{"devDependencies":["**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/setupTests.{js,ts,jsx,tsx}","**/__mocks__/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.spec.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.cy.{js,jsx,ts,tsx}","**/*.spec.{js,jsx,ts,tsx}","cypress/**/*.{js,jsx,ts,tsx}","**/*.stories.{js,jsx,ts,tsx}","**/*.config.{js,mjs,cjs,ts,mts,cts}",".storybook/**","**/demo/**","**/docs/**","**/fixtures/**","**/__fixtures__/**","**/__mocks__/**","scripts/**","test/**","**/setupProxy.{js,ts}","**/*.d.ts"],"includeTypes":false}]
 import-x/no-import-module-exports = error
 import-x/no-mutable-exports = error
 import-x/no-named-default = error
@@ -3706,7 +3706,7 @@ import-x/no-amd = error
 import-x/no-cycle = error [{"ignoreExternal":true,"allowUnsafeDynamicCyclicDependency":false,"includeTypes":false}]
 import-x/no-duplicates = warn
 import-x/no-dynamic-require = error
-import-x/no-extraneous-dependencies = error [{"devDependencies":["**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/setupTests.{js,ts,jsx,tsx}","**/__mocks__/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.spec.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.cy.{js,jsx,ts,tsx}","**/*.spec.{js,jsx,ts,tsx}","cypress/**/*.{js,jsx,ts,tsx}","**/*.stories.{js,jsx,ts,tsx}","**/*.config.{js,mjs,cjs,ts,mts,cts}",".storybook/**","**/demo/**","**/docs/**","**/fixtures/**","**/__mocks__/**","scripts/**","test/**","**/setupProxy.{js,ts}","**/*.d.ts"],"includeTypes":false}]
+import-x/no-extraneous-dependencies = error [{"devDependencies":["**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/setupTests.{js,ts,jsx,tsx}","**/__mocks__/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.spec.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.cy.{js,jsx,ts,tsx}","**/*.spec.{js,jsx,ts,tsx}","cypress/**/*.{js,jsx,ts,tsx}","**/*.stories.{js,jsx,ts,tsx}","**/*.config.{js,mjs,cjs,ts,mts,cts}",".storybook/**","**/demo/**","**/docs/**","**/fixtures/**","**/__fixtures__/**","**/__mocks__/**","scripts/**","test/**","**/setupProxy.{js,ts}","**/*.d.ts"],"includeTypes":false}]
 import-x/no-import-module-exports = error
 import-x/no-mutable-exports = error
 import-x/no-named-default = error
@@ -6401,7 +6401,7 @@ import-x/no-amd = error
 import-x/no-cycle = error [{"ignoreExternal":true,"allowUnsafeDynamicCyclicDependency":false,"includeTypes":false}]
 import-x/no-duplicates = warn
 import-x/no-dynamic-require = error
-import-x/no-extraneous-dependencies = error [{"devDependencies":["**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/setupTests.{js,ts,jsx,tsx}","**/__mocks__/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.spec.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.cy.{js,jsx,ts,tsx}","**/*.spec.{js,jsx,ts,tsx}","cypress/**/*.{js,jsx,ts,tsx}","**/*.stories.{js,jsx,ts,tsx}","**/*.config.{js,mjs,cjs,ts,mts,cts}",".storybook/**","**/demo/**","**/docs/**","**/fixtures/**","**/__mocks__/**","scripts/**","test/**","**/setupProxy.{js,ts}","**/*.d.ts"],"includeTypes":false}]
+import-x/no-extraneous-dependencies = error [{"devDependencies":["**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/setupTests.{js,ts,jsx,tsx}","**/__mocks__/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.spec.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.cy.{js,jsx,ts,tsx}","**/*.spec.{js,jsx,ts,tsx}","cypress/**/*.{js,jsx,ts,tsx}","**/*.stories.{js,jsx,ts,tsx}","**/*.config.{js,mjs,cjs,ts,mts,cts}",".storybook/**","**/demo/**","**/docs/**","**/fixtures/**","**/__fixtures__/**","**/__mocks__/**","scripts/**","test/**","**/setupProxy.{js,ts}","**/*.d.ts"],"includeTypes":false}]
 import-x/no-import-module-exports = error
 import-x/no-mutable-exports = error
 import-x/no-named-default = error
@@ -9087,7 +9087,7 @@ import-x/no-amd = error
 import-x/no-cycle = error [{"ignoreExternal":true,"allowUnsafeDynamicCyclicDependency":false,"includeTypes":false}]
 import-x/no-duplicates = error
 import-x/no-dynamic-require = error
-import-x/no-extraneous-dependencies = error [{"devDependencies":["**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/setupTests.{js,ts,jsx,tsx}","**/__mocks__/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.spec.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.cy.{js,jsx,ts,tsx}","**/*.spec.{js,jsx,ts,tsx}","cypress/**/*.{js,jsx,ts,tsx}","**/*.stories.{js,jsx,ts,tsx}","**/*.config.{js,mjs,cjs,ts,mts,cts}",".storybook/**","**/demo/**","**/docs/**","**/fixtures/**","**/__mocks__/**","scripts/**","test/**","**/setupProxy.{js,ts}","**/*.d.ts"],"includeTypes":false}]
+import-x/no-extraneous-dependencies = error [{"devDependencies":["**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/setupTests.{js,ts,jsx,tsx}","**/__mocks__/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.spec.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.cy.{js,jsx,ts,tsx}","**/*.spec.{js,jsx,ts,tsx}","cypress/**/*.{js,jsx,ts,tsx}","**/*.stories.{js,jsx,ts,tsx}","**/*.config.{js,mjs,cjs,ts,mts,cts}",".storybook/**","**/demo/**","**/docs/**","**/fixtures/**","**/__fixtures__/**","**/__mocks__/**","scripts/**","test/**","**/setupProxy.{js,ts}","**/*.d.ts"],"includeTypes":false}]
 import-x/no-import-module-exports = error
 import-x/no-mutable-exports = error
 import-x/no-named-default = error
@@ -11474,7 +11474,7 @@ import-x/no-amd = error
 import-x/no-cycle = error [{"ignoreExternal":true,"allowUnsafeDynamicCyclicDependency":false,"includeTypes":false}]
 import-x/no-duplicates = warn
 import-x/no-dynamic-require = error
-import-x/no-extraneous-dependencies = error [{"devDependencies":["**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/setupTests.{js,ts,jsx,tsx}","**/__mocks__/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.spec.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.cy.{js,jsx,ts,tsx}","**/*.spec.{js,jsx,ts,tsx}","cypress/**/*.{js,jsx,ts,tsx}","**/*.stories.{js,jsx,ts,tsx}","**/*.config.{js,mjs,cjs,ts,mts,cts}",".storybook/**","**/demo/**","**/docs/**","**/fixtures/**","**/__mocks__/**","scripts/**","test/**","**/setupProxy.{js,ts}","**/*.d.ts"],"includeTypes":false}]
+import-x/no-extraneous-dependencies = error [{"devDependencies":["**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/setupTests.{js,ts,jsx,tsx}","**/__mocks__/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.spec.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.cy.{js,jsx,ts,tsx}","**/*.spec.{js,jsx,ts,tsx}","cypress/**/*.{js,jsx,ts,tsx}","**/*.stories.{js,jsx,ts,tsx}","**/*.config.{js,mjs,cjs,ts,mts,cts}",".storybook/**","**/demo/**","**/docs/**","**/fixtures/**","**/__fixtures__/**","**/__mocks__/**","scripts/**","test/**","**/setupProxy.{js,ts}","**/*.d.ts"],"includeTypes":false}]
 import-x/no-import-module-exports = error
 import-x/no-mutable-exports = error
 import-x/no-named-default = error
@@ -12422,7 +12422,7 @@ exports[`reactMonorepo resolved rules > packages/widget/.vscode/settings.json 1`
 
 parser: json
 globals: none
-import-x/no-extraneous-dependencies = error [{"devDependencies":["packages/widget/**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/setupTests.{js,ts,jsx,tsx}","packages/widget/**/__mocks__/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/*.spec.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/*.cy.{js,jsx,ts,tsx}","packages/widget/**/*.spec.{js,jsx,ts,tsx}","packages/widget/cypress/**/*.{js,jsx,ts,tsx}","packages/widget/**/*.stories.{js,jsx,ts,tsx}","packages/widget/**/*.config.{js,mjs,cjs,ts,mts,cts}","packages/widget/.storybook/**","packages/widget/**/demo/**","packages/widget/**/docs/**","packages/widget/**/fixtures/**","packages/widget/**/__mocks__/**","packages/widget/scripts/**","packages/widget/test/**","packages/widget/**/setupProxy.{js,ts}","packages/widget/**/*.d.ts"],"packageDir":"<fixtures>/packages/widget","includeTypes":true}]
+import-x/no-extraneous-dependencies = error [{"devDependencies":["packages/widget/**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/setupTests.{js,ts,jsx,tsx}","packages/widget/**/__mocks__/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/*.spec.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/*.cy.{js,jsx,ts,tsx}","packages/widget/**/*.spec.{js,jsx,ts,tsx}","packages/widget/cypress/**/*.{js,jsx,ts,tsx}","packages/widget/**/*.stories.{js,jsx,ts,tsx}","packages/widget/**/*.config.{js,mjs,cjs,ts,mts,cts}","packages/widget/.storybook/**","packages/widget/**/demo/**","packages/widget/**/docs/**","packages/widget/**/fixtures/**","packages/widget/**/__fixtures__/**","packages/widget/**/__mocks__/**","packages/widget/scripts/**","packages/widget/test/**","packages/widget/**/setupProxy.{js,ts}","packages/widget/**/*.d.ts"],"packageDir":"<fixtures>/packages/widget","includeTypes":true}]
 json/no-duplicate-keys = error
 json/no-empty-keys = error
 json/no-unnormalized-keys = error [{"form":"NFC"}]
@@ -12896,7 +12896,7 @@ exports[`reactMonorepo resolved rules > packages/widget/package.json 1`] = `
 
 parser: json
 globals: none
-import-x/no-extraneous-dependencies = error [{"devDependencies":["packages/widget/**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/setupTests.{js,ts,jsx,tsx}","packages/widget/**/__mocks__/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/*.spec.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/*.cy.{js,jsx,ts,tsx}","packages/widget/**/*.spec.{js,jsx,ts,tsx}","packages/widget/cypress/**/*.{js,jsx,ts,tsx}","packages/widget/**/*.stories.{js,jsx,ts,tsx}","packages/widget/**/*.config.{js,mjs,cjs,ts,mts,cts}","packages/widget/.storybook/**","packages/widget/**/demo/**","packages/widget/**/docs/**","packages/widget/**/fixtures/**","packages/widget/**/__mocks__/**","packages/widget/scripts/**","packages/widget/test/**","packages/widget/**/setupProxy.{js,ts}","packages/widget/**/*.d.ts"],"packageDir":"<fixtures>/packages/widget","includeTypes":true}]
+import-x/no-extraneous-dependencies = error [{"devDependencies":["packages/widget/**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/setupTests.{js,ts,jsx,tsx}","packages/widget/**/__mocks__/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/*.spec.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/*.cy.{js,jsx,ts,tsx}","packages/widget/**/*.spec.{js,jsx,ts,tsx}","packages/widget/cypress/**/*.{js,jsx,ts,tsx}","packages/widget/**/*.stories.{js,jsx,ts,tsx}","packages/widget/**/*.config.{js,mjs,cjs,ts,mts,cts}","packages/widget/.storybook/**","packages/widget/**/demo/**","packages/widget/**/docs/**","packages/widget/**/fixtures/**","packages/widget/**/__fixtures__/**","packages/widget/**/__mocks__/**","packages/widget/scripts/**","packages/widget/test/**","packages/widget/**/setupProxy.{js,ts}","packages/widget/**/*.d.ts"],"packageDir":"<fixtures>/packages/widget","includeTypes":true}]
 json/no-duplicate-keys = error
 json/no-empty-keys = error
 json/no-unnormalized-keys = error [{"form":"NFC"}]
@@ -14020,7 +14020,7 @@ import-x/no-amd = error
 import-x/no-cycle = error [{"ignoreExternal":true,"allowUnsafeDynamicCyclicDependency":false,"includeTypes":false}]
 import-x/no-duplicates = warn
 import-x/no-dynamic-require = error
-import-x/no-extraneous-dependencies = error [{"devDependencies":["packages/widget/**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/setupTests.{js,ts,jsx,tsx}","packages/widget/**/__mocks__/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/*.spec.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/*.cy.{js,jsx,ts,tsx}","packages/widget/**/*.spec.{js,jsx,ts,tsx}","packages/widget/cypress/**/*.{js,jsx,ts,tsx}","packages/widget/**/*.stories.{js,jsx,ts,tsx}","packages/widget/**/*.config.{js,mjs,cjs,ts,mts,cts}","packages/widget/.storybook/**","packages/widget/**/demo/**","packages/widget/**/docs/**","packages/widget/**/fixtures/**","packages/widget/**/__mocks__/**","packages/widget/scripts/**","packages/widget/test/**","packages/widget/**/setupProxy.{js,ts}","packages/widget/**/*.d.ts"],"packageDir":"<fixtures>/packages/widget","includeTypes":true}]
+import-x/no-extraneous-dependencies = error [{"devDependencies":["packages/widget/**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/setupTests.{js,ts,jsx,tsx}","packages/widget/**/__mocks__/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/*.spec.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/*.cy.{js,jsx,ts,tsx}","packages/widget/**/*.spec.{js,jsx,ts,tsx}","packages/widget/cypress/**/*.{js,jsx,ts,tsx}","packages/widget/**/*.stories.{js,jsx,ts,tsx}","packages/widget/**/*.config.{js,mjs,cjs,ts,mts,cts}","packages/widget/.storybook/**","packages/widget/**/demo/**","packages/widget/**/docs/**","packages/widget/**/fixtures/**","packages/widget/**/__fixtures__/**","packages/widget/**/__mocks__/**","packages/widget/scripts/**","packages/widget/test/**","packages/widget/**/setupProxy.{js,ts}","packages/widget/**/*.d.ts"],"packageDir":"<fixtures>/packages/widget","includeTypes":true}]
 import-x/no-import-module-exports = error
 import-x/no-mutable-exports = error
 import-x/no-named-default = error
@@ -14930,7 +14930,7 @@ exports[`reactMonorepo resolved rules > packages/widget/tsconfig.json 1`] = `
 
 parser: json {"allowTrailingCommas":true}
 globals: none
-import-x/no-extraneous-dependencies = error [{"devDependencies":["packages/widget/**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/setupTests.{js,ts,jsx,tsx}","packages/widget/**/__mocks__/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/*.spec.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/*.cy.{js,jsx,ts,tsx}","packages/widget/**/*.spec.{js,jsx,ts,tsx}","packages/widget/cypress/**/*.{js,jsx,ts,tsx}","packages/widget/**/*.stories.{js,jsx,ts,tsx}","packages/widget/**/*.config.{js,mjs,cjs,ts,mts,cts}","packages/widget/.storybook/**","packages/widget/**/demo/**","packages/widget/**/docs/**","packages/widget/**/fixtures/**","packages/widget/**/__mocks__/**","packages/widget/scripts/**","packages/widget/test/**","packages/widget/**/setupProxy.{js,ts}","packages/widget/**/*.d.ts"],"packageDir":"<fixtures>/packages/widget","includeTypes":true}]
+import-x/no-extraneous-dependencies = error [{"devDependencies":["packages/widget/**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/setupTests.{js,ts,jsx,tsx}","packages/widget/**/__mocks__/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/*.spec.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/*.cy.{js,jsx,ts,tsx}","packages/widget/**/*.spec.{js,jsx,ts,tsx}","packages/widget/cypress/**/*.{js,jsx,ts,tsx}","packages/widget/**/*.stories.{js,jsx,ts,tsx}","packages/widget/**/*.config.{js,mjs,cjs,ts,mts,cts}","packages/widget/.storybook/**","packages/widget/**/demo/**","packages/widget/**/docs/**","packages/widget/**/fixtures/**","packages/widget/**/__fixtures__/**","packages/widget/**/__mocks__/**","packages/widget/scripts/**","packages/widget/test/**","packages/widget/**/setupProxy.{js,ts}","packages/widget/**/*.d.ts"],"packageDir":"<fixtures>/packages/widget","includeTypes":true}]
 json/no-duplicate-keys = error
 json/no-empty-keys = error
 json/no-unnormalized-keys = error [{"form":"NFC"}]
@@ -15163,7 +15163,7 @@ import-x/no-amd = error
 import-x/no-cycle = error [{"ignoreExternal":true,"allowUnsafeDynamicCyclicDependency":false,"includeTypes":false}]
 import-x/no-duplicates = warn
 import-x/no-dynamic-require = error
-import-x/no-extraneous-dependencies = error [{"devDependencies":["**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/setupTests.{js,ts,jsx,tsx}","**/__mocks__/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.spec.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.cy.{js,jsx,ts,tsx}","**/*.spec.{js,jsx,ts,tsx}","cypress/**/*.{js,jsx,ts,tsx}","**/*.stories.{js,jsx,ts,tsx}","**/*.config.{js,mjs,cjs,ts,mts,cts}",".storybook/**","**/demo/**","**/docs/**","**/fixtures/**","**/__mocks__/**","scripts/**","test/**","**/setupProxy.{js,ts}","**/*.d.ts"],"includeTypes":false}]
+import-x/no-extraneous-dependencies = error [{"devDependencies":["**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/setupTests.{js,ts,jsx,tsx}","**/__mocks__/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.spec.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.cy.{js,jsx,ts,tsx}","**/*.spec.{js,jsx,ts,tsx}","cypress/**/*.{js,jsx,ts,tsx}","**/*.stories.{js,jsx,ts,tsx}","**/*.config.{js,mjs,cjs,ts,mts,cts}",".storybook/**","**/demo/**","**/docs/**","**/fixtures/**","**/__fixtures__/**","**/__mocks__/**","scripts/**","test/**","**/setupProxy.{js,ts}","**/*.d.ts"],"includeTypes":false}]
 import-x/no-import-module-exports = error
 import-x/no-mutable-exports = error
 import-x/no-named-default = error
@@ -16514,7 +16514,7 @@ import-x/no-amd = error
 import-x/no-cycle = error [{"ignoreExternal":true,"allowUnsafeDynamicCyclicDependency":false,"includeTypes":false}]
 import-x/no-duplicates = warn
 import-x/no-dynamic-require = error
-import-x/no-extraneous-dependencies = error [{"devDependencies":["**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/setupTests.{js,ts,jsx,tsx}","**/__mocks__/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.spec.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.cy.{js,jsx,ts,tsx}","**/*.spec.{js,jsx,ts,tsx}","cypress/**/*.{js,jsx,ts,tsx}","**/*.stories.{js,jsx,ts,tsx}","**/*.config.{js,mjs,cjs,ts,mts,cts}",".storybook/**","**/demo/**","**/docs/**","**/fixtures/**","**/__mocks__/**","scripts/**","test/**","**/setupProxy.{js,ts}","**/*.d.ts"],"includeTypes":false}]
+import-x/no-extraneous-dependencies = error [{"devDependencies":["**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/setupTests.{js,ts,jsx,tsx}","**/__mocks__/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.spec.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.cy.{js,jsx,ts,tsx}","**/*.spec.{js,jsx,ts,tsx}","cypress/**/*.{js,jsx,ts,tsx}","**/*.stories.{js,jsx,ts,tsx}","**/*.config.{js,mjs,cjs,ts,mts,cts}",".storybook/**","**/demo/**","**/docs/**","**/fixtures/**","**/__fixtures__/**","**/__mocks__/**","scripts/**","test/**","**/setupProxy.{js,ts}","**/*.d.ts"],"includeTypes":false}]
 import-x/no-import-module-exports = error
 import-x/no-mutable-exports = error
 import-x/no-named-default = error

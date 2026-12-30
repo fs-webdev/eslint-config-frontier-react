@@ -6,7 +6,9 @@
 //
 //   import wdio, { wdioFor } from '@fs/eslint-config-frontier-react/configs/wdio'
 //
-// The default export covers `test/**` (WDIO_FILES); `wdioFor(globs)` covers other folders. Pass the same globs to the
+// The default export covers `test/**` (WDIO_FILES); `wdioFor(globs)` covers other folders. A repo that composes the
+// `untyped` layer passes `{ typed: false }`, which keeps the JavaScript `wdio/await-expect` in TypeScript suites instead
+// of its type-aware replacement. Pass the same globs to the
 // preset's `acceptanceTests` option so its Jest, Vitest and Cypress layers stay off the suites (`*.spec.*` is Cypress
 // in reactApp).
 //
@@ -36,13 +38,23 @@ const wdioRecommendedRules: Linter.RulesRecord = Object.fromEntries(
   )
 )
 
+/** Options for `wdioFor`. */
+export type WdioOptions = {
+  /**
+   * Whether TypeScript suites are linted with type information (`true` by default). Pass `false` with the `untyped`
+   * layer: `wdio/no-floating-promise` needs types, so TypeScript suites keep `wdio/await-expect` instead.
+   */
+  typed?: boolean
+}
+
 /**
  * The WDIO layer for suites in the given files. Scoped to code files, since a suite folder also holds JSON such as
  * test/tsconfig.json, where these rules can't run.
  * @param suiteFiles - Globs for the acceptance suites, relative to the eslint.config file.
+ * @param options - Whether TypeScript suites are linted with type information.
  * @returns The layer.
  */
-export function wdioFor(suiteFiles: string[]): Linter.Config[] {
+export function wdioFor(suiteFiles: string[], { typed = true }: WdioOptions = {}): Linter.Config[] {
   return withPluginsEverywhere(
     'fs/wdio',
     scope(
@@ -81,9 +93,8 @@ export function wdioFor(suiteFiles: string[]): Linter.Config[] {
               files: suiteFiles,
               rules: {
                 '@typescript-eslint/no-unused-expressions': 'off',
-                // The type-aware version of wdio/await-expect.
-                'wdio/await-expect': 'off',
-                'wdio/no-floating-promise': 'error',
+                // The type-aware version of wdio/await-expect, which needs type information.
+                ...(typed && { 'wdio/await-expect': 'off', 'wdio/no-floating-promise': 'error' }),
                 // Page objects return elements typed by WDIO as loosely as they come; matters where a repo turns
                 // these on (@fs/eslint-config-tree does).
                 '@typescript-eslint/no-unsafe-assignment': 'off',

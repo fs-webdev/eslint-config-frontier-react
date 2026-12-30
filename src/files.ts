@@ -47,6 +47,7 @@ export const DEV_FILES = [
   '**/demo/**',
   '**/docs/**',
   '**/fixtures/**',
+  '**/__fixtures__/**',
   '**/__mocks__/**',
   'scripts/**',
   'test/**',
