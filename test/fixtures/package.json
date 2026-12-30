@@ -3,5 +3,5 @@
   "private": true,
   "type": "module",
   "dependencies": { "react": "^18.0.0" },
-  "devDependencies": { "@testing-library/react": "^16.0.0" }
+  "devDependencies": { "@testing-library/react": "^16.0.0", "chai": "^5.0.0" }
 }

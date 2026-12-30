@@ -13,6 +13,7 @@ import lodash from './configs/lodash.ts'
 import monorepoPackages, { type MonorepoOptions } from './configs/monorepo.ts'
 import node from './configs/node.ts'
 import prettier from './configs/prettier.ts'
+import quality from './configs/quality.ts'
 import react, { jsxRuntime as automaticJsx } from './configs/react.ts'
 import typescript from './configs/typescript.ts'
 import typescriptGuardrails from './configs/typescript-guardrails.ts'
@@ -28,6 +29,11 @@ export type ReactAppOptions = {
    * (`"jsx": "react-jsx"`).
    */
   jsxRuntime?: 'classic' | 'automatic'
+  /**
+   * Globs for WebdriverIO acceptance suites (`configs/wdio`), kept away from the unit- and component-test layers:
+   * `*.spec.*` is Cypress in reactApp and Vitest in viteApp. Default none.
+   */
+  acceptanceTests?: string[]
   /** The strictness level. Default `'default'`. */
   level?: Level
 }
@@ -37,6 +43,11 @@ export type ReactMonorepoOptions = MonorepoOptions & ReactAppOptions
 
 /** Options for `viteApp`. */
 export type ViteAppOptions = {
+  /**
+   * Globs for WebdriverIO acceptance suites (`configs/wdio`), kept away from the unit- and component-test layers:
+   * `*.spec.*` is Cypress in reactApp and Vitest in viteApp. Default none.
+   */
+  acceptanceTests?: string[]
   /** The strictness level. Default `'default'`. */
   level?: Level
 }
@@ -45,9 +56,23 @@ export type ViteAppOptions = {
 export type NodeServiceOptions = {
   /** Which unit-test layer to include. Default `'vitest'`. */
   tests?: 'vitest' | 'jest' | 'none'
+  /**
+   * Globs for WebdriverIO acceptance suites (`configs/wdio`), kept away from the unit- and component-test layers:
+   * `*.spec.*` is Cypress in reactApp and Vitest in viteApp. Default none.
+   */
+  acceptanceTests?: string[]
   /** The strictness level. Default `'default'`. */
   level?: Level
 }
+
+/**
+ * A test layer kept off the acceptance suites.
+ * @param layer - The Jest, Vitest or Cypress layer.
+ * @param acceptanceTests - Globs for the WDIO suites.
+ * @returns The layer, narrowed.
+ */
+const awayFrom = (layer: Linter.Config[], acceptanceTests: string[]): Linter.Config[] =>
+  acceptanceTests.length > 0 ? scope(layer, { ignores: acceptanceTests }) : layer
 
 /** What @fs/react-scripts adds: files to skip, and `process.env`, which its webpack defines for the browser bundle. */
 export const createReactApp: Linter.Config[] = [
@@ -61,16 +86,26 @@ export const createReactApp: Linter.Config[] = [
  * @param options - The JSX transform and the strictness level.
  * @returns The preset.
  */
-export function reactApp({ jsxRuntime = 'classic', level = 'default' }: ReactAppOptions = {}): Linter.Config[] {
-  return atLevel(reactAppLayers({ jsxRuntime }), level)
+export function reactApp({
+  jsxRuntime = 'classic',
+  acceptanceTests = [],
+  level = 'default',
+}: ReactAppOptions = {}): Linter.Config[] {
+  return atLevel(reactAppLayers({ jsxRuntime, acceptanceTests }), level)
 }
 
 /**
  * The reactApp layers, before the level is applied.
- * @param options - The JSX transform.
+ * @param options - The JSX transform and the acceptance-suite globs.
  * @returns The layers.
  */
-function reactAppLayers({ jsxRuntime }: { jsxRuntime: 'classic' | 'automatic' }): Linter.Config[] {
+function reactAppLayers({
+  jsxRuntime,
+  acceptanceTests,
+}: {
+  jsxRuntime: 'classic' | 'automatic'
+  acceptanceTests: string[]
+}): Linter.Config[] {
   return [
     ...createReactApp,
     ...base,
@@ -81,10 +116,11 @@ function reactAppLayers({ jsxRuntime }: { jsxRuntime: 'classic' | 'automatic' })
     ...lodash,
     ...scope(node, { files: [...NODE_TOOLING_FILES, ...CRA_SERVER_FILES] }),
     ...scope(esx, { files: ['src/**'] }),
-    ...jest,
-    ...cypress,
+    ...awayFrom(jest, acceptanceTests),
+    ...awayFrom(cypress, acceptanceTests),
     ...json,
     ...guardrails,
+    ...quality,
     ...typescriptGuardrails,
     ...prettier,
   ]
@@ -100,12 +136,13 @@ function reactAppLayers({ jsxRuntime }: { jsxRuntime: 'classic' | 'automatic' })
  */
 export function reactMonorepo({
   jsxRuntime = 'classic',
+  acceptanceTests = [],
   level = 'default',
   ...packageOptions
 }: ReactMonorepoOptions): Linter.Config[] {
   const { packagesDir = 'packages' } = packageOptions
   // Prettier stays last, so the package checks go in front of it. The level applies to the whole list, these too.
-  const layers = reactAppLayers({ jsxRuntime }).slice(0, -prettier.length)
+  const layers = reactAppLayers({ jsxRuntime, acceptanceTests }).slice(0, -prettier.length)
   return atLevel(
     [
       ...layers,
@@ -127,7 +164,7 @@ export function reactMonorepo({
  * @param options - The strictness level.
  * @returns The preset.
  */
-export function viteApp({ level = 'default' }: ViteAppOptions = {}): Linter.Config[] {
+export function viteApp({ acceptanceTests = [], level = 'default' }: ViteAppOptions = {}): Linter.Config[] {
   return atLevel(
     [
       ...base,
@@ -137,9 +174,10 @@ export function viteApp({ level = 'default' }: ViteAppOptions = {}): Linter.Conf
       ...automaticJsx,
       ...lodash,
       ...scope(node, { files: NODE_TOOLING_FILES }),
-      ...vitest,
+      ...awayFrom(vitest, acceptanceTests),
       ...json,
       ...guardrails,
+      ...quality,
       ...typescriptGuardrails,
       ...prettier,
     ],
@@ -153,16 +191,21 @@ export function viteApp({ level = 'default' }: ViteAppOptions = {}): Linter.Conf
  * @param options - Which unit-test layer to include, and the strictness level.
  * @returns The preset.
  */
-export function nodeService({ tests = 'vitest', level = 'default' }: NodeServiceOptions = {}): Linter.Config[] {
+export function nodeService({
+  tests = 'vitest',
+  acceptanceTests = [],
+  level = 'default',
+}: NodeServiceOptions = {}): Linter.Config[] {
   const testLayers: Record<NonNullable<NodeServiceOptions['tests']>, Linter.Config[]> = { vitest, jest, none: [] }
   return atLevel(
     [
       ...base,
       ...node,
       ...typescript,
-      ...testLayers[tests],
+      ...awayFrom(testLayers[tests], acceptanceTests),
       ...json,
       ...guardrails,
+      ...quality,
       ...typescriptGuardrails,
       ...prettier,
     ],

@@ -72,6 +72,7 @@ which goes at the very end when you use it.
 | `typescript`           | typescript-eslint `strictTypeChecked` + `stylisticTypeChecked` for `*.ts(x)`, via the project service                                             |
 | `react`                | eslint-plugin-react, react-hooks, jsx-a11y (strict), zion's `logical-over-directional`                                                            |
 | `guardrails`           | Rules aimed at AI-written code: size limits                                                                                                       |
+| `quality`              | Promise misuse and SonarJS's dead- or confusing-code rules; in every preset, warnings by default and errors at `strict`                           |
 | `typescriptGuardrails` | The same for TypeScript files: no `any`, no non-null or object-literal assertions, floating promises, deprecated APIs. Compose after `typescript` |
 | `esx`                  | ES2022 syntax and API limit for shipped browser code                                                                                              |
 | `lodash`               | Native replacements for lodash calls                                                                                                              |
@@ -79,17 +80,24 @@ which goes at the very end when you use it.
 | `cypress`              | Cypress and mocha structure rules for `*.cy.*`, `*.spec.*` and `cypress/`                                                                         |
 | `json`                 | JSON, and JSONC for tsconfig and editor settings                                                                                                  |
 | `jsdoc`                | Optional JSDoc checks for JavaScript                                                                                                              |
+| `testSelectors`        | A `data-testid` on interactive elements, outside tests and stories. Not in the presets: an app adds it when its acceptance tests select by it     |
 | `prettier`             | Turns off the ESLint rules that conflict with Prettier (`eslint-config-prettier`)                                                                 |
 | `untyped`              | Opt-out: turns off the rules that need type information, for repos too large to type-check. Add it last                                           |
 
-`configs/storybook` is the one layer outside `configs` and the presets: eslint-plugin-storybook is an optional peer whose
-major follows Storybook's, so a repo with stories installs the version that matches its Storybook and adds the layer
-itself. It checks `*.stories.*` and `.storybook/main.*`.
+Two layers sit outside `configs` and the presets, because their plugins are optional peers whose major follows a tool
+the repo pins; a repo that uses the tool installs the matching plugin version and adds the layer itself:
+
+- `configs/storybook`: eslint-plugin-storybook's rules for `*.stories.*` and `.storybook/main.*`.
+- `configs/wdio`: WebdriverIO acceptance suites (eslint-plugin-wdio, mocha structure, chai-friendly, Node and Mocha
+  globals). The default export covers `test/**`; `wdioFor(globs)` covers other folders. Pass the same globs to the
+  preset's `acceptanceTests` option so its Jest, Vitest and Cypress layers stay off the suites.
 
 ```js
 import storybook from '@fs/eslint-config-frontier-react/configs/storybook'
+import wdio from '@fs/eslint-config-frontier-react/configs/wdio'
+import { WDIO_FILES } from '@fs/eslint-config-frontier-react/files'
 
-export default defineConfig([...presets.reactApp(), ...storybook])
+export default defineConfig([...presets.reactApp({ acceptanceTests: WDIO_FILES }), ...storybook, ...wdio])
 ```
 
 `files` exports the globs the layers use, and `scope(layer, { files, ignores })` narrows a layer to part of a repo:

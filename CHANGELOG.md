@@ -35,6 +35,11 @@
 - Jest and Cypress rules apply only to their own test files instead of every file. New `vitest` layer, the default for `nodeService()`.
   It turns `import-x/first` off, since tests put `vi.mock()` first.
 - New `configs/storybook` layer with eslint-plugin-storybook's recommended rules, which zion used on its own. The plugin is an optional peer, since its major follows Storybook's: repos with stories install it and import `@fs/eslint-config-frontier-react/configs/storybook`.
+- Rules @fs/eslint-config-tree had on its own move here: a `quality` layer in every preset (eslint-plugin-promise and
+  more SonarJS rules, warnings by default and errors at `strict`), a `testSelectors` layer an app adds itself
+  (`data-testid` on interactive elements), and an opt-in `configs/wdio` layer for WebdriverIO acceptance suites
+  (eslint-plugin-wdio is an optional peer). Presets take `acceptanceTests` globs to keep their Jest, Vitest and Cypress
+  layers off those suites.
 - The package is ESM (`"type": "module"`).
 - Rule changes from the zion trial: `import-x/named`, `namespace` and `export` are off (TypeScript covers them without
   the false positives), `no-implicit-coercion` stays off as in 11.x, and `prefer-const` keeps airbnb's

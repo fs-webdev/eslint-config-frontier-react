@@ -17,6 +17,9 @@ export const VITEST_FILES = ['**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}', '**/*.
  */
 export const CYPRESS_FILES = ['**/*.cy.{js,jsx,ts,tsx}', '**/*.spec.{js,jsx,ts,tsx}', 'cypress/**/*.{js,jsx,ts,tsx}']
 export const STORY_FILES = ['**/*.stories.{js,jsx,ts,tsx}']
+// WebdriverIO acceptance suites: the default for `configs/wdio`. A top-level `test/` only: a recursive glob would also
+// match unit tests in a `test/` folder under `src/`.
+export const WDIO_FILES = ['test/**']
 
 /**
  * Files in a front-end repo that run in Node: build and tool config, Storybook's config, scripts and CRA's dev-server

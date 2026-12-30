@@ -14,7 +14,12 @@ const untypedConfig: Linter.Config[] = [
     name: 'fs/untyped/plugins',
     files: CODE_FILES,
     // Rules from other plugins that need type information: disableTypeChecked covers only typescript-eslint's.
-    rules: { 'jest/unbound-method': 'off', 'sonarjs/no-collection-size-mischeck': 'off' },
+    rules: {
+      'jest/unbound-method': 'off',
+      'sonarjs/no-collection-size-mischeck': 'off',
+      'sonarjs/no-ignored-return': 'off',
+      'sonarjs/no-small-switch': 'off',
+    },
   },
   {
     name: 'fs/untyped/core',

@@ -25,3 +25,24 @@ declare module '@fs/eslint-plugin-zion' {
   const plugin: ESLint.Plugin
   export default plugin
 }
+
+declare module 'eslint-plugin-chai-friendly' {
+  import type { ESLint } from 'eslint'
+
+  const plugin: ESLint.Plugin
+  export default plugin
+}
+
+declare module 'eslint-plugin-promise' {
+  import type { ESLint } from 'eslint'
+
+  const plugin: ESLint.Plugin
+  export default plugin
+}
+
+declare module 'eslint-plugin-test-selectors' {
+  import type { ESLint } from 'eslint'
+
+  const plugin: ESLint.Plugin
+  export default plugin
+}
