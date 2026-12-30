@@ -1,4 +1,4 @@
-// Type-checked in CI (`npm run types:check`): a TypeScript consumer's eslint.config.ts against dist/.
+// Type-checked in CI (`npm run check-types:built-package`): a TypeScript consumer's eslint.config.ts against dist/.
 import { defineConfig } from 'eslint/config'
 import frontier, { configs, files, presets, scope } from '@fs/eslint-config-frontier-react'
 

@@ -1,5 +1,5 @@
 {
-  // Type-checks the source and the tests: `npm run typecheck`. tsconfig.build.json emits dist/ from src/.
+  // Type-checks the source and the tests: `npm run check-types`. tsconfig.build.json emits dist/ from src/.
   // Imports use `.ts` extensions so Node runs src/ directly (type stripping); tsc rewrites them to `.js` in dist/.
   "compilerOptions": {
     "module": "nodenext",

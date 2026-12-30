@@ -1,4 +1,4 @@
-// Type-checked in CI (`npm run types:check`): resolves every public subpath's declarations, so a wrong
+// Type-checked in CI (`npm run check-types:built-package`): resolves every public subpath's declarations, so a wrong
 // `exports` types path fails.
 import type jestConfig from '@fs/eslint-config-frontier-react/configs/jest'
 import type { JS_FILES } from '@fs/eslint-config-frontier-react/files'

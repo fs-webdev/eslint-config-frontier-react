@@ -9,14 +9,14 @@
     "build": "node -e \"fs.rmSync('dist', { recursive: true, force: true })\" && tsc -p tsconfig.build.json",
     "prepare": "npm run build",
     "lint": "eslint .",
-    "typecheck": "tsc -p tsconfig.json",
+    "check-types": "tsc -p tsconfig.json",
     "pretest": "npm run build",
     "test": "node --test test/*.test.js",
     "test:update": "npm run build && node --test --test-update-snapshots test/*.test.js",
     "publish": "npmPublish",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "types:check": "tsc -p test/types"
+    "check-types:built-package": "tsc -p test/types"
   },
   "repository": {
     "type": "git",

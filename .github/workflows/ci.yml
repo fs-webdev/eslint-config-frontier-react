@@ -45,7 +45,7 @@ jobs:
         run: npm run format:check
 
       - name: Type-check
-        run: npm run typecheck
+        run: npm run check-types
 
       # Catches configs that fail to resolve before consumers do.
       - name: Test
@@ -53,7 +53,7 @@ jobs:
 
       # A TypeScript consumer's eslint.config.ts against the declarations in dist/.
       - name: Consumer types
-        run: npm run types:check
+        run: npm run check-types:built-package
 
       - name: Publish
         if: github.event_name == 'push'
