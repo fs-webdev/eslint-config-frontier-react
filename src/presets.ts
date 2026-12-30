@@ -2,6 +2,7 @@
 // append its own entries, or build its own list from the layers instead. Every preset but `tooling` takes `level`:
 // `'default'` (adoptable, stricter rules as warnings) or `'strict'` (those rules at error too); see levels.ts.
 import type { Linter } from 'eslint'
+import globals from 'globals'
 import base from './configs/base.ts'
 import browser from './configs/browser.ts'
 import cypress from './configs/cypress.ts'
@@ -18,7 +19,15 @@ import react, { jsxRuntime as automaticJsx } from './configs/react.ts'
 import typescript from './configs/typescript.ts'
 import typescriptGuardrails from './configs/typescript-guardrails.ts'
 import vitest from './configs/vitest.ts'
-import { CRA_IGNORES, CRA_SERVER_FILES, NODE_TOOLING_FILES } from './files.ts'
+import {
+  ARCHES_ACCEPTANCE_FILES,
+  ARCHES_IGNORES,
+  ARCHES_NODE_TEST_FILES,
+  CODE_FILES,
+  CRA_IGNORES,
+  CRA_SERVER_FILES,
+  NODE_TOOLING_FILES,
+} from './files.ts'
 import { atLevel, type Level } from './levels.ts'
 import { scope } from './utils.ts'
 
@@ -59,6 +68,17 @@ export type NodeServiceOptions = {
   /**
    * Globs for WebdriverIO acceptance suites (`configs/wdio`), kept away from the unit- and component-test layers:
    * `*.spec.*` is Cypress in reactApp and Vitest in viteApp. Default none.
+   */
+  acceptanceTests?: string[]
+  /** The strictness level. Default `'default'`. */
+  level?: Level
+}
+
+/** Options for `archesService`. */
+export type ArchesServiceOptions = {
+  /**
+   * Globs for the acceptance suites, which get the Vitest rules and globals whatever their file names. Default
+   * `test/**`, the `test/` package create-arches-app sets up (`*-spec.ts`).
    */
   acceptanceTests?: string[]
   /** The strictness level. Default `'default'`. */
@@ -204,6 +224,53 @@ export function nodeService({
       ...node,
       ...typescript,
       ...awayFrom(testLayers[tests], acceptanceTests),
+      ...json,
+      ...guardrails,
+      ...quality,
+      ...typescriptGuardrails,
+      ...prettier,
+    ],
+    level
+  )
+}
+
+/**
+ * An Arches service made with create-arches-app (such as tree-arches): the `nodeService` layers, plus what such a
+ * service has besides its Express code. Its acceptance suites in `test/` run with Vitest, so they get the Vitest rules
+ * whatever their names, and its node:test suites in `scripts/test/` don't. Its code may import its `src/types/` package
+ * by relative path. The Next docs site in `docs/` and the files generated in `src/types/` aren't linted.
+ * @param options - The acceptance-suite globs and the strictness level.
+ * @returns The preset.
+ */
+export function archesService({
+  acceptanceTests = ARCHES_ACCEPTANCE_FILES,
+  level = 'default',
+}: ArchesServiceOptions = {}): Linter.Config[] {
+  // The vitest layer's own files (`*.test.*`, `*.spec.*`) and the acceptance suites, whatever their names.
+  const unitAndAcceptance = vitest.map((config) =>
+    config.files ? { ...config, files: [...config.files, ...acceptanceTests] } : config
+  )
+  return atLevel(
+    [
+      { name: 'fs/arches-service/ignores', ignores: ARCHES_IGNORES },
+      ...base,
+      ...node,
+      ...typescript,
+      {
+        name: 'fs/arches-service/types-package',
+        files: CODE_FILES,
+        // `src/types/` is a package of its own (published for clients), which the service and its scripts import by
+        // relative path.
+        rules: { 'import-x/no-relative-packages': 'off' },
+      },
+      ...scope(unitAndAcceptance, { ignores: ARCHES_NODE_TEST_FILES }),
+      {
+        name: 'fs/arches-service/acceptance',
+        files: acceptanceTests,
+        // The suites set `globals: true` in their vitest.config, and their dependencies are dev-only.
+        languageOptions: { globals: { ...globals.vitest } },
+        rules: { 'import-x/no-extraneous-dependencies': ['error', { devDependencies: true, includeTypes: false }] },
+      },
       ...json,
       ...guardrails,
       ...quality,

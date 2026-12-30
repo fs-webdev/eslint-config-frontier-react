@@ -23,7 +23,7 @@ Bump the version in `package.json` and add a CHANGELOG entry before merging; the
 ## Architecture
 
 - `src/configs/<layer>.ts`: each exports an array of flat config objects, each with a `name` (`fs/<layer>/...`) and `files`, so layers compose in any order. `base` first, `prettier` last.
-- `src/presets.ts`: `reactApp()`, `nodeService({ tests })`, `tooling()`.
+- `src/presets.ts`: `reactApp()`, `reactMonorepo()`, `viteApp()`, `nodeService({ tests })`, `archesService()`, `tooling()`.
 - `src/files.ts`: shared globs; `src/utils.ts`: `scope(layer, { files, ignores })` and `withPluginsEverywhere(name, layer)`, which every layer uses to register its plugins for all files (rules stay scoped), so consumers can set a layer's rules on any glob.
 - `src/index.ts`: exports `configs`, `presets`, `files`, `scope`, `prettierOptions`; default export is `reactApp()`.
 - `RULES.md`: why each rule was kept, dropped, changed or added. Update it with every rule change.
