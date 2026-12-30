@@ -16,7 +16,7 @@ import react, { jsxRuntime as automaticJsx } from './configs/react.js'
 import typescript from './configs/typescript.js'
 import typescriptGuardrails from './configs/typescript-guardrails.js'
 import vitest from './configs/vitest.js'
-import { CRA_IGNORES, NODE_TOOLING_FILES } from './files.js'
+import { CRA_IGNORES, CRA_SERVER_FILES, NODE_TOOLING_FILES } from './files.js'
 import { atLevel } from './levels.js'
 import { scope } from './utils.js'
 
@@ -52,7 +52,7 @@ function reactAppLayers({ jsxRuntime }) {
     ...react,
     ...(jsxRuntime === 'automatic' ? automaticJsx : []),
     ...lodash,
-    ...scope(node, { files: NODE_TOOLING_FILES }),
+    ...scope(node, { files: [...NODE_TOOLING_FILES, ...CRA_SERVER_FILES] }),
     ...scope(esx, { files: ['src/**'] }),
     ...jest,
     ...cypress,

@@ -60,3 +60,7 @@ export const DEFAULT_IGNORES = [
 // What @fs/react-scripts adds to an app that isn't the app's own code: CRA's service-worker registration boilerplate,
 // and the Cypress and Jest coverage `fr-test` writes (ESLint 9 doesn't read .gitignore).
 export const CRA_IGNORES = ['src/serviceWorker.{js,ts}', 'coverage-*/**', '.nyc_output/**']
+
+// The server side of a Frontier app, which runs in Node on Heroku: the root `index.js` that starts it, `server.js`, and
+// the `lib/` and `bin/` folders beside them. Root-level only: everything under `src/` runs in the browser.
+export const CRA_SERVER_FILES = ['index.{js,mjs,cjs}', 'server.{js,mjs,cjs}', 'lib/**', 'bin/**']

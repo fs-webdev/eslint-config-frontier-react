@@ -224,6 +224,12 @@ exports[`nodeService resolved rules > eslint.config.js 1`] = `
 
 `;
 
+exports[`nodeService resolved rules > lib/handler.js 1`] = `
+
+(same as src/index.js)
+
+`;
+
 exports[`nodeService resolved rules > package.json 1`] = `
 
 parser: json
@@ -245,6 +251,12 @@ exports[`nodeService resolved rules > scripts/build.js 1`] = `
 - sonarjs/no-commented-code
 - sonarjs/no-identical-functions
 - unicorn/consistent-function-scoping
+
+`;
+
+exports[`nodeService resolved rules > server.js 1`] = `
+
+(same as src/index.js)
 
 `;
 
@@ -1716,6 +1728,8 @@ reactApp eslint.config.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=1
 reactApp scripts/build.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=135 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
 reactApp cypress/plugins/index.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=135 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
 reactApp src/setupProxy.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=135 de-morgan=2 es-x=49 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp server.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=139 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=19 unicorn=14 you-dont-need-lodash-underscore=71
+reactApp lib/handler.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=139 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=19 unicorn=14 you-dont-need-lodash-underscore=71
 reactApp src/globals.d.ts: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=98 core=107 de-morgan=2 es-x=49 import-x=17 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=17 unicorn=13 you-dont-need-lodash-underscore=71
 reactApp test/login-spec.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=136 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
 reactApp tools/release.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=140 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=19 unicorn=14 you-dont-need-lodash-underscore=71
@@ -1746,6 +1760,8 @@ reactApp untyped eslint.config.js: @eslint-community/eslint-comments=7 @fs/zion=
 reactApp untyped scripts/build.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=136 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
 reactApp untyped cypress/plugins/index.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=136 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
 reactApp untyped src/setupProxy.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=136 de-morgan=2 es-x=49 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp untyped server.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=140 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=19 unicorn=14 you-dont-need-lodash-underscore=71
+reactApp untyped lib/handler.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=140 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=19 unicorn=14 you-dont-need-lodash-underscore=71
 reactApp untyped src/globals.d.ts: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=47 core=108 de-morgan=2 es-x=49 import-x=17 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
 reactApp untyped test/login-spec.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
 reactApp untyped tools/release.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=141 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=19 unicorn=14 you-dont-need-lodash-underscore=71
@@ -1776,6 +1792,8 @@ reactApp strict eslint.config.js: @eslint-community/eslint-comments=7 @fs/zion=1
 reactApp strict scripts/build.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=135 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
 reactApp strict cypress/plugins/index.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=135 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
 reactApp strict src/setupProxy.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=135 de-morgan=2 es-x=49 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp strict server.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=139 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=19 unicorn=14 you-dont-need-lodash-underscore=71
+reactApp strict lib/handler.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=139 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=19 unicorn=14 you-dont-need-lodash-underscore=71
 reactApp strict src/globals.d.ts: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=98 core=107 de-morgan=2 es-x=49 import-x=17 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=17 unicorn=13 you-dont-need-lodash-underscore=71
 reactApp strict test/login-spec.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=136 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
 reactApp strict tools/release.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=140 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=19 unicorn=14 you-dont-need-lodash-underscore=71
@@ -1806,6 +1824,8 @@ reactApp automatic JSX eslint.config.js: @eslint-community/eslint-comments=7 @fs
 reactApp automatic JSX scripts/build.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=135 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=33 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
 reactApp automatic JSX cypress/plugins/index.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=135 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=32 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
 reactApp automatic JSX src/setupProxy.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=135 de-morgan=2 es-x=49 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=33 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp automatic JSX server.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=139 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=33 regexp=60 sonarjs=19 unicorn=14 you-dont-need-lodash-underscore=71
+reactApp automatic JSX lib/handler.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=139 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=33 regexp=60 sonarjs=19 unicorn=14 you-dont-need-lodash-underscore=71
 reactApp automatic JSX src/globals.d.ts: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=98 core=107 de-morgan=2 es-x=49 import-x=17 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=33 regexp=60 sonarjs=17 unicorn=13 you-dont-need-lodash-underscore=71
 reactApp automatic JSX test/login-spec.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=136 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=33 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
 reactApp automatic JSX tools/release.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=140 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=33 regexp=60 sonarjs=19 unicorn=14 you-dont-need-lodash-underscore=71
@@ -1836,6 +1856,8 @@ reactMonorepo packages/widget/eslint.config.js: @eslint-community/eslint-comment
 reactMonorepo packages/widget/scripts/build.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=139 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=19 unicorn=14 you-dont-need-lodash-underscore=71
 reactMonorepo packages/widget/cypress/plugins/index.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=139 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=19 unicorn=14 you-dont-need-lodash-underscore=71
 reactMonorepo packages/widget/src/setupProxy.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=135 de-morgan=2 es-x=49 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
+reactMonorepo packages/widget/server.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=140 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=19 unicorn=14 you-dont-need-lodash-underscore=71
+reactMonorepo packages/widget/lib/handler.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=140 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=19 unicorn=14 you-dont-need-lodash-underscore=71
 reactMonorepo packages/widget/src/globals.d.ts: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=98 core=107 de-morgan=2 es-x=49 import-x=17 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=17 unicorn=13 you-dont-need-lodash-underscore=71
 reactMonorepo packages/widget/test/login-spec.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=140 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=19 unicorn=14 you-dont-need-lodash-underscore=71
 reactMonorepo packages/widget/tools/release.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=140 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=19 unicorn=14 you-dont-need-lodash-underscore=71
@@ -1866,6 +1888,8 @@ viteApp eslint.config.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=13
 viteApp scripts/build.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=135 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=33 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
 viteApp cypress/plugins/index.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=135 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=32 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
 viteApp src/setupProxy.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=135 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=33 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
+viteApp server.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=140 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=33 regexp=60 sonarjs=19 unicorn=14 you-dont-need-lodash-underscore=71
+viteApp lib/handler.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=140 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=33 regexp=60 sonarjs=19 unicorn=14 you-dont-need-lodash-underscore=71
 viteApp src/globals.d.ts: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=98 core=107 de-morgan=2 import-x=17 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=33 regexp=60 sonarjs=17 unicorn=13 you-dont-need-lodash-underscore=71
 viteApp test/login-spec.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=136 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=33 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
 viteApp tools/release.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=140 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=33 regexp=60 sonarjs=19 unicorn=14 you-dont-need-lodash-underscore=71
@@ -1896,6 +1920,8 @@ nodeService eslint.config.js: @eslint-community/eslint-comments=7 core=135 de-mo
 nodeService scripts/build.js: @eslint-community/eslint-comments=7 core=135 de-morgan=2 import-x=18 regexp=60 sonarjs=16 unicorn=13
 nodeService cypress/plugins/index.js: @eslint-community/eslint-comments=7 core=135 de-morgan=2 import-x=18 regexp=60 sonarjs=16 unicorn=13
 nodeService src/setupProxy.js: @eslint-community/eslint-comments=7 core=135 de-morgan=2 import-x=18 regexp=60 sonarjs=16 unicorn=13
+nodeService server.js: @eslint-community/eslint-comments=7 core=139 de-morgan=2 import-x=18 regexp=60 sonarjs=19 unicorn=14
+nodeService lib/handler.js: @eslint-community/eslint-comments=7 core=139 de-morgan=2 import-x=18 regexp=60 sonarjs=19 unicorn=14
 nodeService src/globals.d.ts: @eslint-community/eslint-comments=7 @typescript-eslint=98 core=106 de-morgan=2 import-x=16 regexp=60 sonarjs=17 unicorn=13
 nodeService test/login-spec.js: @eslint-community/eslint-comments=7 core=135 de-morgan=2 import-x=18 regexp=60 sonarjs=16 unicorn=13
 nodeService tools/release.js: @eslint-community/eslint-comments=7 core=139 de-morgan=2 import-x=18 regexp=60 sonarjs=19 unicorn=14
@@ -1926,6 +1952,8 @@ tooling eslint.config.js: @eslint-community/eslint-comments=6 core=137 import-x=
 tooling scripts/build.js: @eslint-community/eslint-comments=6 core=137 import-x=18
 tooling cypress/plugins/index.js: @eslint-community/eslint-comments=6 core=137 import-x=18
 tooling src/setupProxy.js: @eslint-community/eslint-comments=6 core=137 import-x=18
+tooling server.js: @eslint-community/eslint-comments=6 core=137 import-x=18
+tooling lib/handler.js: @eslint-community/eslint-comments=6 core=137 import-x=18
 tooling src/globals.d.ts: @eslint-community/eslint-comments=6 core=137 import-x=18
 tooling test/login-spec.js: @eslint-community/eslint-comments=6 core=137 import-x=18
 tooling tools/release.js: @eslint-community/eslint-comments=6 core=137 import-x=18
@@ -2494,6 +2522,62 @@ globals: browser node
 
 `;
 
+exports[`reactApp automatic JSX resolved rules > lib/handler.js 1`] = `
+
+globals: browser node
+- es-x/no-array-prototype-findlast-findlastindex
+- es-x/no-array-prototype-tosorted
+- es-x/no-array-prototype-tospliced
+- es-x/no-array-prototype-with
+- es-x/no-arraybuffer-prototype-transfer
+- es-x/no-atomics-waitasync
+- es-x/no-dataview-prototype-getfloat16-setfloat16
+- es-x/no-dynamic-import-options
+- es-x/no-float16array
+- es-x/no-hashbang
+- es-x/no-import-attributes
+- es-x/no-intl-durationformat
+- es-x/no-intl-numberformat-prototype-formatrange
+- es-x/no-intl-numberformat-prototype-formatrangetoparts
+- es-x/no-intl-pluralrules-prototype-selectrange
+- es-x/no-iterator
+- es-x/no-iterator-prototype-drop
+- es-x/no-iterator-prototype-every
+- es-x/no-iterator-prototype-filter
+- es-x/no-iterator-prototype-find
+- es-x/no-iterator-prototype-flatmap
+- es-x/no-iterator-prototype-foreach
+- es-x/no-iterator-prototype-map
+- es-x/no-iterator-prototype-reduce
+- es-x/no-iterator-prototype-some
+- es-x/no-iterator-prototype-take
+- es-x/no-iterator-prototype-toarray
+- es-x/no-json-modules
+- es-x/no-map-groupby
+- es-x/no-math-f16round
+- es-x/no-object-groupby
+- es-x/no-promise-try
+- es-x/no-promise-withresolvers
+- es-x/no-regexp-duplicate-named-capturing-groups
+- es-x/no-regexp-escape
+- es-x/no-regexp-modifiers
+- es-x/no-regexp-unicode-property-escapes-2023
+- es-x/no-regexp-v-flag
+- es-x/no-resizable-and-growable-arraybuffers
+- es-x/no-set-prototype-difference
+- es-x/no-set-prototype-intersection
+- es-x/no-set-prototype-isdisjointfrom
+- es-x/no-set-prototype-issubsetof
+- es-x/no-set-prototype-issupersetof
+- es-x/no-set-prototype-symmetricdifference
+- es-x/no-set-prototype-union
+- es-x/no-string-prototype-iswellformed
+- es-x/no-string-prototype-towellformed
+- es-x/no-trailing-dynamic-import-commas
+- no-console
+
+`;
+
 exports[`reactApp automatic JSX resolved rules > package.json 1`] = `
 
 parser: json
@@ -2566,6 +2650,62 @@ globals: browser node
 - sonarjs/no-commented-code
 - sonarjs/no-identical-functions
 - unicorn/consistent-function-scoping
+
+`;
+
+exports[`reactApp automatic JSX resolved rules > server.js 1`] = `
+
+globals: browser node
+- es-x/no-array-prototype-findlast-findlastindex
+- es-x/no-array-prototype-tosorted
+- es-x/no-array-prototype-tospliced
+- es-x/no-array-prototype-with
+- es-x/no-arraybuffer-prototype-transfer
+- es-x/no-atomics-waitasync
+- es-x/no-dataview-prototype-getfloat16-setfloat16
+- es-x/no-dynamic-import-options
+- es-x/no-float16array
+- es-x/no-hashbang
+- es-x/no-import-attributes
+- es-x/no-intl-durationformat
+- es-x/no-intl-numberformat-prototype-formatrange
+- es-x/no-intl-numberformat-prototype-formatrangetoparts
+- es-x/no-intl-pluralrules-prototype-selectrange
+- es-x/no-iterator
+- es-x/no-iterator-prototype-drop
+- es-x/no-iterator-prototype-every
+- es-x/no-iterator-prototype-filter
+- es-x/no-iterator-prototype-find
+- es-x/no-iterator-prototype-flatmap
+- es-x/no-iterator-prototype-foreach
+- es-x/no-iterator-prototype-map
+- es-x/no-iterator-prototype-reduce
+- es-x/no-iterator-prototype-some
+- es-x/no-iterator-prototype-take
+- es-x/no-iterator-prototype-toarray
+- es-x/no-json-modules
+- es-x/no-map-groupby
+- es-x/no-math-f16round
+- es-x/no-object-groupby
+- es-x/no-promise-try
+- es-x/no-promise-withresolvers
+- es-x/no-regexp-duplicate-named-capturing-groups
+- es-x/no-regexp-escape
+- es-x/no-regexp-modifiers
+- es-x/no-regexp-unicode-property-escapes-2023
+- es-x/no-regexp-v-flag
+- es-x/no-resizable-and-growable-arraybuffers
+- es-x/no-set-prototype-difference
+- es-x/no-set-prototype-intersection
+- es-x/no-set-prototype-isdisjointfrom
+- es-x/no-set-prototype-issubsetof
+- es-x/no-set-prototype-issupersetof
+- es-x/no-set-prototype-symmetricdifference
+- es-x/no-set-prototype-union
+- es-x/no-string-prototype-iswellformed
+- es-x/no-string-prototype-towellformed
+- es-x/no-trailing-dynamic-import-commas
+- no-console
 
 `;
 
@@ -5125,6 +5265,62 @@ globals: browser node
 
 `;
 
+exports[`reactApp resolved rules > lib/handler.js 1`] = `
+
+globals: browser node
+- es-x/no-array-prototype-findlast-findlastindex
+- es-x/no-array-prototype-tosorted
+- es-x/no-array-prototype-tospliced
+- es-x/no-array-prototype-with
+- es-x/no-arraybuffer-prototype-transfer
+- es-x/no-atomics-waitasync
+- es-x/no-dataview-prototype-getfloat16-setfloat16
+- es-x/no-dynamic-import-options
+- es-x/no-float16array
+- es-x/no-hashbang
+- es-x/no-import-attributes
+- es-x/no-intl-durationformat
+- es-x/no-intl-numberformat-prototype-formatrange
+- es-x/no-intl-numberformat-prototype-formatrangetoparts
+- es-x/no-intl-pluralrules-prototype-selectrange
+- es-x/no-iterator
+- es-x/no-iterator-prototype-drop
+- es-x/no-iterator-prototype-every
+- es-x/no-iterator-prototype-filter
+- es-x/no-iterator-prototype-find
+- es-x/no-iterator-prototype-flatmap
+- es-x/no-iterator-prototype-foreach
+- es-x/no-iterator-prototype-map
+- es-x/no-iterator-prototype-reduce
+- es-x/no-iterator-prototype-some
+- es-x/no-iterator-prototype-take
+- es-x/no-iterator-prototype-toarray
+- es-x/no-json-modules
+- es-x/no-map-groupby
+- es-x/no-math-f16round
+- es-x/no-object-groupby
+- es-x/no-promise-try
+- es-x/no-promise-withresolvers
+- es-x/no-regexp-duplicate-named-capturing-groups
+- es-x/no-regexp-escape
+- es-x/no-regexp-modifiers
+- es-x/no-regexp-unicode-property-escapes-2023
+- es-x/no-regexp-v-flag
+- es-x/no-resizable-and-growable-arraybuffers
+- es-x/no-set-prototype-difference
+- es-x/no-set-prototype-intersection
+- es-x/no-set-prototype-isdisjointfrom
+- es-x/no-set-prototype-issubsetof
+- es-x/no-set-prototype-issupersetof
+- es-x/no-set-prototype-symmetricdifference
+- es-x/no-set-prototype-union
+- es-x/no-string-prototype-iswellformed
+- es-x/no-string-prototype-towellformed
+- es-x/no-trailing-dynamic-import-commas
+- no-console
+
+`;
+
 exports[`reactApp resolved rules > package.json 1`] = `
 
 parser: json
@@ -5197,6 +5393,62 @@ globals: browser node
 - sonarjs/no-commented-code
 - sonarjs/no-identical-functions
 - unicorn/consistent-function-scoping
+
+`;
+
+exports[`reactApp resolved rules > server.js 1`] = `
+
+globals: browser node
+- es-x/no-array-prototype-findlast-findlastindex
+- es-x/no-array-prototype-tosorted
+- es-x/no-array-prototype-tospliced
+- es-x/no-array-prototype-with
+- es-x/no-arraybuffer-prototype-transfer
+- es-x/no-atomics-waitasync
+- es-x/no-dataview-prototype-getfloat16-setfloat16
+- es-x/no-dynamic-import-options
+- es-x/no-float16array
+- es-x/no-hashbang
+- es-x/no-import-attributes
+- es-x/no-intl-durationformat
+- es-x/no-intl-numberformat-prototype-formatrange
+- es-x/no-intl-numberformat-prototype-formatrangetoparts
+- es-x/no-intl-pluralrules-prototype-selectrange
+- es-x/no-iterator
+- es-x/no-iterator-prototype-drop
+- es-x/no-iterator-prototype-every
+- es-x/no-iterator-prototype-filter
+- es-x/no-iterator-prototype-find
+- es-x/no-iterator-prototype-flatmap
+- es-x/no-iterator-prototype-foreach
+- es-x/no-iterator-prototype-map
+- es-x/no-iterator-prototype-reduce
+- es-x/no-iterator-prototype-some
+- es-x/no-iterator-prototype-take
+- es-x/no-iterator-prototype-toarray
+- es-x/no-json-modules
+- es-x/no-map-groupby
+- es-x/no-math-f16round
+- es-x/no-object-groupby
+- es-x/no-promise-try
+- es-x/no-promise-withresolvers
+- es-x/no-regexp-duplicate-named-capturing-groups
+- es-x/no-regexp-escape
+- es-x/no-regexp-modifiers
+- es-x/no-regexp-unicode-property-escapes-2023
+- es-x/no-regexp-v-flag
+- es-x/no-resizable-and-growable-arraybuffers
+- es-x/no-set-prototype-difference
+- es-x/no-set-prototype-intersection
+- es-x/no-set-prototype-isdisjointfrom
+- es-x/no-set-prototype-issubsetof
+- es-x/no-set-prototype-issupersetof
+- es-x/no-set-prototype-symmetricdifference
+- es-x/no-set-prototype-union
+- es-x/no-string-prototype-iswellformed
+- es-x/no-string-prototype-towellformed
+- es-x/no-trailing-dynamic-import-commas
+- no-console
 
 `;
 
@@ -7747,6 +7999,62 @@ globals: browser node
 
 `;
 
+exports[`reactApp strict resolved rules > lib/handler.js 1`] = `
+
+globals: browser node
+- es-x/no-array-prototype-findlast-findlastindex
+- es-x/no-array-prototype-tosorted
+- es-x/no-array-prototype-tospliced
+- es-x/no-array-prototype-with
+- es-x/no-arraybuffer-prototype-transfer
+- es-x/no-atomics-waitasync
+- es-x/no-dataview-prototype-getfloat16-setfloat16
+- es-x/no-dynamic-import-options
+- es-x/no-float16array
+- es-x/no-hashbang
+- es-x/no-import-attributes
+- es-x/no-intl-durationformat
+- es-x/no-intl-numberformat-prototype-formatrange
+- es-x/no-intl-numberformat-prototype-formatrangetoparts
+- es-x/no-intl-pluralrules-prototype-selectrange
+- es-x/no-iterator
+- es-x/no-iterator-prototype-drop
+- es-x/no-iterator-prototype-every
+- es-x/no-iterator-prototype-filter
+- es-x/no-iterator-prototype-find
+- es-x/no-iterator-prototype-flatmap
+- es-x/no-iterator-prototype-foreach
+- es-x/no-iterator-prototype-map
+- es-x/no-iterator-prototype-reduce
+- es-x/no-iterator-prototype-some
+- es-x/no-iterator-prototype-take
+- es-x/no-iterator-prototype-toarray
+- es-x/no-json-modules
+- es-x/no-map-groupby
+- es-x/no-math-f16round
+- es-x/no-object-groupby
+- es-x/no-promise-try
+- es-x/no-promise-withresolvers
+- es-x/no-regexp-duplicate-named-capturing-groups
+- es-x/no-regexp-escape
+- es-x/no-regexp-modifiers
+- es-x/no-regexp-unicode-property-escapes-2023
+- es-x/no-regexp-v-flag
+- es-x/no-resizable-and-growable-arraybuffers
+- es-x/no-set-prototype-difference
+- es-x/no-set-prototype-intersection
+- es-x/no-set-prototype-isdisjointfrom
+- es-x/no-set-prototype-issubsetof
+- es-x/no-set-prototype-issupersetof
+- es-x/no-set-prototype-symmetricdifference
+- es-x/no-set-prototype-union
+- es-x/no-string-prototype-iswellformed
+- es-x/no-string-prototype-towellformed
+- es-x/no-trailing-dynamic-import-commas
+- no-console
+
+`;
+
 exports[`reactApp strict resolved rules > package.json 1`] = `
 
 parser: json
@@ -7819,6 +8127,62 @@ globals: browser node
 - sonarjs/no-commented-code
 - sonarjs/no-identical-functions
 - unicorn/consistent-function-scoping
+
+`;
+
+exports[`reactApp strict resolved rules > server.js 1`] = `
+
+globals: browser node
+- es-x/no-array-prototype-findlast-findlastindex
+- es-x/no-array-prototype-tosorted
+- es-x/no-array-prototype-tospliced
+- es-x/no-array-prototype-with
+- es-x/no-arraybuffer-prototype-transfer
+- es-x/no-atomics-waitasync
+- es-x/no-dataview-prototype-getfloat16-setfloat16
+- es-x/no-dynamic-import-options
+- es-x/no-float16array
+- es-x/no-hashbang
+- es-x/no-import-attributes
+- es-x/no-intl-durationformat
+- es-x/no-intl-numberformat-prototype-formatrange
+- es-x/no-intl-numberformat-prototype-formatrangetoparts
+- es-x/no-intl-pluralrules-prototype-selectrange
+- es-x/no-iterator
+- es-x/no-iterator-prototype-drop
+- es-x/no-iterator-prototype-every
+- es-x/no-iterator-prototype-filter
+- es-x/no-iterator-prototype-find
+- es-x/no-iterator-prototype-flatmap
+- es-x/no-iterator-prototype-foreach
+- es-x/no-iterator-prototype-map
+- es-x/no-iterator-prototype-reduce
+- es-x/no-iterator-prototype-some
+- es-x/no-iterator-prototype-take
+- es-x/no-iterator-prototype-toarray
+- es-x/no-json-modules
+- es-x/no-map-groupby
+- es-x/no-math-f16round
+- es-x/no-object-groupby
+- es-x/no-promise-try
+- es-x/no-promise-withresolvers
+- es-x/no-regexp-duplicate-named-capturing-groups
+- es-x/no-regexp-escape
+- es-x/no-regexp-modifiers
+- es-x/no-regexp-unicode-property-escapes-2023
+- es-x/no-regexp-v-flag
+- es-x/no-resizable-and-growable-arraybuffers
+- es-x/no-set-prototype-difference
+- es-x/no-set-prototype-intersection
+- es-x/no-set-prototype-isdisjointfrom
+- es-x/no-set-prototype-issubsetof
+- es-x/no-set-prototype-issupersetof
+- es-x/no-set-prototype-symmetricdifference
+- es-x/no-set-prototype-union
+- es-x/no-string-prototype-iswellformed
+- es-x/no-string-prototype-towellformed
+- es-x/no-trailing-dynamic-import-commas
+- no-console
 
 `;
 
@@ -10317,6 +10681,62 @@ globals: browser node
 
 `;
 
+exports[`reactApp untyped resolved rules > lib/handler.js 1`] = `
+
+globals: browser node
+- es-x/no-array-prototype-findlast-findlastindex
+- es-x/no-array-prototype-tosorted
+- es-x/no-array-prototype-tospliced
+- es-x/no-array-prototype-with
+- es-x/no-arraybuffer-prototype-transfer
+- es-x/no-atomics-waitasync
+- es-x/no-dataview-prototype-getfloat16-setfloat16
+- es-x/no-dynamic-import-options
+- es-x/no-float16array
+- es-x/no-hashbang
+- es-x/no-import-attributes
+- es-x/no-intl-durationformat
+- es-x/no-intl-numberformat-prototype-formatrange
+- es-x/no-intl-numberformat-prototype-formatrangetoparts
+- es-x/no-intl-pluralrules-prototype-selectrange
+- es-x/no-iterator
+- es-x/no-iterator-prototype-drop
+- es-x/no-iterator-prototype-every
+- es-x/no-iterator-prototype-filter
+- es-x/no-iterator-prototype-find
+- es-x/no-iterator-prototype-flatmap
+- es-x/no-iterator-prototype-foreach
+- es-x/no-iterator-prototype-map
+- es-x/no-iterator-prototype-reduce
+- es-x/no-iterator-prototype-some
+- es-x/no-iterator-prototype-take
+- es-x/no-iterator-prototype-toarray
+- es-x/no-json-modules
+- es-x/no-map-groupby
+- es-x/no-math-f16round
+- es-x/no-object-groupby
+- es-x/no-promise-try
+- es-x/no-promise-withresolvers
+- es-x/no-regexp-duplicate-named-capturing-groups
+- es-x/no-regexp-escape
+- es-x/no-regexp-modifiers
+- es-x/no-regexp-unicode-property-escapes-2023
+- es-x/no-regexp-v-flag
+- es-x/no-resizable-and-growable-arraybuffers
+- es-x/no-set-prototype-difference
+- es-x/no-set-prototype-intersection
+- es-x/no-set-prototype-isdisjointfrom
+- es-x/no-set-prototype-issubsetof
+- es-x/no-set-prototype-issupersetof
+- es-x/no-set-prototype-symmetricdifference
+- es-x/no-set-prototype-union
+- es-x/no-string-prototype-iswellformed
+- es-x/no-string-prototype-towellformed
+- es-x/no-trailing-dynamic-import-commas
+- no-console
+
+`;
+
 exports[`reactApp untyped resolved rules > package.json 1`] = `
 
 parser: json
@@ -10389,6 +10809,62 @@ globals: browser node
 - sonarjs/no-commented-code
 - sonarjs/no-identical-functions
 - unicorn/consistent-function-scoping
+
+`;
+
+exports[`reactApp untyped resolved rules > server.js 1`] = `
+
+globals: browser node
+- es-x/no-array-prototype-findlast-findlastindex
+- es-x/no-array-prototype-tosorted
+- es-x/no-array-prototype-tospliced
+- es-x/no-array-prototype-with
+- es-x/no-arraybuffer-prototype-transfer
+- es-x/no-atomics-waitasync
+- es-x/no-dataview-prototype-getfloat16-setfloat16
+- es-x/no-dynamic-import-options
+- es-x/no-float16array
+- es-x/no-hashbang
+- es-x/no-import-attributes
+- es-x/no-intl-durationformat
+- es-x/no-intl-numberformat-prototype-formatrange
+- es-x/no-intl-numberformat-prototype-formatrangetoparts
+- es-x/no-intl-pluralrules-prototype-selectrange
+- es-x/no-iterator
+- es-x/no-iterator-prototype-drop
+- es-x/no-iterator-prototype-every
+- es-x/no-iterator-prototype-filter
+- es-x/no-iterator-prototype-find
+- es-x/no-iterator-prototype-flatmap
+- es-x/no-iterator-prototype-foreach
+- es-x/no-iterator-prototype-map
+- es-x/no-iterator-prototype-reduce
+- es-x/no-iterator-prototype-some
+- es-x/no-iterator-prototype-take
+- es-x/no-iterator-prototype-toarray
+- es-x/no-json-modules
+- es-x/no-map-groupby
+- es-x/no-math-f16round
+- es-x/no-object-groupby
+- es-x/no-promise-try
+- es-x/no-promise-withresolvers
+- es-x/no-regexp-duplicate-named-capturing-groups
+- es-x/no-regexp-escape
+- es-x/no-regexp-modifiers
+- es-x/no-regexp-unicode-property-escapes-2023
+- es-x/no-regexp-v-flag
+- es-x/no-resizable-and-growable-arraybuffers
+- es-x/no-set-prototype-difference
+- es-x/no-set-prototype-intersection
+- es-x/no-set-prototype-isdisjointfrom
+- es-x/no-set-prototype-issubsetof
+- es-x/no-set-prototype-issupersetof
+- es-x/no-set-prototype-symmetricdifference
+- es-x/no-set-prototype-union
+- es-x/no-string-prototype-iswellformed
+- es-x/no-string-prototype-towellformed
+- es-x/no-trailing-dynamic-import-commas
+- no-console
 
 `;
 
@@ -12544,6 +13020,60 @@ globals: browser node
 
 `;
 
+exports[`reactMonorepo resolved rules > packages/widget/lib/handler.js 1`] = `
+
+- es-x/no-array-prototype-findlast-findlastindex
+- es-x/no-array-prototype-tosorted
+- es-x/no-array-prototype-tospliced
+- es-x/no-array-prototype-with
+- es-x/no-arraybuffer-prototype-transfer
+- es-x/no-atomics-waitasync
+- es-x/no-dataview-prototype-getfloat16-setfloat16
+- es-x/no-dynamic-import-options
+- es-x/no-float16array
+- es-x/no-hashbang
+- es-x/no-import-attributes
+- es-x/no-intl-durationformat
+- es-x/no-intl-numberformat-prototype-formatrange
+- es-x/no-intl-numberformat-prototype-formatrangetoparts
+- es-x/no-intl-pluralrules-prototype-selectrange
+- es-x/no-iterator
+- es-x/no-iterator-prototype-drop
+- es-x/no-iterator-prototype-every
+- es-x/no-iterator-prototype-filter
+- es-x/no-iterator-prototype-find
+- es-x/no-iterator-prototype-flatmap
+- es-x/no-iterator-prototype-foreach
+- es-x/no-iterator-prototype-map
+- es-x/no-iterator-prototype-reduce
+- es-x/no-iterator-prototype-some
+- es-x/no-iterator-prototype-take
+- es-x/no-iterator-prototype-toarray
+- es-x/no-json-modules
+- es-x/no-map-groupby
+- es-x/no-math-f16round
+- es-x/no-object-groupby
+- es-x/no-promise-try
+- es-x/no-promise-withresolvers
+- es-x/no-regexp-duplicate-named-capturing-groups
+- es-x/no-regexp-escape
+- es-x/no-regexp-modifiers
+- es-x/no-regexp-unicode-property-escapes-2023
+- es-x/no-regexp-v-flag
+- es-x/no-resizable-and-growable-arraybuffers
+- es-x/no-set-prototype-difference
+- es-x/no-set-prototype-intersection
+- es-x/no-set-prototype-isdisjointfrom
+- es-x/no-set-prototype-issubsetof
+- es-x/no-set-prototype-issupersetof
+- es-x/no-set-prototype-symmetricdifference
+- es-x/no-set-prototype-union
+- es-x/no-string-prototype-iswellformed
+- es-x/no-string-prototype-towellformed
+- es-x/no-trailing-dynamic-import-commas
+
+`;
+
 exports[`reactMonorepo resolved rules > packages/widget/package.json 1`] = `
 
 parser: json
@@ -12610,6 +13140,60 @@ globals: browser node
 - es-x/no-trailing-dynamic-import-commas
 ~ import-x/no-extraneous-dependencies = error [{"devDependencies":true,"packageDir":["<fixtures>/packages/widget","<fixtures>"],"includeTypes":true}]
 - no-console
+
+`;
+
+exports[`reactMonorepo resolved rules > packages/widget/server.js 1`] = `
+
+- es-x/no-array-prototype-findlast-findlastindex
+- es-x/no-array-prototype-tosorted
+- es-x/no-array-prototype-tospliced
+- es-x/no-array-prototype-with
+- es-x/no-arraybuffer-prototype-transfer
+- es-x/no-atomics-waitasync
+- es-x/no-dataview-prototype-getfloat16-setfloat16
+- es-x/no-dynamic-import-options
+- es-x/no-float16array
+- es-x/no-hashbang
+- es-x/no-import-attributes
+- es-x/no-intl-durationformat
+- es-x/no-intl-numberformat-prototype-formatrange
+- es-x/no-intl-numberformat-prototype-formatrangetoparts
+- es-x/no-intl-pluralrules-prototype-selectrange
+- es-x/no-iterator
+- es-x/no-iterator-prototype-drop
+- es-x/no-iterator-prototype-every
+- es-x/no-iterator-prototype-filter
+- es-x/no-iterator-prototype-find
+- es-x/no-iterator-prototype-flatmap
+- es-x/no-iterator-prototype-foreach
+- es-x/no-iterator-prototype-map
+- es-x/no-iterator-prototype-reduce
+- es-x/no-iterator-prototype-some
+- es-x/no-iterator-prototype-take
+- es-x/no-iterator-prototype-toarray
+- es-x/no-json-modules
+- es-x/no-map-groupby
+- es-x/no-math-f16round
+- es-x/no-object-groupby
+- es-x/no-promise-try
+- es-x/no-promise-withresolvers
+- es-x/no-regexp-duplicate-named-capturing-groups
+- es-x/no-regexp-escape
+- es-x/no-regexp-modifiers
+- es-x/no-regexp-unicode-property-escapes-2023
+- es-x/no-regexp-v-flag
+- es-x/no-resizable-and-growable-arraybuffers
+- es-x/no-set-prototype-difference
+- es-x/no-set-prototype-intersection
+- es-x/no-set-prototype-isdisjointfrom
+- es-x/no-set-prototype-issubsetof
+- es-x/no-set-prototype-issupersetof
+- es-x/no-set-prototype-symmetricdifference
+- es-x/no-set-prototype-union
+- es-x/no-string-prototype-iswellformed
+- es-x/no-string-prototype-towellformed
+- es-x/no-trailing-dynamic-import-commas
 
 `;
 
@@ -14661,6 +15245,12 @@ exports[`tooling resolved rules > eslint.config.js 1`] = `
 
 `;
 
+exports[`tooling resolved rules > lib/handler.js 1`] = `
+
+(same as src/index.js)
+
+`;
+
 exports[`tooling resolved rules > package.json 1`] = `
 
 parser: json
@@ -14673,6 +15263,12 @@ json/no-unsafe-values = error
 `;
 
 exports[`tooling resolved rules > scripts/build.js 1`] = `
+
+(same as src/index.js)
+
+`;
+
+exports[`tooling resolved rules > server.js 1`] = `
 
 (same as src/index.js)
 
@@ -15200,6 +15796,12 @@ globals: browser node
 
 `;
 
+exports[`viteApp resolved rules > lib/handler.js 1`] = `
+
+(same as src/index.js)
+
+`;
+
 exports[`viteApp resolved rules > package.json 1`] = `
 
 parser: json
@@ -15223,6 +15825,12 @@ globals: browser node
 - sonarjs/no-commented-code
 - sonarjs/no-identical-functions
 - unicorn/consistent-function-scoping
+
+`;
+
+exports[`viteApp resolved rules > server.js 1`] = `
+
+(same as src/index.js)
 
 `;
 
