@@ -53,7 +53,7 @@ export default withPluginsEverywhere('fs/react', [
       'react/jsx-no-constructed-context-values': 'error',
       'react/jsx-no-script-url': 'error',
       'react/jsx-no-useless-fragment': ['error', { allowExpressions: true }],
-      'react/jsx-pascal-case': 'error',
+      'react/jsx-pascal-case': ['error', { allowAllCaps: true }],
       'react/no-array-index-key': 'warn',
       'react/no-danger': 'warn',
       'react/no-invalid-html-attribute': 'error',
@@ -62,6 +62,27 @@ export default withPluginsEverywhere('fs/react', [
       'react/self-closing-comp': 'error',
 
       'jsx-a11y/label-has-associated-control': ['error', { assert: 'either' }],
+      // airbnb's options. A component's `autoFocus` (a dialog moving focus in as it opens) isn't the DOM attribute.
+      'jsx-a11y/no-autofocus': ['error', { ignoreNonDOM: true }],
+      // Only click and key handlers make an element interactive; hover, focus and drag handlers don't.
+      'jsx-a11y/no-static-element-interactions': [
+        'error',
+        { handlers: ['onClick', 'onMouseDown', 'onMouseUp', 'onKeyPress', 'onKeyDown', 'onKeyUp'] },
+      ],
+      'jsx-a11y/no-noninteractive-element-interactions': [
+        'error',
+        { handlers: ['onClick', 'onMouseDown', 'onMouseUp', 'onKeyPress', 'onKeyDown', 'onKeyUp'] },
+      ],
+      'jsx-a11y/no-noninteractive-element-to-interactive-role': [
+        'error',
+        {
+          ul: ['listbox', 'menu', 'menubar', 'radiogroup', 'tablist', 'tree', 'treegrid'],
+          ol: ['listbox', 'menu', 'menubar', 'radiogroup', 'tablist', 'tree', 'treegrid'],
+          li: ['menuitem', 'option', 'row', 'tab', 'treeitem'],
+          table: ['grid'],
+          td: ['gridcell'],
+        },
+      ],
 
       '@fs/zion/logical-over-directional': 'warn',
 

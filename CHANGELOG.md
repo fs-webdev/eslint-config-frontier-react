@@ -18,6 +18,8 @@
 - `package-lock.json` is committed, for reproducible CI. It doesn't change what consumers install.
 - TypeScript: `@typescript-eslint/no-unused-expressions` allows short-circuits and ternaries, and
   `@typescript-eslint/unified-signatures` and `no-unnecessary-type-annotations` are off. See RULES.md.
+- React: `react/jsx-pascal-case`, `jsx-a11y/no-autofocus` and the jsx-a11y interaction rules keep airbnb's options.
+- Cypress: `mocha/no-exports` is off in `cypress/support/`, where helper modules export on purpose.
 
 ## 11.8.0 - 2026-09-09
 

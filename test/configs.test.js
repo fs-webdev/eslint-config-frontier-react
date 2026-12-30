@@ -101,10 +101,7 @@ describe('reactApp preset', () => {
 
   it('lints a component with type-aware, hooks and React rules', async () => {
     const fired = await lint(config, 'src/Greeting.tsx')
-    for (const rule of [
-      'react-hooks/exhaustive-deps',
-      '@typescript-eslint/no-floating-promises',
-    ]) {
+    for (const rule of ['react-hooks/exhaustive-deps', '@typescript-eslint/no-floating-promises']) {
       assert.ok(fired.has(rule), `expected ${rule} in ${[...fired].join(', ')}`)
     }
   })

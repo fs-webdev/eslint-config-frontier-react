@@ -46,6 +46,7 @@ reference). Measured against tree-person-r9's resolved config on 2026-12-22.
 | `@typescript-eslint/no-confusing-void-expression` | typescript-eslint `strict`: no void expression as a value | `ignoreArrowShorthand` | `onClick={() => setOpen(true)}` returns the setter's `void` on purpose |
 | `consistent-return` | error | `@typescript-eslint/consistent-return` in TypeScript files | Knows `void` and `Promise<void>` returns; still checked when tsconfig lacks `noImplicitReturns` (not part of `strict`) |
 | `import-x/order` | airbnb groups | built-ins, packages and internal in one group | Keeps the order rule without fights over grouping |
+| `mocha/no-exports` | every file in `cypress/` | off in `cypress/support/` | Support files are helper modules that exist to export; only specs shouldn't (zion trial: 8) |
 
 ## Added
 
@@ -61,16 +62,21 @@ reference). Measured against tree-person-r9's resolved config on 2026-12-22.
 | `jsx-a11y/autocomplete-valid` | jsx-a11y strict | Valid `autocomplete` values |
 | `no-restricted-globals` with confusing browser globals | airbnb, kept | `name`, `event`, `status` silently resolve to `window` |
 
+The `lodash` layer keeps 11.x's `dont-need-lodash` rules as they were: the plugin's `compatible` set, minus the
+replacements that have no native equivalent or a worse one (`chunk`, `debounce`, `throttle`, `groupBy`, `sortBy`, ...)
+and `cloneDeep`, since `structuredClone` isn't in every supported browser.
+
 ## Kept from airbnb with airbnb's options
 
 These rules keep the options airbnb gave them in 11.x; without them, the zion trial reported code that is fine.
 
 | Rule | Option | Why |
 | --- | --- | --- |
+| `react/jsx-pascal-case` | `allowAllCaps: true` | Components named for an acronym (`SEO`, `FAQ`, `ICU`) are fine (zion trial: 6) |
+| `jsx-a11y/no-autofocus` | `ignoreNonDOM: true` | On a component, `autoFocus` usually moves focus into a dialog as it opens, as WAI-ARIA asks; only the DOM attribute is checked (zion trial: 32, all components) |
+| `jsx-a11y/no-static-element-interactions`, `no-noninteractive-element-interactions` | `handlers`: click, mouse-down/up and key handlers | jsx-a11y's own default also counts hover, focus and drag handlers, so drop zones and hover highlights were reported (zion trial: 15 across these and the next) |
+| `jsx-a11y/no-noninteractive-element-to-interactive-role` | airbnb's map (`ul`/`ol` → listbox, menu, tablist…, `li` → menuitem, option, tab…, `table` → grid, `td` → gridcell) | An `li role="menuitem"` is how a menu is built |
 | `prefer-const` | `ignoreReadBeforeAssign: true` | `let timer` declared first, read in a closure (`clearTimeout(timer)`) and assigned later can't become `const` without reordering (zion trial: 5) |
-The `lodash` layer keeps 11.x's `dont-need-lodash` rules as they were: the plugin's `compatible` set, minus the
-replacements that have no native equivalent or a worse one (`chunk`, `debounce`, `throttle`, `groupBy`, `sortBy`, ...)
-and `cloneDeep`, since `structuredClone` isn't in every supported browser.
 
 ## Open questions for FAWG
 
