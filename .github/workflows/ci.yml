@@ -63,7 +63,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { node: '22.22', eslint: '^9.39.0' }
+          - { node: '22.22.2', eslint: '^9.39.0' }
           - { node: '24', eslint: '^10.0.0' }
     name: compat (Node ${{ matrix.node }}, ESLint ${{ matrix.eslint }})
     steps:
@@ -75,7 +75,7 @@ jobs:
           registry-url: https://familysearch.jfrog.io/artifactory/api/npm/fs-npm-prod-virtual/
 
       - name: Install
-        run: npm install && npm install --no-save "eslint@${{ matrix.eslint }}"
+        run: npm ci && npm install --no-save "eslint@${{ matrix.eslint }}"
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_PUBLISH_TOKEN }}
 
