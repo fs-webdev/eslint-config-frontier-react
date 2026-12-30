@@ -4,5 +4,4 @@
 .eslintcache
 .env
 coverage/
-package-lock.json
 
