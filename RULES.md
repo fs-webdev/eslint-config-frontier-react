@@ -27,7 +27,6 @@ reference). Measured against tree-person-r9's resolved config on 2026-12-22.
 | `@typescript-eslint/no-unnecessary-type-annotations` | New in typescript-eslint 8.79's `strict` set. Its autofix removes annotations such as `const config: Linter.Config[] = …` that `tsc` needs to emit declarations for exported values (TS2883, "inferred type cannot be named"), so packages that publish types would break |
 | `import-x/named`, `import-x/namespace`, `import-x/export` | From import-x `recommended`, and already off for TypeScript. They give false positives on JavaScript (dynamic keys, `export *` they can't follow), and the way to get this safety is moving to TypeScript, where `tsc` reports missing and duplicate exports without them (zion trial: 23, 18 and 21 reports) |
 | `no-implicit-coercion` (was proposed from Vercel) | Off, as in 11.x. It only reads syntax, so it flags `1 * SECOND` where `SECOND` is already a number; the type-aware `restrict-plus-operands` and `restrict-template-expressions` catch the real string-number mix-ups (zion trial: 25 reports, no bugs) |
-| Jest and Cypress rules on every file | They now apply only to `*.test.*` and `*.cy.*` / `cypress/` |
 | Jest and Cypress rules on every file | They now apply only to their own test files: Jest to `*.test.*`, `setupTests.*` and `__mocks__/`; Cypress to `*.cy.*`, `*.spec.*` and `cypress/` |
 | `@typescript-eslint/ban-types`, `no-empty-interface`, `no-var-requires`, `no-loss-of-precision` | Removed or renamed in typescript-eslint 8; the replacements are on |
 
@@ -72,6 +71,9 @@ The `lodash` layer keeps 11.x's `dont-need-lodash` rules as they were: the plugi
 replacements that have no native equivalent or a worse one (`chunk`, `debounce`, `throttle`, `groupBy`, `sortBy`, ...)
 and `cloneDeep`, since `structuredClone` isn't in every supported browser.
 
+The `jest` and `cypress` layers start from the same plugin sets as 11.x: jest, jest-dom and testing-library's React
+set, and cypress recommended with the mocha structure rules.
+
 ## Kept from airbnb with airbnb's options
 
 These rules keep the options airbnb gave them in 11.x; without them, the zion trial reported code that is fine.
@@ -83,9 +85,6 @@ These rules keep the options airbnb gave them in 11.x; without them, the zion tr
 | `jsx-a11y/no-static-element-interactions`, `no-noninteractive-element-interactions` | `handlers`: click, mouse-down/up and key handlers | jsx-a11y's own default also counts hover, focus and drag handlers, so drop zones and hover highlights were reported (zion trial: 15 across these and the next) |
 | `jsx-a11y/no-noninteractive-element-to-interactive-role` | airbnb's map (`ul`/`ol` → listbox, menu, tablist…, `li` → menuitem, option, tab…, `table` → grid, `td` → gridcell) | An `li role="menuitem"` is how a menu is built |
 | `prefer-const` | `ignoreReadBeforeAssign: true` | `let timer` declared first, read in a closure (`clearTimeout(timer)`) and assigned later can't become `const` without reordering (zion trial: 5) |
-
-The `jest` and `cypress` layers start from the same plugin sets as 11.x: jest, jest-dom and testing-library's React
-set, and cypress recommended with the mocha structure rules.
 
 ## Open questions for FAWG
 

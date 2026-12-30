@@ -29,6 +29,12 @@ export default withPluginsEverywhere('fs/cypress', [
       'no-unused-expressions': 'off',
     },
   },
+  {
+    // Support files are helper modules (commands, shared selectors) that export on purpose.
+    name: 'fs/cypress/support',
+    files: ['**/cypress/support/**'],
+    rules: { 'mocha/no-exports': 'off' },
+  },
   ...scope(
     [
       {

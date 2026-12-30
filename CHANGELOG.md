@@ -21,8 +21,8 @@
 - TypeScript: `@typescript-eslint/no-unused-expressions` allows short-circuits and ternaries, and
   `@typescript-eslint/unified-signatures` and `no-unnecessary-type-annotations` are off. See RULES.md.
 - React: `react/jsx-pascal-case`, `jsx-a11y/no-autofocus` and the jsx-a11y interaction rules keep airbnb's options.
-- `react/display-name` is off in test files, where `jest.mock()` factories define components inline.
 - Cypress: `mocha/no-exports` is off in `cypress/support/`, where helper modules export on purpose.
+- `react/display-name` is off in test files, where `jest.mock()` factories define components inline.
 
 ## 11.8.0 - 2026-09-09
 
