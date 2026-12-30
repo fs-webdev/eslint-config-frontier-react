@@ -18,7 +18,8 @@
   eslint-plugin-react, react-hooks 7, jsx-a11y and `import-x`, plus the airbnb rules we kept. Every change is in
   RULES.md.
 - `reactApp` skips CRA's `src/serviceWorker.js` and `fr-test`'s coverage (`coverage-*/`, `.nyc_output/`), and lets
-  app code read `process.env`, which @fs/react-scripts' webpack defines.
+  app code read `process.env`, which @fs/react-scripts' webpack defines; `reactMonorepo` lets each package's `src/` read
+  it too.
 - Every plugin is now a dependency, so consumers no longer install plugins themselves.
 - New `guardrails` layer and React rules aimed at AI-written code: swallowed errors, duplicate code, unnecessary
   effects, `any` and assertions, disabled guards. New plugins: sonarjs, unicorn (subset), regexp, de-morgan,

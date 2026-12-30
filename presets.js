@@ -79,6 +79,11 @@ export function reactMonorepo({ jsxRuntime = 'classic', level = 'default', ...pa
     [
       ...layers,
       ...scope(esx, { files: [`${packagesDir}/*/src/**`] }),
+      {
+        name: 'fs/react-monorepo/process-env',
+        files: [`${packagesDir}/*/src/**`],
+        languageOptions: { globals: { process: 'readonly' } },
+      },
       ...monorepoPackages(packageOptions),
       ...prettier,
     ],

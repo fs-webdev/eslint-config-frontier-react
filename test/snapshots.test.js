@@ -150,3 +150,15 @@ describe('reactApp lint results', () => {
     assertSnapshot(t, lintLines(results, fixtures), path.join(import.meta.dirname, 'lint-results.snapshot'))
   })
 })
+
+describe('reactMonorepo globals', () => {
+  it("lets package code read process.env, as in reactApp's src/", async () => {
+    const [result] = await cases.reactMonorepo.eslint.lintText('export const env = process.env.NODE_ENV\n', {
+      filePath: path.join(fixtures, 'packages/widget/src/env.js'),
+    })
+    assert.deepEqual(
+      result.messages.filter((message) => message.ruleId === 'no-undef'),
+      []
+    )
+  })
+})
