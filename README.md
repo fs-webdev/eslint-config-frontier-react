@@ -88,7 +88,7 @@ Two layers sit outside `configs` and the presets, because their plugins are opti
 the repo pins; a repo that uses the tool installs the matching plugin version and adds the layer itself:
 
 - `configs/storybook`: eslint-plugin-storybook's rules for `*.stories.*` and `.storybook/main.*`.
-- `configs/wdio`: WebdriverIO acceptance suites (eslint-plugin-wdio, mocha structure, chai-friendly, Node and Mocha
+- `configs/wdio`: WebdriverIO acceptance suites (eslint-plugin-wdio 9, mocha structure, chai-friendly, Node and Mocha
   globals). The default export covers `test/**`; `wdioFor(globs)` covers other folders. Pass the same globs to the
   preset's `acceptanceTests` option so its Jest, Vitest and Cypress layers stay off the suites. With the `untyped`
   layer, use `wdioFor(globs, { typed: false })`: TypeScript suites then keep `wdio/await-expect` instead of the

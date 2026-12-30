@@ -1,8 +1,9 @@
 // WebdriverIO acceptance suites (WDIO + mocha + chai). Compose after the app layers: this turns off what doesn't fit
 // suites (console, func-names for `async function () {}` that keeps `this`) and adds the mocha and WDIO rules.
 //
-// Not in `configs` or the presets: eslint-plugin-wdio is an optional peer whose major follows the repo's WebdriverIO
-// version, so a repo with suites installs the one that matches and imports this layer itself:
+// Not in `configs` or the presets: eslint-plugin-wdio is an optional peer, so a repo with suites installs it and imports
+// this layer itself. The peer is 9.x, which runs on ESLint 9 and 10: 10.x needs ESLint 10 and drops the
+// `configs.recommended` export this layer reads.
 //
 //   import wdio, { wdioFor } from '@fs/eslint-config-frontier-react/configs/wdio'
 //
