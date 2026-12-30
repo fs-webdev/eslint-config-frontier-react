@@ -148,7 +148,7 @@ Run `lint` and `format:check` as separate CI steps (or jobs, so they run in para
 
 `npm test` loads every layer and preset and lints the fixtures in `test/fixtures` with them, so a typo'd rule, a
 plugin that doesn't load, or a rule that crashes on this ESLint version fails CI instead of a consumer's lint run.
-`npm run lint` lints this repo with its own `tooling` preset. Inspect the result of any config with
+`npm run lint` lints this repo with its own `nodeService({ tests: 'none' })` preset. Inspect the result of any config with
 `npx @eslint/config-inspector`.
 
 `package-lock.json` is committed so CI runs the same plugin versions every time, and a plugin update shows up as a

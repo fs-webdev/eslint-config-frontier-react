@@ -1,3 +1,10 @@
+// Storybook stories (CSF) and Storybook's main config, with the plugin's recommended rules: they catch stories
+// Storybook can't index, play functions that don't await their interactions, and addons that aren't installed.
+//
+// Not in `configs` or the presets: eslint-plugin-storybook is an optional peer whose major follows the repo's Storybook
+// version, so a repo with stories installs the one that matches and imports this layer itself:
+//
+//   import storybook from '@fs/eslint-config-frontier-react/configs/storybook'
 import type { ESLint, Linter } from 'eslint'
 import storybook from 'eslint-plugin-storybook'
 import { STORY_FILES } from '../files.ts'
