@@ -233,3 +233,79 @@ describe('viteApp preset', () => {
     assert.ok(!rules.some((rule) => rule.startsWith('jest/')))
   })
 })
+
+describe('strictness levels', () => {
+  // The severity of each rule that reports on the FullName fixture, under a preset built for the given level.
+  const severities = async (preset, level) => {
+    const [result] = await eslintFor(preset(level)).lintFiles(['src/FullName.tsx'])
+    return new Map(result.messages.map((message) => [message.ruleId, message.severity]))
+  }
+
+  it('reports the AI guardrails as warnings by default and errors when strict', async () => {
+    const reactApp = (level) => presets.reactApp({ level })
+    const byDefault = await severities(reactApp, 'default')
+    const strict = await severities(reactApp, 'strict')
+    for (const rule of [
+      'react-you-might-not-need-an-effect/no-derived-state',
+      'react-hooks/set-state-in-effect',
+      'no-empty',
+      'preserve-caught-error',
+    ]) {
+      assert.equal(byDefault.get(rule), 1, `${rule} warns by default`)
+      assert.equal(strict.get(rule), 2, `${rule} errors when strict`)
+    }
+  })
+
+  const otherPresets = {
+    viteApp: (level) => presets.viteApp({ level }),
+    nodeService: (level) => presets.nodeService({ level }),
+    reactMonorepo: (level) => presets.reactMonorepo({ root: fixtures, level }),
+  }
+  for (const [name, preset] of Object.entries(otherPresets)) {
+    it(`passes the level through in ${name}`, async () => {
+      const byDefault = await severities(preset, 'default')
+      const strict = await severities(preset, 'strict')
+      for (const rule of ['no-empty', 'preserve-caught-error']) {
+        assert.equal(byDefault.get(rule), 1, `${rule} warns by default`)
+        assert.equal(strict.get(rule), 2, `${rule} errors when strict`)
+      }
+    })
+  }
+
+  it('applies the level to the layers reactMonorepo adds after reactApp', async () => {
+    const config = presets.reactMonorepo({ root: fixtures, level: 'strict' })
+    const { rules } = await eslintFor(config).calculateConfigForFile('packages/widget/src/Widget.jsx')
+    const warnings = Object.entries(rules)
+      .filter(([, setting]) => (Array.isArray(setting) ? setting[0] : setting) === 1)
+      .map(([rule]) => rule)
+      .filter((rule) => rule !== 'no-warning-comments' && !rule.startsWith('jsdoc/'))
+    assert.deepEqual(warnings, [])
+  })
+
+  it('keeps non-null assertions in TypeScript tests at the guardrail level', async () => {
+    const rules = async (level) =>
+      (await eslintFor(presets.reactApp({ level })).calculateConfigForFile('src/Greeting.test.tsx')).rules
+    const severity = (setting) => (Array.isArray(setting) ? setting[0] : setting)
+    const byDefault = await rules('default')
+    const strict = await rules('strict')
+    assert.equal(severity(byDefault['@typescript-eslint/no-non-null-assertion']), 1)
+    assert.equal(severity(strict['@typescript-eslint/no-non-null-assertion']), 2)
+  })
+
+  it('raises the remaining warnings to errors at strict, except no-warning-comments and JSDoc', async () => {
+    const rules = async (level) =>
+      (await eslintFor(presets.reactApp({ level })).calculateConfigForFile('src/Greeting.tsx')).rules
+    const severity = (setting) => (Array.isArray(setting) ? setting[0] : setting)
+    const byDefault = await rules('default')
+    const strict = await rules('strict')
+    for (const rule of ['react-hooks/exhaustive-deps', 'no-alert', 'regexp/no-useless-flag']) {
+      assert.equal(severity(byDefault[rule]), 1, `${rule} warns by default`)
+      assert.equal(severity(strict[rule]), 2, `${rule} errors when strict`)
+    }
+    assert.equal(severity(strict['no-warning-comments']), 1, 'no-warning-comments warns at strict')
+  })
+
+  it('rejects an unknown level', () => {
+    assert.throws(() => presets.reactApp({ level: 'strcit' }), /Unknown level "strcit"/)
+  })
+})
