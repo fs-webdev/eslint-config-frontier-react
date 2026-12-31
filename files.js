@@ -1,0 +1,49 @@
+// File globs shared by every layer, exported so consumers and @fs/eslint-config-tree scope their own
+// additions to exactly the same files.
+
+export const JS_FILES = ['**/*.{js,jsx,mjs,cjs}']
+export const TS_FILES = ['**/*.{ts,tsx,mts,cts}']
+export const CODE_FILES = [...JS_FILES, ...TS_FILES]
+export const JSX_FILES = ['**/*.{jsx,tsx}']
+
+export const JEST_FILES = [
+  '**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}',
+  '**/setupTests.{js,ts,jsx,tsx}',
+  '**/__mocks__/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}',
+]
+export const VITEST_FILES = ['**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}', '**/*.spec.{js,jsx,mjs,cjs,ts,tsx,mts,cts}']
+// `*.spec.*` is Cypress in reactApp and Vitest in the presets without Cypress: no preset has both layers.
+export const CYPRESS_FILES = ['**/*.cy.{js,jsx,ts,tsx}', '**/*.spec.{js,jsx,ts,tsx}', 'cypress/**/*.{js,jsx,ts,tsx}']
+export const STORY_FILES = ['**/*.stories.{js,jsx,ts,tsx}']
+
+// Files that only run at dev or build time, so they may import devDependencies.
+export const DEV_FILES = [
+  ...JEST_FILES,
+  ...VITEST_FILES,
+  ...CYPRESS_FILES,
+  ...STORY_FILES,
+  '**/*.config.{js,mjs,cjs,ts,mts,cts}',
+  '.storybook/**',
+  '**/demo/**',
+  '**/docs/**',
+  '**/fixtures/**',
+  '**/__mocks__/**',
+  'scripts/**',
+  'test/**',
+]
+
+export const JSON_FILES = ['**/*.json']
+export const JSONC_FILES = ['**/tsconfig*.json', '**/jsconfig*.json', '.vscode/**/*.json', '**/*.jsonc']
+
+export const DEFAULT_IGNORES = [
+  '**/node_modules/**',
+  '**/dist/**',
+  '**/build/**',
+  '**/coverage/**',
+  '**/storybook-static/**',
+  '**/package-lock.json',
+]
+
+// What @fs/react-scripts adds to an app that isn't the app's own code: CRA's service-worker registration boilerplate,
+// and the Cypress and Jest coverage `fr-test` writes (ESLint 9 doesn't read .gitignore).
+export const CRA_IGNORES = ['src/serviceWorker.{js,ts}', 'coverage-*/**', '.nyc_output/**']

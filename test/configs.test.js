@@ -1,0 +1,104 @@
+// Loads every layer and preset the way a consumer does and lints real fixture files with them. Resolving a config
+// catches typo'd rule names and plugins that fail to load; linting catches rules that crash at run time (a plugin
+// that broke on this ESLint major) and proves the layer actually applies to the files it claims.
+import assert from 'node:assert/strict'
+import path from 'node:path'
+import { describe, it } from 'node:test'
+import { fileURLToPath } from 'node:url'
+import { ESLint } from 'eslint'
+import { createTypeScriptImportResolver } from 'eslint-import-resolver-typescript'
+import { configs, presets } from '../index.js'
+import { installedPackages } from '../testing.js'
+
+const fixtures = path.join(path.dirname(fileURLToPath(import.meta.url)), 'fixtures')
+// The fixtures have no node_modules: point type info at their tsconfig, and tell the Jest plugin which version a
+// real Jest repo would have installed (it reads jest/package.json otherwise), and resolve the packages the fixtures
+// import as installed.
+const typeInfo = {
+  languageOptions: { parserOptions: { tsconfigRootDir: fixtures } },
+  settings: {
+    jest: { version: 30 },
+    react: { version: '18.3.1' },
+    'import-x/resolver-next': [
+      installedPackages(['react', '@testing-library/react']),
+      createTypeScriptImportResolver({ alwaysTryTypes: true }),
+    ],
+  },
+}
+
+function eslintFor(config) {
+  return new ESLint({ cwd: fixtures, overrideConfigFile: true, overrideConfig: [...config, typeInfo] })
+}
+
+async function lint(config, file) {
+  const [result] = await eslintFor(config).lintFiles([file])
+  const fatal = result.messages.filter((message) => message.fatal || !message.ruleId)
+  assert.deepEqual(fatal, [], `${file} should lint without fatal errors`)
+  return new Set(result.messages.map((message) => message.ruleId))
+}
+
+async function enabledRules(config, file) {
+  const resolved = await eslintFor(config).calculateConfigForFile(file)
+  return Object.entries(resolved?.rules ?? {})
+    .filter(([, value]) => (Array.isArray(value) ? value[0] : value) !== 0)
+    .map(([rule]) => rule)
+}
+
+describe('every layer resolves on its own', () => {
+  const targets = {
+    base: 'src/legacy.js',
+    browser: 'src/legacy.js',
+    node: 'src/legacy.js',
+    esx: 'src/legacy.js',
+    jsdoc: 'src/legacy.js',
+    json: 'package.json',
+    prettier: 'src/legacy.js',
+  }
+  for (const [name, layer] of Object.entries(configs)) {
+    it(name, async () => {
+      const config = [...configs.base, ...layer]
+      await lint(config, targets[name])
+      const rules = await enabledRules(config, targets[name])
+      assert.ok(rules.length > 0, `${name} applies no rules to ${targets[name]}`)
+    })
+  }
+})
+
+describe('reactApp preset', () => {
+  const config = presets.reactApp()
+
+  it('lints plain JavaScript without type information', async () => {
+    const fired = await lint(config, 'src/legacy.js')
+    for (const rule of ['no-var', 'eqeqeq', 'no-console']) assert.ok(fired.has(rule), `expected ${rule}`)
+    assert.ok(![...fired].some((rule) => rule?.startsWith('@typescript-eslint/')), 'no type-aware rules on .js')
+  })
+
+  it('restricts ES syntax only under src/', async () => {
+    assert.ok((await enabledRules(config, 'src/legacy.js')).some((rule) => rule.startsWith('es-x/')))
+    assert.ok(!(await enabledRules(config, 'cypress/support.ts')).some((rule) => rule.startsWith('es-x/')))
+  })
+
+  it('lints JSON and JSONC', async () => {
+    await lint(config, 'package.json')
+    await lint(config, 'tsconfig.json')
+  })
+
+  it("skips CRA's service worker and fr-test's coverage, and lets app code read process.env", async () => {
+    const eslint = eslintFor(config)
+    for (const file of ['src/serviceWorker.js', 'coverage-cypress/lcov-report/prettify.js', '.nyc_output/out.json']) {
+      // eslint-disable-next-line no-await-in-loop -- three paths, order doesn't matter
+      assert.ok(await eslint.isPathIgnored(file), file)
+    }
+    assert.ok(!(await eslint.isPathIgnored('src/legacy.js')))
+    const { languageOptions } = await eslint.calculateConfigForFile('src/legacy.js')
+    assert.ok('process' in languageOptions.globals)
+  })
+})
+
+describe('nodeService preset', () => {
+  it('allows console and has no React rules', async () => {
+    const rules = await enabledRules(presets.nodeService(), 'src/legacy.js')
+    assert.ok(!rules.includes('no-console'))
+    assert.ok(!rules.some((rule) => rule.startsWith('react/')))
+  })
+})

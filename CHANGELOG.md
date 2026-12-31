@@ -1,5 +1,22 @@
 # CHANGELOG
 
+## 12.0.0 - unreleased
+
+- **Breaking: flat config only, ESLint 9.** The eslintrc configs (`index`, `react`, `es6`, `typescript`, `jest`,
+  `cypress`, `esx`, `json`, `jsdoc`, `node`, `dont-need-lodash`, `noFixRules`, `prettierSetup`) are replaced by
+  flat-config layers in `configs/` and three presets (`reactApp`, `nodeService`, `tooling`). See the README.
+- **Breaking: no more `eslint-config-airbnb`.** The base is `@eslint/js`, typescript-eslint 8 (type-checked),
+  eslint-plugin-react, react-hooks 7, jsx-a11y and `import-x`, plus the airbnb rules we kept. Every change is in
+  RULES.md.
+- `reactApp` skips CRA's `src/serviceWorker.js` and `fr-test`'s coverage (`coverage-*/`, `.nyc_output/`), and lets
+  app code read `process.env`, which @fs/react-scripts' webpack defines.
+- Every plugin is now a dependency, so consumers no longer install plugins themselves.
+- The package is ESM (`"type": "module"`).
+- Rule changes from the zion trial: `import-x/named`, `namespace` and `export` are off (TypeScript covers them without
+  the false positives), `no-implicit-coercion` stays off as in 11.x, and `prefer-const` keeps airbnb's
+  `ignoreReadBeforeAssign`. See RULES.md.
+- `package-lock.json` is committed, for reproducible CI. It doesn't change what consumers install.
+
 ## 11.8.0 - 2026-09-09
 
 - Replace Travis CI with GitHub Actions (`.github/workflows/ci.yml`). PRs now run lint + config
