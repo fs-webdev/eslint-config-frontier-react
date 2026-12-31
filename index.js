@@ -23,6 +23,7 @@ import prettier from './configs/prettier.js'
 import react, { jsxRuntime } from './configs/react.js'
 import typescript from './configs/typescript.js'
 import typescriptGuardrails from './configs/typescript-guardrails.js'
+import untyped from './configs/untyped.js'
 import vitest from './configs/vitest.js'
 import * as presets from './presets.js'
 
@@ -43,6 +44,7 @@ export const configs = {
   react,
   typescript,
   typescriptGuardrails,
+  untyped,
   vitest,
 }
 

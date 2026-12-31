@@ -23,6 +23,7 @@
 - New `guardrails` layer and React rules aimed at AI-written code: swallowed errors, duplicate code, unnecessary
   effects, `any` and assertions, disabled guards. New plugins: sonarjs, unicorn (subset), regexp, de-morgan,
   react-you-might-not-need-an-effect.
+- `untyped` layer: lints without type information, for repos that can't afford type-aware linting yet.
 - `testing.js` (`@fs/eslint-config-frontier-react/testing`): helpers for plain-text snapshot tests of a config.
 - Jest and Cypress rules apply only to their own test files instead of every file. New `vitest` layer, the default for `nodeService()`.
   It turns `import-x/first` off, since tests put `vi.mock()` first.

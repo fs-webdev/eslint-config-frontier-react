@@ -121,6 +121,14 @@ what to use instead (e.g. `date-fns-tz` → `@fs/zion-locale/date-fns`). They ar
 
 Plugin pins for ESLint 9: unicorn `~65` (66+ needs ESLint 10), `@vitest/eslint-plugin` `<1.6.28` (needs TS 6).
 
+## Opt-out for repos that can't type-check (`configs/untyped.js`)
+
+| Rule                                                                                                                      | In `untyped` | Why                                                                                                                                                                            |
+| ------------------------------------------------------------------------------------------------------------------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Every typescript-eslint rule that needs type information (`tseslint.configs.disableTypeChecked`), and the project service | off          | Building TypeScript programs is too slow for repos like zion, whose packages import each other in cycles. Zion has never linted with types; it should once the cycles are gone |
+| `jest/unbound-method`                                                                                                     | off          | Needs type information but its metadata doesn't say so, so `disableTypeChecked` misses it                                                                                      |
+| `consistent-return`                                                                                                       | error (core) | `@typescript-eslint/consistent-return` needs type information; the core rule keeps the check                                                                                   |
+
 ## Kept from airbnb with airbnb's options
 
 These rules keep the options airbnb gave them in 11.x; without them, the zion trial reported code that is fine.
