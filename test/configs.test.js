@@ -49,6 +49,7 @@ describe('every layer resolves on its own', () => {
     base: 'src/legacy.js',
     browser: 'src/legacy.js',
     node: 'src/legacy.js',
+    typescript: 'src/Greeting.tsx',
     esx: 'src/legacy.js',
     jsdoc: 'src/legacy.js',
     json: 'package.json',
@@ -56,7 +57,8 @@ describe('every layer resolves on its own', () => {
   }
   for (const [name, layer] of Object.entries(configs)) {
     it(name, async () => {
-      const config = [...configs.base, ...layer]
+      // Layers that name typescript-eslint rules need its plugin, so give them the typescript layer underneath.
+      const config = [...configs.base, ...configs.typescript, ...layer]
       await lint(config, targets[name])
       const rules = await enabledRules(config, targets[name])
       assert.ok(rules.length > 0, `${name} applies no rules to ${targets[name]}`)
@@ -66,6 +68,13 @@ describe('every layer resolves on its own', () => {
 
 describe('reactApp preset', () => {
   const config = presets.reactApp()
+
+  it('lints a component with type-aware rules', async () => {
+    const fired = await lint(config, 'src/Greeting.tsx')
+    for (const rule of ['@typescript-eslint/no-floating-promises']) {
+      assert.ok(fired.has(rule), `expected ${rule} in ${[...fired].join(', ')}`)
+    }
+  })
 
   it('lints plain JavaScript without type information', async () => {
     const fired = await lint(config, 'src/legacy.js')

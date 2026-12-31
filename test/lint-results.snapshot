@@ -1,3 +1,6 @@
+src/Greeting.tsx
+  8:5 error @typescript-eslint/no-floating-promises
+  10:17 error @typescript-eslint/no-unnecessary-type-assertion
 src/legacy.js
   2:3 error no-var
   3:13 error eqeqeq

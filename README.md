@@ -19,7 +19,8 @@ export default defineConfig([
 ])
 ```
 
-Every plugin is a dependency of this package, so a repo installs only `eslint` and this package.
+Every plugin is a dependency of this package, so a repo installs only `eslint`, this package and `typescript` 5.x or
+6.0 (typescript-eslint loads it whenever the package is imported, even for JavaScript-only presets).
 
 ### Presets
 
@@ -39,6 +40,7 @@ Build your own list when no preset fits. Keep `base` first and `prettier` last.
 | `base` | `@eslint/js` recommended, kept airbnb rules, `import-x`, eslint-comments; default ignores |
 | `browser` | Browser globals, confusing-globals guard, extensionless imports |
 | `node` | Node globals, `console` allowed |
+| `typescript` | typescript-eslint `strictTypeChecked` + `stylisticTypeChecked` for `*.ts(x)`, via the project service |
 | `esx` | ES2022 syntax and API limit for shipped browser code |
 | `json` | JSON, and JSONC for tsconfig and editor settings |
 | `jsdoc` | Optional JSDoc checks for JavaScript |
@@ -54,6 +56,26 @@ export default [
   ...scope(configs.node, { files: ['scripts/**'] }), // Node globals only for the scripts
 ]
 ```
+
+### TypeScript
+
+The `typescript` layer reads types through the project service, which finds each file's nearest `tsconfig.json`.
+Set `tsconfigRootDir` in your config when ESLint runs from another folder, and list files no tsconfig includes in
+`projectService.allowDefaultProject`:
+
+```js
+{
+  languageOptions: {
+    parserOptions: {
+      projectService: { allowDefaultProject: ['*.config.ts'] },
+      tsconfigRootDir: import.meta.dirname,
+    },
+  },
+}
+```
+
+ESLint doesn't report TypeScript's own errors, and the layer turns off the `import-x` checks TypeScript covers
+(unresolved modules, missing named and default exports), so run `tsc --noEmit` in CI as well.
 
 ### Prettier
 

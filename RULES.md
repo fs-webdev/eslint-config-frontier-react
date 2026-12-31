@@ -14,10 +14,15 @@ reference). Measured against tree-person-r9's resolved config on 2026-12-22.
 | `strict` | ES modules and Babel output are already strict, so a `'use strict'` directive does nothing |
 | `global-require`, `no-buffer-constructor`, `no-new-require`, `no-path-concat`, `no-return-await`, `no-new-object`, `no-new-symbol` | Deprecated in ESLint 9; replacements (`no-object-constructor`, `return-await`, `no-new-native-nonconstructor`) are on |
 | `no-continue`, `no-underscore-dangle`, `class-methods-use-this`, `no-restricted-properties`, `for...of` in `no-restricted-syntax` | Style preferences with many disables and no bugs caught |
+| `import/no-unresolved`, `import/named`, `import/default`, `import/namespace`, `import/no-named-as-default-member` on TypeScript | TypeScript checks these when the repo runs `tsc`; typescript-eslint recommends turning them off |
 | `@babel/no-unused-expressions` | `no-unused-expressions` / typescript-eslint's version replace it; no Babel parser any more |
 | `import-x/no-named-as-default`, `import-x/no-named-as-default-member` | Warnings in import-x `recommended` that flag packages exporting a default and a member of the same name, which is common and intended |
+| `@typescript-eslint/no-unnecessary-type-parameters` | From typescript-eslint `strict`. It reports a type parameter used once, which flags common, readable generic helpers (`function first<T>(items: T[]): T`) whose rewrite is no clearer |
+| `@typescript-eslint/unified-signatures` | From typescript-eslint `strict`, and a matter of style. Overloads are checked more strictly than one merged signature: each call has to match one overload, while a union without a field that tells the variants apart lets mixed props through, and merging makes editor suggestions and errors worse (zion trial: 10, all deliberate overloads such as Zion's `Button` types) |
+| `@typescript-eslint/no-unnecessary-type-annotations` | New in typescript-eslint 8.79's `strict` set. Its autofix removes annotations such as `const config: Linter.Config[] = …` that `tsc` needs to emit declarations for exported values (TS2883, "inferred type cannot be named"), so packages that publish types would break |
 | `import-x/named`, `import-x/namespace`, `import-x/export` | From import-x `recommended`, and already off for TypeScript. They give false positives on JavaScript (dynamic keys, `export *` they can't follow), and the way to get this safety is moving to TypeScript, where `tsc` reports missing and duplicate exports without them (zion trial: 23, 18 and 21 reports) |
 | `no-implicit-coercion` (was proposed from Vercel) | Off, as in 11.x. It only reads syntax, so it flags `1 * SECOND` where `SECOND` is already a number; the type-aware `restrict-plus-operands` and `restrict-template-expressions` catch the real string-number mix-ups (zion trial: 25 reports, no bugs) |
+| `@typescript-eslint/ban-types`, `no-empty-interface`, `no-var-requires`, `no-loss-of-precision` | Removed or renamed in typescript-eslint 8; the replacements are on |
 
 ## Changed
 
@@ -28,12 +33,20 @@ reference). Measured against tree-person-r9's resolved config on 2026-12-22.
 | `no-constant-condition` | warn | error | ESLint recommended |
 | `no-unused-vars` (and typescript-eslint's) | `args: 'after-used'` | `args: 'all'` | An unused parameter before a used one is reported too; name it `_event` to say it's unused on purpose |
 | `import-x/no-extraneous-dependencies` | `includeTypes: true` | `includeTypes: false` | Type-only imports (`import type` from `@types/*`) are erased from the build, so apps and services can take them from devDependencies |
+| `@typescript-eslint/consistent-type-definitions` | off | `type` | One way to declare object types |
+| `@typescript-eslint/no-unused-expressions` | airbnb: no short-circuits or ternaries | `allowShortCircuit`, `allowTernary` | `value && setPreference(key, true)` is a call made for its side effect, not a mistake (zion trial: 137). Chai's bare assertions (`expect(x).to.be.true`) are left to the test layers |
+| `@typescript-eslint/restrict-template-expressions` | typescript-eslint `strict`: strings only | `allowNumber` | `${count} items` is how numbers get into text; objects, nullish values and `any` are still reported |
+| `@typescript-eslint/no-confusing-void-expression` | typescript-eslint `strict`: no void expression as a value | `ignoreArrowShorthand` | `onClick={() => setOpen(true)}` returns the setter's `void` on purpose |
+| `consistent-return` | error | `@typescript-eslint/consistent-return` in TypeScript files | Knows `void` and `Promise<void>` returns; still checked when tsconfig lacks `noImplicitReturns` (not part of `strict`) |
 | `import-x/order` | airbnb groups | built-ins, packages and internal in one group | Keeps the order rule without fights over grouping |
 
 ## Added
 
 | Rule | From | Why |
 | --- | --- | --- |
+| typescript-eslint type-checked rules (`no-floating-promises`, `no-misused-promises`, `await-thenable`, `no-unnecessary-condition`, `no-unsafe-*`, `prefer-nullish-coalescing`, `prefer-optional-chain`, `switch-exhaustiveness-check`, `only-throw-error`, ...) | typescript-eslint strict | Catch bugs that need type information |
+| `@typescript-eslint/consistent-type-exports` | Vercel | Pairs with `consistent-type-imports` |
+| `@typescript-eslint/explicit-module-boundary-types` with `explicit-function-return-type` | typescript-eslint | Exported functions declare their parameter and return types, so a change inside one can't quietly change its API; both stay on because few repos have `noImplicitAny` yet |
 | `no-useless-assignment`, `no-constant-binary-expression`, `no-empty-static-block`, `no-unused-private-class-members` | ESLint 9 | New core checks |
 | `no-restricted-globals` with confusing browser globals | airbnb, kept | `name`, `event`, `status` silently resolve to `window` |
 
