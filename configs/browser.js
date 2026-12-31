@@ -1,10 +1,12 @@
-// Browser globals for code that runs in the page, bundled by @fs/react-scripts (so imports drop extensions).
 import confusingBrowserGlobals from 'confusing-browser-globals'
 import globals from 'globals'
 import { CODE_FILES } from '../files.js'
 import { restrictedGlobals } from './base.js'
 
-export default [
+/**
+ * Browser globals for code that runs in the page, bundled by @fs/react-scripts (so imports drop extensions).
+ */
+const browserConfig = /** @type {import('eslint').Linter.Config[]} */ ([
   {
     name: 'fs/browser',
     files: CODE_FILES,
@@ -19,4 +21,6 @@ export default [
       ],
     },
   },
-]
+])
+
+export default browserConfig

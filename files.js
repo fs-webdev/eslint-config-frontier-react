@@ -12,13 +12,17 @@ export const JEST_FILES = [
   '**/__mocks__/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}',
 ]
 export const VITEST_FILES = ['**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}', '**/*.spec.{js,jsx,mjs,cjs,ts,tsx,mts,cts}']
-// `*.spec.*` is Cypress in reactApp and Vitest in the presets without Cypress: no preset has both layers.
+/**
+ * `*.spec.*` is Cypress in reactApp and Vitest in the presets without Cypress: no preset has both layers.
+ */
 export const CYPRESS_FILES = ['**/*.cy.{js,jsx,ts,tsx}', '**/*.spec.{js,jsx,ts,tsx}', 'cypress/**/*.{js,jsx,ts,tsx}']
 export const STORY_FILES = ['**/*.stories.{js,jsx,ts,tsx}']
 
-// Files in a front-end repo that run in Node: build and tool config, Storybook's config, scripts and CRA's dev-server
-// proxy (`src/setupProxy.js`). Recursive, so a monorepo's packages/<name>/.storybook/ and packages/<name>/scripts/
-// count too.
+/**
+ * Files in a front-end repo that run in Node: build and tool config, Storybook's config, scripts and CRA's dev-server
+ * proxy (`src/setupProxy.js`). Recursive, so a monorepo's packages/<name>/.storybook/ and packages/<name>/scripts/
+ * count too.
+ */
 export const NODE_TOOLING_FILES = [
   '**/*.config.{js,mjs,cjs,ts,mts,cts}',
   '**/.storybook/**',
@@ -27,7 +31,9 @@ export const NODE_TOOLING_FILES = [
   '**/setupProxy.{js,ts}',
 ]
 
-// Files that only run at dev or build time, so they may import devDependencies.
+/**
+ * Files that only run at dev or build time, so they may import devDependencies.
+ */
 export const DEV_FILES = [
   ...JEST_FILES,
   ...VITEST_FILES,

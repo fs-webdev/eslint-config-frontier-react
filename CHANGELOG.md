@@ -2,10 +2,11 @@
 
 ## 12.0.0 - unreleased
 
-- **Breaking: flat config only, ESLint 9.** The eslintrc configs (`index`, `react`, `es6`, `typescript`, `jest`,
+- **Breaking: flat config only, ESLint 9 or 10.** The eslintrc configs (`index`, `react`, `es6`, `typescript`, `jest`,
   `cypress`, `esx`, `json`, `jsdoc`, `node`, `dont-need-lodash`, `noFixRules`, `prettierSetup`) are replaced by
   flat-config layers in `configs/` and presets (`reactApp`, `reactMonorepo`, `viteApp`, `nodeService`, `tooling`).
   See the README.
+- TypeScript 5.x and 6.0 are supported (typescript-eslint 8), so apps can move to TypeScript 6 with this version.
 - `reactApp` keeps the classic JSX transform by default, as CRA apps and zion use; `reactApp({ jsxRuntime:
   'automatic' })` and `viteApp` use the automatic one. `reactMonorepo` checks each package's imports against its own
   package.json.
@@ -21,8 +22,8 @@
   app code read `process.env`, which @fs/react-scripts' webpack defines; `reactMonorepo` lets each package's `src/` read
   it too.
 - Every plugin is now a dependency, so consumers no longer install plugins themselves.
-- New `guardrails` layer and React rules aimed at AI-written code: swallowed errors, duplicate code, unnecessary
-  effects, `any` and assertions, disabled guards. New plugins: sonarjs, unicorn (subset), regexp, de-morgan,
+- New `guardrails` and `typescriptGuardrails` layers and React rules aimed at AI-written code: swallowed errors,
+  duplicate code, unnecessary effects, `any` and assertions, disabled guards. New plugins: sonarjs, unicorn (subset), regexp, de-morgan,
   react-you-might-not-need-an-effect.
 - `untyped` layer: lints without type information, for repos that can't afford type-aware linting yet.
 - `reactApp`, `reactMonorepo` and `viteApp` give build and tool files (`*.config.*`, `.storybook/`, `scripts/`,
@@ -45,6 +46,8 @@
 - `unicorn/no-useless-undefined` is off: it contradicts `consistent-return`, which requires the `return undefined` it removes.
 - CRA apps need an @fs/react-scripts release that allows 12.0: 8.x extends the removed eslintrc files from
   webpack.
+- Works with ESLint 9.39+ and 10, and Node 22.22.2+ and 24.15+ (the range eslint-plugin-jsdoc supports), so Lambda@Edge
+  services on Node 22 can install it.
 
 ## 11.8.0 - 2026-09-09
 
