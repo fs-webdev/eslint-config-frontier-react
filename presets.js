@@ -4,6 +4,7 @@ import base from './configs/base.js'
 import browser from './configs/browser.js'
 import cypress from './configs/cypress.js'
 import esx from './configs/esx.js'
+import guardrails from './configs/guardrails.js'
 import jest from './configs/jest.js'
 import json from './configs/json.js'
 import lodash from './configs/lodash.js'
@@ -11,6 +12,7 @@ import node from './configs/node.js'
 import prettier from './configs/prettier.js'
 import react from './configs/react.js'
 import typescript from './configs/typescript.js'
+import typescriptGuardrails from './configs/typescript-guardrails.js'
 import vitest from './configs/vitest.js'
 import { CRA_IGNORES } from './files.js'
 import { scope } from './utils.js'
@@ -38,6 +40,8 @@ export function reactApp() {
     ...jest,
     ...cypress,
     ...json,
+    ...guardrails,
+    ...typescriptGuardrails,
     ...prettier,
   ]
 }
@@ -50,7 +54,7 @@ export function reactApp() {
  */
 export function nodeService({ tests = 'vitest' } = {}) {
   const testLayers = { vitest, jest, none: [] }
-  return [...base, ...node, ...typescript, ...testLayers[tests], ...json, ...prettier]
+  return [...base, ...node, ...typescript, ...testLayers[tests], ...json, ...guardrails, ...typescriptGuardrails, ...prettier]
 }
 
 /**

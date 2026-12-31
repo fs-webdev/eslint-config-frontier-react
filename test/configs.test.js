@@ -51,6 +51,8 @@ describe('every layer resolves on its own', () => {
     browser: 'src/legacy.js',
     node: 'src/legacy.js',
     typescript: 'src/Greeting.tsx',
+    guardrails: 'src/legacy.js',
+    typescriptGuardrails: 'src/Greeting.tsx',
     react: 'src/Greeting.tsx',
     esx: 'src/legacy.js',
     lodash: 'src/legacy.js',
@@ -90,6 +92,10 @@ describe('storybook layer', () => {
   })
 })
 
+it('typescriptGuardrails registers the typescript-eslint plugin itself', () => {
+  assert.ok(configs.typescriptGuardrails.some((config) => config.plugins?.['@typescript-eslint']))
+})
+
 describe('reactApp preset', () => {
   const config = presets.reactApp()
 
@@ -121,7 +127,7 @@ describe('reactApp preset', () => {
     assert.deepEqual(lines, [2, 3, 4, 6])
   })
 
-  it('lints a component with type-aware, hooks and React rules', async () => {
+  it('lints a component with type-aware, hooks, React and guardrail rules', async () => {
     const fired = await lint(config, 'src/Greeting.tsx')
     for (const rule of ['react-hooks/exhaustive-deps', '@typescript-eslint/no-floating-promises']) {
       assert.ok(fired.has(rule), `expected ${rule} in ${[...fired].join(', ')}`)
@@ -153,6 +159,11 @@ describe('reactApp preset', () => {
   it('lints JSON and JSONC', async () => {
     await lint(config, 'package.json')
     await lint(config, 'tsconfig.json')
+  })
+
+  it('flags deprecated APIs, except in fixtures', async () => {
+    assert.ok((await enabledRules(config, 'src/Greeting.tsx')).includes('@typescript-eslint/no-deprecated'))
+    assert.ok(!(await enabledRules(config, 'src/fixtures/person.ts')).includes('@typescript-eslint/no-deprecated'))
   })
 
   it("skips CRA's service worker and fr-test's coverage, and lets app code read process.env", async () => {

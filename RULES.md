@@ -75,6 +75,25 @@ and `cloneDeep`, since `structuredClone` isn't in every supported browser.
 The `jest` and `cypress` layers start from the same plugin sets as 11.x: jest, jest-dom and testing-library's React
 set, and cypress recommended with the mocha structure rules.
 
+## Guardrails for AI-written code (`configs/guardrails.js`, `configs/typescript-guardrails.js`)
+
+| Rule | Level | Why |
+| --- | --- | --- |
+| `max-lines` 400, `max-lines-per-function` 150 (not in test and dev files) | warn | Agents grow one file instead of adding a new one |
+| `max-depth` 4, `max-params` 4 (not in test and dev files) | warn | Deep nesting and long parameter lists hide mistakes |
+| `@typescript-eslint/no-explicit-any` | error | `any` turns off every other type check |
+| `@typescript-eslint/no-unsafe-argument`, `no-unsafe-assignment`, `no-unsafe-call`, `no-unsafe-member-access`, `no-unsafe-return` | off for now | An untyped dependency makes every value from it unsafe, so today's apps report thousands that no app change can fix; `@fs/eslint-config-tree` turns them on. The other `no-unsafe-*` rules (`no-unsafe-enum-comparison`, `no-unsafe-function-type`, ...) stay on |
+| `@typescript-eslint/no-non-null-assertion`, `consistent-type-assertions` (no object-literal assertions), `no-unnecessary-type-assertion` | error | Assertions silence the compiler instead of proving a type |
+| `@typescript-eslint/no-deprecated` (off in `fixtures/`, which copy API responses) | error | Models reach for older APIs |
+| `@typescript-eslint/no-floating-promises`, `no-misused-promises` | error | Unawaited promises lose their errors |
+| `@typescript-eslint/no-unnecessary-condition` | error | Defensive checks for impossible values hide the real type |
+| `@typescript-eslint/ban-ts-comment` (`@ts-expect-error` with a 10+ character reason) | error | Suppressions need a reason |
+| `@eslint-community/eslint-comments/require-description` (base) | error | Same, for ESLint disables |
+| `react-hooks/exhaustive-deps` (react) | warn | Missing deps are a common generated bug; stays warn until apps are clean |
+
+Restricted imports for shared utilities (e.g. `date-fns-tz` → `@fs/zion-locale/date-fns`) are repo-specific, so
+they belong in `@fs/eslint-config-tree` or the app's own config via `no-restricted-imports`.
+
 ## Kept from airbnb with airbnb's options
 
 These rules keep the options airbnb gave them in 11.x; without them, the zion trial reported code that is fine.
