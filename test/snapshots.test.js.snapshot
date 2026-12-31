@@ -1274,29 +1274,29 @@ exports[`nodeService resolved rules > vite.config.mjs 1`] = `
 
 exports[`plugin counts per preset and file shape > overview 1`] = `
 
-reactApp src/index.js: @eslint-community/eslint-comments=6 core=138 es-x=49 import-x=19 prettier=1
-reactApp src/App.jsx: @eslint-community/eslint-comments=6 core=138 es-x=49 import-x=19 prettier=1
-reactApp src/App.tsx: @eslint-community/eslint-comments=6 @typescript-eslint=103 core=109 es-x=49 import-x=17 prettier=1
-reactApp src/util.ts: @eslint-community/eslint-comments=6 @typescript-eslint=103 core=109 es-x=49 import-x=17 prettier=1
-reactApp src/types.d.ts: @eslint-community/eslint-comments=6 @typescript-eslint=103 core=109 es-x=49 import-x=17 prettier=1
-reactApp src/module.mjs: @eslint-community/eslint-comments=6 core=138 es-x=49 import-x=19 prettier=1
-reactApp src/legacy.cjs: @eslint-community/eslint-comments=6 core=138 es-x=49 import-x=19 prettier=1
-reactApp src/App.test.js: @eslint-community/eslint-comments=6 core=138 es-x=49 import-x=19 prettier=1
-reactApp src/App.test.tsx: @eslint-community/eslint-comments=6 @typescript-eslint=103 core=109 es-x=49 import-x=17 prettier=1
-reactApp src/setupTests.js: @eslint-community/eslint-comments=6 core=138 es-x=49 import-x=19 prettier=1
-reactApp src/__mocks__/api.js: @eslint-community/eslint-comments=6 core=138 es-x=49 import-x=19 prettier=1
-reactApp src/App.spec.js: @eslint-community/eslint-comments=6 core=138 es-x=49 import-x=19 prettier=1
-reactApp src/App.cy.tsx: @eslint-community/eslint-comments=6 @typescript-eslint=103 core=109 es-x=49 import-x=17 prettier=1
-reactApp cypress/e2e/login.cy.js: @eslint-community/eslint-comments=6 core=138 import-x=19 prettier=1
-reactApp cypress/support/commands.ts: @eslint-community/eslint-comments=6 @typescript-eslint=103 core=109 import-x=17 prettier=1
-reactApp src/App.stories.tsx: @eslint-community/eslint-comments=6 @typescript-eslint=103 core=109 es-x=49 import-x=17 prettier=1
-reactApp .storybook/main.js: @eslint-community/eslint-comments=6 core=138 import-x=19 prettier=1
-reactApp vite.config.mjs: @eslint-community/eslint-comments=6 core=138 import-x=19 prettier=1
-reactApp eslint.config.js: @eslint-community/eslint-comments=6 core=138 import-x=19 prettier=1
-reactApp scripts/build.js: @eslint-community/eslint-comments=6 core=138 import-x=19 prettier=1
-reactApp test/login-spec.js: @eslint-community/eslint-comments=6 core=138 import-x=19 prettier=1
-reactApp tools/release.js: @eslint-community/eslint-comments=6 core=138 import-x=19 prettier=1
-reactApp docs/example.js: @eslint-community/eslint-comments=6 core=138 import-x=19 prettier=1
+reactApp src/index.js: @eslint-community/eslint-comments=6 @fs/zion=1 core=138 es-x=49 import-x=19 jsx-a11y=31 prettier=1 react-hooks=2 react=33 you-dont-need-lodash-underscore=71
+reactApp src/App.jsx: @eslint-community/eslint-comments=6 @fs/zion=1 core=138 es-x=49 import-x=19 jsx-a11y=31 prettier=1 react-hooks=2 react=33 you-dont-need-lodash-underscore=71
+reactApp src/App.tsx: @eslint-community/eslint-comments=6 @fs/zion=1 @typescript-eslint=103 core=109 es-x=49 import-x=17 jsx-a11y=31 prettier=1 react-hooks=2 react=33 you-dont-need-lodash-underscore=71
+reactApp src/util.ts: @eslint-community/eslint-comments=6 @fs/zion=1 @typescript-eslint=103 core=109 es-x=49 import-x=17 jsx-a11y=31 prettier=1 react-hooks=2 react=33 you-dont-need-lodash-underscore=71
+reactApp src/types.d.ts: @eslint-community/eslint-comments=6 @fs/zion=1 @typescript-eslint=103 core=109 es-x=49 import-x=17 jsx-a11y=31 prettier=1 react-hooks=2 react=33 you-dont-need-lodash-underscore=71
+reactApp src/module.mjs: @eslint-community/eslint-comments=6 @fs/zion=1 core=138 es-x=49 import-x=19 jsx-a11y=31 prettier=1 react-hooks=2 react=33 you-dont-need-lodash-underscore=71
+reactApp src/legacy.cjs: @eslint-community/eslint-comments=6 @fs/zion=1 core=138 es-x=49 import-x=19 jsx-a11y=31 prettier=1 react-hooks=2 react=33 you-dont-need-lodash-underscore=71
+reactApp src/App.test.js: @eslint-community/eslint-comments=6 @fs/zion=1 core=138 es-x=49 import-x=19 jsx-a11y=31 prettier=1 react-hooks=2 react=32 you-dont-need-lodash-underscore=71
+reactApp src/App.test.tsx: @eslint-community/eslint-comments=6 @fs/zion=1 @typescript-eslint=103 core=109 es-x=49 import-x=17 jsx-a11y=31 prettier=1 react-hooks=2 react=32 you-dont-need-lodash-underscore=71
+reactApp src/setupTests.js: @eslint-community/eslint-comments=6 @fs/zion=1 core=138 es-x=49 import-x=19 jsx-a11y=31 prettier=1 react-hooks=2 react=32 you-dont-need-lodash-underscore=71
+reactApp src/__mocks__/api.js: @eslint-community/eslint-comments=6 @fs/zion=1 core=138 es-x=49 import-x=19 jsx-a11y=31 prettier=1 react-hooks=2 react=32 you-dont-need-lodash-underscore=71
+reactApp src/App.spec.js: @eslint-community/eslint-comments=6 @fs/zion=1 core=138 es-x=49 import-x=19 jsx-a11y=31 prettier=1 react-hooks=2 react=32 you-dont-need-lodash-underscore=71
+reactApp src/App.cy.tsx: @eslint-community/eslint-comments=6 @fs/zion=1 @typescript-eslint=103 core=109 es-x=49 import-x=17 jsx-a11y=31 prettier=1 react-hooks=2 react=32 you-dont-need-lodash-underscore=71
+reactApp cypress/e2e/login.cy.js: @eslint-community/eslint-comments=6 @fs/zion=1 core=138 import-x=19 jsx-a11y=31 prettier=1 react-hooks=2 react=32 you-dont-need-lodash-underscore=71
+reactApp cypress/support/commands.ts: @eslint-community/eslint-comments=6 @fs/zion=1 @typescript-eslint=103 core=109 import-x=17 jsx-a11y=31 prettier=1 react-hooks=2 react=32 you-dont-need-lodash-underscore=71
+reactApp src/App.stories.tsx: @eslint-community/eslint-comments=6 @fs/zion=1 @typescript-eslint=103 core=109 es-x=49 import-x=17 jsx-a11y=31 prettier=1 react-hooks=2 react=33 you-dont-need-lodash-underscore=71
+reactApp .storybook/main.js: @eslint-community/eslint-comments=6 @fs/zion=1 core=138 import-x=19 jsx-a11y=31 prettier=1 react-hooks=2 react=33 you-dont-need-lodash-underscore=71
+reactApp vite.config.mjs: @eslint-community/eslint-comments=6 @fs/zion=1 core=138 import-x=19 jsx-a11y=31 prettier=1 react-hooks=2 react=33 you-dont-need-lodash-underscore=71
+reactApp eslint.config.js: @eslint-community/eslint-comments=6 @fs/zion=1 core=138 import-x=19 jsx-a11y=31 prettier=1 react-hooks=2 react=33 you-dont-need-lodash-underscore=71
+reactApp scripts/build.js: @eslint-community/eslint-comments=6 @fs/zion=1 core=138 import-x=19 jsx-a11y=31 prettier=1 react-hooks=2 react=33 you-dont-need-lodash-underscore=71
+reactApp test/login-spec.js: @eslint-community/eslint-comments=6 @fs/zion=1 core=138 import-x=19 jsx-a11y=31 prettier=1 react-hooks=2 react=33 you-dont-need-lodash-underscore=71
+reactApp tools/release.js: @eslint-community/eslint-comments=6 @fs/zion=1 core=138 import-x=19 jsx-a11y=31 prettier=1 react-hooks=2 react=33 you-dont-need-lodash-underscore=71
+reactApp docs/example.js: @eslint-community/eslint-comments=6 @fs/zion=1 core=138 import-x=19 jsx-a11y=31 prettier=1 react-hooks=2 react=33 you-dont-need-lodash-underscore=71
 reactApp package.json: json=4
 reactApp tsconfig.json: json=4
 reactApp .vscode/settings.json: json=4
@@ -1473,6 +1473,7 @@ exports[`reactApp resolved rules > cypress/e2e/login.cy.js 1`] = `
 - es-x/no-string-prototype-iswellformed
 - es-x/no-string-prototype-towellformed
 - es-x/no-trailing-dynamic-import-commas
+- react/display-name
 
 `;
 
@@ -1662,6 +1663,7 @@ parser: typescript-eslint/parser
 - no-useless-constructor
 - no-with
 - prefer-promise-reject-errors
+- react/display-name
 
 `;
 
@@ -1980,6 +1982,7 @@ parser: typescript-eslint/parser
 - no-useless-constructor
 - no-with
 - prefer-promise-reject-errors
+- react/display-name
 
 `;
 
@@ -1991,7 +1994,7 @@ exports[`reactApp resolved rules > src/App.jsx 1`] = `
 
 exports[`reactApp resolved rules > src/App.spec.js 1`] = `
 
-(same as src/index.js)
+- react/display-name
 
 `;
 
@@ -2137,7 +2140,7 @@ parser: typescript-eslint/parser
 
 exports[`reactApp resolved rules > src/App.test.js 1`] = `
 
-(same as src/index.js)
+- react/display-name
 
 `;
 
@@ -2278,6 +2281,7 @@ parser: typescript-eslint/parser
 - no-useless-constructor
 - no-with
 - prefer-promise-reject-errors
+- react/display-name
 
 `;
 
@@ -2423,7 +2427,7 @@ parser: typescript-eslint/parser
 
 exports[`reactApp resolved rules > src/__mocks__/api.js 1`] = `
 
-(same as src/index.js)
+- react/display-name
 
 `;
 
@@ -2436,6 +2440,7 @@ parser: espree
 @eslint-community/eslint-comments/no-unlimited-disable = error
 @eslint-community/eslint-comments/no-unused-enable = error
 @eslint-community/eslint-comments/require-description = error
+@fs/zion/logical-over-directional = warn
 array-callback-return = error [{"allowImplicit":true,"checkForEach":false,"allowVoid":false}]
 block-scoped-var = error
 constructor-super = error
@@ -2517,6 +2522,37 @@ import-x/no-unresolved = error
 import-x/no-useless-path-segments = error [{"commonjs":true}]
 import-x/no-webpack-loader-syntax = error
 import-x/order = error [{"groups":[["builtin","external","internal"]],"distinctGroup":true,"sortTypesGroup":false,"forceFix":false,"named":false,"warnOnUnassignedImports":false}]
+jsx-a11y/alt-text = error
+jsx-a11y/anchor-has-content = error
+jsx-a11y/anchor-is-valid = error
+jsx-a11y/aria-activedescendant-has-tabindex = error
+jsx-a11y/aria-props = error
+jsx-a11y/aria-proptypes = error
+jsx-a11y/aria-role = error
+jsx-a11y/aria-unsupported-elements = error
+jsx-a11y/autocomplete-valid = error
+jsx-a11y/click-events-have-key-events = error
+jsx-a11y/heading-has-content = error
+jsx-a11y/html-has-lang = error
+jsx-a11y/iframe-has-title = error
+jsx-a11y/img-redundant-alt = error
+jsx-a11y/interactive-supports-focus = error [{"tabbable":["button","checkbox","link","progressbar","searchbox","slider","spinbutton","switch","textbox"]}]
+jsx-a11y/label-has-associated-control = error [{"assert":"either"}]
+jsx-a11y/media-has-caption = error
+jsx-a11y/mouse-events-have-key-events = error
+jsx-a11y/no-access-key = error
+jsx-a11y/no-autofocus = error [{"ignoreNonDOM":true}]
+jsx-a11y/no-distracting-elements = error
+jsx-a11y/no-interactive-element-to-noninteractive-role = error
+jsx-a11y/no-noninteractive-element-interactions = error [{"handlers":["onClick","onMouseDown","onMouseUp","onKeyPress","onKeyDown","onKeyUp"]}]
+jsx-a11y/no-noninteractive-element-to-interactive-role = error [{"ul":["listbox","menu","menubar","radiogroup","tablist","tree","treegrid"],"ol":["listbox","menu","menubar","radiogroup","tablist","tree","treegrid"],"li":["menuitem","option","row","tab","treeitem"],"table":["grid"],"td":["gridcell"]}]
+jsx-a11y/no-noninteractive-tabindex = error
+jsx-a11y/no-redundant-roles = error
+jsx-a11y/no-static-element-interactions = error [{"handlers":["onClick","onMouseDown","onMouseUp","onKeyPress","onKeyDown","onKeyUp"]}]
+jsx-a11y/role-has-required-aria-props = error
+jsx-a11y/role-supports-aria-props = error
+jsx-a11y/scope = error
+jsx-a11y/tabindex-no-positive = error
 max-classes-per-file = error [1]
 new-cap = error [{"capIsNew":false,"capIsNewExceptions":["Array","Boolean","Date","Error","Function","Number","Object","RegExp","String","Symbol","BigInt"],"newIsCap":true,"newIsCapExceptions":[],"properties":true}]
 no-alert = warn
@@ -2585,7 +2621,7 @@ no-prototype-builtins = error
 no-redeclare = error [{"builtinGlobals":true}]
 no-regex-spaces = error
 no-restricted-globals = error [{"name":"isNaN","message":"Use Number.isNaN instead."},{"name":"isFinite","message":"Use Number.isFinite instead."},"addEventListener","blur","close","closed","confirm","defaultStatus","defaultstatus","event","external","find","focus","frameElement","frames","history","innerHeight","innerWidth","length","location","locationbar","menubar","moveBy","moveTo","name","onblur","onerror","onfocus","onload","onresize","onunload","open","opener","opera","outerHeight","outerWidth","pageXOffset","pageYOffset","parent","print","removeEventListener","resizeBy","resizeTo","screen","screenLeft","screenTop","screenX","screenY","scroll","scrollbars","scrollBy","scrollTo","scrollX","scrollY","self","status","statusbar","stop","toolbar","top"]
-no-restricted-syntax = error [{"selector":"ForInStatement","message":"Use Object.keys/values/entries instead of for...in."},{"selector":"LabeledStatement","message":"Labels are a form of GOTO; restructure the loop instead."},{"selector":"WithStatement","message":"\`with\` is disallowed in strict mode."}]
+no-restricted-syntax = error [{"selector":"ForInStatement","message":"Use Object.keys/values/entries instead of for...in."},{"selector":"LabeledStatement","message":"Labels are a form of GOTO; restructure the loop instead."},{"selector":"WithStatement","message":"\`with\` is disallowed in strict mode."},{"selector":"TSQualifiedName[left.name=\\"React\\"]","message":"Import it from 'react' instead (\`import { useState, type ReactNode } from 'react'\`), not \`React.X\`."},{"selector":"MemberExpression[object.name=\\"React\\"]","message":"Import it from 'react' instead (\`import { useState, type ReactNode } from 'react'\`), not \`React.X\`."},{"selector":"JSXMemberExpression[object.name=\\"React\\"]","message":"Import it from 'react' instead (\`import { useState, type ReactNode } from 'react'\`), not \`React.X\`."}]
 no-return-assign = error ["always"]
 no-script-url = error
 no-self-assign = error [{"props":true}]
@@ -2637,12 +2673,118 @@ prefer-spread = error
 prefer-template = error
 prettier/prettier = warn [{"printWidth":120,"singleQuote":true,"semi":false,"trailingComma":"es5"}]
 radix = error ["always"]
+react-hooks/exhaustive-deps = warn
+react-hooks/rules-of-hooks = error
+react/button-has-type = error
+react/display-name = error
+react/hook-use-state = warn
+react/jsx-boolean-value = error ["never"]
+react/jsx-curly-brace-presence = error [{"props":"never","children":"never"}]
+react/jsx-fragments = error ["syntax"]
+react/jsx-key = error
+react/jsx-no-bind = error [{"ignoreRefs":true,"allowArrowFunctions":true,"allowFunctions":true,"allowBind":false,"ignoreDOMComponents":true}]
+react/jsx-no-comment-textnodes = error
+react/jsx-no-constructed-context-values = error
+react/jsx-no-duplicate-props = error
+react/jsx-no-script-url = error
+react/jsx-no-target-blank = error
+react/jsx-no-undef = error
+react/jsx-no-useless-fragment = error [{"allowExpressions":true}]
+react/jsx-pascal-case = error [{"allowAllCaps":true}]
+react/jsx-uses-vars = error
+react/no-array-index-key = warn
+react/no-children-prop = error
+react/no-danger = warn
+react/no-danger-with-children = error
+react/no-deprecated = error
+react/no-direct-mutation-state = error
+react/no-find-dom-node = error
+react/no-invalid-html-attribute = error
+react/no-is-mounted = error
+react/no-render-return-value = error
+react/no-string-refs = error
+react/no-this-in-sfc = error
+react/no-unescaped-entities = error
+react/no-unstable-nested-components = error
+react/require-render-return = error
+react/self-closing-comp = error
 require-yield = error
 symbol-description = error
 use-isnan = error [{"enforceForIndexOf":false,"enforceForSwitchCase":true}]
 valid-typeof = error [{"requireStringLiterals":false}]
 vars-on-top = error
 yoda = error ["never",{"exceptRange":false,"onlyEquality":false}]
+you-dont-need-lodash-underscore/all = warn
+you-dont-need-lodash-underscore/any = warn
+you-dont-need-lodash-underscore/assign = error
+you-dont-need-lodash-underscore/bind = error
+you-dont-need-lodash-underscore/capitalize = error
+you-dont-need-lodash-underscore/cast-array = error
+you-dont-need-lodash-underscore/collect = warn
+you-dont-need-lodash-underscore/concat = error
+you-dont-need-lodash-underscore/contains = warn
+you-dont-need-lodash-underscore/defaults = error
+you-dont-need-lodash-underscore/detect = error
+you-dont-need-lodash-underscore/drop = error
+you-dont-need-lodash-underscore/drop-right = error
+you-dont-need-lodash-underscore/each = warn
+you-dont-need-lodash-underscore/ends-with = error
+you-dont-need-lodash-underscore/entries = error
+you-dont-need-lodash-underscore/every = warn
+you-dont-need-lodash-underscore/extend-own = error
+you-dont-need-lodash-underscore/fill = error
+you-dont-need-lodash-underscore/filter = warn
+you-dont-need-lodash-underscore/find = warn
+you-dont-need-lodash-underscore/find-index = warn
+you-dont-need-lodash-underscore/first = error
+you-dont-need-lodash-underscore/flatten = error
+you-dont-need-lodash-underscore/foldl = warn
+you-dont-need-lodash-underscore/foldr = warn
+you-dont-need-lodash-underscore/for-each = warn
+you-dont-need-lodash-underscore/get = warn
+you-dont-need-lodash-underscore/head = error
+you-dont-need-lodash-underscore/includes = warn
+you-dont-need-lodash-underscore/index-of = error
+you-dont-need-lodash-underscore/inject = warn
+you-dont-need-lodash-underscore/is-array = error
+you-dont-need-lodash-underscore/is-array-buffer = warn
+you-dont-need-lodash-underscore/is-date = error
+you-dont-need-lodash-underscore/is-finite = error
+you-dont-need-lodash-underscore/is-function = error
+you-dont-need-lodash-underscore/is-integer = error
+you-dont-need-lodash-underscore/is-nan = error
+you-dont-need-lodash-underscore/is-nil = error
+you-dont-need-lodash-underscore/is-null = error
+you-dont-need-lodash-underscore/is-string = error
+you-dont-need-lodash-underscore/is-undefined = error
+you-dont-need-lodash-underscore/join = error
+you-dont-need-lodash-underscore/keys = error
+you-dont-need-lodash-underscore/last = error
+you-dont-need-lodash-underscore/last-index-of = error
+you-dont-need-lodash-underscore/map = warn
+you-dont-need-lodash-underscore/omit = error
+you-dont-need-lodash-underscore/pad-end = error
+you-dont-need-lodash-underscore/pad-start = error
+you-dont-need-lodash-underscore/pairs = error
+you-dont-need-lodash-underscore/reduce = warn
+you-dont-need-lodash-underscore/reduce-right = warn
+you-dont-need-lodash-underscore/repeat = error
+you-dont-need-lodash-underscore/replace = error
+you-dont-need-lodash-underscore/reverse = error
+you-dont-need-lodash-underscore/select = warn
+you-dont-need-lodash-underscore/size = warn
+you-dont-need-lodash-underscore/slice = error
+you-dont-need-lodash-underscore/some = warn
+you-dont-need-lodash-underscore/split = error
+you-dont-need-lodash-underscore/starts-with = error
+you-dont-need-lodash-underscore/take-right = warn
+you-dont-need-lodash-underscore/to-lower = error
+you-dont-need-lodash-underscore/to-pairs = error
+you-dont-need-lodash-underscore/to-upper = error
+you-dont-need-lodash-underscore/trim = error
+you-dont-need-lodash-underscore/union-by = warn
+you-dont-need-lodash-underscore/uniq = error
+you-dont-need-lodash-underscore/values = error
 
 `;
 
@@ -2660,7 +2802,7 @@ exports[`reactApp resolved rules > src/module.mjs 1`] = `
 
 exports[`reactApp resolved rules > src/setupTests.js 1`] = `
 
-(same as src/index.js)
+- react/display-name
 
 `;
 

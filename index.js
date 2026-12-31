@@ -13,8 +13,10 @@ import browser from './configs/browser.js'
 import esx from './configs/esx.js'
 import jsdoc from './configs/jsdoc.js'
 import json from './configs/json.js'
+import lodash from './configs/lodash.js'
 import node from './configs/node.js'
 import prettier from './configs/prettier.js'
+import react from './configs/react.js'
 import typescript from './configs/typescript.js'
 import * as presets from './presets.js'
 
@@ -24,8 +26,10 @@ export const configs = {
   esx,
   jsdoc,
   json,
+  lodash,
   node,
   prettier,
+  react,
   typescript,
 }
 

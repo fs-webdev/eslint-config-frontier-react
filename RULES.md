@@ -14,6 +14,11 @@ reference). Measured against tree-person-r9's resolved config on 2026-12-22.
 | `strict` | ES modules and Babel output are already strict, so a `'use strict'` directive does nothing |
 | `global-require`, `no-buffer-constructor`, `no-new-require`, `no-path-concat`, `no-return-await`, `no-new-object`, `no-new-symbol` | Deprecated in ESLint 9; replacements (`no-object-constructor`, `return-await`, `no-new-native-nonconstructor`) are on |
 | `no-continue`, `no-underscore-dangle`, `class-methods-use-this`, `no-restricted-properties`, `for...of` in `no-restricted-syntax` | Style preferences with many disables and no bugs caught |
+| `react/forbid-prop-types`, `react/default-props-match-prop-types`, `react/no-unused-prop-types`, `react/forbid-foreign-prop-types`, `react/prefer-exact-props` | prop-types era; TypeScript types props |
+| `react/sort-comp`, `react/state-in-constructor`, `react/static-property-placement`, `react/no-did-update-set-state`, `react/no-will-update-set-state`, `react/no-access-state-in-setstate`, `react/no-arrow-function-lifecycle`, `react/no-redundant-should-component-update`, `react/no-unused-class-component-methods`, `react/no-unused-state`, `react/prefer-es6-class`, `react/prefer-stateless-function` | Class-component rules; new code is function components |
+| `react/destructuring-assignment` | Style only |
+| `react/react-in-jsx-scope`, `react/jsx-uses-react` | Not needed with the automatic JSX runtime |
+| `jsx-a11y/control-has-associated-label`, `jsx-a11y/lang` | Not in jsx-a11y `strict`; worth a look before release |
 | `import/no-unresolved`, `import/named`, `import/default`, `import/namespace`, `import/no-named-as-default-member` on TypeScript | TypeScript checks these when the repo runs `tsc`; typescript-eslint recommends turning them off |
 | `@babel/no-unused-expressions` | `no-unused-expressions` / typescript-eslint's version replace it; no Babel parser any more |
 | `import-x/no-named-as-default`, `import-x/no-named-as-default-member` | Warnings in import-x `recommended` that flag packages exporting a default and a member of the same name, which is common and intended |
@@ -30,6 +35,8 @@ reference). Measured against tree-person-r9's resolved config on 2026-12-22.
 | --- | --- | --- | --- |
 | `@eslint-community/eslint-comments/require-description` | warn (tree) | error | Every disable needs a reason a reviewer can check |
 | `@eslint-community/eslint-comments/disable-enable-pair` | error | error, `allowWholeFile` | A whole-file disable at the top of a script needs no closing `eslint-enable`; one that starts mid-file must still be paired (tree 7.1) |
+
+| `react/no-array-index-key` | error | warn | Index keys are fine for static lists |
 | `no-constant-condition` | warn | error | ESLint recommended |
 | `no-unused-vars` (and typescript-eslint's) | `args: 'after-used'` | `args: 'all'` | An unused parameter before a used one is reported too; name it `_event` to say it's unused on purpose |
 | `import-x/no-extraneous-dependencies` | `includeTypes: true` | `includeTypes: false` | Type-only imports (`import type` from `@types/*`) are erased from the build, so apps and services can take them from devDependencies |
@@ -39,6 +46,8 @@ reference). Measured against tree-person-r9's resolved config on 2026-12-22.
 | `@typescript-eslint/no-confusing-void-expression` | typescript-eslint `strict`: no void expression as a value | `ignoreArrowShorthand` | `onClick={() => setOpen(true)}` returns the setter's `void` on purpose |
 | `consistent-return` | error | `@typescript-eslint/consistent-return` in TypeScript files | Knows `void` and `Promise<void>` returns; still checked when tsconfig lacks `noImplicitReturns` (not part of `strict`) |
 | `import-x/order` | airbnb groups | built-ins, packages and internal in one group | Keeps the order rule without fights over grouping |
+| `react/display-name` | off (airbnb) | on (react `recommended`), but off in Jest, Vitest and Cypress files | Test files define components inline, as `jest.mock()` factories and wrappers, where a name adds nothing (zion: 117 of its reports; tree-person 67 of 70) |
+| `mocha/no-exports` | every file in `cypress/` | off in `cypress/support/` | Support files are helper modules that exist to export; only specs shouldn't (zion trial: 8) |
 
 ## Added
 
@@ -48,7 +57,15 @@ reference). Measured against tree-person-r9's resolved config on 2026-12-22.
 | `@typescript-eslint/consistent-type-exports` | Vercel | Pairs with `consistent-type-imports` |
 | `@typescript-eslint/explicit-module-boundary-types` with `explicit-function-return-type` | typescript-eslint | Exported functions declare their parameter and return types, so a change inside one can't quietly change its API; both stay on because few repos have `noImplicitAny` yet |
 | `no-useless-assignment`, `no-constant-binary-expression`, `no-empty-static-block`, `no-unused-private-class-members` | ESLint 9 | New core checks |
+| `react/hook-use-state` | Vercel | `[value, setValue]` naming |
+| `no-restricted-syntax` on the `React.` namespace (`React.useState`, `React.ReactNode`, `<React.Fragment>`) | Team convention | One way to reach React's API: named imports, so code reads the same everywhere |
+| `react/jsx-key`, `react/display-name`, `react/no-direct-mutation-state` | react recommended | Were off under airbnb's list |
+| `jsx-a11y/autocomplete-valid` | jsx-a11y strict | Valid `autocomplete` values |
 | `no-restricted-globals` with confusing browser globals | airbnb, kept | `name`, `event`, `status` silently resolve to `window` |
+
+The `lodash` layer keeps 11.x's `dont-need-lodash` rules as they were: the plugin's `compatible` set, minus the
+replacements that have no native equivalent or a worse one (`chunk`, `debounce`, `throttle`, `groupBy`, `sortBy`, ...)
+and `cloneDeep`, since `structuredClone` isn't in every supported browser.
 
 ## Kept from airbnb with airbnb's options
 
@@ -56,13 +73,22 @@ These rules keep the options airbnb gave them in 11.x; without them, the zion tr
 
 | Rule | Option | Why |
 | --- | --- | --- |
+| `react/jsx-pascal-case` | `allowAllCaps: true` | Components named for an acronym (`SEO`, `FAQ`, `ICU`) are fine (zion trial: 6) |
+| `jsx-a11y/no-autofocus` | `ignoreNonDOM: true` | On a component, `autoFocus` usually moves focus into a dialog as it opens, as WAI-ARIA asks; only the DOM attribute is checked (zion trial: 32, all components) |
+| `jsx-a11y/no-static-element-interactions`, `no-noninteractive-element-interactions` | `handlers`: click, mouse-down/up and key handlers | jsx-a11y's own default also counts hover, focus and drag handlers, so drop zones and hover highlights were reported (zion trial: 15 across these and the next) |
+| `jsx-a11y/no-noninteractive-element-to-interactive-role` | airbnb's map (`ul`/`ol` → listbox, menu, tablist…, `li` → menuitem, option, tab…, `table` → grid, `td` → gridcell) | An `li role="menuitem"` is how a menu is built |
 | `prefer-const` | `ignoreReadBeforeAssign: true` | `let timer` declared first, read in a closure (`clearTimeout(timer)`) and assigned later can't become `const` without reordering (zion trial: 5) |
 
 ## Open questions for FAWG
 
+- ESLint 9 is already out of support. eslint-plugin-react and eslint-plugin-jsx-a11y don't support ESLint 10 yet;
+  the alternatives are `@eslint-react/eslint-plugin` and the `eslint-plugin-jsx-a11y-x` fork.
+- Whether to turn on the React Compiler rules in react-hooks 7 (`purity`, `refs`, `set-state-in-effect`, ...).
+- Whether `react-hooks/exhaustive-deps` should become an error.
 - Whether Prettier should keep running through ESLint or run on its own (faster, and what Vercel did).
 
 ## Known churn from the zion trial run
 
+- `no-unused-vars` on `import React`: ~5,000 in zion JS files. The `jsx-runtime` preset no longer marks `React` as used, and these imports are dead under the automatic JSX runtime. Fix them with `npx react-codemod update-react-imports` before adopting, not with a rule exception.
 - Unused disable directives (`reportUnusedDisableDirectives: 'error'`): ~540 in zion, all autofixable, most for rules that no longer exist or no longer fire.
 - `import-x/extensions` on an extensionless relative import of a built `dist/` (a `.d.ts` next to a `.js`): import-x 4.17 and later report it as "cannot be determined" ([un-ts/eslint-plugin-import-x#756](https://github.com/un-ts/eslint-plugin-import-x/issues/756)). 2 in zion; disable the rule on those lines until it's fixed.

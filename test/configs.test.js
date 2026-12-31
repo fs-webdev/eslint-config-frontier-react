@@ -50,7 +50,9 @@ describe('every layer resolves on its own', () => {
     browser: 'src/legacy.js',
     node: 'src/legacy.js',
     typescript: 'src/Greeting.tsx',
+    react: 'src/Greeting.tsx',
     esx: 'src/legacy.js',
+    lodash: 'src/legacy.js',
     jsdoc: 'src/legacy.js',
     json: 'package.json',
     prettier: 'src/legacy.js',
@@ -69,9 +71,37 @@ describe('every layer resolves on its own', () => {
 describe('reactApp preset', () => {
   const config = presets.reactApp()
 
-  it('lints a component with type-aware rules', async () => {
+  it('reports accessibility and directional-style problems in JSX', async () => {
+    const fired = await lint(config, 'src/Banner.tsx')
+    for (const rule of ['jsx-a11y/alt-text', '@fs/zion/logical-over-directional']) {
+      assert.ok(fired.has(rule), `expected ${rule} in ${[...fired].join(', ')}`)
+    }
+  })
+
+  it('suggests native replacements for lodash calls', async () => {
+    const code = "import _ from 'lodash'\n\nexport const doubled = _.map([1, 2], (n) => n * 2)\n"
+    const [result] = await eslintFor(config).lintText(code, { filePath: 'src/doubled.js' })
+    const rules = result.messages.map((message) => message.ruleId)
+    assert.ok(rules.includes('you-dont-need-lodash-underscore/map'), `expected lodash/map in ${rules.join(', ')}`)
+  })
+
+  it("bans the React namespace but keeps base's restricted syntax", async () => {
+    const code = [
+      "import React, { useState, type ReactNode } from 'react'",
+      'export const a: React.ReactNode = null',
+      'export const b = React.useState',
+      'export const c = <React.Fragment />',
+      'export const d: ReactNode = <>{String(useState)}</>',
+      'for (const key in {}) String(key)',
+    ].join('\n')
+    const [result] = await eslintFor(config).lintText(code, { filePath: 'src/Greeting.tsx' })
+    const lines = result.messages.filter((message) => message.ruleId === 'no-restricted-syntax').map(({ line }) => line)
+    assert.deepEqual(lines, [2, 3, 4, 6])
+  })
+
+  it('lints a component with type-aware, hooks and React rules', async () => {
     const fired = await lint(config, 'src/Greeting.tsx')
-    for (const rule of ['@typescript-eslint/no-floating-promises']) {
+    for (const rule of ['react-hooks/exhaustive-deps', '@typescript-eslint/no-floating-promises']) {
       assert.ok(fired.has(rule), `expected ${rule} in ${[...fired].join(', ')}`)
     }
   })
