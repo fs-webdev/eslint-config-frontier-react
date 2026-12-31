@@ -1,9 +1,10 @@
-# Lint, test every layer and preset, and publish to Artifactory on master.
+# Lint, test every layer and preset, and publish to Artifactory on master. A push to `next` publishes its
+# prerelease version (npmPublish tags it `next`, so `latest` doesn't move).
 name: CI
 
 on:
   push:
-    branches: [master]
+    branches: [master, next]
   pull_request:
     branches: [master]
   workflow_dispatch:
