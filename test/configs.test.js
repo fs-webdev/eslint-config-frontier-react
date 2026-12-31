@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url'
 import { ESLint } from 'eslint'
 import { createTypeScriptImportResolver } from 'eslint-import-resolver-typescript'
 import { configs, presets } from '../index.js'
+import storybook from '../configs/storybook.js'
 import { installedPackages } from '../testing.js'
 
 const fixtures = path.join(path.dirname(fileURLToPath(import.meta.url)), 'fixtures')
@@ -54,6 +55,9 @@ describe('every layer resolves on its own', () => {
     esx: 'src/legacy.js',
     lodash: 'src/legacy.js',
     jsdoc: 'src/legacy.js',
+    jest: 'src/Greeting.test.tsx',
+    vitest: 'src/Greeting.test.tsx',
+    cypress: 'src/Greeting.cy.tsx',
     json: 'package.json',
     prettier: 'src/legacy.js',
   }
@@ -66,6 +70,24 @@ describe('every layer resolves on its own', () => {
       assert.ok(rules.length > 0, `${name} applies no rules to ${targets[name]}`)
     })
   }
+})
+
+describe('storybook layer', () => {
+  const config = [...configs.base, ...configs.typescript, ...storybook]
+  it('lints stories', async () => {
+    await lint(config, 'src/Greeting.stories.tsx')
+    assert.ok((await enabledRules(config, 'src/Greeting.stories.tsx')).includes('storybook/story-exports'))
+  })
+  it("checks Storybook's main config for addons that aren't installed", async () => {
+    assert.ok((await enabledRules(config, '.storybook/main.js')).includes('storybook/no-uninstalled-addons'))
+  })
+  it('stays out of the presets, since its plugin is an optional peer', async () => {
+    assert.ok(
+      !(await enabledRules(presets.reactApp(), 'src/Greeting.stories.tsx')).some((rule) =>
+        rule.startsWith('storybook/')
+      )
+    )
+  })
 })
 
 describe('reactApp preset', () => {
@@ -112,6 +134,17 @@ describe('reactApp preset', () => {
     assert.ok(![...fired].some((rule) => rule?.startsWith('@typescript-eslint/')), 'no type-aware rules on .js')
   })
 
+  it('applies Jest only to unit tests and Cypress only to component tests', async () => {
+    const unit = await enabledRules(config, 'src/Greeting.test.tsx')
+    const component = await enabledRules(config, 'src/Greeting.cy.tsx')
+    assert.ok(unit.includes('jest/no-focused-tests'))
+    assert.ok(!unit.some((rule) => rule.startsWith('cypress/')))
+    assert.ok(component.includes('cypress/no-unnecessary-waiting'))
+    assert.ok(!component.some((rule) => rule.startsWith('jest/')))
+    await lint(config, 'src/Greeting.test.tsx')
+    await lint(config, 'src/Greeting.cy.tsx')
+  })
+
   it('restricts ES syntax only under src/', async () => {
     assert.ok((await enabledRules(config, 'src/legacy.js')).some((rule) => rule.startsWith('es-x/')))
     assert.ok(!(await enabledRules(config, 'cypress/support.ts')).some((rule) => rule.startsWith('es-x/')))
@@ -135,6 +168,19 @@ describe('reactApp preset', () => {
 })
 
 describe('nodeService preset', () => {
+  it('uses vitest by default and Jest when asked', async () => {
+    const vitestRules = await enabledRules(presets.nodeService(), 'src/Greeting.test.tsx')
+    const jestRules = await enabledRules(presets.nodeService({ tests: 'jest' }), 'src/Greeting.test.tsx')
+    assert.ok(vitestRules.some((rule) => rule.startsWith('vitest/')))
+    assert.ok(!vitestRules.some((rule) => rule.startsWith('jest/')))
+    assert.ok(jestRules.some((rule) => rule.startsWith('jest/')))
+  })
+
+  it('has no unit-test rules with tests: none', async () => {
+    const rules = await enabledRules(presets.nodeService({ tests: 'none' }), 'src/Greeting.test.tsx')
+    assert.ok(!rules.some((rule) => rule.startsWith('vitest/') || rule.startsWith('jest/')))
+  })
+
   it('allows console and has no React rules', async () => {
     const rules = await enabledRules(presets.nodeService(), 'src/legacy.js')
     assert.ok(!rules.includes('no-console'))

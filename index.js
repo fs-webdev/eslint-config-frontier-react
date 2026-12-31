@@ -10,7 +10,9 @@
 //   export default defineConfig([...configs.base, ...configs.node, ...configs.typescript, ...configs.prettier])
 import base from './configs/base.js'
 import browser from './configs/browser.js'
+import cypress from './configs/cypress.js'
 import esx from './configs/esx.js'
+import jest from './configs/jest.js'
 import jsdoc from './configs/jsdoc.js'
 import json from './configs/json.js'
 import lodash from './configs/lodash.js'
@@ -18,12 +20,15 @@ import node from './configs/node.js'
 import prettier from './configs/prettier.js'
 import react from './configs/react.js'
 import typescript from './configs/typescript.js'
+import vitest from './configs/vitest.js'
 import * as presets from './presets.js'
 
 export const configs = {
   base,
   browser,
+  cypress,
   esx,
+  jest,
   jsdoc,
   json,
   lodash,
@@ -31,6 +36,7 @@ export const configs = {
   prettier,
   react,
   typescript,
+  vitest,
 }
 
 export { presets }
