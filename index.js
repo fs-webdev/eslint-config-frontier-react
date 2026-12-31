@@ -17,9 +17,10 @@ import jest from './configs/jest.js'
 import jsdoc from './configs/jsdoc.js'
 import json from './configs/json.js'
 import lodash from './configs/lodash.js'
+import monorepoPackages from './configs/monorepo.js'
 import node from './configs/node.js'
 import prettier from './configs/prettier.js'
-import react from './configs/react.js'
+import react, { jsxRuntime } from './configs/react.js'
 import typescript from './configs/typescript.js'
 import typescriptGuardrails from './configs/typescript-guardrails.js'
 import vitest from './configs/vitest.js'
@@ -28,12 +29,14 @@ import * as presets from './presets.js'
 export const configs = {
   base,
   browser,
+  createReactApp: presets.createReactApp,
   cypress,
   esx,
   guardrails,
   jest,
   jsdoc,
   json,
+  jsxRuntime,
   lodash,
   node,
   prettier,
@@ -43,7 +46,7 @@ export const configs = {
   vitest,
 }
 
-export { presets }
+export { presets, monorepoPackages }
 export * as files from './files.js'
 export { scope, withPluginsEverywhere } from './utils.js'
 export { default as prettierOptions } from './prettier-options.js'

@@ -1,5 +1,9 @@
 // React components: eslint-plugin-react, react-hooks, jsx-a11y (strict) and the zion RTL rule. RULES.md says why each
 // rule is set.
+//
+// This layer assumes the classic JSX transform, where every file with JSX imports React: that is what zion and the
+// apps extending `@fs/zion-global-types/tsconfig.base.json` (`"jsx": "react"`) use. Add `jsxRuntime` after it for
+// the automatic transform (`"jsx": "react-jsx"`, React 19 apps), which turns off the React-in-scope rules.
 import react from 'eslint-plugin-react'
 import reactHooks from 'eslint-plugin-react-hooks'
 import jsxA11y from 'eslint-plugin-jsx-a11y'
@@ -19,9 +23,10 @@ const reactNamespace = [
   message: "Import it from 'react' instead (`import { useState, type ReactNode } from 'react'`), not `React.X`.",
 }))
 
+export const jsxRuntime = [{ ...react.configs.flat['jsx-runtime'], name: 'fs/react/jsx-runtime', files: CODE_FILES }]
+
 export default withPluginsEverywhere('fs/react', [
   { ...react.configs.flat.recommended, name: 'fs/react/recommended', files: CODE_FILES },
-  { ...react.configs.flat['jsx-runtime'], name: 'fs/react/jsx-runtime', files: CODE_FILES },
   { ...jsxA11y.flatConfigs.strict, name: 'fs/react/jsx-a11y', files: CODE_FILES },
   {
     // Test files define components inline, as `jest.mock()` factories and wrappers, where a display name adds nothing.

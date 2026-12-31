@@ -24,11 +24,13 @@ Every plugin is a dependency of this package, so a repo installs only `eslint`, 
 
 ### Presets
 
-| Preset                           | For                                                                                           |
-| -------------------------------- | --------------------------------------------------------------------------------------------- |
-| `presets.reactApp()`             | React apps and libraries on @fs/react-scripts: browser code, Jest, Cypress, ES2022 in `src/`  |
-| `presets.nodeService({ tests })` | Node services, CLIs and GitHub Actions; `tests` is `'vitest'` (default), `'jest'` or `'none'` |
-| `presets.tooling()`              | Config files and scripts in any repo, no type information                                     |
+| Preset                             | For                                                                                                                                                                                                                |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `presets.reactApp({ jsxRuntime })` | Create React App apps on @fs/react-scripts (about 100 repos): browser code, Jest, Cypress, ES2022 in `src/`. `jsxRuntime` is `'classic'` (default: tsconfig `"jsx": "react"`, files import React) or `'automatic'` |
+| `presets.reactMonorepo({ root })`  | Monorepos of React packages such as zion: `reactApp`, with the ES2022 limit on each package's `src/`, plus a dependency check per package against its own package.json. `root` is `import.meta.dirname`            |
+| `presets.viteApp()`                | Vite React apps (React 18+): automatic JSX, Vitest                                                                                                                                                                 |
+| `presets.nodeService({ tests })`   | Node services, CLIs and GitHub Actions; `tests` is `'vitest'` (default), `'jest'` or `'none'`                                                                                                                      |
+| `presets.tooling()`                | Config files and scripts in any repo, no type information                                                                                                                                                          |
 
 ### Layers
 
@@ -39,6 +41,7 @@ Build your own list when no preset fits. Keep `base` first and `prettier` last.
 | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `base`                 | `@eslint/js` recommended, kept airbnb rules, `import-x`, eslint-comments; default ignores                                                         |
 | `browser`              | Browser globals, confusing-globals guard, extensionless imports                                                                                   |
+| `createReactApp`       | What `@fs/react-scripts` adds: skips CRA's `src/serviceWorker` and test coverage output, and defines `process` (for `process.env`) in `src/`      |
 | `node`                 | Node globals, `console` allowed                                                                                                                   |
 | `typescript`           | typescript-eslint `strictTypeChecked` + `stylisticTypeChecked` for `*.ts(x)`, via the project service                                             |
 | `react`                | eslint-plugin-react, react-hooks, jsx-a11y (strict), zion's `logical-over-directional`                                                            |
