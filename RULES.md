@@ -47,6 +47,7 @@ reference). Measured against tree-person-r9's resolved config on 2026-12-22.
 | `@typescript-eslint/no-confusing-void-expression` | typescript-eslint `strict`: no void expression as a value | `ignoreArrowShorthand` | `onClick={() => setOpen(true)}` returns the setter's `void` on purpose |
 | `consistent-return` | error | `@typescript-eslint/consistent-return` in TypeScript files | Knows `void` and `Promise<void>` returns; still checked when tsconfig lacks `noImplicitReturns` (not part of `strict`) |
 | `max-classes-per-file` in Jest and Vitest tests | 1 | off | Tests fake APIs with several small classes in one file (actions, slack-updater-bot) |
+| `import-x/first` in Vitest tests | error | off | Vitest hoists `vi.mock()` above the imports, and tests write it first so the file reads in the order it runs (tree-arches trial: 385) |
 | `import-x/order` | airbnb groups | built-ins, packages and internal in one group | Keeps the order rule without fights over grouping |
 | `react/display-name` | off (airbnb) | on (react `recommended`), but off in Jest, Vitest and Cypress files | Test files define components inline, as `jest.mock()` factories and wrappers, where a name adds nothing (zion: 117 of its reports; tree-person 67 of 70) |
 | `mocha/no-exports` | every file in `cypress/` | off in `cypress/support/` | Support files are helper modules that exist to export; only specs shouldn't (zion trial: 8) |

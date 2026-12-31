@@ -342,6 +342,7 @@ exports[`nodeService resolved rules > src/App.jsx 1`] = `
 
 exports[`nodeService resolved rules > src/App.spec.js 1`] = `
 
+- import-x/first
 - max-classes-per-file
 + vitest/expect-expect = error [{"assertFunctionNames":["expect","assert"],"additionalTestBlockFunctions":[]}]
 + vitest/no-commented-out-tests = error
@@ -507,6 +508,7 @@ parser: typescript-eslint/parser
 
 exports[`nodeService resolved rules > src/App.test.js 1`] = `
 
+- import-x/first
 - max-classes-per-file
 + vitest/expect-expect = error [{"assertFunctionNames":["expect","assert"],"additionalTestBlockFunctions":[]}]
 + vitest/no-commented-out-tests = error
@@ -642,6 +644,7 @@ parser: typescript-eslint/parser
 - dot-notation
 - getter-return
 - import-x/default
+- import-x/first
 - import-x/no-unresolved
 - max-classes-per-file
 - no-class-assign
@@ -1366,11 +1369,11 @@ nodeService src/util.ts: @eslint-community/eslint-comments=6 @typescript-eslint=
 nodeService src/types.d.ts: @eslint-community/eslint-comments=6 @typescript-eslint=103 core=108 import-x=16 prettier=1
 nodeService src/module.mjs: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
 nodeService src/legacy.cjs: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
-nodeService src/App.test.js: @eslint-community/eslint-comments=6 core=136 import-x=18 prettier=1 vitest=19
-nodeService src/App.test.tsx: @eslint-community/eslint-comments=6 @typescript-eslint=103 core=107 import-x=16 prettier=1 vitest=19
+nodeService src/App.test.js: @eslint-community/eslint-comments=6 core=136 import-x=17 prettier=1 vitest=19
+nodeService src/App.test.tsx: @eslint-community/eslint-comments=6 @typescript-eslint=103 core=107 import-x=15 prettier=1 vitest=19
 nodeService src/setupTests.js: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
 nodeService src/__mocks__/api.js: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
-nodeService src/App.spec.js: @eslint-community/eslint-comments=6 core=136 import-x=18 prettier=1 vitest=19
+nodeService src/App.spec.js: @eslint-community/eslint-comments=6 core=136 import-x=17 prettier=1 vitest=19
 nodeService src/App.cy.tsx: @eslint-community/eslint-comments=6 @typescript-eslint=103 core=108 import-x=16 prettier=1
 nodeService cypress/e2e/login.cy.js: @eslint-community/eslint-comments=6 core=137 import-x=18 prettier=1
 nodeService cypress/support/commands.ts: @eslint-community/eslint-comments=6 @typescript-eslint=103 core=108 import-x=16 prettier=1

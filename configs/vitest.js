@@ -10,6 +10,7 @@ export default withPluginsEverywhere('fs/vitest', [
     files: VITEST_FILES,
     rules: {
       'max-classes-per-file': 'off', // test doubles are often small classes
+      'import-x/first': 'off', // Vitest hoists vi.mock() above the imports, and tests write it first to match
       'vitest/no-conditional-expect': 'error',
       'vitest/no-disabled-tests': 'error',
       'vitest/no-duplicate-hooks': 'error',
