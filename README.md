@@ -77,7 +77,7 @@ Build your own list when no preset fits. Keep `base` first and `prettier` last.
 | `cypress`              | Cypress and mocha structure rules for `*.cy.*`, `*.spec.*` and `cypress/`                                                                         |
 | `json`                 | JSON, and JSONC for tsconfig and editor settings                                                                                                  |
 | `jsdoc`                | Optional JSDoc checks for JavaScript                                                                                                              |
-| `prettier`             | Prettier as a lint rule with the shared options                                                                                                   |
+| `prettier`             | Turns off the ESLint rules that conflict with Prettier (`eslint-config-prettier`)                                                                 |
 
 `configs/storybook` is the one layer outside `configs` and the presets: eslint-plugin-storybook is an optional peer whose
 major follows Storybook's, so a repo with stories installs the version that matches its Storybook and adds the layer
@@ -122,8 +122,24 @@ ESLint doesn't report TypeScript's own errors, and the layer turns off the `impo
 
 ### Prettier
 
-Formatting comes from `prettier-options.js` (`printWidth` 120, single quotes, no semicolons, `es5` trailing commas).
-Reuse it as the repo's Prettier config with `export { default } from '@fs/eslint-config-frontier-react/prettier-options'`.
+Prettier runs on its own, not through ESLint: the `prettier` layer only turns off the ESLint rules that would fight
+it. On zion that makes `eslint` 27% faster (674 s → 489 s) for the same findings, and `prettier --check` takes 93 s
+as a separate CI job. Prettier is an optional peer of this package, so each repo installs it itself:
+
+```jsonc
+// package.json
+"prettier": "@fs/eslint-config-frontier-react/prettier-options",
+"devDependencies": { "prettier": "^3.6.2" },
+"scripts": {
+  "lint": "eslint . --concurrency auto",
+  "format": "prettier --write .",
+  "format:check": "prettier --check ."
+},
+"lint-staged": { "*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}": ["eslint --fix", "prettier --write"], "*.{json,md,css,scss,yml}": "prettier --write" }
+```
+
+Run `lint` and `format:check` as separate CI steps (or jobs, so they run in parallel). The shared options are
+`printWidth` 120, single quotes, no semicolons and `es5` trailing commas.
 
 ## Developing
 
