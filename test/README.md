@@ -31,6 +31,8 @@ npm run test:update  # accept the current output as the new snapshots
    - `+ rule = setting`: on for this file, not for the baseline
    - `- rule`: off for this file, on for the baseline
    - `~ rule = setting`: set differently than for the baseline
+   - `globals: …`: the environments whose globals the file gets in full (`browser`, `node`, `jest`, `vitest`,
+     `mocha`), shown for other probes only when they differ from the baseline
    - `(ignored)`: the preset doesn't lint this file
    - A probe that shares few rules with the baseline, such as `package.json`, lists its rules in full instead (no
      markers), when that is shorter than the diff.

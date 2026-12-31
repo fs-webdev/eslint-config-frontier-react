@@ -21,6 +21,7 @@ import { createTypeScriptImportResolver } from 'eslint-import-resolver-typescrip
 import { configs, presets } from '../index.js'
 import {
   assertSnapshot,
+  globalSets,
   installedPackages,
   languageName,
   lintLines,
@@ -112,7 +113,7 @@ for (const [preset, { eslint, probes: files = probes }] of Object.entries(cases)
 
     it(baseline.path, async (t) => {
       const config = await baseConfig
-      const lines = [`parser: ${languageName(config)}`, ...ruleLines(config.rules)]
+      const lines = [`parser: ${languageName(config)}`, `globals: ${globalSets(config)}`, ...ruleLines(config.rules)]
       assertSnapshot(t, withoutCheckoutPath(lines))
     })
 
@@ -122,11 +123,12 @@ for (const [preset, { eslint, probes: files = probes }] of Object.entries(cases)
         let lines = ['(ignored)']
         if (config) {
           const parser = languageName(config) === languageName(base) ? [] : [`parser: ${languageName(config)}`]
+          const env = globalSets(config) === globalSets(base) ? [] : [`globals: ${globalSets(config)}`]
           const delta = ruleDelta(base.rules, config.rules)
           const full = ruleLines(config.rules)
           // A shape that shares few rules with the baseline (JSON) is shorter in full than as a `-` line per
           // baseline rule; full lists have no `+`/`-`/`~` markers.
-          lines = [...parser, ...(full.length < delta.length ? full : delta)]
+          lines = [...parser, ...env, ...(full.length < delta.length ? full : delta)]
           if (!lines.length) lines = [`(same as ${baseline.path})`]
         }
         assertSnapshot(t, withoutCheckoutPath(lines))
@@ -146,5 +148,17 @@ describe('reactApp lint results', () => {
     const fatal = results.flatMap((result) => result.messages.filter((message) => message.fatal || !message.ruleId))
     assert.deepEqual(fatal, [], 'every fixture lints without a crash or parse error')
     assertSnapshot(t, lintLines(results, fixtures), path.join(import.meta.dirname, 'lint-results.snapshot'))
+  })
+})
+
+describe('reactMonorepo globals', () => {
+  it("lets package code read process.env, as in reactApp's src/", async () => {
+    const [result] = await cases.reactMonorepo.eslint.lintText('export const env = process.env.NODE_ENV\n', {
+      filePath: path.join(fixtures, 'packages/widget/src/env.js'),
+    })
+    assert.deepEqual(
+      result.messages.filter((message) => message.ruleId === 'no-undef'),
+      []
+    )
   })
 })

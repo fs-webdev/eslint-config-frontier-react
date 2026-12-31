@@ -32,6 +32,11 @@ export default [
   { path: 'vite.config.mjs', why: 'A build tool config file.' },
   { path: 'eslint.config.js', why: "The repo's own ESLint config." },
   { path: 'scripts/build.js', why: 'A Node script in a front-end repo.' },
+  { path: 'cypress/plugins/index.js', why: 'Cypress plugins file: runs in Node, not the browser.' },
+  { path: 'src/setupProxy.js', why: "Create React App's dev-server proxy: runs in Node, only in development." },
+  { path: 'server.js', why: "A Frontier app's Express server: runs in Node on Heroku." },
+  { path: 'lib/handler.js', why: "Server-side code beside a Frontier app's server.js." },
+  { path: 'src/globals.d.ts', why: 'A declaration file: types only, so it may import devDependencies.' },
   {
     path: 'test/login-spec.js',
     why: 'A top-level `test/` folder, where Tree repos keep WDIO acceptance tests.',

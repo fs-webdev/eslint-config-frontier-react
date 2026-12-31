@@ -18,12 +18,16 @@
   eslint-plugin-react, react-hooks 7, jsx-a11y and `import-x`, plus the airbnb rules we kept. Every change is in
   RULES.md.
 - `reactApp` skips CRA's `src/serviceWorker.js` and `fr-test`'s coverage (`coverage-*/`, `.nyc_output/`), and lets
-  app code read `process.env`, which @fs/react-scripts' webpack defines.
+  app code read `process.env`, which @fs/react-scripts' webpack defines; `reactMonorepo` lets each package's `src/` read
+  it too.
 - Every plugin is now a dependency, so consumers no longer install plugins themselves.
 - New `guardrails` layer and React rules aimed at AI-written code: swallowed errors, duplicate code, unnecessary
   effects, `any` and assertions, disabled guards. New plugins: sonarjs, unicorn (subset), regexp, de-morgan,
   react-you-might-not-need-an-effect.
 - `untyped` layer: lints without type information, for repos that can't afford type-aware linting yet.
+- `reactApp`, `reactMonorepo` and `viteApp` give build and tool files (`*.config.*`, `.storybook/`, `scripts/`,
+  `cypress/plugins/`, at any depth) Node globals and allow `console` there.
+- `reactApp` treats an app's server files at the root (`index.js`, `server.js`, `lib/`, `bin/`) as Node code too.
 - `testing.js` (`@fs/eslint-config-frontier-react/testing`): helpers for plain-text snapshot tests of a config.
 - Jest and Cypress rules apply only to their own test files instead of every file. New `vitest` layer, the default for `nodeService()`.
   It turns `import-x/first` off, since tests put `vi.mock()` first.

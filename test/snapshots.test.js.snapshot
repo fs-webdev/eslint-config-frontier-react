@@ -14,6 +14,7 @@ exports[`nodeService resolved rules > .storybook/main.js 1`] = `
 exports[`nodeService resolved rules > .vscode/settings.json 1`] = `
 
 parser: json {"allowTrailingCommas":true}
+globals: none
 json/no-duplicate-keys = error
 json/no-empty-keys = error
 json/no-unnormalized-keys = error [{"form":"NFC"}]
@@ -22,6 +23,19 @@ json/no-unsafe-values = error
 `;
 
 exports[`nodeService resolved rules > cypress/e2e/login.cy.js 1`] = `
+
+- max-depth
+- max-lines
+- max-lines-per-function
+- max-params
+- sonarjs/cognitive-complexity
+- sonarjs/no-commented-code
+- sonarjs/no-identical-functions
+- unicorn/consistent-function-scoping
+
+`;
+
+exports[`nodeService resolved rules > cypress/plugins/index.js 1`] = `
 
 - max-depth
 - max-lines
@@ -210,9 +224,16 @@ exports[`nodeService resolved rules > eslint.config.js 1`] = `
 
 `;
 
+exports[`nodeService resolved rules > lib/handler.js 1`] = `
+
+(same as src/index.js)
+
+`;
+
 exports[`nodeService resolved rules > package.json 1`] = `
 
 parser: json
+globals: none
 json/no-duplicate-keys = error
 json/no-empty-keys = error
 json/no-unnormalized-keys = error [{"form":"NFC"}]
@@ -230,6 +251,12 @@ exports[`nodeService resolved rules > scripts/build.js 1`] = `
 - sonarjs/no-commented-code
 - sonarjs/no-identical-functions
 - unicorn/consistent-function-scoping
+
+`;
+
+exports[`nodeService resolved rules > server.js 1`] = `
+
+(same as src/index.js)
 
 `;
 
@@ -909,9 +936,154 @@ exports[`nodeService resolved rules > src/__mocks__/api.js 1`] = `
 
 `;
 
+exports[`nodeService resolved rules > src/globals.d.ts 1`] = `
+
+parser: typescript-eslint/parser
++ @typescript-eslint/adjacent-overload-signatures = error
++ @typescript-eslint/array-type = error
++ @typescript-eslint/await-thenable = error
++ @typescript-eslint/ban-ts-comment = warn [{"ts-expect-error":"allow-with-description","minimumDescriptionLength":10}]
++ @typescript-eslint/ban-tslint-comment = error
++ @typescript-eslint/class-literal-property-style = error
++ @typescript-eslint/consistent-generic-constructors = error
++ @typescript-eslint/consistent-indexed-object-style = error
++ @typescript-eslint/consistent-return = error [{"treatUndefinedAsUnspecified":false}]
++ @typescript-eslint/consistent-type-assertions = warn [{"assertionStyle":"as","objectLiteralTypeAssertions":"never"}]
++ @typescript-eslint/consistent-type-definitions = warn ["type"]
++ @typescript-eslint/consistent-type-exports = error [{"fixMixedExportsWithInlineTypeSpecifier":true}]
++ @typescript-eslint/consistent-type-imports = warn [{"fixStyle":"inline-type-imports"}]
++ @typescript-eslint/default-param-last = error
++ @typescript-eslint/dot-notation = error [{"allowIndexSignaturePropertyAccess":false,"allowKeywords":true,"allowPattern":"","allowPrivateClassPropertyAccess":false,"allowProtectedClassPropertyAccess":false}]
++ @typescript-eslint/explicit-function-return-type = error [{"allowExpressions":true,"allowTypedFunctionExpressions":true,"allowHigherOrderFunctions":true}]
++ @typescript-eslint/explicit-module-boundary-types = warn
++ @typescript-eslint/no-array-constructor = error
++ @typescript-eslint/no-array-delete = error
++ @typescript-eslint/no-base-to-string = error
++ @typescript-eslint/no-confusing-non-null-assertion = error
++ @typescript-eslint/no-confusing-void-expression = warn [{"ignoreArrowShorthand":true}]
++ @typescript-eslint/no-deprecated = warn
++ @typescript-eslint/no-duplicate-enum-values = error
++ @typescript-eslint/no-duplicate-type-constituents = error
++ @typescript-eslint/no-dynamic-delete = error
++ @typescript-eslint/no-empty-function = error [{"allow":[]}]
++ @typescript-eslint/no-empty-object-type = error
++ @typescript-eslint/no-explicit-any = warn
++ @typescript-eslint/no-extra-non-null-assertion = error
++ @typescript-eslint/no-extraneous-class = error
++ @typescript-eslint/no-floating-promises = warn
++ @typescript-eslint/no-for-in-array = error
++ @typescript-eslint/no-generated-empty-object-type = error
++ @typescript-eslint/no-implied-eval = error
++ @typescript-eslint/no-inferrable-types = error
++ @typescript-eslint/no-invalid-void-type = error
++ @typescript-eslint/no-loop-func = error
++ @typescript-eslint/no-meaningless-void-operator = error
++ @typescript-eslint/no-misused-new = error
++ @typescript-eslint/no-misused-promises = warn
++ @typescript-eslint/no-misused-spread = error
++ @typescript-eslint/no-mixed-enums = error
++ @typescript-eslint/no-namespace = error
++ @typescript-eslint/no-non-null-asserted-nullish-coalescing = error
++ @typescript-eslint/no-non-null-asserted-optional-chain = error
++ @typescript-eslint/no-non-null-assertion = warn
++ @typescript-eslint/no-redundant-type-constituents = error
++ @typescript-eslint/no-require-imports = error
++ @typescript-eslint/no-shadow = error
++ @typescript-eslint/no-this-alias = error
++ @typescript-eslint/no-unnecessary-boolean-literal-compare = error
++ @typescript-eslint/no-unnecessary-condition = warn [{"allowConstantLoopConditions":"only-allowed-literals"}]
++ @typescript-eslint/no-unnecessary-template-expression = error
++ @typescript-eslint/no-unnecessary-type-arguments = error
++ @typescript-eslint/no-unnecessary-type-assertion = warn
++ @typescript-eslint/no-unnecessary-type-constraint = error
++ @typescript-eslint/no-unnecessary-type-conversion = error
++ @typescript-eslint/no-unsafe-class-instance-assignment = error
++ @typescript-eslint/no-unsafe-declaration-merging = error
++ @typescript-eslint/no-unsafe-enum-assignment = error
++ @typescript-eslint/no-unsafe-enum-comparison = warn
++ @typescript-eslint/no-unsafe-function-type = error
++ @typescript-eslint/no-unsafe-never = error
++ @typescript-eslint/no-unsafe-unary-minus = error
++ @typescript-eslint/no-unused-destructure-type-properties = error
++ @typescript-eslint/no-unused-expressions = error [{"allowShortCircuit":true,"allowTaggedTemplates":false,"allowTernary":true}]
++ @typescript-eslint/no-unused-vars = error [{"args":"all","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
++ @typescript-eslint/no-use-before-define = error [{"functions":false,"classes":true,"variables":true}]
++ @typescript-eslint/no-useless-constructor = error
++ @typescript-eslint/no-useless-default-assignment = error
++ @typescript-eslint/no-wrapper-object-types = error
++ @typescript-eslint/non-nullable-type-assertion-style = warn
++ @typescript-eslint/only-throw-error = warn
++ @typescript-eslint/prefer-as-const = error
++ @typescript-eslint/prefer-find = error
++ @typescript-eslint/prefer-for-of = error
++ @typescript-eslint/prefer-function-type = error
++ @typescript-eslint/prefer-includes = error
++ @typescript-eslint/prefer-literal-enum-member = error
++ @typescript-eslint/prefer-namespace-keyword = error
++ @typescript-eslint/prefer-nullish-coalescing = warn
++ @typescript-eslint/prefer-optional-chain = warn
++ @typescript-eslint/prefer-promise-reject-errors = warn
++ @typescript-eslint/prefer-reduce-type-parameter = error
++ @typescript-eslint/prefer-regexp-exec = error
++ @typescript-eslint/prefer-return-this-type = error
++ @typescript-eslint/prefer-string-starts-ends-with = error
++ @typescript-eslint/related-getter-setter-pairs = error
++ @typescript-eslint/require-await = warn
++ @typescript-eslint/restrict-comparison-operands = error
++ @typescript-eslint/restrict-plus-operands = warn [{"allowAny":false,"allowBoolean":false,"allowNullish":false,"allowNumberAndString":false,"allowRegExp":false}]
++ @typescript-eslint/restrict-template-expressions = warn [{"allowNumber":true}]
++ @typescript-eslint/return-await = error ["error-handling-correctness-only"]
++ @typescript-eslint/switch-exhaustiveness-check = warn [{"considerDefaultExhaustiveForUnions":false,"requireDefaultForNonUnion":true}]
++ @typescript-eslint/triple-slash-reference = error
++ @typescript-eslint/unbound-method = warn
++ @typescript-eslint/use-unknown-in-catch-callback-variable = error
+- constructor-super
+- default-case
+- default-param-last
+- dot-notation
+- getter-return
+- import-x/default
+- import-x/no-unresolved
+- max-depth
+- max-lines
+- max-lines-per-function
+- max-params
+- no-class-assign
+- no-const-assign
+- no-dupe-args
+- no-dupe-class-members
+- no-dupe-keys
+- no-func-assign
+- no-implied-eval
+- no-import-assign
+- no-loop-func
+- no-new-native-nonconstructor
+- no-obj-calls
+- no-redeclare
+- no-setter-return
+- no-shadow
+- no-this-before-super
+- no-throw-literal
+- no-undef
+- no-unreachable
+- no-unsafe-negation
+- no-unused-vars
+- no-use-before-define
+- no-useless-constructor
+- no-with
+- prefer-promise-reject-errors
+- sonarjs/cognitive-complexity
++ sonarjs/no-collection-size-mischeck = error
+- sonarjs/no-commented-code
+- sonarjs/no-identical-functions
+- unicorn/consistent-function-scoping
+
+`;
+
 exports[`nodeService resolved rules > src/index.js 1`] = `
 
 parser: espree
+globals: node
 @eslint-community/eslint-comments/disable-enable-pair = error [{"allowWholeFile":true}]
 @eslint-community/eslint-comments/no-aggregating-enable = error
 @eslint-community/eslint-comments/no-duplicate-disable = error
@@ -942,7 +1114,7 @@ import-x/no-amd = error
 import-x/no-cycle = error [{"ignoreExternal":true,"allowUnsafeDynamicCyclicDependency":false,"includeTypes":false}]
 import-x/no-duplicates = warn
 import-x/no-dynamic-require = error
-import-x/no-extraneous-dependencies = error [{"devDependencies":["**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/setupTests.{js,ts,jsx,tsx}","**/__mocks__/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.spec.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.cy.{js,jsx,ts,tsx}","**/*.spec.{js,jsx,ts,tsx}","cypress/**/*.{js,jsx,ts,tsx}","**/*.stories.{js,jsx,ts,tsx}","**/*.config.{js,mjs,cjs,ts,mts,cts}",".storybook/**","**/demo/**","**/docs/**","**/fixtures/**","**/__mocks__/**","scripts/**","test/**"],"includeTypes":false}]
+import-x/no-extraneous-dependencies = error [{"devDependencies":["**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/setupTests.{js,ts,jsx,tsx}","**/__mocks__/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.spec.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.cy.{js,jsx,ts,tsx}","**/*.spec.{js,jsx,ts,tsx}","cypress/**/*.{js,jsx,ts,tsx}","**/*.stories.{js,jsx,ts,tsx}","**/*.config.{js,mjs,cjs,ts,mts,cts}",".storybook/**","**/demo/**","**/docs/**","**/fixtures/**","**/__mocks__/**","scripts/**","test/**","**/setupProxy.{js,ts}","**/*.d.ts"],"includeTypes":false}]
 import-x/no-import-module-exports = error
 import-x/no-mutable-exports = error
 import-x/no-named-default = error
@@ -1186,6 +1358,19 @@ exports[`nodeService resolved rules > src/module.mjs 1`] = `
 
 `;
 
+exports[`nodeService resolved rules > src/setupProxy.js 1`] = `
+
+- max-depth
+- max-lines
+- max-lines-per-function
+- max-params
+- sonarjs/cognitive-complexity
+- sonarjs/no-commented-code
+- sonarjs/no-identical-functions
+- unicorn/consistent-function-scoping
+
+`;
+
 exports[`nodeService resolved rules > src/setupTests.js 1`] = `
 
 - max-depth
@@ -1307,6 +1492,10 @@ parser: typescript-eslint/parser
 - getter-return
 - import-x/default
 - import-x/no-unresolved
+- max-depth
+- max-lines
+- max-lines-per-function
+- max-params
 - no-class-assign
 - no-const-assign
 - no-dupe-args
@@ -1331,7 +1520,11 @@ parser: typescript-eslint/parser
 - no-useless-constructor
 - no-with
 - prefer-promise-reject-errors
+- sonarjs/cognitive-complexity
 + sonarjs/no-collection-size-mischeck = error
+- sonarjs/no-commented-code
+- sonarjs/no-identical-functions
+- unicorn/consistent-function-scoping
 
 `;
 
@@ -1493,6 +1686,7 @@ exports[`nodeService resolved rules > tools/release.js 1`] = `
 exports[`nodeService resolved rules > tsconfig.json 1`] = `
 
 parser: json {"allowTrailingCommas":true}
+globals: none
 json/no-duplicate-keys = error
 json/no-empty-keys = error
 json/no-unnormalized-keys = error [{"form":"NFC"}]
@@ -1519,7 +1713,7 @@ reactApp src/index.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=140 d
 reactApp src/App.jsx: @eslint-community/eslint-comments=7 @fs/zion=1 core=140 de-morgan=2 es-x=49 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=19 unicorn=14 you-dont-need-lodash-underscore=71
 reactApp src/App.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=98 core=111 de-morgan=2 es-x=49 import-x=17 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=20 unicorn=14 you-dont-need-lodash-underscore=71
 reactApp src/util.ts: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=98 core=111 de-morgan=2 es-x=49 import-x=17 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=20 unicorn=14 you-dont-need-lodash-underscore=71
-reactApp src/types.d.ts: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=98 core=111 de-morgan=2 es-x=49 import-x=17 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=20 unicorn=14 you-dont-need-lodash-underscore=71
+reactApp src/types.d.ts: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=98 core=107 de-morgan=2 es-x=49 import-x=17 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=17 unicorn=13 you-dont-need-lodash-underscore=71
 reactApp src/module.mjs: @eslint-community/eslint-comments=7 @fs/zion=1 core=140 de-morgan=2 es-x=49 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=19 unicorn=14 you-dont-need-lodash-underscore=71
 reactApp src/legacy.cjs: @eslint-community/eslint-comments=7 @fs/zion=1 core=140 de-morgan=2 es-x=49 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=19 unicorn=14 you-dont-need-lodash-underscore=71
 reactApp src/App.test.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=135 de-morgan=2 es-x=49 import-x=19 jest-dom=11 jest=20 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=16 testing-library=20 unicorn=13 you-dont-need-lodash-underscore=71
@@ -1531,10 +1725,15 @@ reactApp src/App.cy.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescr
 reactApp cypress/e2e/login.cy.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=136 cypress=4 de-morgan=2 import-x=19 jsx-a11y=31 mocha=10 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
 reactApp cypress/support/commands.ts: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=97 core=107 cypress=4 de-morgan=2 import-x=17 jsx-a11y=31 mocha=9 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=17 unicorn=13 you-dont-need-lodash-underscore=71
 reactApp src/App.stories.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=98 core=107 de-morgan=2 es-x=49 import-x=17 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=17 unicorn=13 you-dont-need-lodash-underscore=71
-reactApp .storybook/main.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=136 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
-reactApp vite.config.mjs: @eslint-community/eslint-comments=7 @fs/zion=1 core=136 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
-reactApp eslint.config.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=136 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
-reactApp scripts/build.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=136 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp .storybook/main.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=135 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp vite.config.mjs: @eslint-community/eslint-comments=7 @fs/zion=1 core=135 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp eslint.config.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=135 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp scripts/build.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=135 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp cypress/plugins/index.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=135 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp src/setupProxy.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=135 de-morgan=2 es-x=49 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp server.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=139 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=19 unicorn=14 you-dont-need-lodash-underscore=71
+reactApp lib/handler.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=139 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=19 unicorn=14 you-dont-need-lodash-underscore=71
+reactApp src/globals.d.ts: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=98 core=107 de-morgan=2 es-x=49 import-x=17 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=17 unicorn=13 you-dont-need-lodash-underscore=71
 reactApp test/login-spec.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=136 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
 reactApp tools/release.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=140 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=19 unicorn=14 you-dont-need-lodash-underscore=71
 reactApp docs/example.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=136 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
@@ -1546,7 +1745,7 @@ reactApp untyped src/index.js: @eslint-community/eslint-comments=7 @fs/zion=1 co
 reactApp untyped src/App.jsx: @eslint-community/eslint-comments=7 @fs/zion=1 core=141 de-morgan=2 es-x=49 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=19 unicorn=14 you-dont-need-lodash-underscore=71
 reactApp untyped src/App.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=47 core=112 de-morgan=2 es-x=49 import-x=17 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=19 unicorn=14 you-dont-need-lodash-underscore=71
 reactApp untyped src/util.ts: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=47 core=112 de-morgan=2 es-x=49 import-x=17 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=19 unicorn=14 you-dont-need-lodash-underscore=71
-reactApp untyped src/types.d.ts: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=47 core=112 de-morgan=2 es-x=49 import-x=17 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=19 unicorn=14 you-dont-need-lodash-underscore=71
+reactApp untyped src/types.d.ts: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=47 core=108 de-morgan=2 es-x=49 import-x=17 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
 reactApp untyped src/module.mjs: @eslint-community/eslint-comments=7 @fs/zion=1 core=141 de-morgan=2 es-x=49 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=19 unicorn=14 you-dont-need-lodash-underscore=71
 reactApp untyped src/legacy.cjs: @eslint-community/eslint-comments=7 @fs/zion=1 core=141 de-morgan=2 es-x=49 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=19 unicorn=14 you-dont-need-lodash-underscore=71
 reactApp untyped src/App.test.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=136 de-morgan=2 es-x=49 import-x=19 jest-dom=11 jest=20 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=16 testing-library=20 unicorn=13 you-dont-need-lodash-underscore=71
@@ -1558,10 +1757,15 @@ reactApp untyped src/App.cy.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 
 reactApp untyped cypress/e2e/login.cy.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 cypress=4 de-morgan=2 import-x=19 jsx-a11y=31 mocha=10 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
 reactApp untyped cypress/support/commands.ts: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=46 core=108 cypress=4 de-morgan=2 import-x=17 jsx-a11y=31 mocha=9 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
 reactApp untyped src/App.stories.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=47 core=108 de-morgan=2 es-x=49 import-x=17 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
-reactApp untyped .storybook/main.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
-reactApp untyped vite.config.mjs: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
-reactApp untyped eslint.config.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
-reactApp untyped scripts/build.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp untyped .storybook/main.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=136 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp untyped vite.config.mjs: @eslint-community/eslint-comments=7 @fs/zion=1 core=136 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp untyped eslint.config.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=136 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp untyped scripts/build.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=136 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp untyped cypress/plugins/index.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=136 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp untyped src/setupProxy.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=136 de-morgan=2 es-x=49 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp untyped server.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=140 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=19 unicorn=14 you-dont-need-lodash-underscore=71
+reactApp untyped lib/handler.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=140 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=19 unicorn=14 you-dont-need-lodash-underscore=71
+reactApp untyped src/globals.d.ts: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=47 core=108 de-morgan=2 es-x=49 import-x=17 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
 reactApp untyped test/login-spec.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
 reactApp untyped tools/release.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=141 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=19 unicorn=14 you-dont-need-lodash-underscore=71
 reactApp untyped docs/example.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=137 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
@@ -1573,7 +1777,7 @@ reactApp strict src/index.js: @eslint-community/eslint-comments=7 @fs/zion=1 cor
 reactApp strict src/App.jsx: @eslint-community/eslint-comments=7 @fs/zion=1 core=140 de-morgan=2 es-x=49 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=19 unicorn=14 you-dont-need-lodash-underscore=71
 reactApp strict src/App.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=98 core=111 de-morgan=2 es-x=49 import-x=17 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=20 unicorn=14 you-dont-need-lodash-underscore=71
 reactApp strict src/util.ts: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=98 core=111 de-morgan=2 es-x=49 import-x=17 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=20 unicorn=14 you-dont-need-lodash-underscore=71
-reactApp strict src/types.d.ts: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=98 core=111 de-morgan=2 es-x=49 import-x=17 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=20 unicorn=14 you-dont-need-lodash-underscore=71
+reactApp strict src/types.d.ts: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=98 core=107 de-morgan=2 es-x=49 import-x=17 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=17 unicorn=13 you-dont-need-lodash-underscore=71
 reactApp strict src/module.mjs: @eslint-community/eslint-comments=7 @fs/zion=1 core=140 de-morgan=2 es-x=49 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=19 unicorn=14 you-dont-need-lodash-underscore=71
 reactApp strict src/legacy.cjs: @eslint-community/eslint-comments=7 @fs/zion=1 core=140 de-morgan=2 es-x=49 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=19 unicorn=14 you-dont-need-lodash-underscore=71
 reactApp strict src/App.test.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=135 de-morgan=2 es-x=49 import-x=19 jest-dom=11 jest=20 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=16 testing-library=20 unicorn=13 you-dont-need-lodash-underscore=71
@@ -1585,10 +1789,15 @@ reactApp strict src/App.cy.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @
 reactApp strict cypress/e2e/login.cy.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=136 cypress=4 de-morgan=2 import-x=19 jsx-a11y=31 mocha=10 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
 reactApp strict cypress/support/commands.ts: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=97 core=107 cypress=4 de-morgan=2 import-x=17 jsx-a11y=31 mocha=9 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=17 unicorn=13 you-dont-need-lodash-underscore=71
 reactApp strict src/App.stories.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=98 core=107 de-morgan=2 es-x=49 import-x=17 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=17 unicorn=13 you-dont-need-lodash-underscore=71
-reactApp strict .storybook/main.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=136 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
-reactApp strict vite.config.mjs: @eslint-community/eslint-comments=7 @fs/zion=1 core=136 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
-reactApp strict eslint.config.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=136 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
-reactApp strict scripts/build.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=136 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp strict .storybook/main.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=135 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp strict vite.config.mjs: @eslint-community/eslint-comments=7 @fs/zion=1 core=135 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp strict eslint.config.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=135 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp strict scripts/build.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=135 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp strict cypress/plugins/index.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=135 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp strict src/setupProxy.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=135 de-morgan=2 es-x=49 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp strict server.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=139 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=19 unicorn=14 you-dont-need-lodash-underscore=71
+reactApp strict lib/handler.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=139 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=19 unicorn=14 you-dont-need-lodash-underscore=71
+reactApp strict src/globals.d.ts: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=98 core=107 de-morgan=2 es-x=49 import-x=17 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=17 unicorn=13 you-dont-need-lodash-underscore=71
 reactApp strict test/login-spec.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=136 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
 reactApp strict tools/release.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=140 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=19 unicorn=14 you-dont-need-lodash-underscore=71
 reactApp strict docs/example.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=136 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
@@ -1600,7 +1809,7 @@ reactApp automatic JSX src/index.js: @eslint-community/eslint-comments=7 @fs/zio
 reactApp automatic JSX src/App.jsx: @eslint-community/eslint-comments=7 @fs/zion=1 core=140 de-morgan=2 es-x=49 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=33 regexp=60 sonarjs=19 unicorn=14 you-dont-need-lodash-underscore=71
 reactApp automatic JSX src/App.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=98 core=111 de-morgan=2 es-x=49 import-x=17 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=33 regexp=60 sonarjs=20 unicorn=14 you-dont-need-lodash-underscore=71
 reactApp automatic JSX src/util.ts: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=98 core=111 de-morgan=2 es-x=49 import-x=17 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=33 regexp=60 sonarjs=20 unicorn=14 you-dont-need-lodash-underscore=71
-reactApp automatic JSX src/types.d.ts: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=98 core=111 de-morgan=2 es-x=49 import-x=17 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=33 regexp=60 sonarjs=20 unicorn=14 you-dont-need-lodash-underscore=71
+reactApp automatic JSX src/types.d.ts: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=98 core=107 de-morgan=2 es-x=49 import-x=17 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=33 regexp=60 sonarjs=17 unicorn=13 you-dont-need-lodash-underscore=71
 reactApp automatic JSX src/module.mjs: @eslint-community/eslint-comments=7 @fs/zion=1 core=140 de-morgan=2 es-x=49 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=33 regexp=60 sonarjs=19 unicorn=14 you-dont-need-lodash-underscore=71
 reactApp automatic JSX src/legacy.cjs: @eslint-community/eslint-comments=7 @fs/zion=1 core=140 de-morgan=2 es-x=49 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=33 regexp=60 sonarjs=19 unicorn=14 you-dont-need-lodash-underscore=71
 reactApp automatic JSX src/App.test.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=135 de-morgan=2 es-x=49 import-x=19 jest-dom=11 jest=20 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=32 regexp=60 sonarjs=16 testing-library=20 unicorn=13 you-dont-need-lodash-underscore=71
@@ -1612,10 +1821,15 @@ reactApp automatic JSX src/App.cy.tsx: @eslint-community/eslint-comments=7 @fs/z
 reactApp automatic JSX cypress/e2e/login.cy.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=136 cypress=4 de-morgan=2 import-x=19 jsx-a11y=31 mocha=10 react-hooks=11 react-you-might-not-need-an-effect=9 react=32 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
 reactApp automatic JSX cypress/support/commands.ts: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=97 core=107 cypress=4 de-morgan=2 import-x=17 jsx-a11y=31 mocha=9 react-hooks=11 react-you-might-not-need-an-effect=9 react=32 regexp=60 sonarjs=17 unicorn=13 you-dont-need-lodash-underscore=71
 reactApp automatic JSX src/App.stories.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=98 core=107 de-morgan=2 es-x=49 import-x=17 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=33 regexp=60 sonarjs=17 unicorn=13 you-dont-need-lodash-underscore=71
-reactApp automatic JSX .storybook/main.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=136 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=33 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
-reactApp automatic JSX vite.config.mjs: @eslint-community/eslint-comments=7 @fs/zion=1 core=136 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=33 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
-reactApp automatic JSX eslint.config.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=136 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=33 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
-reactApp automatic JSX scripts/build.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=136 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=33 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp automatic JSX .storybook/main.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=135 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=33 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp automatic JSX vite.config.mjs: @eslint-community/eslint-comments=7 @fs/zion=1 core=135 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=33 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp automatic JSX eslint.config.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=135 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=33 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp automatic JSX scripts/build.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=135 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=33 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp automatic JSX cypress/plugins/index.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=135 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=32 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp automatic JSX src/setupProxy.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=135 de-morgan=2 es-x=49 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=33 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
+reactApp automatic JSX server.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=139 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=33 regexp=60 sonarjs=19 unicorn=14 you-dont-need-lodash-underscore=71
+reactApp automatic JSX lib/handler.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=139 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=33 regexp=60 sonarjs=19 unicorn=14 you-dont-need-lodash-underscore=71
+reactApp automatic JSX src/globals.d.ts: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=98 core=107 de-morgan=2 es-x=49 import-x=17 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=33 regexp=60 sonarjs=17 unicorn=13 you-dont-need-lodash-underscore=71
 reactApp automatic JSX test/login-spec.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=136 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=33 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
 reactApp automatic JSX tools/release.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=140 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=33 regexp=60 sonarjs=19 unicorn=14 you-dont-need-lodash-underscore=71
 reactApp automatic JSX docs/example.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=136 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=33 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
@@ -1627,7 +1841,7 @@ reactMonorepo packages/widget/src/index.js: @eslint-community/eslint-comments=7 
 reactMonorepo packages/widget/src/App.jsx: @eslint-community/eslint-comments=7 @fs/zion=1 core=140 de-morgan=2 es-x=49 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=19 unicorn=14 you-dont-need-lodash-underscore=71
 reactMonorepo packages/widget/src/App.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=98 core=111 de-morgan=2 es-x=49 import-x=17 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=20 unicorn=14 you-dont-need-lodash-underscore=71
 reactMonorepo packages/widget/src/util.ts: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=98 core=111 de-morgan=2 es-x=49 import-x=17 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=20 unicorn=14 you-dont-need-lodash-underscore=71
-reactMonorepo packages/widget/src/types.d.ts: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=98 core=111 de-morgan=2 es-x=49 import-x=17 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=20 unicorn=14 you-dont-need-lodash-underscore=71
+reactMonorepo packages/widget/src/types.d.ts: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=98 core=107 de-morgan=2 es-x=49 import-x=17 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=17 unicorn=13 you-dont-need-lodash-underscore=71
 reactMonorepo packages/widget/src/module.mjs: @eslint-community/eslint-comments=7 @fs/zion=1 core=140 de-morgan=2 es-x=49 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=19 unicorn=14 you-dont-need-lodash-underscore=71
 reactMonorepo packages/widget/src/legacy.cjs: @eslint-community/eslint-comments=7 @fs/zion=1 core=140 de-morgan=2 es-x=49 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=19 unicorn=14 you-dont-need-lodash-underscore=71
 reactMonorepo packages/widget/src/App.test.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=135 de-morgan=2 es-x=49 import-x=19 jest-dom=11 jest=20 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=16 testing-library=20 unicorn=13 you-dont-need-lodash-underscore=71
@@ -1639,10 +1853,15 @@ reactMonorepo packages/widget/src/App.cy.tsx: @eslint-community/eslint-comments=
 reactMonorepo packages/widget/cypress/e2e/login.cy.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=136 cypress=4 de-morgan=2 import-x=19 jsx-a11y=31 mocha=10 react-hooks=11 react-you-might-not-need-an-effect=9 react=34 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
 reactMonorepo packages/widget/cypress/support/commands.ts: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=98 core=111 de-morgan=2 import-x=17 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=20 unicorn=14 you-dont-need-lodash-underscore=71
 reactMonorepo packages/widget/src/App.stories.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=98 core=107 de-morgan=2 es-x=49 import-x=17 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=17 unicorn=13 you-dont-need-lodash-underscore=71
-reactMonorepo packages/widget/.storybook/main.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=140 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=19 unicorn=14 you-dont-need-lodash-underscore=71
-reactMonorepo packages/widget/vite.config.mjs: @eslint-community/eslint-comments=7 @fs/zion=1 core=136 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
-reactMonorepo packages/widget/eslint.config.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=136 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
-reactMonorepo packages/widget/scripts/build.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=140 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=19 unicorn=14 you-dont-need-lodash-underscore=71
+reactMonorepo packages/widget/.storybook/main.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=139 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=19 unicorn=14 you-dont-need-lodash-underscore=71
+reactMonorepo packages/widget/vite.config.mjs: @eslint-community/eslint-comments=7 @fs/zion=1 core=135 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
+reactMonorepo packages/widget/eslint.config.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=135 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
+reactMonorepo packages/widget/scripts/build.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=139 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=19 unicorn=14 you-dont-need-lodash-underscore=71
+reactMonorepo packages/widget/cypress/plugins/index.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=139 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=19 unicorn=14 you-dont-need-lodash-underscore=71
+reactMonorepo packages/widget/src/setupProxy.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=135 de-morgan=2 es-x=49 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
+reactMonorepo packages/widget/server.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=140 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=19 unicorn=14 you-dont-need-lodash-underscore=71
+reactMonorepo packages/widget/lib/handler.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=140 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=19 unicorn=14 you-dont-need-lodash-underscore=71
+reactMonorepo packages/widget/src/globals.d.ts: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=98 core=107 de-morgan=2 es-x=49 import-x=17 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=17 unicorn=13 you-dont-need-lodash-underscore=71
 reactMonorepo packages/widget/test/login-spec.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=140 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=19 unicorn=14 you-dont-need-lodash-underscore=71
 reactMonorepo packages/widget/tools/release.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=140 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=19 unicorn=14 you-dont-need-lodash-underscore=71
 reactMonorepo packages/widget/docs/example.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=136 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=35 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
@@ -1654,7 +1873,7 @@ viteApp src/index.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=140 de
 viteApp src/App.jsx: @eslint-community/eslint-comments=7 @fs/zion=1 core=140 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=33 regexp=60 sonarjs=19 unicorn=14 you-dont-need-lodash-underscore=71
 viteApp src/App.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=98 core=111 de-morgan=2 import-x=17 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=33 regexp=60 sonarjs=20 unicorn=14 you-dont-need-lodash-underscore=71
 viteApp src/util.ts: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=98 core=111 de-morgan=2 import-x=17 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=33 regexp=60 sonarjs=20 unicorn=14 you-dont-need-lodash-underscore=71
-viteApp src/types.d.ts: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=98 core=111 de-morgan=2 import-x=17 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=33 regexp=60 sonarjs=20 unicorn=14 you-dont-need-lodash-underscore=71
+viteApp src/types.d.ts: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=98 core=107 de-morgan=2 import-x=17 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=33 regexp=60 sonarjs=17 unicorn=13 you-dont-need-lodash-underscore=71
 viteApp src/module.mjs: @eslint-community/eslint-comments=7 @fs/zion=1 core=140 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=33 regexp=60 sonarjs=19 unicorn=14 you-dont-need-lodash-underscore=71
 viteApp src/legacy.cjs: @eslint-community/eslint-comments=7 @fs/zion=1 core=140 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=33 regexp=60 sonarjs=19 unicorn=14 you-dont-need-lodash-underscore=71
 viteApp src/App.test.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=135 de-morgan=2 import-x=18 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=32 regexp=60 sonarjs=16 unicorn=13 vitest=19 you-dont-need-lodash-underscore=71
@@ -1666,10 +1885,15 @@ viteApp src/App.cy.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescri
 viteApp cypress/e2e/login.cy.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=136 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=32 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
 viteApp cypress/support/commands.ts: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=98 core=107 de-morgan=2 import-x=17 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=32 regexp=60 sonarjs=17 unicorn=13 you-dont-need-lodash-underscore=71
 viteApp src/App.stories.tsx: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=98 core=107 de-morgan=2 import-x=17 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=33 regexp=60 sonarjs=17 unicorn=13 you-dont-need-lodash-underscore=71
-viteApp .storybook/main.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=136 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=33 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
-viteApp vite.config.mjs: @eslint-community/eslint-comments=7 @fs/zion=1 core=136 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=33 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
-viteApp eslint.config.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=136 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=33 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
-viteApp scripts/build.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=136 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=33 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
+viteApp .storybook/main.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=135 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=33 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
+viteApp vite.config.mjs: @eslint-community/eslint-comments=7 @fs/zion=1 core=135 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=33 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
+viteApp eslint.config.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=135 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=33 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
+viteApp scripts/build.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=135 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=33 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
+viteApp cypress/plugins/index.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=135 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=32 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
+viteApp src/setupProxy.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=135 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=33 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
+viteApp server.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=140 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=33 regexp=60 sonarjs=19 unicorn=14 you-dont-need-lodash-underscore=71
+viteApp lib/handler.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=140 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=33 regexp=60 sonarjs=19 unicorn=14 you-dont-need-lodash-underscore=71
+viteApp src/globals.d.ts: @eslint-community/eslint-comments=7 @fs/zion=1 @typescript-eslint=98 core=107 de-morgan=2 import-x=17 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=33 regexp=60 sonarjs=17 unicorn=13 you-dont-need-lodash-underscore=71
 viteApp test/login-spec.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=136 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=33 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
 viteApp tools/release.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=140 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=33 regexp=60 sonarjs=19 unicorn=14 you-dont-need-lodash-underscore=71
 viteApp docs/example.js: @eslint-community/eslint-comments=7 @fs/zion=1 core=136 de-morgan=2 import-x=19 jsx-a11y=31 react-hooks=11 react-you-might-not-need-an-effect=9 react=33 regexp=60 sonarjs=16 unicorn=13 you-dont-need-lodash-underscore=71
@@ -1681,7 +1905,7 @@ nodeService src/index.js: @eslint-community/eslint-comments=7 core=139 de-morgan
 nodeService src/App.jsx: @eslint-community/eslint-comments=7 core=139 de-morgan=2 import-x=18 regexp=60 sonarjs=19 unicorn=14
 nodeService src/App.tsx: @eslint-community/eslint-comments=7 @typescript-eslint=98 core=110 de-morgan=2 import-x=16 regexp=60 sonarjs=20 unicorn=14
 nodeService src/util.ts: @eslint-community/eslint-comments=7 @typescript-eslint=98 core=110 de-morgan=2 import-x=16 regexp=60 sonarjs=20 unicorn=14
-nodeService src/types.d.ts: @eslint-community/eslint-comments=7 @typescript-eslint=98 core=110 de-morgan=2 import-x=16 regexp=60 sonarjs=20 unicorn=14
+nodeService src/types.d.ts: @eslint-community/eslint-comments=7 @typescript-eslint=98 core=106 de-morgan=2 import-x=16 regexp=60 sonarjs=17 unicorn=13
 nodeService src/module.mjs: @eslint-community/eslint-comments=7 core=139 de-morgan=2 import-x=18 regexp=60 sonarjs=19 unicorn=14
 nodeService src/legacy.cjs: @eslint-community/eslint-comments=7 core=139 de-morgan=2 import-x=18 regexp=60 sonarjs=19 unicorn=14
 nodeService src/App.test.js: @eslint-community/eslint-comments=7 core=134 de-morgan=2 import-x=17 regexp=60 sonarjs=16 unicorn=13 vitest=19
@@ -1697,6 +1921,11 @@ nodeService .storybook/main.js: @eslint-community/eslint-comments=7 core=135 de-
 nodeService vite.config.mjs: @eslint-community/eslint-comments=7 core=135 de-morgan=2 import-x=18 regexp=60 sonarjs=16 unicorn=13
 nodeService eslint.config.js: @eslint-community/eslint-comments=7 core=135 de-morgan=2 import-x=18 regexp=60 sonarjs=16 unicorn=13
 nodeService scripts/build.js: @eslint-community/eslint-comments=7 core=135 de-morgan=2 import-x=18 regexp=60 sonarjs=16 unicorn=13
+nodeService cypress/plugins/index.js: @eslint-community/eslint-comments=7 core=135 de-morgan=2 import-x=18 regexp=60 sonarjs=16 unicorn=13
+nodeService src/setupProxy.js: @eslint-community/eslint-comments=7 core=135 de-morgan=2 import-x=18 regexp=60 sonarjs=16 unicorn=13
+nodeService server.js: @eslint-community/eslint-comments=7 core=139 de-morgan=2 import-x=18 regexp=60 sonarjs=19 unicorn=14
+nodeService lib/handler.js: @eslint-community/eslint-comments=7 core=139 de-morgan=2 import-x=18 regexp=60 sonarjs=19 unicorn=14
+nodeService src/globals.d.ts: @eslint-community/eslint-comments=7 @typescript-eslint=98 core=106 de-morgan=2 import-x=16 regexp=60 sonarjs=17 unicorn=13
 nodeService test/login-spec.js: @eslint-community/eslint-comments=7 core=135 de-morgan=2 import-x=18 regexp=60 sonarjs=16 unicorn=13
 nodeService tools/release.js: @eslint-community/eslint-comments=7 core=139 de-morgan=2 import-x=18 regexp=60 sonarjs=19 unicorn=14
 nodeService docs/example.js: @eslint-community/eslint-comments=7 core=135 de-morgan=2 import-x=18 regexp=60 sonarjs=16 unicorn=13
@@ -1724,6 +1953,11 @@ tooling .storybook/main.js: @eslint-community/eslint-comments=6 core=137 import-
 tooling vite.config.mjs: @eslint-community/eslint-comments=6 core=137 import-x=18
 tooling eslint.config.js: @eslint-community/eslint-comments=6 core=137 import-x=18
 tooling scripts/build.js: @eslint-community/eslint-comments=6 core=137 import-x=18
+tooling cypress/plugins/index.js: @eslint-community/eslint-comments=6 core=137 import-x=18
+tooling src/setupProxy.js: @eslint-community/eslint-comments=6 core=137 import-x=18
+tooling server.js: @eslint-community/eslint-comments=6 core=137 import-x=18
+tooling lib/handler.js: @eslint-community/eslint-comments=6 core=137 import-x=18
+tooling src/globals.d.ts: @eslint-community/eslint-comments=6 core=137 import-x=18
 tooling test/login-spec.js: @eslint-community/eslint-comments=6 core=137 import-x=18
 tooling tools/release.js: @eslint-community/eslint-comments=6 core=137 import-x=18
 tooling docs/example.js: @eslint-community/eslint-comments=6 core=137 import-x=18
@@ -1736,6 +1970,7 @@ tooling dist/bundle.js: (ignored)
 
 exports[`reactApp automatic JSX resolved rules > .storybook/main.js 1`] = `
 
+globals: browser node
 - es-x/no-array-prototype-findlast-findlastindex
 - es-x/no-array-prototype-tosorted
 - es-x/no-array-prototype-tospliced
@@ -1789,6 +2024,7 @@ exports[`reactApp automatic JSX resolved rules > .storybook/main.js 1`] = `
 - max-lines
 - max-lines-per-function
 - max-params
+- no-console
 - sonarjs/cognitive-complexity
 - sonarjs/no-commented-code
 - sonarjs/no-identical-functions
@@ -1799,6 +2035,7 @@ exports[`reactApp automatic JSX resolved rules > .storybook/main.js 1`] = `
 exports[`reactApp automatic JSX resolved rules > .vscode/settings.json 1`] = `
 
 parser: json {"allowTrailingCommas":true}
+globals: none
 json/no-duplicate-keys = error
 json/no-empty-keys = error
 json/no-unnormalized-keys = error [{"form":"NFC"}]
@@ -1808,6 +2045,7 @@ json/no-unsafe-values = error
 
 exports[`reactApp automatic JSX resolved rules > cypress/e2e/login.cy.js 1`] = `
 
+globals: browser mocha
 + cypress/no-assigning-return-values = error
 + cypress/no-async-tests = error
 + cypress/no-unnecessary-waiting = error
@@ -1883,9 +2121,75 @@ exports[`reactApp automatic JSX resolved rules > cypress/e2e/login.cy.js 1`] = `
 
 `;
 
+exports[`reactApp automatic JSX resolved rules > cypress/plugins/index.js 1`] = `
+
+globals: browser node
+- es-x/no-array-prototype-findlast-findlastindex
+- es-x/no-array-prototype-tosorted
+- es-x/no-array-prototype-tospliced
+- es-x/no-array-prototype-with
+- es-x/no-arraybuffer-prototype-transfer
+- es-x/no-atomics-waitasync
+- es-x/no-dataview-prototype-getfloat16-setfloat16
+- es-x/no-dynamic-import-options
+- es-x/no-float16array
+- es-x/no-hashbang
+- es-x/no-import-attributes
+- es-x/no-intl-durationformat
+- es-x/no-intl-numberformat-prototype-formatrange
+- es-x/no-intl-numberformat-prototype-formatrangetoparts
+- es-x/no-intl-pluralrules-prototype-selectrange
+- es-x/no-iterator
+- es-x/no-iterator-prototype-drop
+- es-x/no-iterator-prototype-every
+- es-x/no-iterator-prototype-filter
+- es-x/no-iterator-prototype-find
+- es-x/no-iterator-prototype-flatmap
+- es-x/no-iterator-prototype-foreach
+- es-x/no-iterator-prototype-map
+- es-x/no-iterator-prototype-reduce
+- es-x/no-iterator-prototype-some
+- es-x/no-iterator-prototype-take
+- es-x/no-iterator-prototype-toarray
+- es-x/no-json-modules
+- es-x/no-map-groupby
+- es-x/no-math-f16round
+- es-x/no-object-groupby
+- es-x/no-promise-try
+- es-x/no-promise-withresolvers
+- es-x/no-regexp-duplicate-named-capturing-groups
+- es-x/no-regexp-escape
+- es-x/no-regexp-modifiers
+- es-x/no-regexp-unicode-property-escapes-2023
+- es-x/no-regexp-v-flag
+- es-x/no-resizable-and-growable-arraybuffers
+- es-x/no-set-prototype-difference
+- es-x/no-set-prototype-intersection
+- es-x/no-set-prototype-isdisjointfrom
+- es-x/no-set-prototype-issubsetof
+- es-x/no-set-prototype-issupersetof
+- es-x/no-set-prototype-symmetricdifference
+- es-x/no-set-prototype-union
+- es-x/no-string-prototype-iswellformed
+- es-x/no-string-prototype-towellformed
+- es-x/no-trailing-dynamic-import-commas
+- max-depth
+- max-lines
+- max-lines-per-function
+- max-params
+- no-console
+- react/display-name
+- sonarjs/cognitive-complexity
+- sonarjs/no-commented-code
+- sonarjs/no-identical-functions
+- unicorn/consistent-function-scoping
+
+`;
+
 exports[`reactApp automatic JSX resolved rules > cypress/support/commands.ts 1`] = `
 
 parser: typescript-eslint/parser
+globals: browser mocha
 + @typescript-eslint/adjacent-overload-signatures = error
 + @typescript-eslint/array-type = error
 + @typescript-eslint/await-thenable = error
@@ -2159,6 +2463,7 @@ exports[`reactApp automatic JSX resolved rules > docs/example.js 1`] = `
 
 exports[`reactApp automatic JSX resolved rules > eslint.config.js 1`] = `
 
+globals: browser node
 - es-x/no-array-prototype-findlast-findlastindex
 - es-x/no-array-prototype-tosorted
 - es-x/no-array-prototype-tospliced
@@ -2212,6 +2517,7 @@ exports[`reactApp automatic JSX resolved rules > eslint.config.js 1`] = `
 - max-lines
 - max-lines-per-function
 - max-params
+- no-console
 - sonarjs/cognitive-complexity
 - sonarjs/no-commented-code
 - sonarjs/no-identical-functions
@@ -2219,9 +2525,66 @@ exports[`reactApp automatic JSX resolved rules > eslint.config.js 1`] = `
 
 `;
 
+exports[`reactApp automatic JSX resolved rules > lib/handler.js 1`] = `
+
+globals: browser node
+- es-x/no-array-prototype-findlast-findlastindex
+- es-x/no-array-prototype-tosorted
+- es-x/no-array-prototype-tospliced
+- es-x/no-array-prototype-with
+- es-x/no-arraybuffer-prototype-transfer
+- es-x/no-atomics-waitasync
+- es-x/no-dataview-prototype-getfloat16-setfloat16
+- es-x/no-dynamic-import-options
+- es-x/no-float16array
+- es-x/no-hashbang
+- es-x/no-import-attributes
+- es-x/no-intl-durationformat
+- es-x/no-intl-numberformat-prototype-formatrange
+- es-x/no-intl-numberformat-prototype-formatrangetoparts
+- es-x/no-intl-pluralrules-prototype-selectrange
+- es-x/no-iterator
+- es-x/no-iterator-prototype-drop
+- es-x/no-iterator-prototype-every
+- es-x/no-iterator-prototype-filter
+- es-x/no-iterator-prototype-find
+- es-x/no-iterator-prototype-flatmap
+- es-x/no-iterator-prototype-foreach
+- es-x/no-iterator-prototype-map
+- es-x/no-iterator-prototype-reduce
+- es-x/no-iterator-prototype-some
+- es-x/no-iterator-prototype-take
+- es-x/no-iterator-prototype-toarray
+- es-x/no-json-modules
+- es-x/no-map-groupby
+- es-x/no-math-f16round
+- es-x/no-object-groupby
+- es-x/no-promise-try
+- es-x/no-promise-withresolvers
+- es-x/no-regexp-duplicate-named-capturing-groups
+- es-x/no-regexp-escape
+- es-x/no-regexp-modifiers
+- es-x/no-regexp-unicode-property-escapes-2023
+- es-x/no-regexp-v-flag
+- es-x/no-resizable-and-growable-arraybuffers
+- es-x/no-set-prototype-difference
+- es-x/no-set-prototype-intersection
+- es-x/no-set-prototype-isdisjointfrom
+- es-x/no-set-prototype-issubsetof
+- es-x/no-set-prototype-issupersetof
+- es-x/no-set-prototype-symmetricdifference
+- es-x/no-set-prototype-union
+- es-x/no-string-prototype-iswellformed
+- es-x/no-string-prototype-towellformed
+- es-x/no-trailing-dynamic-import-commas
+- no-console
+
+`;
+
 exports[`reactApp automatic JSX resolved rules > package.json 1`] = `
 
 parser: json
+globals: none
 json/no-duplicate-keys = error
 json/no-empty-keys = error
 json/no-unnormalized-keys = error [{"form":"NFC"}]
@@ -2231,6 +2594,7 @@ json/no-unsafe-values = error
 
 exports[`reactApp automatic JSX resolved rules > scripts/build.js 1`] = `
 
+globals: browser node
 - es-x/no-array-prototype-findlast-findlastindex
 - es-x/no-array-prototype-tosorted
 - es-x/no-array-prototype-tospliced
@@ -2284,6 +2648,7 @@ exports[`reactApp automatic JSX resolved rules > scripts/build.js 1`] = `
 - max-lines
 - max-lines-per-function
 - max-params
+- no-console
 - sonarjs/cognitive-complexity
 - sonarjs/no-commented-code
 - sonarjs/no-identical-functions
@@ -2291,9 +2656,66 @@ exports[`reactApp automatic JSX resolved rules > scripts/build.js 1`] = `
 
 `;
 
+exports[`reactApp automatic JSX resolved rules > server.js 1`] = `
+
+globals: browser node
+- es-x/no-array-prototype-findlast-findlastindex
+- es-x/no-array-prototype-tosorted
+- es-x/no-array-prototype-tospliced
+- es-x/no-array-prototype-with
+- es-x/no-arraybuffer-prototype-transfer
+- es-x/no-atomics-waitasync
+- es-x/no-dataview-prototype-getfloat16-setfloat16
+- es-x/no-dynamic-import-options
+- es-x/no-float16array
+- es-x/no-hashbang
+- es-x/no-import-attributes
+- es-x/no-intl-durationformat
+- es-x/no-intl-numberformat-prototype-formatrange
+- es-x/no-intl-numberformat-prototype-formatrangetoparts
+- es-x/no-intl-pluralrules-prototype-selectrange
+- es-x/no-iterator
+- es-x/no-iterator-prototype-drop
+- es-x/no-iterator-prototype-every
+- es-x/no-iterator-prototype-filter
+- es-x/no-iterator-prototype-find
+- es-x/no-iterator-prototype-flatmap
+- es-x/no-iterator-prototype-foreach
+- es-x/no-iterator-prototype-map
+- es-x/no-iterator-prototype-reduce
+- es-x/no-iterator-prototype-some
+- es-x/no-iterator-prototype-take
+- es-x/no-iterator-prototype-toarray
+- es-x/no-json-modules
+- es-x/no-map-groupby
+- es-x/no-math-f16round
+- es-x/no-object-groupby
+- es-x/no-promise-try
+- es-x/no-promise-withresolvers
+- es-x/no-regexp-duplicate-named-capturing-groups
+- es-x/no-regexp-escape
+- es-x/no-regexp-modifiers
+- es-x/no-regexp-unicode-property-escapes-2023
+- es-x/no-regexp-v-flag
+- es-x/no-resizable-and-growable-arraybuffers
+- es-x/no-set-prototype-difference
+- es-x/no-set-prototype-intersection
+- es-x/no-set-prototype-isdisjointfrom
+- es-x/no-set-prototype-issubsetof
+- es-x/no-set-prototype-issupersetof
+- es-x/no-set-prototype-symmetricdifference
+- es-x/no-set-prototype-union
+- es-x/no-string-prototype-iswellformed
+- es-x/no-string-prototype-towellformed
+- es-x/no-trailing-dynamic-import-commas
+- no-console
+
+`;
+
 exports[`reactApp automatic JSX resolved rules > src/App.cy.tsx 1`] = `
 
 parser: typescript-eslint/parser
+globals: browser mocha
 + @typescript-eslint/adjacent-overload-signatures = error
 + @typescript-eslint/array-type = error
 + @typescript-eslint/await-thenable = error
@@ -2457,6 +2879,7 @@ exports[`reactApp automatic JSX resolved rules > src/App.jsx 1`] = `
 
 exports[`reactApp automatic JSX resolved rules > src/App.spec.js 1`] = `
 
+globals: browser mocha
 + cypress/no-assigning-return-values = error
 + cypress/no-async-tests = error
 + cypress/no-unnecessary-waiting = error
@@ -2629,6 +3052,7 @@ parser: typescript-eslint/parser
 
 exports[`reactApp automatic JSX resolved rules > src/App.test.js 1`] = `
 
+globals: browser node jest
 + jest-dom/prefer-checked = error
 + jest-dom/prefer-empty = error
 + jest-dom/prefer-enabled-disabled = error
@@ -2696,6 +3120,7 @@ exports[`reactApp automatic JSX resolved rules > src/App.test.js 1`] = `
 exports[`reactApp automatic JSX resolved rules > src/App.test.tsx 1`] = `
 
 parser: typescript-eslint/parser
+globals: browser node jest
 + @typescript-eslint/adjacent-overload-signatures = error
 + @typescript-eslint/array-type = error
 + @typescript-eslint/await-thenable = error
@@ -3028,6 +3453,7 @@ parser: typescript-eslint/parser
 
 exports[`reactApp automatic JSX resolved rules > src/__mocks__/api.js 1`] = `
 
+globals: browser node jest
 + jest-dom/prefer-checked = error
 + jest-dom/prefer-empty = error
 + jest-dom/prefer-enabled-disabled = error
@@ -3092,9 +3518,154 @@ exports[`reactApp automatic JSX resolved rules > src/__mocks__/api.js 1`] = `
 
 `;
 
+exports[`reactApp automatic JSX resolved rules > src/globals.d.ts 1`] = `
+
+parser: typescript-eslint/parser
++ @typescript-eslint/adjacent-overload-signatures = error
++ @typescript-eslint/array-type = error
++ @typescript-eslint/await-thenable = error
++ @typescript-eslint/ban-ts-comment = warn [{"ts-expect-error":"allow-with-description","minimumDescriptionLength":10}]
++ @typescript-eslint/ban-tslint-comment = error
++ @typescript-eslint/class-literal-property-style = error
++ @typescript-eslint/consistent-generic-constructors = error
++ @typescript-eslint/consistent-indexed-object-style = error
++ @typescript-eslint/consistent-return = error [{"treatUndefinedAsUnspecified":false}]
++ @typescript-eslint/consistent-type-assertions = warn [{"assertionStyle":"as","objectLiteralTypeAssertions":"never"}]
++ @typescript-eslint/consistent-type-definitions = warn ["type"]
++ @typescript-eslint/consistent-type-exports = error [{"fixMixedExportsWithInlineTypeSpecifier":true}]
++ @typescript-eslint/consistent-type-imports = warn [{"fixStyle":"inline-type-imports"}]
++ @typescript-eslint/default-param-last = error
++ @typescript-eslint/dot-notation = error [{"allowIndexSignaturePropertyAccess":false,"allowKeywords":true,"allowPattern":"","allowPrivateClassPropertyAccess":false,"allowProtectedClassPropertyAccess":false}]
++ @typescript-eslint/explicit-function-return-type = error [{"allowExpressions":true,"allowTypedFunctionExpressions":true,"allowHigherOrderFunctions":true}]
++ @typescript-eslint/explicit-module-boundary-types = warn
++ @typescript-eslint/no-array-constructor = error
++ @typescript-eslint/no-array-delete = error
++ @typescript-eslint/no-base-to-string = error
++ @typescript-eslint/no-confusing-non-null-assertion = error
++ @typescript-eslint/no-confusing-void-expression = warn [{"ignoreArrowShorthand":true}]
++ @typescript-eslint/no-deprecated = warn
++ @typescript-eslint/no-duplicate-enum-values = error
++ @typescript-eslint/no-duplicate-type-constituents = error
++ @typescript-eslint/no-dynamic-delete = error
++ @typescript-eslint/no-empty-function = error [{"allow":[]}]
++ @typescript-eslint/no-empty-object-type = error
++ @typescript-eslint/no-explicit-any = warn
++ @typescript-eslint/no-extra-non-null-assertion = error
++ @typescript-eslint/no-extraneous-class = error
++ @typescript-eslint/no-floating-promises = warn
++ @typescript-eslint/no-for-in-array = error
++ @typescript-eslint/no-generated-empty-object-type = error
++ @typescript-eslint/no-implied-eval = error
++ @typescript-eslint/no-inferrable-types = error
++ @typescript-eslint/no-invalid-void-type = error
++ @typescript-eslint/no-loop-func = error
++ @typescript-eslint/no-meaningless-void-operator = error
++ @typescript-eslint/no-misused-new = error
++ @typescript-eslint/no-misused-promises = warn
++ @typescript-eslint/no-misused-spread = error
++ @typescript-eslint/no-mixed-enums = error
++ @typescript-eslint/no-namespace = error
++ @typescript-eslint/no-non-null-asserted-nullish-coalescing = error
++ @typescript-eslint/no-non-null-asserted-optional-chain = error
++ @typescript-eslint/no-non-null-assertion = warn
++ @typescript-eslint/no-redundant-type-constituents = error
++ @typescript-eslint/no-require-imports = error
++ @typescript-eslint/no-shadow = error
++ @typescript-eslint/no-this-alias = error
++ @typescript-eslint/no-unnecessary-boolean-literal-compare = error
++ @typescript-eslint/no-unnecessary-condition = warn [{"allowConstantLoopConditions":"only-allowed-literals"}]
++ @typescript-eslint/no-unnecessary-template-expression = error
++ @typescript-eslint/no-unnecessary-type-arguments = error
++ @typescript-eslint/no-unnecessary-type-assertion = warn
++ @typescript-eslint/no-unnecessary-type-constraint = error
++ @typescript-eslint/no-unnecessary-type-conversion = error
++ @typescript-eslint/no-unsafe-class-instance-assignment = error
++ @typescript-eslint/no-unsafe-declaration-merging = error
++ @typescript-eslint/no-unsafe-enum-assignment = error
++ @typescript-eslint/no-unsafe-enum-comparison = warn
++ @typescript-eslint/no-unsafe-function-type = error
++ @typescript-eslint/no-unsafe-never = error
++ @typescript-eslint/no-unsafe-unary-minus = error
++ @typescript-eslint/no-unused-destructure-type-properties = error
++ @typescript-eslint/no-unused-expressions = error [{"allowShortCircuit":true,"allowTaggedTemplates":false,"allowTernary":true}]
++ @typescript-eslint/no-unused-vars = error [{"args":"all","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
++ @typescript-eslint/no-use-before-define = error [{"functions":false,"classes":true,"variables":true}]
++ @typescript-eslint/no-useless-constructor = error
++ @typescript-eslint/no-useless-default-assignment = error
++ @typescript-eslint/no-wrapper-object-types = error
++ @typescript-eslint/non-nullable-type-assertion-style = warn
++ @typescript-eslint/only-throw-error = warn
++ @typescript-eslint/prefer-as-const = error
++ @typescript-eslint/prefer-find = error
++ @typescript-eslint/prefer-for-of = error
++ @typescript-eslint/prefer-function-type = error
++ @typescript-eslint/prefer-includes = error
++ @typescript-eslint/prefer-literal-enum-member = error
++ @typescript-eslint/prefer-namespace-keyword = error
++ @typescript-eslint/prefer-nullish-coalescing = warn
++ @typescript-eslint/prefer-optional-chain = warn
++ @typescript-eslint/prefer-promise-reject-errors = warn
++ @typescript-eslint/prefer-reduce-type-parameter = error
++ @typescript-eslint/prefer-regexp-exec = error
++ @typescript-eslint/prefer-return-this-type = error
++ @typescript-eslint/prefer-string-starts-ends-with = error
++ @typescript-eslint/related-getter-setter-pairs = error
++ @typescript-eslint/require-await = warn
++ @typescript-eslint/restrict-comparison-operands = error
++ @typescript-eslint/restrict-plus-operands = warn [{"allowAny":false,"allowBoolean":false,"allowNullish":false,"allowNumberAndString":false,"allowRegExp":false}]
++ @typescript-eslint/restrict-template-expressions = warn [{"allowNumber":true}]
++ @typescript-eslint/return-await = error ["error-handling-correctness-only"]
++ @typescript-eslint/switch-exhaustiveness-check = warn [{"considerDefaultExhaustiveForUnions":false,"requireDefaultForNonUnion":true}]
++ @typescript-eslint/triple-slash-reference = error
++ @typescript-eslint/unbound-method = warn
++ @typescript-eslint/use-unknown-in-catch-callback-variable = error
+- constructor-super
+- default-case
+- default-param-last
+- dot-notation
+- getter-return
+- import-x/default
+- import-x/no-unresolved
+- max-depth
+- max-lines
+- max-lines-per-function
+- max-params
+- no-class-assign
+- no-const-assign
+- no-dupe-args
+- no-dupe-class-members
+- no-dupe-keys
+- no-func-assign
+- no-implied-eval
+- no-import-assign
+- no-loop-func
+- no-new-native-nonconstructor
+- no-obj-calls
+- no-redeclare
+- no-setter-return
+- no-shadow
+- no-this-before-super
+- no-throw-literal
+- no-undef
+- no-unreachable
+- no-unsafe-negation
+- no-unused-vars
+- no-use-before-define
+- no-useless-constructor
+- no-with
+- prefer-promise-reject-errors
+- sonarjs/cognitive-complexity
++ sonarjs/no-collection-size-mischeck = error
+- sonarjs/no-commented-code
+- sonarjs/no-identical-functions
+- unicorn/consistent-function-scoping
+
+`;
+
 exports[`reactApp automatic JSX resolved rules > src/index.js 1`] = `
 
 parser: espree
+globals: browser
 @eslint-community/eslint-comments/disable-enable-pair = error [{"allowWholeFile":true}]
 @eslint-community/eslint-comments/no-aggregating-enable = error
 @eslint-community/eslint-comments/no-duplicate-disable = error
@@ -3176,7 +3747,7 @@ import-x/no-amd = error
 import-x/no-cycle = error [{"ignoreExternal":true,"allowUnsafeDynamicCyclicDependency":false,"includeTypes":false}]
 import-x/no-duplicates = warn
 import-x/no-dynamic-require = error
-import-x/no-extraneous-dependencies = error [{"devDependencies":["**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/setupTests.{js,ts,jsx,tsx}","**/__mocks__/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.spec.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.cy.{js,jsx,ts,tsx}","**/*.spec.{js,jsx,ts,tsx}","cypress/**/*.{js,jsx,ts,tsx}","**/*.stories.{js,jsx,ts,tsx}","**/*.config.{js,mjs,cjs,ts,mts,cts}",".storybook/**","**/demo/**","**/docs/**","**/fixtures/**","**/__mocks__/**","scripts/**","test/**"],"includeTypes":false}]
+import-x/no-extraneous-dependencies = error [{"devDependencies":["**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/setupTests.{js,ts,jsx,tsx}","**/__mocks__/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.spec.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.cy.{js,jsx,ts,tsx}","**/*.spec.{js,jsx,ts,tsx}","cypress/**/*.{js,jsx,ts,tsx}","**/*.stories.{js,jsx,ts,tsx}","**/*.config.{js,mjs,cjs,ts,mts,cts}",".storybook/**","**/demo/**","**/docs/**","**/fixtures/**","**/__mocks__/**","scripts/**","test/**","**/setupProxy.{js,ts}","**/*.d.ts"],"includeTypes":false}]
 import-x/no-import-module-exports = error
 import-x/no-mutable-exports = error
 import-x/no-named-default = error
@@ -3576,8 +4147,24 @@ exports[`reactApp automatic JSX resolved rules > src/module.mjs 1`] = `
 
 `;
 
+exports[`reactApp automatic JSX resolved rules > src/setupProxy.js 1`] = `
+
+globals: browser node
+- max-depth
+- max-lines
+- max-lines-per-function
+- max-params
+- no-console
+- sonarjs/cognitive-complexity
+- sonarjs/no-commented-code
+- sonarjs/no-identical-functions
+- unicorn/consistent-function-scoping
+
+`;
+
 exports[`reactApp automatic JSX resolved rules > src/setupTests.js 1`] = `
 
+globals: browser node jest
 + jest-dom/prefer-checked = error
 + jest-dom/prefer-empty = error
 + jest-dom/prefer-enabled-disabled = error
@@ -3750,6 +4337,10 @@ parser: typescript-eslint/parser
 - getter-return
 - import-x/default
 - import-x/no-unresolved
+- max-depth
+- max-lines
+- max-lines-per-function
+- max-params
 - no-class-assign
 - no-const-assign
 - no-dupe-args
@@ -3774,7 +4365,11 @@ parser: typescript-eslint/parser
 - no-useless-constructor
 - no-with
 - prefer-promise-reject-errors
+- sonarjs/cognitive-complexity
 + sonarjs/no-collection-size-mischeck = error
+- sonarjs/no-commented-code
+- sonarjs/no-identical-functions
+- unicorn/consistent-function-scoping
 
 `;
 
@@ -4033,6 +4628,7 @@ exports[`reactApp automatic JSX resolved rules > tools/release.js 1`] = `
 exports[`reactApp automatic JSX resolved rules > tsconfig.json 1`] = `
 
 parser: json {"allowTrailingCommas":true}
+globals: none
 json/no-duplicate-keys = error
 json/no-empty-keys = error
 json/no-unnormalized-keys = error [{"form":"NFC"}]
@@ -4042,6 +4638,7 @@ json/no-unsafe-values = error
 
 exports[`reactApp automatic JSX resolved rules > vite.config.mjs 1`] = `
 
+globals: browser node
 - es-x/no-array-prototype-findlast-findlastindex
 - es-x/no-array-prototype-tosorted
 - es-x/no-array-prototype-tospliced
@@ -4095,6 +4692,7 @@ exports[`reactApp automatic JSX resolved rules > vite.config.mjs 1`] = `
 - max-lines
 - max-lines-per-function
 - max-params
+- no-console
 - sonarjs/cognitive-complexity
 - sonarjs/no-commented-code
 - sonarjs/no-identical-functions
@@ -4115,6 +4713,7 @@ src/FullName.tsx
 
 exports[`reactApp resolved rules > .storybook/main.js 1`] = `
 
+globals: browser node
 - es-x/no-array-prototype-findlast-findlastindex
 - es-x/no-array-prototype-tosorted
 - es-x/no-array-prototype-tospliced
@@ -4168,6 +4767,7 @@ exports[`reactApp resolved rules > .storybook/main.js 1`] = `
 - max-lines
 - max-lines-per-function
 - max-params
+- no-console
 - sonarjs/cognitive-complexity
 - sonarjs/no-commented-code
 - sonarjs/no-identical-functions
@@ -4178,6 +4778,7 @@ exports[`reactApp resolved rules > .storybook/main.js 1`] = `
 exports[`reactApp resolved rules > .vscode/settings.json 1`] = `
 
 parser: json {"allowTrailingCommas":true}
+globals: none
 json/no-duplicate-keys = error
 json/no-empty-keys = error
 json/no-unnormalized-keys = error [{"form":"NFC"}]
@@ -4187,6 +4788,7 @@ json/no-unsafe-values = error
 
 exports[`reactApp resolved rules > cypress/e2e/login.cy.js 1`] = `
 
+globals: browser mocha
 + cypress/no-assigning-return-values = error
 + cypress/no-async-tests = error
 + cypress/no-unnecessary-waiting = error
@@ -4262,9 +4864,75 @@ exports[`reactApp resolved rules > cypress/e2e/login.cy.js 1`] = `
 
 `;
 
+exports[`reactApp resolved rules > cypress/plugins/index.js 1`] = `
+
+globals: browser node
+- es-x/no-array-prototype-findlast-findlastindex
+- es-x/no-array-prototype-tosorted
+- es-x/no-array-prototype-tospliced
+- es-x/no-array-prototype-with
+- es-x/no-arraybuffer-prototype-transfer
+- es-x/no-atomics-waitasync
+- es-x/no-dataview-prototype-getfloat16-setfloat16
+- es-x/no-dynamic-import-options
+- es-x/no-float16array
+- es-x/no-hashbang
+- es-x/no-import-attributes
+- es-x/no-intl-durationformat
+- es-x/no-intl-numberformat-prototype-formatrange
+- es-x/no-intl-numberformat-prototype-formatrangetoparts
+- es-x/no-intl-pluralrules-prototype-selectrange
+- es-x/no-iterator
+- es-x/no-iterator-prototype-drop
+- es-x/no-iterator-prototype-every
+- es-x/no-iterator-prototype-filter
+- es-x/no-iterator-prototype-find
+- es-x/no-iterator-prototype-flatmap
+- es-x/no-iterator-prototype-foreach
+- es-x/no-iterator-prototype-map
+- es-x/no-iterator-prototype-reduce
+- es-x/no-iterator-prototype-some
+- es-x/no-iterator-prototype-take
+- es-x/no-iterator-prototype-toarray
+- es-x/no-json-modules
+- es-x/no-map-groupby
+- es-x/no-math-f16round
+- es-x/no-object-groupby
+- es-x/no-promise-try
+- es-x/no-promise-withresolvers
+- es-x/no-regexp-duplicate-named-capturing-groups
+- es-x/no-regexp-escape
+- es-x/no-regexp-modifiers
+- es-x/no-regexp-unicode-property-escapes-2023
+- es-x/no-regexp-v-flag
+- es-x/no-resizable-and-growable-arraybuffers
+- es-x/no-set-prototype-difference
+- es-x/no-set-prototype-intersection
+- es-x/no-set-prototype-isdisjointfrom
+- es-x/no-set-prototype-issubsetof
+- es-x/no-set-prototype-issupersetof
+- es-x/no-set-prototype-symmetricdifference
+- es-x/no-set-prototype-union
+- es-x/no-string-prototype-iswellformed
+- es-x/no-string-prototype-towellformed
+- es-x/no-trailing-dynamic-import-commas
+- max-depth
+- max-lines
+- max-lines-per-function
+- max-params
+- no-console
+- react/display-name
+- sonarjs/cognitive-complexity
+- sonarjs/no-commented-code
+- sonarjs/no-identical-functions
+- unicorn/consistent-function-scoping
+
+`;
+
 exports[`reactApp resolved rules > cypress/support/commands.ts 1`] = `
 
 parser: typescript-eslint/parser
+globals: browser mocha
 + @typescript-eslint/adjacent-overload-signatures = error
 + @typescript-eslint/array-type = error
 + @typescript-eslint/await-thenable = error
@@ -4538,6 +5206,7 @@ exports[`reactApp resolved rules > docs/example.js 1`] = `
 
 exports[`reactApp resolved rules > eslint.config.js 1`] = `
 
+globals: browser node
 - es-x/no-array-prototype-findlast-findlastindex
 - es-x/no-array-prototype-tosorted
 - es-x/no-array-prototype-tospliced
@@ -4591,6 +5260,7 @@ exports[`reactApp resolved rules > eslint.config.js 1`] = `
 - max-lines
 - max-lines-per-function
 - max-params
+- no-console
 - sonarjs/cognitive-complexity
 - sonarjs/no-commented-code
 - sonarjs/no-identical-functions
@@ -4598,9 +5268,66 @@ exports[`reactApp resolved rules > eslint.config.js 1`] = `
 
 `;
 
+exports[`reactApp resolved rules > lib/handler.js 1`] = `
+
+globals: browser node
+- es-x/no-array-prototype-findlast-findlastindex
+- es-x/no-array-prototype-tosorted
+- es-x/no-array-prototype-tospliced
+- es-x/no-array-prototype-with
+- es-x/no-arraybuffer-prototype-transfer
+- es-x/no-atomics-waitasync
+- es-x/no-dataview-prototype-getfloat16-setfloat16
+- es-x/no-dynamic-import-options
+- es-x/no-float16array
+- es-x/no-hashbang
+- es-x/no-import-attributes
+- es-x/no-intl-durationformat
+- es-x/no-intl-numberformat-prototype-formatrange
+- es-x/no-intl-numberformat-prototype-formatrangetoparts
+- es-x/no-intl-pluralrules-prototype-selectrange
+- es-x/no-iterator
+- es-x/no-iterator-prototype-drop
+- es-x/no-iterator-prototype-every
+- es-x/no-iterator-prototype-filter
+- es-x/no-iterator-prototype-find
+- es-x/no-iterator-prototype-flatmap
+- es-x/no-iterator-prototype-foreach
+- es-x/no-iterator-prototype-map
+- es-x/no-iterator-prototype-reduce
+- es-x/no-iterator-prototype-some
+- es-x/no-iterator-prototype-take
+- es-x/no-iterator-prototype-toarray
+- es-x/no-json-modules
+- es-x/no-map-groupby
+- es-x/no-math-f16round
+- es-x/no-object-groupby
+- es-x/no-promise-try
+- es-x/no-promise-withresolvers
+- es-x/no-regexp-duplicate-named-capturing-groups
+- es-x/no-regexp-escape
+- es-x/no-regexp-modifiers
+- es-x/no-regexp-unicode-property-escapes-2023
+- es-x/no-regexp-v-flag
+- es-x/no-resizable-and-growable-arraybuffers
+- es-x/no-set-prototype-difference
+- es-x/no-set-prototype-intersection
+- es-x/no-set-prototype-isdisjointfrom
+- es-x/no-set-prototype-issubsetof
+- es-x/no-set-prototype-issupersetof
+- es-x/no-set-prototype-symmetricdifference
+- es-x/no-set-prototype-union
+- es-x/no-string-prototype-iswellformed
+- es-x/no-string-prototype-towellformed
+- es-x/no-trailing-dynamic-import-commas
+- no-console
+
+`;
+
 exports[`reactApp resolved rules > package.json 1`] = `
 
 parser: json
+globals: none
 json/no-duplicate-keys = error
 json/no-empty-keys = error
 json/no-unnormalized-keys = error [{"form":"NFC"}]
@@ -4610,6 +5337,7 @@ json/no-unsafe-values = error
 
 exports[`reactApp resolved rules > scripts/build.js 1`] = `
 
+globals: browser node
 - es-x/no-array-prototype-findlast-findlastindex
 - es-x/no-array-prototype-tosorted
 - es-x/no-array-prototype-tospliced
@@ -4663,6 +5391,7 @@ exports[`reactApp resolved rules > scripts/build.js 1`] = `
 - max-lines
 - max-lines-per-function
 - max-params
+- no-console
 - sonarjs/cognitive-complexity
 - sonarjs/no-commented-code
 - sonarjs/no-identical-functions
@@ -4670,9 +5399,66 @@ exports[`reactApp resolved rules > scripts/build.js 1`] = `
 
 `;
 
+exports[`reactApp resolved rules > server.js 1`] = `
+
+globals: browser node
+- es-x/no-array-prototype-findlast-findlastindex
+- es-x/no-array-prototype-tosorted
+- es-x/no-array-prototype-tospliced
+- es-x/no-array-prototype-with
+- es-x/no-arraybuffer-prototype-transfer
+- es-x/no-atomics-waitasync
+- es-x/no-dataview-prototype-getfloat16-setfloat16
+- es-x/no-dynamic-import-options
+- es-x/no-float16array
+- es-x/no-hashbang
+- es-x/no-import-attributes
+- es-x/no-intl-durationformat
+- es-x/no-intl-numberformat-prototype-formatrange
+- es-x/no-intl-numberformat-prototype-formatrangetoparts
+- es-x/no-intl-pluralrules-prototype-selectrange
+- es-x/no-iterator
+- es-x/no-iterator-prototype-drop
+- es-x/no-iterator-prototype-every
+- es-x/no-iterator-prototype-filter
+- es-x/no-iterator-prototype-find
+- es-x/no-iterator-prototype-flatmap
+- es-x/no-iterator-prototype-foreach
+- es-x/no-iterator-prototype-map
+- es-x/no-iterator-prototype-reduce
+- es-x/no-iterator-prototype-some
+- es-x/no-iterator-prototype-take
+- es-x/no-iterator-prototype-toarray
+- es-x/no-json-modules
+- es-x/no-map-groupby
+- es-x/no-math-f16round
+- es-x/no-object-groupby
+- es-x/no-promise-try
+- es-x/no-promise-withresolvers
+- es-x/no-regexp-duplicate-named-capturing-groups
+- es-x/no-regexp-escape
+- es-x/no-regexp-modifiers
+- es-x/no-regexp-unicode-property-escapes-2023
+- es-x/no-regexp-v-flag
+- es-x/no-resizable-and-growable-arraybuffers
+- es-x/no-set-prototype-difference
+- es-x/no-set-prototype-intersection
+- es-x/no-set-prototype-isdisjointfrom
+- es-x/no-set-prototype-issubsetof
+- es-x/no-set-prototype-issupersetof
+- es-x/no-set-prototype-symmetricdifference
+- es-x/no-set-prototype-union
+- es-x/no-string-prototype-iswellformed
+- es-x/no-string-prototype-towellformed
+- es-x/no-trailing-dynamic-import-commas
+- no-console
+
+`;
+
 exports[`reactApp resolved rules > src/App.cy.tsx 1`] = `
 
 parser: typescript-eslint/parser
+globals: browser mocha
 + @typescript-eslint/adjacent-overload-signatures = error
 + @typescript-eslint/array-type = error
 + @typescript-eslint/await-thenable = error
@@ -4836,6 +5622,7 @@ exports[`reactApp resolved rules > src/App.jsx 1`] = `
 
 exports[`reactApp resolved rules > src/App.spec.js 1`] = `
 
+globals: browser mocha
 + cypress/no-assigning-return-values = error
 + cypress/no-async-tests = error
 + cypress/no-unnecessary-waiting = error
@@ -5008,6 +5795,7 @@ parser: typescript-eslint/parser
 
 exports[`reactApp resolved rules > src/App.test.js 1`] = `
 
+globals: browser node jest
 + jest-dom/prefer-checked = error
 + jest-dom/prefer-empty = error
 + jest-dom/prefer-enabled-disabled = error
@@ -5075,6 +5863,7 @@ exports[`reactApp resolved rules > src/App.test.js 1`] = `
 exports[`reactApp resolved rules > src/App.test.tsx 1`] = `
 
 parser: typescript-eslint/parser
+globals: browser node jest
 + @typescript-eslint/adjacent-overload-signatures = error
 + @typescript-eslint/array-type = error
 + @typescript-eslint/await-thenable = error
@@ -5407,6 +6196,7 @@ parser: typescript-eslint/parser
 
 exports[`reactApp resolved rules > src/__mocks__/api.js 1`] = `
 
+globals: browser node jest
 + jest-dom/prefer-checked = error
 + jest-dom/prefer-empty = error
 + jest-dom/prefer-enabled-disabled = error
@@ -5471,9 +6261,154 @@ exports[`reactApp resolved rules > src/__mocks__/api.js 1`] = `
 
 `;
 
+exports[`reactApp resolved rules > src/globals.d.ts 1`] = `
+
+parser: typescript-eslint/parser
++ @typescript-eslint/adjacent-overload-signatures = error
++ @typescript-eslint/array-type = error
++ @typescript-eslint/await-thenable = error
++ @typescript-eslint/ban-ts-comment = warn [{"ts-expect-error":"allow-with-description","minimumDescriptionLength":10}]
++ @typescript-eslint/ban-tslint-comment = error
++ @typescript-eslint/class-literal-property-style = error
++ @typescript-eslint/consistent-generic-constructors = error
++ @typescript-eslint/consistent-indexed-object-style = error
++ @typescript-eslint/consistent-return = error [{"treatUndefinedAsUnspecified":false}]
++ @typescript-eslint/consistent-type-assertions = warn [{"assertionStyle":"as","objectLiteralTypeAssertions":"never"}]
++ @typescript-eslint/consistent-type-definitions = warn ["type"]
++ @typescript-eslint/consistent-type-exports = error [{"fixMixedExportsWithInlineTypeSpecifier":true}]
++ @typescript-eslint/consistent-type-imports = warn [{"fixStyle":"inline-type-imports"}]
++ @typescript-eslint/default-param-last = error
++ @typescript-eslint/dot-notation = error [{"allowIndexSignaturePropertyAccess":false,"allowKeywords":true,"allowPattern":"","allowPrivateClassPropertyAccess":false,"allowProtectedClassPropertyAccess":false}]
++ @typescript-eslint/explicit-function-return-type = error [{"allowExpressions":true,"allowTypedFunctionExpressions":true,"allowHigherOrderFunctions":true}]
++ @typescript-eslint/explicit-module-boundary-types = warn
++ @typescript-eslint/no-array-constructor = error
++ @typescript-eslint/no-array-delete = error
++ @typescript-eslint/no-base-to-string = error
++ @typescript-eslint/no-confusing-non-null-assertion = error
++ @typescript-eslint/no-confusing-void-expression = warn [{"ignoreArrowShorthand":true}]
++ @typescript-eslint/no-deprecated = warn
++ @typescript-eslint/no-duplicate-enum-values = error
++ @typescript-eslint/no-duplicate-type-constituents = error
++ @typescript-eslint/no-dynamic-delete = error
++ @typescript-eslint/no-empty-function = error [{"allow":[]}]
++ @typescript-eslint/no-empty-object-type = error
++ @typescript-eslint/no-explicit-any = warn
++ @typescript-eslint/no-extra-non-null-assertion = error
++ @typescript-eslint/no-extraneous-class = error
++ @typescript-eslint/no-floating-promises = warn
++ @typescript-eslint/no-for-in-array = error
++ @typescript-eslint/no-generated-empty-object-type = error
++ @typescript-eslint/no-implied-eval = error
++ @typescript-eslint/no-inferrable-types = error
++ @typescript-eslint/no-invalid-void-type = error
++ @typescript-eslint/no-loop-func = error
++ @typescript-eslint/no-meaningless-void-operator = error
++ @typescript-eslint/no-misused-new = error
++ @typescript-eslint/no-misused-promises = warn
++ @typescript-eslint/no-misused-spread = error
++ @typescript-eslint/no-mixed-enums = error
++ @typescript-eslint/no-namespace = error
++ @typescript-eslint/no-non-null-asserted-nullish-coalescing = error
++ @typescript-eslint/no-non-null-asserted-optional-chain = error
++ @typescript-eslint/no-non-null-assertion = warn
++ @typescript-eslint/no-redundant-type-constituents = error
++ @typescript-eslint/no-require-imports = error
++ @typescript-eslint/no-shadow = error
++ @typescript-eslint/no-this-alias = error
++ @typescript-eslint/no-unnecessary-boolean-literal-compare = error
++ @typescript-eslint/no-unnecessary-condition = warn [{"allowConstantLoopConditions":"only-allowed-literals"}]
++ @typescript-eslint/no-unnecessary-template-expression = error
++ @typescript-eslint/no-unnecessary-type-arguments = error
++ @typescript-eslint/no-unnecessary-type-assertion = warn
++ @typescript-eslint/no-unnecessary-type-constraint = error
++ @typescript-eslint/no-unnecessary-type-conversion = error
++ @typescript-eslint/no-unsafe-class-instance-assignment = error
++ @typescript-eslint/no-unsafe-declaration-merging = error
++ @typescript-eslint/no-unsafe-enum-assignment = error
++ @typescript-eslint/no-unsafe-enum-comparison = warn
++ @typescript-eslint/no-unsafe-function-type = error
++ @typescript-eslint/no-unsafe-never = error
++ @typescript-eslint/no-unsafe-unary-minus = error
++ @typescript-eslint/no-unused-destructure-type-properties = error
++ @typescript-eslint/no-unused-expressions = error [{"allowShortCircuit":true,"allowTaggedTemplates":false,"allowTernary":true}]
++ @typescript-eslint/no-unused-vars = error [{"args":"all","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
++ @typescript-eslint/no-use-before-define = error [{"functions":false,"classes":true,"variables":true}]
++ @typescript-eslint/no-useless-constructor = error
++ @typescript-eslint/no-useless-default-assignment = error
++ @typescript-eslint/no-wrapper-object-types = error
++ @typescript-eslint/non-nullable-type-assertion-style = warn
++ @typescript-eslint/only-throw-error = warn
++ @typescript-eslint/prefer-as-const = error
++ @typescript-eslint/prefer-find = error
++ @typescript-eslint/prefer-for-of = error
++ @typescript-eslint/prefer-function-type = error
++ @typescript-eslint/prefer-includes = error
++ @typescript-eslint/prefer-literal-enum-member = error
++ @typescript-eslint/prefer-namespace-keyword = error
++ @typescript-eslint/prefer-nullish-coalescing = warn
++ @typescript-eslint/prefer-optional-chain = warn
++ @typescript-eslint/prefer-promise-reject-errors = warn
++ @typescript-eslint/prefer-reduce-type-parameter = error
++ @typescript-eslint/prefer-regexp-exec = error
++ @typescript-eslint/prefer-return-this-type = error
++ @typescript-eslint/prefer-string-starts-ends-with = error
++ @typescript-eslint/related-getter-setter-pairs = error
++ @typescript-eslint/require-await = warn
++ @typescript-eslint/restrict-comparison-operands = error
++ @typescript-eslint/restrict-plus-operands = warn [{"allowAny":false,"allowBoolean":false,"allowNullish":false,"allowNumberAndString":false,"allowRegExp":false}]
++ @typescript-eslint/restrict-template-expressions = warn [{"allowNumber":true}]
++ @typescript-eslint/return-await = error ["error-handling-correctness-only"]
++ @typescript-eslint/switch-exhaustiveness-check = warn [{"considerDefaultExhaustiveForUnions":false,"requireDefaultForNonUnion":true}]
++ @typescript-eslint/triple-slash-reference = error
++ @typescript-eslint/unbound-method = warn
++ @typescript-eslint/use-unknown-in-catch-callback-variable = error
+- constructor-super
+- default-case
+- default-param-last
+- dot-notation
+- getter-return
+- import-x/default
+- import-x/no-unresolved
+- max-depth
+- max-lines
+- max-lines-per-function
+- max-params
+- no-class-assign
+- no-const-assign
+- no-dupe-args
+- no-dupe-class-members
+- no-dupe-keys
+- no-func-assign
+- no-implied-eval
+- no-import-assign
+- no-loop-func
+- no-new-native-nonconstructor
+- no-obj-calls
+- no-redeclare
+- no-setter-return
+- no-shadow
+- no-this-before-super
+- no-throw-literal
+- no-undef
+- no-unreachable
+- no-unsafe-negation
+- no-unused-vars
+- no-use-before-define
+- no-useless-constructor
+- no-with
+- prefer-promise-reject-errors
+- sonarjs/cognitive-complexity
++ sonarjs/no-collection-size-mischeck = error
+- sonarjs/no-commented-code
+- sonarjs/no-identical-functions
+- unicorn/consistent-function-scoping
+
+`;
+
 exports[`reactApp resolved rules > src/index.js 1`] = `
 
 parser: espree
+globals: browser
 @eslint-community/eslint-comments/disable-enable-pair = error [{"allowWholeFile":true}]
 @eslint-community/eslint-comments/no-aggregating-enable = error
 @eslint-community/eslint-comments/no-duplicate-disable = error
@@ -5555,7 +6490,7 @@ import-x/no-amd = error
 import-x/no-cycle = error [{"ignoreExternal":true,"allowUnsafeDynamicCyclicDependency":false,"includeTypes":false}]
 import-x/no-duplicates = warn
 import-x/no-dynamic-require = error
-import-x/no-extraneous-dependencies = error [{"devDependencies":["**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/setupTests.{js,ts,jsx,tsx}","**/__mocks__/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.spec.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.cy.{js,jsx,ts,tsx}","**/*.spec.{js,jsx,ts,tsx}","cypress/**/*.{js,jsx,ts,tsx}","**/*.stories.{js,jsx,ts,tsx}","**/*.config.{js,mjs,cjs,ts,mts,cts}",".storybook/**","**/demo/**","**/docs/**","**/fixtures/**","**/__mocks__/**","scripts/**","test/**"],"includeTypes":false}]
+import-x/no-extraneous-dependencies = error [{"devDependencies":["**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/setupTests.{js,ts,jsx,tsx}","**/__mocks__/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.spec.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.cy.{js,jsx,ts,tsx}","**/*.spec.{js,jsx,ts,tsx}","cypress/**/*.{js,jsx,ts,tsx}","**/*.stories.{js,jsx,ts,tsx}","**/*.config.{js,mjs,cjs,ts,mts,cts}",".storybook/**","**/demo/**","**/docs/**","**/fixtures/**","**/__mocks__/**","scripts/**","test/**","**/setupProxy.{js,ts}","**/*.d.ts"],"includeTypes":false}]
 import-x/no-import-module-exports = error
 import-x/no-mutable-exports = error
 import-x/no-named-default = error
@@ -5957,8 +6892,24 @@ exports[`reactApp resolved rules > src/module.mjs 1`] = `
 
 `;
 
+exports[`reactApp resolved rules > src/setupProxy.js 1`] = `
+
+globals: browser node
+- max-depth
+- max-lines
+- max-lines-per-function
+- max-params
+- no-console
+- sonarjs/cognitive-complexity
+- sonarjs/no-commented-code
+- sonarjs/no-identical-functions
+- unicorn/consistent-function-scoping
+
+`;
+
 exports[`reactApp resolved rules > src/setupTests.js 1`] = `
 
+globals: browser node jest
 + jest-dom/prefer-checked = error
 + jest-dom/prefer-empty = error
 + jest-dom/prefer-enabled-disabled = error
@@ -6131,6 +7082,10 @@ parser: typescript-eslint/parser
 - getter-return
 - import-x/default
 - import-x/no-unresolved
+- max-depth
+- max-lines
+- max-lines-per-function
+- max-params
 - no-class-assign
 - no-const-assign
 - no-dupe-args
@@ -6155,7 +7110,11 @@ parser: typescript-eslint/parser
 - no-useless-constructor
 - no-with
 - prefer-promise-reject-errors
+- sonarjs/cognitive-complexity
 + sonarjs/no-collection-size-mischeck = error
+- sonarjs/no-commented-code
+- sonarjs/no-identical-functions
+- unicorn/consistent-function-scoping
 
 `;
 
@@ -6414,6 +7373,7 @@ exports[`reactApp resolved rules > tools/release.js 1`] = `
 exports[`reactApp resolved rules > tsconfig.json 1`] = `
 
 parser: json {"allowTrailingCommas":true}
+globals: none
 json/no-duplicate-keys = error
 json/no-empty-keys = error
 json/no-unnormalized-keys = error [{"form":"NFC"}]
@@ -6423,6 +7383,7 @@ json/no-unsafe-values = error
 
 exports[`reactApp resolved rules > vite.config.mjs 1`] = `
 
+globals: browser node
 - es-x/no-array-prototype-findlast-findlastindex
 - es-x/no-array-prototype-tosorted
 - es-x/no-array-prototype-tospliced
@@ -6476,6 +7437,7 @@ exports[`reactApp resolved rules > vite.config.mjs 1`] = `
 - max-lines
 - max-lines-per-function
 - max-params
+- no-console
 - sonarjs/cognitive-complexity
 - sonarjs/no-commented-code
 - sonarjs/no-identical-functions
@@ -6485,6 +7447,7 @@ exports[`reactApp resolved rules > vite.config.mjs 1`] = `
 
 exports[`reactApp strict resolved rules > .storybook/main.js 1`] = `
 
+globals: browser node
 - es-x/no-array-prototype-findlast-findlastindex
 - es-x/no-array-prototype-tosorted
 - es-x/no-array-prototype-tospliced
@@ -6538,6 +7501,7 @@ exports[`reactApp strict resolved rules > .storybook/main.js 1`] = `
 - max-lines
 - max-lines-per-function
 - max-params
+- no-console
 - sonarjs/cognitive-complexity
 - sonarjs/no-commented-code
 - sonarjs/no-identical-functions
@@ -6548,6 +7512,7 @@ exports[`reactApp strict resolved rules > .storybook/main.js 1`] = `
 exports[`reactApp strict resolved rules > .vscode/settings.json 1`] = `
 
 parser: json {"allowTrailingCommas":true}
+globals: none
 json/no-duplicate-keys = error
 json/no-empty-keys = error
 json/no-unnormalized-keys = error [{"form":"NFC"}]
@@ -6557,6 +7522,7 @@ json/no-unsafe-values = error
 
 exports[`reactApp strict resolved rules > cypress/e2e/login.cy.js 1`] = `
 
+globals: browser mocha
 + cypress/no-assigning-return-values = error
 + cypress/no-async-tests = error
 + cypress/no-unnecessary-waiting = error
@@ -6632,9 +7598,75 @@ exports[`reactApp strict resolved rules > cypress/e2e/login.cy.js 1`] = `
 
 `;
 
+exports[`reactApp strict resolved rules > cypress/plugins/index.js 1`] = `
+
+globals: browser node
+- es-x/no-array-prototype-findlast-findlastindex
+- es-x/no-array-prototype-tosorted
+- es-x/no-array-prototype-tospliced
+- es-x/no-array-prototype-with
+- es-x/no-arraybuffer-prototype-transfer
+- es-x/no-atomics-waitasync
+- es-x/no-dataview-prototype-getfloat16-setfloat16
+- es-x/no-dynamic-import-options
+- es-x/no-float16array
+- es-x/no-hashbang
+- es-x/no-import-attributes
+- es-x/no-intl-durationformat
+- es-x/no-intl-numberformat-prototype-formatrange
+- es-x/no-intl-numberformat-prototype-formatrangetoparts
+- es-x/no-intl-pluralrules-prototype-selectrange
+- es-x/no-iterator
+- es-x/no-iterator-prototype-drop
+- es-x/no-iterator-prototype-every
+- es-x/no-iterator-prototype-filter
+- es-x/no-iterator-prototype-find
+- es-x/no-iterator-prototype-flatmap
+- es-x/no-iterator-prototype-foreach
+- es-x/no-iterator-prototype-map
+- es-x/no-iterator-prototype-reduce
+- es-x/no-iterator-prototype-some
+- es-x/no-iterator-prototype-take
+- es-x/no-iterator-prototype-toarray
+- es-x/no-json-modules
+- es-x/no-map-groupby
+- es-x/no-math-f16round
+- es-x/no-object-groupby
+- es-x/no-promise-try
+- es-x/no-promise-withresolvers
+- es-x/no-regexp-duplicate-named-capturing-groups
+- es-x/no-regexp-escape
+- es-x/no-regexp-modifiers
+- es-x/no-regexp-unicode-property-escapes-2023
+- es-x/no-regexp-v-flag
+- es-x/no-resizable-and-growable-arraybuffers
+- es-x/no-set-prototype-difference
+- es-x/no-set-prototype-intersection
+- es-x/no-set-prototype-isdisjointfrom
+- es-x/no-set-prototype-issubsetof
+- es-x/no-set-prototype-issupersetof
+- es-x/no-set-prototype-symmetricdifference
+- es-x/no-set-prototype-union
+- es-x/no-string-prototype-iswellformed
+- es-x/no-string-prototype-towellformed
+- es-x/no-trailing-dynamic-import-commas
+- max-depth
+- max-lines
+- max-lines-per-function
+- max-params
+- no-console
+- react/display-name
+- sonarjs/cognitive-complexity
+- sonarjs/no-commented-code
+- sonarjs/no-identical-functions
+- unicorn/consistent-function-scoping
+
+`;
+
 exports[`reactApp strict resolved rules > cypress/support/commands.ts 1`] = `
 
 parser: typescript-eslint/parser
+globals: browser mocha
 + @typescript-eslint/adjacent-overload-signatures = error
 + @typescript-eslint/array-type = error
 + @typescript-eslint/await-thenable = error
@@ -6908,6 +7940,7 @@ exports[`reactApp strict resolved rules > docs/example.js 1`] = `
 
 exports[`reactApp strict resolved rules > eslint.config.js 1`] = `
 
+globals: browser node
 - es-x/no-array-prototype-findlast-findlastindex
 - es-x/no-array-prototype-tosorted
 - es-x/no-array-prototype-tospliced
@@ -6961,6 +7994,7 @@ exports[`reactApp strict resolved rules > eslint.config.js 1`] = `
 - max-lines
 - max-lines-per-function
 - max-params
+- no-console
 - sonarjs/cognitive-complexity
 - sonarjs/no-commented-code
 - sonarjs/no-identical-functions
@@ -6968,9 +8002,66 @@ exports[`reactApp strict resolved rules > eslint.config.js 1`] = `
 
 `;
 
+exports[`reactApp strict resolved rules > lib/handler.js 1`] = `
+
+globals: browser node
+- es-x/no-array-prototype-findlast-findlastindex
+- es-x/no-array-prototype-tosorted
+- es-x/no-array-prototype-tospliced
+- es-x/no-array-prototype-with
+- es-x/no-arraybuffer-prototype-transfer
+- es-x/no-atomics-waitasync
+- es-x/no-dataview-prototype-getfloat16-setfloat16
+- es-x/no-dynamic-import-options
+- es-x/no-float16array
+- es-x/no-hashbang
+- es-x/no-import-attributes
+- es-x/no-intl-durationformat
+- es-x/no-intl-numberformat-prototype-formatrange
+- es-x/no-intl-numberformat-prototype-formatrangetoparts
+- es-x/no-intl-pluralrules-prototype-selectrange
+- es-x/no-iterator
+- es-x/no-iterator-prototype-drop
+- es-x/no-iterator-prototype-every
+- es-x/no-iterator-prototype-filter
+- es-x/no-iterator-prototype-find
+- es-x/no-iterator-prototype-flatmap
+- es-x/no-iterator-prototype-foreach
+- es-x/no-iterator-prototype-map
+- es-x/no-iterator-prototype-reduce
+- es-x/no-iterator-prototype-some
+- es-x/no-iterator-prototype-take
+- es-x/no-iterator-prototype-toarray
+- es-x/no-json-modules
+- es-x/no-map-groupby
+- es-x/no-math-f16round
+- es-x/no-object-groupby
+- es-x/no-promise-try
+- es-x/no-promise-withresolvers
+- es-x/no-regexp-duplicate-named-capturing-groups
+- es-x/no-regexp-escape
+- es-x/no-regexp-modifiers
+- es-x/no-regexp-unicode-property-escapes-2023
+- es-x/no-regexp-v-flag
+- es-x/no-resizable-and-growable-arraybuffers
+- es-x/no-set-prototype-difference
+- es-x/no-set-prototype-intersection
+- es-x/no-set-prototype-isdisjointfrom
+- es-x/no-set-prototype-issubsetof
+- es-x/no-set-prototype-issupersetof
+- es-x/no-set-prototype-symmetricdifference
+- es-x/no-set-prototype-union
+- es-x/no-string-prototype-iswellformed
+- es-x/no-string-prototype-towellformed
+- es-x/no-trailing-dynamic-import-commas
+- no-console
+
+`;
+
 exports[`reactApp strict resolved rules > package.json 1`] = `
 
 parser: json
+globals: none
 json/no-duplicate-keys = error
 json/no-empty-keys = error
 json/no-unnormalized-keys = error [{"form":"NFC"}]
@@ -6980,6 +8071,7 @@ json/no-unsafe-values = error
 
 exports[`reactApp strict resolved rules > scripts/build.js 1`] = `
 
+globals: browser node
 - es-x/no-array-prototype-findlast-findlastindex
 - es-x/no-array-prototype-tosorted
 - es-x/no-array-prototype-tospliced
@@ -7033,6 +8125,7 @@ exports[`reactApp strict resolved rules > scripts/build.js 1`] = `
 - max-lines
 - max-lines-per-function
 - max-params
+- no-console
 - sonarjs/cognitive-complexity
 - sonarjs/no-commented-code
 - sonarjs/no-identical-functions
@@ -7040,9 +8133,66 @@ exports[`reactApp strict resolved rules > scripts/build.js 1`] = `
 
 `;
 
+exports[`reactApp strict resolved rules > server.js 1`] = `
+
+globals: browser node
+- es-x/no-array-prototype-findlast-findlastindex
+- es-x/no-array-prototype-tosorted
+- es-x/no-array-prototype-tospliced
+- es-x/no-array-prototype-with
+- es-x/no-arraybuffer-prototype-transfer
+- es-x/no-atomics-waitasync
+- es-x/no-dataview-prototype-getfloat16-setfloat16
+- es-x/no-dynamic-import-options
+- es-x/no-float16array
+- es-x/no-hashbang
+- es-x/no-import-attributes
+- es-x/no-intl-durationformat
+- es-x/no-intl-numberformat-prototype-formatrange
+- es-x/no-intl-numberformat-prototype-formatrangetoparts
+- es-x/no-intl-pluralrules-prototype-selectrange
+- es-x/no-iterator
+- es-x/no-iterator-prototype-drop
+- es-x/no-iterator-prototype-every
+- es-x/no-iterator-prototype-filter
+- es-x/no-iterator-prototype-find
+- es-x/no-iterator-prototype-flatmap
+- es-x/no-iterator-prototype-foreach
+- es-x/no-iterator-prototype-map
+- es-x/no-iterator-prototype-reduce
+- es-x/no-iterator-prototype-some
+- es-x/no-iterator-prototype-take
+- es-x/no-iterator-prototype-toarray
+- es-x/no-json-modules
+- es-x/no-map-groupby
+- es-x/no-math-f16round
+- es-x/no-object-groupby
+- es-x/no-promise-try
+- es-x/no-promise-withresolvers
+- es-x/no-regexp-duplicate-named-capturing-groups
+- es-x/no-regexp-escape
+- es-x/no-regexp-modifiers
+- es-x/no-regexp-unicode-property-escapes-2023
+- es-x/no-regexp-v-flag
+- es-x/no-resizable-and-growable-arraybuffers
+- es-x/no-set-prototype-difference
+- es-x/no-set-prototype-intersection
+- es-x/no-set-prototype-isdisjointfrom
+- es-x/no-set-prototype-issubsetof
+- es-x/no-set-prototype-issupersetof
+- es-x/no-set-prototype-symmetricdifference
+- es-x/no-set-prototype-union
+- es-x/no-string-prototype-iswellformed
+- es-x/no-string-prototype-towellformed
+- es-x/no-trailing-dynamic-import-commas
+- no-console
+
+`;
+
 exports[`reactApp strict resolved rules > src/App.cy.tsx 1`] = `
 
 parser: typescript-eslint/parser
+globals: browser mocha
 + @typescript-eslint/adjacent-overload-signatures = error
 + @typescript-eslint/array-type = error
 + @typescript-eslint/await-thenable = error
@@ -7206,6 +8356,7 @@ exports[`reactApp strict resolved rules > src/App.jsx 1`] = `
 
 exports[`reactApp strict resolved rules > src/App.spec.js 1`] = `
 
+globals: browser mocha
 + cypress/no-assigning-return-values = error
 + cypress/no-async-tests = error
 + cypress/no-unnecessary-waiting = error
@@ -7378,6 +8529,7 @@ parser: typescript-eslint/parser
 
 exports[`reactApp strict resolved rules > src/App.test.js 1`] = `
 
+globals: browser node jest
 + jest-dom/prefer-checked = error
 + jest-dom/prefer-empty = error
 + jest-dom/prefer-enabled-disabled = error
@@ -7445,6 +8597,7 @@ exports[`reactApp strict resolved rules > src/App.test.js 1`] = `
 exports[`reactApp strict resolved rules > src/App.test.tsx 1`] = `
 
 parser: typescript-eslint/parser
+globals: browser node jest
 + @typescript-eslint/adjacent-overload-signatures = error
 + @typescript-eslint/array-type = error
 + @typescript-eslint/await-thenable = error
@@ -7777,6 +8930,7 @@ parser: typescript-eslint/parser
 
 exports[`reactApp strict resolved rules > src/__mocks__/api.js 1`] = `
 
+globals: browser node jest
 + jest-dom/prefer-checked = error
 + jest-dom/prefer-empty = error
 + jest-dom/prefer-enabled-disabled = error
@@ -7841,9 +8995,154 @@ exports[`reactApp strict resolved rules > src/__mocks__/api.js 1`] = `
 
 `;
 
+exports[`reactApp strict resolved rules > src/globals.d.ts 1`] = `
+
+parser: typescript-eslint/parser
++ @typescript-eslint/adjacent-overload-signatures = error
++ @typescript-eslint/array-type = error
++ @typescript-eslint/await-thenable = error
++ @typescript-eslint/ban-ts-comment = error [{"ts-expect-error":"allow-with-description","minimumDescriptionLength":10}]
++ @typescript-eslint/ban-tslint-comment = error
++ @typescript-eslint/class-literal-property-style = error
++ @typescript-eslint/consistent-generic-constructors = error
++ @typescript-eslint/consistent-indexed-object-style = error
++ @typescript-eslint/consistent-return = error [{"treatUndefinedAsUnspecified":false}]
++ @typescript-eslint/consistent-type-assertions = error [{"assertionStyle":"as","objectLiteralTypeAssertions":"never"}]
++ @typescript-eslint/consistent-type-definitions = error ["type"]
++ @typescript-eslint/consistent-type-exports = error [{"fixMixedExportsWithInlineTypeSpecifier":true}]
++ @typescript-eslint/consistent-type-imports = error [{"fixStyle":"inline-type-imports"}]
++ @typescript-eslint/default-param-last = error
++ @typescript-eslint/dot-notation = error [{"allowIndexSignaturePropertyAccess":false,"allowKeywords":true,"allowPattern":"","allowPrivateClassPropertyAccess":false,"allowProtectedClassPropertyAccess":false}]
++ @typescript-eslint/explicit-function-return-type = error [{"allowExpressions":true,"allowTypedFunctionExpressions":true,"allowHigherOrderFunctions":true}]
++ @typescript-eslint/explicit-module-boundary-types = error
++ @typescript-eslint/no-array-constructor = error
++ @typescript-eslint/no-array-delete = error
++ @typescript-eslint/no-base-to-string = error
++ @typescript-eslint/no-confusing-non-null-assertion = error
++ @typescript-eslint/no-confusing-void-expression = error [{"ignoreArrowShorthand":true}]
++ @typescript-eslint/no-deprecated = error
++ @typescript-eslint/no-duplicate-enum-values = error
++ @typescript-eslint/no-duplicate-type-constituents = error
++ @typescript-eslint/no-dynamic-delete = error
++ @typescript-eslint/no-empty-function = error [{"allow":[]}]
++ @typescript-eslint/no-empty-object-type = error
++ @typescript-eslint/no-explicit-any = error
++ @typescript-eslint/no-extra-non-null-assertion = error
++ @typescript-eslint/no-extraneous-class = error
++ @typescript-eslint/no-floating-promises = error
++ @typescript-eslint/no-for-in-array = error
++ @typescript-eslint/no-generated-empty-object-type = error
++ @typescript-eslint/no-implied-eval = error
++ @typescript-eslint/no-inferrable-types = error
++ @typescript-eslint/no-invalid-void-type = error
++ @typescript-eslint/no-loop-func = error
++ @typescript-eslint/no-meaningless-void-operator = error
++ @typescript-eslint/no-misused-new = error
++ @typescript-eslint/no-misused-promises = error
++ @typescript-eslint/no-misused-spread = error
++ @typescript-eslint/no-mixed-enums = error
++ @typescript-eslint/no-namespace = error
++ @typescript-eslint/no-non-null-asserted-nullish-coalescing = error
++ @typescript-eslint/no-non-null-asserted-optional-chain = error
++ @typescript-eslint/no-non-null-assertion = error
++ @typescript-eslint/no-redundant-type-constituents = error
++ @typescript-eslint/no-require-imports = error
++ @typescript-eslint/no-shadow = error
++ @typescript-eslint/no-this-alias = error
++ @typescript-eslint/no-unnecessary-boolean-literal-compare = error
++ @typescript-eslint/no-unnecessary-condition = error [{"allowConstantLoopConditions":"only-allowed-literals"}]
++ @typescript-eslint/no-unnecessary-template-expression = error
++ @typescript-eslint/no-unnecessary-type-arguments = error
++ @typescript-eslint/no-unnecessary-type-assertion = error
++ @typescript-eslint/no-unnecessary-type-constraint = error
++ @typescript-eslint/no-unnecessary-type-conversion = error
++ @typescript-eslint/no-unsafe-class-instance-assignment = error
++ @typescript-eslint/no-unsafe-declaration-merging = error
++ @typescript-eslint/no-unsafe-enum-assignment = error
++ @typescript-eslint/no-unsafe-enum-comparison = error
++ @typescript-eslint/no-unsafe-function-type = error
++ @typescript-eslint/no-unsafe-never = error
++ @typescript-eslint/no-unsafe-unary-minus = error
++ @typescript-eslint/no-unused-destructure-type-properties = error
++ @typescript-eslint/no-unused-expressions = error [{"allowShortCircuit":true,"allowTaggedTemplates":false,"allowTernary":true}]
++ @typescript-eslint/no-unused-vars = error [{"args":"all","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
++ @typescript-eslint/no-use-before-define = error [{"functions":false,"classes":true,"variables":true}]
++ @typescript-eslint/no-useless-constructor = error
++ @typescript-eslint/no-useless-default-assignment = error
++ @typescript-eslint/no-wrapper-object-types = error
++ @typescript-eslint/non-nullable-type-assertion-style = error
++ @typescript-eslint/only-throw-error = error
++ @typescript-eslint/prefer-as-const = error
++ @typescript-eslint/prefer-find = error
++ @typescript-eslint/prefer-for-of = error
++ @typescript-eslint/prefer-function-type = error
++ @typescript-eslint/prefer-includes = error
++ @typescript-eslint/prefer-literal-enum-member = error
++ @typescript-eslint/prefer-namespace-keyword = error
++ @typescript-eslint/prefer-nullish-coalescing = error
++ @typescript-eslint/prefer-optional-chain = error
++ @typescript-eslint/prefer-promise-reject-errors = error
++ @typescript-eslint/prefer-reduce-type-parameter = error
++ @typescript-eslint/prefer-regexp-exec = error
++ @typescript-eslint/prefer-return-this-type = error
++ @typescript-eslint/prefer-string-starts-ends-with = error
++ @typescript-eslint/related-getter-setter-pairs = error
++ @typescript-eslint/require-await = error
++ @typescript-eslint/restrict-comparison-operands = error
++ @typescript-eslint/restrict-plus-operands = error [{"allowAny":false,"allowBoolean":false,"allowNullish":false,"allowNumberAndString":false,"allowRegExp":false}]
++ @typescript-eslint/restrict-template-expressions = error [{"allowNumber":true}]
++ @typescript-eslint/return-await = error ["error-handling-correctness-only"]
++ @typescript-eslint/switch-exhaustiveness-check = error [{"considerDefaultExhaustiveForUnions":false,"requireDefaultForNonUnion":true}]
++ @typescript-eslint/triple-slash-reference = error
++ @typescript-eslint/unbound-method = error
++ @typescript-eslint/use-unknown-in-catch-callback-variable = error
+- constructor-super
+- default-case
+- default-param-last
+- dot-notation
+- getter-return
+- import-x/default
+- import-x/no-unresolved
+- max-depth
+- max-lines
+- max-lines-per-function
+- max-params
+- no-class-assign
+- no-const-assign
+- no-dupe-args
+- no-dupe-class-members
+- no-dupe-keys
+- no-func-assign
+- no-implied-eval
+- no-import-assign
+- no-loop-func
+- no-new-native-nonconstructor
+- no-obj-calls
+- no-redeclare
+- no-setter-return
+- no-shadow
+- no-this-before-super
+- no-throw-literal
+- no-undef
+- no-unreachable
+- no-unsafe-negation
+- no-unused-vars
+- no-use-before-define
+- no-useless-constructor
+- no-with
+- prefer-promise-reject-errors
+- sonarjs/cognitive-complexity
++ sonarjs/no-collection-size-mischeck = error
+- sonarjs/no-commented-code
+- sonarjs/no-identical-functions
+- unicorn/consistent-function-scoping
+
+`;
+
 exports[`reactApp strict resolved rules > src/index.js 1`] = `
 
 parser: espree
+globals: browser
 @eslint-community/eslint-comments/disable-enable-pair = error [{"allowWholeFile":true}]
 @eslint-community/eslint-comments/no-aggregating-enable = error
 @eslint-community/eslint-comments/no-duplicate-disable = error
@@ -7925,7 +9224,7 @@ import-x/no-amd = error
 import-x/no-cycle = error [{"ignoreExternal":true,"allowUnsafeDynamicCyclicDependency":false,"includeTypes":false}]
 import-x/no-duplicates = error
 import-x/no-dynamic-require = error
-import-x/no-extraneous-dependencies = error [{"devDependencies":["**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/setupTests.{js,ts,jsx,tsx}","**/__mocks__/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.spec.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.cy.{js,jsx,ts,tsx}","**/*.spec.{js,jsx,ts,tsx}","cypress/**/*.{js,jsx,ts,tsx}","**/*.stories.{js,jsx,ts,tsx}","**/*.config.{js,mjs,cjs,ts,mts,cts}",".storybook/**","**/demo/**","**/docs/**","**/fixtures/**","**/__mocks__/**","scripts/**","test/**"],"includeTypes":false}]
+import-x/no-extraneous-dependencies = error [{"devDependencies":["**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/setupTests.{js,ts,jsx,tsx}","**/__mocks__/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.spec.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.cy.{js,jsx,ts,tsx}","**/*.spec.{js,jsx,ts,tsx}","cypress/**/*.{js,jsx,ts,tsx}","**/*.stories.{js,jsx,ts,tsx}","**/*.config.{js,mjs,cjs,ts,mts,cts}",".storybook/**","**/demo/**","**/docs/**","**/fixtures/**","**/__mocks__/**","scripts/**","test/**","**/setupProxy.{js,ts}","**/*.d.ts"],"includeTypes":false}]
 import-x/no-import-module-exports = error
 import-x/no-mutable-exports = error
 import-x/no-named-default = error
@@ -8327,8 +9626,24 @@ exports[`reactApp strict resolved rules > src/module.mjs 1`] = `
 
 `;
 
+exports[`reactApp strict resolved rules > src/setupProxy.js 1`] = `
+
+globals: browser node
+- max-depth
+- max-lines
+- max-lines-per-function
+- max-params
+- no-console
+- sonarjs/cognitive-complexity
+- sonarjs/no-commented-code
+- sonarjs/no-identical-functions
+- unicorn/consistent-function-scoping
+
+`;
+
 exports[`reactApp strict resolved rules > src/setupTests.js 1`] = `
 
+globals: browser node jest
 + jest-dom/prefer-checked = error
 + jest-dom/prefer-empty = error
 + jest-dom/prefer-enabled-disabled = error
@@ -8501,6 +9816,10 @@ parser: typescript-eslint/parser
 - getter-return
 - import-x/default
 - import-x/no-unresolved
+- max-depth
+- max-lines
+- max-lines-per-function
+- max-params
 - no-class-assign
 - no-const-assign
 - no-dupe-args
@@ -8525,7 +9844,11 @@ parser: typescript-eslint/parser
 - no-useless-constructor
 - no-with
 - prefer-promise-reject-errors
+- sonarjs/cognitive-complexity
 + sonarjs/no-collection-size-mischeck = error
+- sonarjs/no-commented-code
+- sonarjs/no-identical-functions
+- unicorn/consistent-function-scoping
 
 `;
 
@@ -8784,6 +10107,7 @@ exports[`reactApp strict resolved rules > tools/release.js 1`] = `
 exports[`reactApp strict resolved rules > tsconfig.json 1`] = `
 
 parser: json {"allowTrailingCommas":true}
+globals: none
 json/no-duplicate-keys = error
 json/no-empty-keys = error
 json/no-unnormalized-keys = error [{"form":"NFC"}]
@@ -8793,6 +10117,7 @@ json/no-unsafe-values = error
 
 exports[`reactApp strict resolved rules > vite.config.mjs 1`] = `
 
+globals: browser node
 - es-x/no-array-prototype-findlast-findlastindex
 - es-x/no-array-prototype-tosorted
 - es-x/no-array-prototype-tospliced
@@ -8846,6 +10171,7 @@ exports[`reactApp strict resolved rules > vite.config.mjs 1`] = `
 - max-lines
 - max-lines-per-function
 - max-params
+- no-console
 - sonarjs/cognitive-complexity
 - sonarjs/no-commented-code
 - sonarjs/no-identical-functions
@@ -8855,6 +10181,7 @@ exports[`reactApp strict resolved rules > vite.config.mjs 1`] = `
 
 exports[`reactApp untyped resolved rules > .storybook/main.js 1`] = `
 
+globals: browser node
 - es-x/no-array-prototype-findlast-findlastindex
 - es-x/no-array-prototype-tosorted
 - es-x/no-array-prototype-tospliced
@@ -8908,6 +10235,7 @@ exports[`reactApp untyped resolved rules > .storybook/main.js 1`] = `
 - max-lines
 - max-lines-per-function
 - max-params
+- no-console
 - sonarjs/cognitive-complexity
 - sonarjs/no-commented-code
 - sonarjs/no-identical-functions
@@ -8918,6 +10246,7 @@ exports[`reactApp untyped resolved rules > .storybook/main.js 1`] = `
 exports[`reactApp untyped resolved rules > .vscode/settings.json 1`] = `
 
 parser: json {"allowTrailingCommas":true}
+globals: none
 json/no-duplicate-keys = error
 json/no-empty-keys = error
 json/no-unnormalized-keys = error [{"form":"NFC"}]
@@ -8927,6 +10256,7 @@ json/no-unsafe-values = error
 
 exports[`reactApp untyped resolved rules > cypress/e2e/login.cy.js 1`] = `
 
+globals: browser mocha
 + cypress/no-assigning-return-values = error
 + cypress/no-async-tests = error
 + cypress/no-unnecessary-waiting = error
@@ -9002,9 +10332,75 @@ exports[`reactApp untyped resolved rules > cypress/e2e/login.cy.js 1`] = `
 
 `;
 
+exports[`reactApp untyped resolved rules > cypress/plugins/index.js 1`] = `
+
+globals: browser node
+- es-x/no-array-prototype-findlast-findlastindex
+- es-x/no-array-prototype-tosorted
+- es-x/no-array-prototype-tospliced
+- es-x/no-array-prototype-with
+- es-x/no-arraybuffer-prototype-transfer
+- es-x/no-atomics-waitasync
+- es-x/no-dataview-prototype-getfloat16-setfloat16
+- es-x/no-dynamic-import-options
+- es-x/no-float16array
+- es-x/no-hashbang
+- es-x/no-import-attributes
+- es-x/no-intl-durationformat
+- es-x/no-intl-numberformat-prototype-formatrange
+- es-x/no-intl-numberformat-prototype-formatrangetoparts
+- es-x/no-intl-pluralrules-prototype-selectrange
+- es-x/no-iterator
+- es-x/no-iterator-prototype-drop
+- es-x/no-iterator-prototype-every
+- es-x/no-iterator-prototype-filter
+- es-x/no-iterator-prototype-find
+- es-x/no-iterator-prototype-flatmap
+- es-x/no-iterator-prototype-foreach
+- es-x/no-iterator-prototype-map
+- es-x/no-iterator-prototype-reduce
+- es-x/no-iterator-prototype-some
+- es-x/no-iterator-prototype-take
+- es-x/no-iterator-prototype-toarray
+- es-x/no-json-modules
+- es-x/no-map-groupby
+- es-x/no-math-f16round
+- es-x/no-object-groupby
+- es-x/no-promise-try
+- es-x/no-promise-withresolvers
+- es-x/no-regexp-duplicate-named-capturing-groups
+- es-x/no-regexp-escape
+- es-x/no-regexp-modifiers
+- es-x/no-regexp-unicode-property-escapes-2023
+- es-x/no-regexp-v-flag
+- es-x/no-resizable-and-growable-arraybuffers
+- es-x/no-set-prototype-difference
+- es-x/no-set-prototype-intersection
+- es-x/no-set-prototype-isdisjointfrom
+- es-x/no-set-prototype-issubsetof
+- es-x/no-set-prototype-issupersetof
+- es-x/no-set-prototype-symmetricdifference
+- es-x/no-set-prototype-union
+- es-x/no-string-prototype-iswellformed
+- es-x/no-string-prototype-towellformed
+- es-x/no-trailing-dynamic-import-commas
+- max-depth
+- max-lines
+- max-lines-per-function
+- max-params
+- no-console
+- react/display-name
+- sonarjs/cognitive-complexity
+- sonarjs/no-commented-code
+- sonarjs/no-identical-functions
+- unicorn/consistent-function-scoping
+
+`;
+
 exports[`reactApp untyped resolved rules > cypress/support/commands.ts 1`] = `
 
 parser: typescript-eslint/parser
+globals: browser mocha
 + @typescript-eslint/adjacent-overload-signatures = error
 + @typescript-eslint/array-type = error
 + @typescript-eslint/ban-ts-comment = warn [{"ts-expect-error":"allow-with-description","minimumDescriptionLength":10}]
@@ -9226,6 +10622,7 @@ exports[`reactApp untyped resolved rules > docs/example.js 1`] = `
 
 exports[`reactApp untyped resolved rules > eslint.config.js 1`] = `
 
+globals: browser node
 - es-x/no-array-prototype-findlast-findlastindex
 - es-x/no-array-prototype-tosorted
 - es-x/no-array-prototype-tospliced
@@ -9279,6 +10676,7 @@ exports[`reactApp untyped resolved rules > eslint.config.js 1`] = `
 - max-lines
 - max-lines-per-function
 - max-params
+- no-console
 - sonarjs/cognitive-complexity
 - sonarjs/no-commented-code
 - sonarjs/no-identical-functions
@@ -9286,9 +10684,66 @@ exports[`reactApp untyped resolved rules > eslint.config.js 1`] = `
 
 `;
 
+exports[`reactApp untyped resolved rules > lib/handler.js 1`] = `
+
+globals: browser node
+- es-x/no-array-prototype-findlast-findlastindex
+- es-x/no-array-prototype-tosorted
+- es-x/no-array-prototype-tospliced
+- es-x/no-array-prototype-with
+- es-x/no-arraybuffer-prototype-transfer
+- es-x/no-atomics-waitasync
+- es-x/no-dataview-prototype-getfloat16-setfloat16
+- es-x/no-dynamic-import-options
+- es-x/no-float16array
+- es-x/no-hashbang
+- es-x/no-import-attributes
+- es-x/no-intl-durationformat
+- es-x/no-intl-numberformat-prototype-formatrange
+- es-x/no-intl-numberformat-prototype-formatrangetoparts
+- es-x/no-intl-pluralrules-prototype-selectrange
+- es-x/no-iterator
+- es-x/no-iterator-prototype-drop
+- es-x/no-iterator-prototype-every
+- es-x/no-iterator-prototype-filter
+- es-x/no-iterator-prototype-find
+- es-x/no-iterator-prototype-flatmap
+- es-x/no-iterator-prototype-foreach
+- es-x/no-iterator-prototype-map
+- es-x/no-iterator-prototype-reduce
+- es-x/no-iterator-prototype-some
+- es-x/no-iterator-prototype-take
+- es-x/no-iterator-prototype-toarray
+- es-x/no-json-modules
+- es-x/no-map-groupby
+- es-x/no-math-f16round
+- es-x/no-object-groupby
+- es-x/no-promise-try
+- es-x/no-promise-withresolvers
+- es-x/no-regexp-duplicate-named-capturing-groups
+- es-x/no-regexp-escape
+- es-x/no-regexp-modifiers
+- es-x/no-regexp-unicode-property-escapes-2023
+- es-x/no-regexp-v-flag
+- es-x/no-resizable-and-growable-arraybuffers
+- es-x/no-set-prototype-difference
+- es-x/no-set-prototype-intersection
+- es-x/no-set-prototype-isdisjointfrom
+- es-x/no-set-prototype-issubsetof
+- es-x/no-set-prototype-issupersetof
+- es-x/no-set-prototype-symmetricdifference
+- es-x/no-set-prototype-union
+- es-x/no-string-prototype-iswellformed
+- es-x/no-string-prototype-towellformed
+- es-x/no-trailing-dynamic-import-commas
+- no-console
+
+`;
+
 exports[`reactApp untyped resolved rules > package.json 1`] = `
 
 parser: json
+globals: none
 json/no-duplicate-keys = error
 json/no-empty-keys = error
 json/no-unnormalized-keys = error [{"form":"NFC"}]
@@ -9298,6 +10753,7 @@ json/no-unsafe-values = error
 
 exports[`reactApp untyped resolved rules > scripts/build.js 1`] = `
 
+globals: browser node
 - es-x/no-array-prototype-findlast-findlastindex
 - es-x/no-array-prototype-tosorted
 - es-x/no-array-prototype-tospliced
@@ -9351,6 +10807,7 @@ exports[`reactApp untyped resolved rules > scripts/build.js 1`] = `
 - max-lines
 - max-lines-per-function
 - max-params
+- no-console
 - sonarjs/cognitive-complexity
 - sonarjs/no-commented-code
 - sonarjs/no-identical-functions
@@ -9358,9 +10815,66 @@ exports[`reactApp untyped resolved rules > scripts/build.js 1`] = `
 
 `;
 
+exports[`reactApp untyped resolved rules > server.js 1`] = `
+
+globals: browser node
+- es-x/no-array-prototype-findlast-findlastindex
+- es-x/no-array-prototype-tosorted
+- es-x/no-array-prototype-tospliced
+- es-x/no-array-prototype-with
+- es-x/no-arraybuffer-prototype-transfer
+- es-x/no-atomics-waitasync
+- es-x/no-dataview-prototype-getfloat16-setfloat16
+- es-x/no-dynamic-import-options
+- es-x/no-float16array
+- es-x/no-hashbang
+- es-x/no-import-attributes
+- es-x/no-intl-durationformat
+- es-x/no-intl-numberformat-prototype-formatrange
+- es-x/no-intl-numberformat-prototype-formatrangetoparts
+- es-x/no-intl-pluralrules-prototype-selectrange
+- es-x/no-iterator
+- es-x/no-iterator-prototype-drop
+- es-x/no-iterator-prototype-every
+- es-x/no-iterator-prototype-filter
+- es-x/no-iterator-prototype-find
+- es-x/no-iterator-prototype-flatmap
+- es-x/no-iterator-prototype-foreach
+- es-x/no-iterator-prototype-map
+- es-x/no-iterator-prototype-reduce
+- es-x/no-iterator-prototype-some
+- es-x/no-iterator-prototype-take
+- es-x/no-iterator-prototype-toarray
+- es-x/no-json-modules
+- es-x/no-map-groupby
+- es-x/no-math-f16round
+- es-x/no-object-groupby
+- es-x/no-promise-try
+- es-x/no-promise-withresolvers
+- es-x/no-regexp-duplicate-named-capturing-groups
+- es-x/no-regexp-escape
+- es-x/no-regexp-modifiers
+- es-x/no-regexp-unicode-property-escapes-2023
+- es-x/no-regexp-v-flag
+- es-x/no-resizable-and-growable-arraybuffers
+- es-x/no-set-prototype-difference
+- es-x/no-set-prototype-intersection
+- es-x/no-set-prototype-isdisjointfrom
+- es-x/no-set-prototype-issubsetof
+- es-x/no-set-prototype-issupersetof
+- es-x/no-set-prototype-symmetricdifference
+- es-x/no-set-prototype-union
+- es-x/no-string-prototype-iswellformed
+- es-x/no-string-prototype-towellformed
+- es-x/no-trailing-dynamic-import-commas
+- no-console
+
+`;
+
 exports[`reactApp untyped resolved rules > src/App.cy.tsx 1`] = `
 
 parser: typescript-eslint/parser
+globals: browser mocha
 + @typescript-eslint/adjacent-overload-signatures = error
 + @typescript-eslint/array-type = error
 + @typescript-eslint/ban-ts-comment = warn [{"ts-expect-error":"allow-with-description","minimumDescriptionLength":10}]
@@ -9472,6 +10986,7 @@ exports[`reactApp untyped resolved rules > src/App.jsx 1`] = `
 
 exports[`reactApp untyped resolved rules > src/App.spec.js 1`] = `
 
+globals: browser mocha
 + cypress/no-assigning-return-values = error
 + cypress/no-async-tests = error
 + cypress/no-unnecessary-waiting = error
@@ -9592,6 +11107,7 @@ parser: typescript-eslint/parser
 
 exports[`reactApp untyped resolved rules > src/App.test.js 1`] = `
 
+globals: browser node jest
 + jest-dom/prefer-checked = error
 + jest-dom/prefer-empty = error
 + jest-dom/prefer-enabled-disabled = error
@@ -9659,6 +11175,7 @@ exports[`reactApp untyped resolved rules > src/App.test.js 1`] = `
 exports[`reactApp untyped resolved rules > src/App.test.tsx 1`] = `
 
 parser: typescript-eslint/parser
+globals: browser node jest
 + @typescript-eslint/adjacent-overload-signatures = error
 + @typescript-eslint/array-type = error
 + @typescript-eslint/ban-ts-comment = warn [{"ts-expect-error":"allow-with-description","minimumDescriptionLength":10}]
@@ -9887,6 +11404,7 @@ parser: typescript-eslint/parser
 
 exports[`reactApp untyped resolved rules > src/__mocks__/api.js 1`] = `
 
+globals: browser node jest
 + jest-dom/prefer-checked = error
 + jest-dom/prefer-empty = error
 + jest-dom/prefer-enabled-disabled = error
@@ -9951,9 +11469,102 @@ exports[`reactApp untyped resolved rules > src/__mocks__/api.js 1`] = `
 
 `;
 
+exports[`reactApp untyped resolved rules > src/globals.d.ts 1`] = `
+
+parser: typescript-eslint/parser
++ @typescript-eslint/adjacent-overload-signatures = error
++ @typescript-eslint/array-type = error
++ @typescript-eslint/ban-ts-comment = warn [{"ts-expect-error":"allow-with-description","minimumDescriptionLength":10}]
++ @typescript-eslint/ban-tslint-comment = error
++ @typescript-eslint/class-literal-property-style = error
++ @typescript-eslint/consistent-generic-constructors = error
++ @typescript-eslint/consistent-indexed-object-style = error
++ @typescript-eslint/consistent-type-assertions = warn [{"assertionStyle":"as","objectLiteralTypeAssertions":"never"}]
++ @typescript-eslint/consistent-type-definitions = warn ["type"]
++ @typescript-eslint/consistent-type-imports = warn [{"fixStyle":"inline-type-imports"}]
++ @typescript-eslint/default-param-last = error
++ @typescript-eslint/explicit-function-return-type = error [{"allowExpressions":true,"allowTypedFunctionExpressions":true,"allowHigherOrderFunctions":true}]
++ @typescript-eslint/explicit-module-boundary-types = warn
++ @typescript-eslint/no-array-constructor = error
++ @typescript-eslint/no-confusing-non-null-assertion = error
++ @typescript-eslint/no-duplicate-enum-values = error
++ @typescript-eslint/no-dynamic-delete = error
++ @typescript-eslint/no-empty-function = error [{"allow":[]}]
++ @typescript-eslint/no-empty-object-type = error
++ @typescript-eslint/no-explicit-any = warn
++ @typescript-eslint/no-extra-non-null-assertion = error
++ @typescript-eslint/no-extraneous-class = error
++ @typescript-eslint/no-inferrable-types = error
++ @typescript-eslint/no-invalid-void-type = error
++ @typescript-eslint/no-loop-func = error
++ @typescript-eslint/no-misused-new = error
++ @typescript-eslint/no-namespace = error
++ @typescript-eslint/no-non-null-asserted-nullish-coalescing = error
++ @typescript-eslint/no-non-null-asserted-optional-chain = error
++ @typescript-eslint/no-non-null-assertion = warn
++ @typescript-eslint/no-require-imports = error
++ @typescript-eslint/no-shadow = error
++ @typescript-eslint/no-this-alias = error
++ @typescript-eslint/no-unnecessary-type-constraint = error
++ @typescript-eslint/no-unsafe-declaration-merging = error
++ @typescript-eslint/no-unsafe-function-type = error
++ @typescript-eslint/no-unused-expressions = error [{"allowShortCircuit":true,"allowTaggedTemplates":false,"allowTernary":true}]
++ @typescript-eslint/no-unused-vars = error [{"args":"all","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
++ @typescript-eslint/no-use-before-define = error [{"functions":false,"classes":true,"variables":true}]
++ @typescript-eslint/no-useless-constructor = error
++ @typescript-eslint/no-wrapper-object-types = error
++ @typescript-eslint/prefer-as-const = error
++ @typescript-eslint/prefer-for-of = error
++ @typescript-eslint/prefer-function-type = error
++ @typescript-eslint/prefer-literal-enum-member = error
++ @typescript-eslint/prefer-namespace-keyword = error
++ @typescript-eslint/triple-slash-reference = error
+- constructor-super
+- default-case
+- default-param-last
+- dot-notation
+- getter-return
+- import-x/default
+- import-x/no-unresolved
+- max-depth
+- max-lines
+- max-lines-per-function
+- max-params
+- no-class-assign
+- no-const-assign
+- no-dupe-args
+- no-dupe-class-members
+- no-dupe-keys
+- no-func-assign
+- no-implied-eval
+- no-import-assign
+- no-loop-func
+- no-new-native-nonconstructor
+- no-obj-calls
+- no-redeclare
+- no-setter-return
+- no-shadow
+- no-this-before-super
+- no-throw-literal
+- no-undef
+- no-unreachable
+- no-unsafe-negation
+- no-unused-vars
+- no-use-before-define
+- no-useless-constructor
+- no-with
+- prefer-promise-reject-errors
+- sonarjs/cognitive-complexity
+- sonarjs/no-commented-code
+- sonarjs/no-identical-functions
+- unicorn/consistent-function-scoping
+
+`;
+
 exports[`reactApp untyped resolved rules > src/index.js 1`] = `
 
 parser: espree
+globals: browser
 @eslint-community/eslint-comments/disable-enable-pair = error [{"allowWholeFile":true}]
 @eslint-community/eslint-comments/no-aggregating-enable = error
 @eslint-community/eslint-comments/no-duplicate-disable = error
@@ -10036,7 +11647,7 @@ import-x/no-amd = error
 import-x/no-cycle = error [{"ignoreExternal":true,"allowUnsafeDynamicCyclicDependency":false,"includeTypes":false}]
 import-x/no-duplicates = warn
 import-x/no-dynamic-require = error
-import-x/no-extraneous-dependencies = error [{"devDependencies":["**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/setupTests.{js,ts,jsx,tsx}","**/__mocks__/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.spec.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.cy.{js,jsx,ts,tsx}","**/*.spec.{js,jsx,ts,tsx}","cypress/**/*.{js,jsx,ts,tsx}","**/*.stories.{js,jsx,ts,tsx}","**/*.config.{js,mjs,cjs,ts,mts,cts}",".storybook/**","**/demo/**","**/docs/**","**/fixtures/**","**/__mocks__/**","scripts/**","test/**"],"includeTypes":false}]
+import-x/no-extraneous-dependencies = error [{"devDependencies":["**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/setupTests.{js,ts,jsx,tsx}","**/__mocks__/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.spec.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.cy.{js,jsx,ts,tsx}","**/*.spec.{js,jsx,ts,tsx}","cypress/**/*.{js,jsx,ts,tsx}","**/*.stories.{js,jsx,ts,tsx}","**/*.config.{js,mjs,cjs,ts,mts,cts}",".storybook/**","**/demo/**","**/docs/**","**/fixtures/**","**/__mocks__/**","scripts/**","test/**","**/setupProxy.{js,ts}","**/*.d.ts"],"includeTypes":false}]
 import-x/no-import-module-exports = error
 import-x/no-mutable-exports = error
 import-x/no-named-default = error
@@ -10438,8 +12049,24 @@ exports[`reactApp untyped resolved rules > src/module.mjs 1`] = `
 
 `;
 
+exports[`reactApp untyped resolved rules > src/setupProxy.js 1`] = `
+
+globals: browser node
+- max-depth
+- max-lines
+- max-lines-per-function
+- max-params
+- no-console
+- sonarjs/cognitive-complexity
+- sonarjs/no-commented-code
+- sonarjs/no-identical-functions
+- unicorn/consistent-function-scoping
+
+`;
+
 exports[`reactApp untyped resolved rules > src/setupTests.js 1`] = `
 
+globals: browser node jest
 + jest-dom/prefer-checked = error
 + jest-dom/prefer-empty = error
 + jest-dom/prefer-enabled-disabled = error
@@ -10561,6 +12188,10 @@ parser: typescript-eslint/parser
 - getter-return
 - import-x/default
 - import-x/no-unresolved
+- max-depth
+- max-lines
+- max-lines-per-function
+- max-params
 - no-class-assign
 - no-const-assign
 - no-dupe-args
@@ -10585,6 +12216,10 @@ parser: typescript-eslint/parser
 - no-useless-constructor
 - no-with
 - prefer-promise-reject-errors
+- sonarjs/cognitive-complexity
+- sonarjs/no-commented-code
+- sonarjs/no-identical-functions
+- unicorn/consistent-function-scoping
 
 `;
 
@@ -10791,6 +12426,7 @@ exports[`reactApp untyped resolved rules > tools/release.js 1`] = `
 exports[`reactApp untyped resolved rules > tsconfig.json 1`] = `
 
 parser: json {"allowTrailingCommas":true}
+globals: none
 json/no-duplicate-keys = error
 json/no-empty-keys = error
 json/no-unnormalized-keys = error [{"form":"NFC"}]
@@ -10800,6 +12436,7 @@ json/no-unsafe-values = error
 
 exports[`reactApp untyped resolved rules > vite.config.mjs 1`] = `
 
+globals: browser node
 - es-x/no-array-prototype-findlast-findlastindex
 - es-x/no-array-prototype-tosorted
 - es-x/no-array-prototype-tospliced
@@ -10853,6 +12490,7 @@ exports[`reactApp untyped resolved rules > vite.config.mjs 1`] = `
 - max-lines
 - max-lines-per-function
 - max-params
+- no-console
 - sonarjs/cognitive-complexity
 - sonarjs/no-commented-code
 - sonarjs/no-identical-functions
@@ -10862,6 +12500,7 @@ exports[`reactApp untyped resolved rules > vite.config.mjs 1`] = `
 
 exports[`reactMonorepo resolved rules > packages/widget/.storybook/main.js 1`] = `
 
+globals: browser node
 - es-x/no-array-prototype-findlast-findlastindex
 - es-x/no-array-prototype-tosorted
 - es-x/no-array-prototype-tospliced
@@ -10912,13 +12551,15 @@ exports[`reactMonorepo resolved rules > packages/widget/.storybook/main.js 1`] =
 - es-x/no-string-prototype-towellformed
 - es-x/no-trailing-dynamic-import-commas
 ~ import-x/no-extraneous-dependencies = error [{"devDependencies":true,"packageDir":["<fixtures>/packages/widget","<fixtures>"],"includeTypes":true}]
+- no-console
 
 `;
 
 exports[`reactMonorepo resolved rules > packages/widget/.vscode/settings.json 1`] = `
 
 parser: json
-import-x/no-extraneous-dependencies = error [{"devDependencies":["packages/widget/**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/setupTests.{js,ts,jsx,tsx}","packages/widget/**/__mocks__/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/*.spec.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/*.cy.{js,jsx,ts,tsx}","packages/widget/**/*.spec.{js,jsx,ts,tsx}","packages/widget/cypress/**/*.{js,jsx,ts,tsx}","packages/widget/**/*.stories.{js,jsx,ts,tsx}","packages/widget/**/*.config.{js,mjs,cjs,ts,mts,cts}","packages/widget/.storybook/**","packages/widget/**/demo/**","packages/widget/**/docs/**","packages/widget/**/fixtures/**","packages/widget/**/__mocks__/**","packages/widget/scripts/**","packages/widget/test/**"],"packageDir":"<fixtures>/packages/widget","includeTypes":true}]
+globals: none
+import-x/no-extraneous-dependencies = error [{"devDependencies":["packages/widget/**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/setupTests.{js,ts,jsx,tsx}","packages/widget/**/__mocks__/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/*.spec.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/*.cy.{js,jsx,ts,tsx}","packages/widget/**/*.spec.{js,jsx,ts,tsx}","packages/widget/cypress/**/*.{js,jsx,ts,tsx}","packages/widget/**/*.stories.{js,jsx,ts,tsx}","packages/widget/**/*.config.{js,mjs,cjs,ts,mts,cts}","packages/widget/.storybook/**","packages/widget/**/demo/**","packages/widget/**/docs/**","packages/widget/**/fixtures/**","packages/widget/**/__mocks__/**","packages/widget/scripts/**","packages/widget/test/**","packages/widget/**/setupProxy.{js,ts}","packages/widget/**/*.d.ts"],"packageDir":"<fixtures>/packages/widget","includeTypes":true}]
 json/no-duplicate-keys = error
 json/no-empty-keys = error
 json/no-unnormalized-keys = error [{"form":"NFC"}]
@@ -10928,6 +12569,7 @@ json/no-unsafe-values = error
 
 exports[`reactMonorepo resolved rules > packages/widget/cypress/e2e/login.cy.js 1`] = `
 
+globals: browser mocha
 + cypress/no-assigning-return-values = error
 + cypress/no-async-tests = error
 + cypress/no-unnecessary-waiting = error
@@ -11001,6 +12643,63 @@ exports[`reactMonorepo resolved rules > packages/widget/cypress/e2e/login.cy.js 
 - sonarjs/no-commented-code
 - sonarjs/no-identical-functions
 - unicorn/consistent-function-scoping
+
+`;
+
+exports[`reactMonorepo resolved rules > packages/widget/cypress/plugins/index.js 1`] = `
+
+globals: browser node
+- es-x/no-array-prototype-findlast-findlastindex
+- es-x/no-array-prototype-tosorted
+- es-x/no-array-prototype-tospliced
+- es-x/no-array-prototype-with
+- es-x/no-arraybuffer-prototype-transfer
+- es-x/no-atomics-waitasync
+- es-x/no-dataview-prototype-getfloat16-setfloat16
+- es-x/no-dynamic-import-options
+- es-x/no-float16array
+- es-x/no-hashbang
+- es-x/no-import-attributes
+- es-x/no-intl-durationformat
+- es-x/no-intl-numberformat-prototype-formatrange
+- es-x/no-intl-numberformat-prototype-formatrangetoparts
+- es-x/no-intl-pluralrules-prototype-selectrange
+- es-x/no-iterator
+- es-x/no-iterator-prototype-drop
+- es-x/no-iterator-prototype-every
+- es-x/no-iterator-prototype-filter
+- es-x/no-iterator-prototype-find
+- es-x/no-iterator-prototype-flatmap
+- es-x/no-iterator-prototype-foreach
+- es-x/no-iterator-prototype-map
+- es-x/no-iterator-prototype-reduce
+- es-x/no-iterator-prototype-some
+- es-x/no-iterator-prototype-take
+- es-x/no-iterator-prototype-toarray
+- es-x/no-json-modules
+- es-x/no-map-groupby
+- es-x/no-math-f16round
+- es-x/no-object-groupby
+- es-x/no-promise-try
+- es-x/no-promise-withresolvers
+- es-x/no-regexp-duplicate-named-capturing-groups
+- es-x/no-regexp-escape
+- es-x/no-regexp-modifiers
+- es-x/no-regexp-unicode-property-escapes-2023
+- es-x/no-regexp-v-flag
+- es-x/no-resizable-and-growable-arraybuffers
+- es-x/no-set-prototype-difference
+- es-x/no-set-prototype-intersection
+- es-x/no-set-prototype-isdisjointfrom
+- es-x/no-set-prototype-issubsetof
+- es-x/no-set-prototype-issupersetof
+- es-x/no-set-prototype-symmetricdifference
+- es-x/no-set-prototype-union
+- es-x/no-string-prototype-iswellformed
+- es-x/no-string-prototype-towellformed
+- es-x/no-trailing-dynamic-import-commas
+~ import-x/no-extraneous-dependencies = error [{"devDependencies":true,"packageDir":["<fixtures>/packages/widget","<fixtures>"],"includeTypes":true}]
+- no-console
 
 `;
 
@@ -11261,6 +12960,7 @@ exports[`reactMonorepo resolved rules > packages/widget/docs/example.js 1`] = `
 
 exports[`reactMonorepo resolved rules > packages/widget/eslint.config.js 1`] = `
 
+globals: browser node
 - es-x/no-array-prototype-findlast-findlastindex
 - es-x/no-array-prototype-tosorted
 - es-x/no-array-prototype-tospliced
@@ -11315,6 +13015,7 @@ exports[`reactMonorepo resolved rules > packages/widget/eslint.config.js 1`] = `
 - max-lines
 - max-lines-per-function
 - max-params
+- no-console
 - sonarjs/cognitive-complexity
 - sonarjs/no-commented-code
 - sonarjs/no-identical-functions
@@ -11322,18 +13023,7 @@ exports[`reactMonorepo resolved rules > packages/widget/eslint.config.js 1`] = `
 
 `;
 
-exports[`reactMonorepo resolved rules > packages/widget/package.json 1`] = `
-
-parser: json
-import-x/no-extraneous-dependencies = error [{"devDependencies":["packages/widget/**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/setupTests.{js,ts,jsx,tsx}","packages/widget/**/__mocks__/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/*.spec.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/*.cy.{js,jsx,ts,tsx}","packages/widget/**/*.spec.{js,jsx,ts,tsx}","packages/widget/cypress/**/*.{js,jsx,ts,tsx}","packages/widget/**/*.stories.{js,jsx,ts,tsx}","packages/widget/**/*.config.{js,mjs,cjs,ts,mts,cts}","packages/widget/.storybook/**","packages/widget/**/demo/**","packages/widget/**/docs/**","packages/widget/**/fixtures/**","packages/widget/**/__mocks__/**","packages/widget/scripts/**","packages/widget/test/**"],"packageDir":"<fixtures>/packages/widget","includeTypes":true}]
-json/no-duplicate-keys = error
-json/no-empty-keys = error
-json/no-unnormalized-keys = error [{"form":"NFC"}]
-json/no-unsafe-values = error
-
-`;
-
-exports[`reactMonorepo resolved rules > packages/widget/scripts/build.js 1`] = `
+exports[`reactMonorepo resolved rules > packages/widget/lib/handler.js 1`] = `
 
 - es-x/no-array-prototype-findlast-findlastindex
 - es-x/no-array-prototype-tosorted
@@ -11384,13 +13074,136 @@ exports[`reactMonorepo resolved rules > packages/widget/scripts/build.js 1`] = `
 - es-x/no-string-prototype-iswellformed
 - es-x/no-string-prototype-towellformed
 - es-x/no-trailing-dynamic-import-commas
+
+`;
+
+exports[`reactMonorepo resolved rules > packages/widget/package.json 1`] = `
+
+parser: json
+globals: none
+import-x/no-extraneous-dependencies = error [{"devDependencies":["packages/widget/**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/setupTests.{js,ts,jsx,tsx}","packages/widget/**/__mocks__/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/*.spec.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/*.cy.{js,jsx,ts,tsx}","packages/widget/**/*.spec.{js,jsx,ts,tsx}","packages/widget/cypress/**/*.{js,jsx,ts,tsx}","packages/widget/**/*.stories.{js,jsx,ts,tsx}","packages/widget/**/*.config.{js,mjs,cjs,ts,mts,cts}","packages/widget/.storybook/**","packages/widget/**/demo/**","packages/widget/**/docs/**","packages/widget/**/fixtures/**","packages/widget/**/__mocks__/**","packages/widget/scripts/**","packages/widget/test/**","packages/widget/**/setupProxy.{js,ts}","packages/widget/**/*.d.ts"],"packageDir":"<fixtures>/packages/widget","includeTypes":true}]
+json/no-duplicate-keys = error
+json/no-empty-keys = error
+json/no-unnormalized-keys = error [{"form":"NFC"}]
+json/no-unsafe-values = error
+
+`;
+
+exports[`reactMonorepo resolved rules > packages/widget/scripts/build.js 1`] = `
+
+globals: browser node
+- es-x/no-array-prototype-findlast-findlastindex
+- es-x/no-array-prototype-tosorted
+- es-x/no-array-prototype-tospliced
+- es-x/no-array-prototype-with
+- es-x/no-arraybuffer-prototype-transfer
+- es-x/no-atomics-waitasync
+- es-x/no-dataview-prototype-getfloat16-setfloat16
+- es-x/no-dynamic-import-options
+- es-x/no-float16array
+- es-x/no-hashbang
+- es-x/no-import-attributes
+- es-x/no-intl-durationformat
+- es-x/no-intl-numberformat-prototype-formatrange
+- es-x/no-intl-numberformat-prototype-formatrangetoparts
+- es-x/no-intl-pluralrules-prototype-selectrange
+- es-x/no-iterator
+- es-x/no-iterator-prototype-drop
+- es-x/no-iterator-prototype-every
+- es-x/no-iterator-prototype-filter
+- es-x/no-iterator-prototype-find
+- es-x/no-iterator-prototype-flatmap
+- es-x/no-iterator-prototype-foreach
+- es-x/no-iterator-prototype-map
+- es-x/no-iterator-prototype-reduce
+- es-x/no-iterator-prototype-some
+- es-x/no-iterator-prototype-take
+- es-x/no-iterator-prototype-toarray
+- es-x/no-json-modules
+- es-x/no-map-groupby
+- es-x/no-math-f16round
+- es-x/no-object-groupby
+- es-x/no-promise-try
+- es-x/no-promise-withresolvers
+- es-x/no-regexp-duplicate-named-capturing-groups
+- es-x/no-regexp-escape
+- es-x/no-regexp-modifiers
+- es-x/no-regexp-unicode-property-escapes-2023
+- es-x/no-regexp-v-flag
+- es-x/no-resizable-and-growable-arraybuffers
+- es-x/no-set-prototype-difference
+- es-x/no-set-prototype-intersection
+- es-x/no-set-prototype-isdisjointfrom
+- es-x/no-set-prototype-issubsetof
+- es-x/no-set-prototype-issupersetof
+- es-x/no-set-prototype-symmetricdifference
+- es-x/no-set-prototype-union
+- es-x/no-string-prototype-iswellformed
+- es-x/no-string-prototype-towellformed
+- es-x/no-trailing-dynamic-import-commas
 ~ import-x/no-extraneous-dependencies = error [{"devDependencies":true,"packageDir":["<fixtures>/packages/widget","<fixtures>"],"includeTypes":true}]
+- no-console
+
+`;
+
+exports[`reactMonorepo resolved rules > packages/widget/server.js 1`] = `
+
+- es-x/no-array-prototype-findlast-findlastindex
+- es-x/no-array-prototype-tosorted
+- es-x/no-array-prototype-tospliced
+- es-x/no-array-prototype-with
+- es-x/no-arraybuffer-prototype-transfer
+- es-x/no-atomics-waitasync
+- es-x/no-dataview-prototype-getfloat16-setfloat16
+- es-x/no-dynamic-import-options
+- es-x/no-float16array
+- es-x/no-hashbang
+- es-x/no-import-attributes
+- es-x/no-intl-durationformat
+- es-x/no-intl-numberformat-prototype-formatrange
+- es-x/no-intl-numberformat-prototype-formatrangetoparts
+- es-x/no-intl-pluralrules-prototype-selectrange
+- es-x/no-iterator
+- es-x/no-iterator-prototype-drop
+- es-x/no-iterator-prototype-every
+- es-x/no-iterator-prototype-filter
+- es-x/no-iterator-prototype-find
+- es-x/no-iterator-prototype-flatmap
+- es-x/no-iterator-prototype-foreach
+- es-x/no-iterator-prototype-map
+- es-x/no-iterator-prototype-reduce
+- es-x/no-iterator-prototype-some
+- es-x/no-iterator-prototype-take
+- es-x/no-iterator-prototype-toarray
+- es-x/no-json-modules
+- es-x/no-map-groupby
+- es-x/no-math-f16round
+- es-x/no-object-groupby
+- es-x/no-promise-try
+- es-x/no-promise-withresolvers
+- es-x/no-regexp-duplicate-named-capturing-groups
+- es-x/no-regexp-escape
+- es-x/no-regexp-modifiers
+- es-x/no-regexp-unicode-property-escapes-2023
+- es-x/no-regexp-v-flag
+- es-x/no-resizable-and-growable-arraybuffers
+- es-x/no-set-prototype-difference
+- es-x/no-set-prototype-intersection
+- es-x/no-set-prototype-isdisjointfrom
+- es-x/no-set-prototype-issubsetof
+- es-x/no-set-prototype-issupersetof
+- es-x/no-set-prototype-symmetricdifference
+- es-x/no-set-prototype-union
+- es-x/no-string-prototype-iswellformed
+- es-x/no-string-prototype-towellformed
+- es-x/no-trailing-dynamic-import-commas
 
 `;
 
 exports[`reactMonorepo resolved rules > packages/widget/src/App.cy.tsx 1`] = `
 
 parser: typescript-eslint/parser
+globals: browser mocha
 + @typescript-eslint/adjacent-overload-signatures = error
 + @typescript-eslint/array-type = error
 + @typescript-eslint/await-thenable = error
@@ -11555,6 +13368,7 @@ exports[`reactMonorepo resolved rules > packages/widget/src/App.jsx 1`] = `
 
 exports[`reactMonorepo resolved rules > packages/widget/src/App.spec.js 1`] = `
 
+globals: browser mocha
 + cypress/no-assigning-return-values = error
 + cypress/no-async-tests = error
 + cypress/no-unnecessary-waiting = error
@@ -11729,6 +13543,7 @@ parser: typescript-eslint/parser
 
 exports[`reactMonorepo resolved rules > packages/widget/src/App.test.js 1`] = `
 
+globals: browser node jest
 ~ import-x/no-extraneous-dependencies = error [{"devDependencies":true,"packageDir":["<fixtures>/packages/widget","<fixtures>"],"includeTypes":true}]
 + jest-dom/prefer-checked = error
 + jest-dom/prefer-empty = error
@@ -11797,6 +13612,7 @@ exports[`reactMonorepo resolved rules > packages/widget/src/App.test.js 1`] = `
 exports[`reactMonorepo resolved rules > packages/widget/src/App.test.tsx 1`] = `
 
 parser: typescript-eslint/parser
+globals: browser node jest
 + @typescript-eslint/adjacent-overload-signatures = error
 + @typescript-eslint/array-type = error
 + @typescript-eslint/await-thenable = error
@@ -12130,6 +13946,7 @@ parser: typescript-eslint/parser
 
 exports[`reactMonorepo resolved rules > packages/widget/src/__mocks__/api.js 1`] = `
 
+globals: browser node jest
 ~ import-x/no-extraneous-dependencies = error [{"devDependencies":true,"packageDir":["<fixtures>/packages/widget","<fixtures>"],"includeTypes":true}]
 + jest-dom/prefer-checked = error
 + jest-dom/prefer-empty = error
@@ -12195,9 +14012,155 @@ exports[`reactMonorepo resolved rules > packages/widget/src/__mocks__/api.js 1`]
 
 `;
 
+exports[`reactMonorepo resolved rules > packages/widget/src/globals.d.ts 1`] = `
+
+parser: typescript-eslint/parser
++ @typescript-eslint/adjacent-overload-signatures = error
++ @typescript-eslint/array-type = error
++ @typescript-eslint/await-thenable = error
++ @typescript-eslint/ban-ts-comment = warn [{"ts-expect-error":"allow-with-description","minimumDescriptionLength":10}]
++ @typescript-eslint/ban-tslint-comment = error
++ @typescript-eslint/class-literal-property-style = error
++ @typescript-eslint/consistent-generic-constructors = error
++ @typescript-eslint/consistent-indexed-object-style = error
++ @typescript-eslint/consistent-return = error [{"treatUndefinedAsUnspecified":false}]
++ @typescript-eslint/consistent-type-assertions = warn [{"assertionStyle":"as","objectLiteralTypeAssertions":"never"}]
++ @typescript-eslint/consistent-type-definitions = warn ["type"]
++ @typescript-eslint/consistent-type-exports = error [{"fixMixedExportsWithInlineTypeSpecifier":true}]
++ @typescript-eslint/consistent-type-imports = warn [{"fixStyle":"inline-type-imports"}]
++ @typescript-eslint/default-param-last = error
++ @typescript-eslint/dot-notation = error [{"allowIndexSignaturePropertyAccess":false,"allowKeywords":true,"allowPattern":"","allowPrivateClassPropertyAccess":false,"allowProtectedClassPropertyAccess":false}]
++ @typescript-eslint/explicit-function-return-type = error [{"allowExpressions":true,"allowTypedFunctionExpressions":true,"allowHigherOrderFunctions":true}]
++ @typescript-eslint/explicit-module-boundary-types = warn
++ @typescript-eslint/no-array-constructor = error
++ @typescript-eslint/no-array-delete = error
++ @typescript-eslint/no-base-to-string = error
++ @typescript-eslint/no-confusing-non-null-assertion = error
++ @typescript-eslint/no-confusing-void-expression = warn [{"ignoreArrowShorthand":true}]
++ @typescript-eslint/no-deprecated = warn
++ @typescript-eslint/no-duplicate-enum-values = error
++ @typescript-eslint/no-duplicate-type-constituents = error
++ @typescript-eslint/no-dynamic-delete = error
++ @typescript-eslint/no-empty-function = error [{"allow":[]}]
++ @typescript-eslint/no-empty-object-type = error
++ @typescript-eslint/no-explicit-any = warn
++ @typescript-eslint/no-extra-non-null-assertion = error
++ @typescript-eslint/no-extraneous-class = error
++ @typescript-eslint/no-floating-promises = warn
++ @typescript-eslint/no-for-in-array = error
++ @typescript-eslint/no-generated-empty-object-type = error
++ @typescript-eslint/no-implied-eval = error
++ @typescript-eslint/no-inferrable-types = error
++ @typescript-eslint/no-invalid-void-type = error
++ @typescript-eslint/no-loop-func = error
++ @typescript-eslint/no-meaningless-void-operator = error
++ @typescript-eslint/no-misused-new = error
++ @typescript-eslint/no-misused-promises = warn
++ @typescript-eslint/no-misused-spread = error
++ @typescript-eslint/no-mixed-enums = error
++ @typescript-eslint/no-namespace = error
++ @typescript-eslint/no-non-null-asserted-nullish-coalescing = error
++ @typescript-eslint/no-non-null-asserted-optional-chain = error
++ @typescript-eslint/no-non-null-assertion = warn
++ @typescript-eslint/no-redundant-type-constituents = error
++ @typescript-eslint/no-require-imports = error
++ @typescript-eslint/no-shadow = error
++ @typescript-eslint/no-this-alias = error
++ @typescript-eslint/no-unnecessary-boolean-literal-compare = error
++ @typescript-eslint/no-unnecessary-condition = warn [{"allowConstantLoopConditions":"only-allowed-literals"}]
++ @typescript-eslint/no-unnecessary-template-expression = error
++ @typescript-eslint/no-unnecessary-type-arguments = error
++ @typescript-eslint/no-unnecessary-type-assertion = warn
++ @typescript-eslint/no-unnecessary-type-constraint = error
++ @typescript-eslint/no-unnecessary-type-conversion = error
++ @typescript-eslint/no-unsafe-class-instance-assignment = error
++ @typescript-eslint/no-unsafe-declaration-merging = error
++ @typescript-eslint/no-unsafe-enum-assignment = error
++ @typescript-eslint/no-unsafe-enum-comparison = warn
++ @typescript-eslint/no-unsafe-function-type = error
++ @typescript-eslint/no-unsafe-never = error
++ @typescript-eslint/no-unsafe-unary-minus = error
++ @typescript-eslint/no-unused-destructure-type-properties = error
++ @typescript-eslint/no-unused-expressions = error [{"allowShortCircuit":true,"allowTaggedTemplates":false,"allowTernary":true}]
++ @typescript-eslint/no-unused-vars = error [{"args":"all","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
++ @typescript-eslint/no-use-before-define = error [{"functions":false,"classes":true,"variables":true}]
++ @typescript-eslint/no-useless-constructor = error
++ @typescript-eslint/no-useless-default-assignment = error
++ @typescript-eslint/no-wrapper-object-types = error
++ @typescript-eslint/non-nullable-type-assertion-style = warn
++ @typescript-eslint/only-throw-error = warn
++ @typescript-eslint/prefer-as-const = error
++ @typescript-eslint/prefer-find = error
++ @typescript-eslint/prefer-for-of = error
++ @typescript-eslint/prefer-function-type = error
++ @typescript-eslint/prefer-includes = error
++ @typescript-eslint/prefer-literal-enum-member = error
++ @typescript-eslint/prefer-namespace-keyword = error
++ @typescript-eslint/prefer-nullish-coalescing = warn
++ @typescript-eslint/prefer-optional-chain = warn
++ @typescript-eslint/prefer-promise-reject-errors = warn
++ @typescript-eslint/prefer-reduce-type-parameter = error
++ @typescript-eslint/prefer-regexp-exec = error
++ @typescript-eslint/prefer-return-this-type = error
++ @typescript-eslint/prefer-string-starts-ends-with = error
++ @typescript-eslint/related-getter-setter-pairs = error
++ @typescript-eslint/require-await = warn
++ @typescript-eslint/restrict-comparison-operands = error
++ @typescript-eslint/restrict-plus-operands = warn [{"allowAny":false,"allowBoolean":false,"allowNullish":false,"allowNumberAndString":false,"allowRegExp":false}]
++ @typescript-eslint/restrict-template-expressions = warn [{"allowNumber":true}]
++ @typescript-eslint/return-await = error ["error-handling-correctness-only"]
++ @typescript-eslint/switch-exhaustiveness-check = warn [{"considerDefaultExhaustiveForUnions":false,"requireDefaultForNonUnion":true}]
++ @typescript-eslint/triple-slash-reference = error
++ @typescript-eslint/unbound-method = warn
++ @typescript-eslint/use-unknown-in-catch-callback-variable = error
+- constructor-super
+- default-case
+- default-param-last
+- dot-notation
+- getter-return
+- import-x/default
+~ import-x/no-extraneous-dependencies = error [{"devDependencies":true,"packageDir":["<fixtures>/packages/widget","<fixtures>"],"includeTypes":true}]
+- import-x/no-unresolved
+- max-depth
+- max-lines
+- max-lines-per-function
+- max-params
+- no-class-assign
+- no-const-assign
+- no-dupe-args
+- no-dupe-class-members
+- no-dupe-keys
+- no-func-assign
+- no-implied-eval
+- no-import-assign
+- no-loop-func
+- no-new-native-nonconstructor
+- no-obj-calls
+- no-redeclare
+- no-setter-return
+- no-shadow
+- no-this-before-super
+- no-throw-literal
+- no-undef
+- no-unreachable
+- no-unsafe-negation
+- no-unused-vars
+- no-use-before-define
+- no-useless-constructor
+- no-with
+- prefer-promise-reject-errors
+- sonarjs/cognitive-complexity
++ sonarjs/no-collection-size-mischeck = error
+- sonarjs/no-commented-code
+- sonarjs/no-identical-functions
+- unicorn/consistent-function-scoping
+
+`;
+
 exports[`reactMonorepo resolved rules > packages/widget/src/index.js 1`] = `
 
 parser: espree
+globals: browser
 @eslint-community/eslint-comments/disable-enable-pair = error [{"allowWholeFile":true}]
 @eslint-community/eslint-comments/no-aggregating-enable = error
 @eslint-community/eslint-comments/no-duplicate-disable = error
@@ -12279,7 +14242,7 @@ import-x/no-amd = error
 import-x/no-cycle = error [{"ignoreExternal":true,"allowUnsafeDynamicCyclicDependency":false,"includeTypes":false}]
 import-x/no-duplicates = warn
 import-x/no-dynamic-require = error
-import-x/no-extraneous-dependencies = error [{"devDependencies":["packages/widget/**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/setupTests.{js,ts,jsx,tsx}","packages/widget/**/__mocks__/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/*.spec.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/*.cy.{js,jsx,ts,tsx}","packages/widget/**/*.spec.{js,jsx,ts,tsx}","packages/widget/cypress/**/*.{js,jsx,ts,tsx}","packages/widget/**/*.stories.{js,jsx,ts,tsx}","packages/widget/**/*.config.{js,mjs,cjs,ts,mts,cts}","packages/widget/.storybook/**","packages/widget/**/demo/**","packages/widget/**/docs/**","packages/widget/**/fixtures/**","packages/widget/**/__mocks__/**","packages/widget/scripts/**","packages/widget/test/**"],"packageDir":"<fixtures>/packages/widget","includeTypes":true}]
+import-x/no-extraneous-dependencies = error [{"devDependencies":["packages/widget/**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/setupTests.{js,ts,jsx,tsx}","packages/widget/**/__mocks__/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/*.spec.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/*.cy.{js,jsx,ts,tsx}","packages/widget/**/*.spec.{js,jsx,ts,tsx}","packages/widget/cypress/**/*.{js,jsx,ts,tsx}","packages/widget/**/*.stories.{js,jsx,ts,tsx}","packages/widget/**/*.config.{js,mjs,cjs,ts,mts,cts}","packages/widget/.storybook/**","packages/widget/**/demo/**","packages/widget/**/docs/**","packages/widget/**/fixtures/**","packages/widget/**/__mocks__/**","packages/widget/scripts/**","packages/widget/test/**","packages/widget/**/setupProxy.{js,ts}","packages/widget/**/*.d.ts"],"packageDir":"<fixtures>/packages/widget","includeTypes":true}]
 import-x/no-import-module-exports = error
 import-x/no-mutable-exports = error
 import-x/no-named-default = error
@@ -12681,8 +14644,25 @@ exports[`reactMonorepo resolved rules > packages/widget/src/module.mjs 1`] = `
 
 `;
 
+exports[`reactMonorepo resolved rules > packages/widget/src/setupProxy.js 1`] = `
+
+globals: browser node
+~ import-x/no-extraneous-dependencies = error [{"devDependencies":true,"packageDir":["<fixtures>/packages/widget","<fixtures>"],"includeTypes":true}]
+- max-depth
+- max-lines
+- max-lines-per-function
+- max-params
+- no-console
+- sonarjs/cognitive-complexity
+- sonarjs/no-commented-code
+- sonarjs/no-identical-functions
+- unicorn/consistent-function-scoping
+
+`;
+
 exports[`reactMonorepo resolved rules > packages/widget/src/setupTests.js 1`] = `
 
+globals: browser node jest
 ~ import-x/no-extraneous-dependencies = error [{"devDependencies":true,"packageDir":["<fixtures>/packages/widget","<fixtures>"],"includeTypes":true}]
 + jest-dom/prefer-checked = error
 + jest-dom/prefer-empty = error
@@ -12855,7 +14835,12 @@ parser: typescript-eslint/parser
 - dot-notation
 - getter-return
 - import-x/default
+~ import-x/no-extraneous-dependencies = error [{"devDependencies":true,"packageDir":["<fixtures>/packages/widget","<fixtures>"],"includeTypes":true}]
 - import-x/no-unresolved
+- max-depth
+- max-lines
+- max-lines-per-function
+- max-params
 - no-class-assign
 - no-const-assign
 - no-dupe-args
@@ -12880,7 +14865,11 @@ parser: typescript-eslint/parser
 - no-useless-constructor
 - no-with
 - prefer-promise-reject-errors
+- sonarjs/cognitive-complexity
 + sonarjs/no-collection-size-mischeck = error
+- sonarjs/no-commented-code
+- sonarjs/no-identical-functions
+- unicorn/consistent-function-scoping
 
 `;
 
@@ -13132,7 +15121,8 @@ exports[`reactMonorepo resolved rules > packages/widget/tools/release.js 1`] = `
 exports[`reactMonorepo resolved rules > packages/widget/tsconfig.json 1`] = `
 
 parser: json {"allowTrailingCommas":true}
-import-x/no-extraneous-dependencies = error [{"devDependencies":["packages/widget/**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/setupTests.{js,ts,jsx,tsx}","packages/widget/**/__mocks__/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/*.spec.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/*.cy.{js,jsx,ts,tsx}","packages/widget/**/*.spec.{js,jsx,ts,tsx}","packages/widget/cypress/**/*.{js,jsx,ts,tsx}","packages/widget/**/*.stories.{js,jsx,ts,tsx}","packages/widget/**/*.config.{js,mjs,cjs,ts,mts,cts}","packages/widget/.storybook/**","packages/widget/**/demo/**","packages/widget/**/docs/**","packages/widget/**/fixtures/**","packages/widget/**/__mocks__/**","packages/widget/scripts/**","packages/widget/test/**"],"packageDir":"<fixtures>/packages/widget","includeTypes":true}]
+globals: none
+import-x/no-extraneous-dependencies = error [{"devDependencies":["packages/widget/**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/setupTests.{js,ts,jsx,tsx}","packages/widget/**/__mocks__/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/*.spec.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","packages/widget/**/*.cy.{js,jsx,ts,tsx}","packages/widget/**/*.spec.{js,jsx,ts,tsx}","packages/widget/cypress/**/*.{js,jsx,ts,tsx}","packages/widget/**/*.stories.{js,jsx,ts,tsx}","packages/widget/**/*.config.{js,mjs,cjs,ts,mts,cts}","packages/widget/.storybook/**","packages/widget/**/demo/**","packages/widget/**/docs/**","packages/widget/**/fixtures/**","packages/widget/**/__mocks__/**","packages/widget/scripts/**","packages/widget/test/**","packages/widget/**/setupProxy.{js,ts}","packages/widget/**/*.d.ts"],"packageDir":"<fixtures>/packages/widget","includeTypes":true}]
 json/no-duplicate-keys = error
 json/no-empty-keys = error
 json/no-unnormalized-keys = error [{"form":"NFC"}]
@@ -13142,6 +15132,7 @@ json/no-unsafe-values = error
 
 exports[`reactMonorepo resolved rules > packages/widget/vite.config.mjs 1`] = `
 
+globals: browser node
 - es-x/no-array-prototype-findlast-findlastindex
 - es-x/no-array-prototype-tosorted
 - es-x/no-array-prototype-tospliced
@@ -13196,6 +15187,7 @@ exports[`reactMonorepo resolved rules > packages/widget/vite.config.mjs 1`] = `
 - max-lines
 - max-lines-per-function
 - max-params
+- no-console
 - sonarjs/cognitive-complexity
 - sonarjs/no-commented-code
 - sonarjs/no-identical-functions
@@ -13212,6 +15204,7 @@ exports[`tooling resolved rules > .storybook/main.js 1`] = `
 exports[`tooling resolved rules > .vscode/settings.json 1`] = `
 
 parser: json {"allowTrailingCommas":true}
+globals: none
 json/no-duplicate-keys = error
 json/no-empty-keys = error
 json/no-unnormalized-keys = error [{"form":"NFC"}]
@@ -13220,6 +15213,12 @@ json/no-unsafe-values = error
 `;
 
 exports[`tooling resolved rules > cypress/e2e/login.cy.js 1`] = `
+
+(same as src/index.js)
+
+`;
+
+exports[`tooling resolved rules > cypress/plugins/index.js 1`] = `
 
 (same as src/index.js)
 
@@ -13249,9 +15248,16 @@ exports[`tooling resolved rules > eslint.config.js 1`] = `
 
 `;
 
+exports[`tooling resolved rules > lib/handler.js 1`] = `
+
+(same as src/index.js)
+
+`;
+
 exports[`tooling resolved rules > package.json 1`] = `
 
 parser: json
+globals: none
 json/no-duplicate-keys = error
 json/no-empty-keys = error
 json/no-unnormalized-keys = error [{"form":"NFC"}]
@@ -13260,6 +15266,12 @@ json/no-unsafe-values = error
 `;
 
 exports[`tooling resolved rules > scripts/build.js 1`] = `
+
+(same as src/index.js)
+
+`;
+
+exports[`tooling resolved rules > server.js 1`] = `
 
 (same as src/index.js)
 
@@ -13313,9 +15325,16 @@ exports[`tooling resolved rules > src/__mocks__/api.js 1`] = `
 
 `;
 
+exports[`tooling resolved rules > src/globals.d.ts 1`] = `
+
+(same as src/index.js)
+
+`;
+
 exports[`tooling resolved rules > src/index.js 1`] = `
 
 parser: espree
+globals: node
 @eslint-community/eslint-comments/disable-enable-pair = error [{"allowWholeFile":true}]
 @eslint-community/eslint-comments/no-aggregating-enable = error
 @eslint-community/eslint-comments/no-duplicate-disable = error
@@ -13343,7 +15362,7 @@ import-x/no-amd = error
 import-x/no-cycle = error [{"ignoreExternal":true,"allowUnsafeDynamicCyclicDependency":false,"includeTypes":false}]
 import-x/no-duplicates = warn
 import-x/no-dynamic-require = error
-import-x/no-extraneous-dependencies = error [{"devDependencies":["**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/setupTests.{js,ts,jsx,tsx}","**/__mocks__/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.spec.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.cy.{js,jsx,ts,tsx}","**/*.spec.{js,jsx,ts,tsx}","cypress/**/*.{js,jsx,ts,tsx}","**/*.stories.{js,jsx,ts,tsx}","**/*.config.{js,mjs,cjs,ts,mts,cts}",".storybook/**","**/demo/**","**/docs/**","**/fixtures/**","**/__mocks__/**","scripts/**","test/**"],"includeTypes":false}]
+import-x/no-extraneous-dependencies = error [{"devDependencies":["**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/setupTests.{js,ts,jsx,tsx}","**/__mocks__/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.spec.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.cy.{js,jsx,ts,tsx}","**/*.spec.{js,jsx,ts,tsx}","cypress/**/*.{js,jsx,ts,tsx}","**/*.stories.{js,jsx,ts,tsx}","**/*.config.{js,mjs,cjs,ts,mts,cts}",".storybook/**","**/demo/**","**/docs/**","**/fixtures/**","**/__mocks__/**","scripts/**","test/**","**/setupProxy.{js,ts}","**/*.d.ts"],"includeTypes":false}]
 import-x/no-import-module-exports = error
 import-x/no-mutable-exports = error
 import-x/no-named-default = error
@@ -13492,6 +15511,12 @@ exports[`tooling resolved rules > src/module.mjs 1`] = `
 
 `;
 
+exports[`tooling resolved rules > src/setupProxy.js 1`] = `
+
+(same as src/index.js)
+
+`;
+
 exports[`tooling resolved rules > src/setupTests.js 1`] = `
 
 (same as src/index.js)
@@ -13525,6 +15550,7 @@ exports[`tooling resolved rules > tools/release.js 1`] = `
 exports[`tooling resolved rules > tsconfig.json 1`] = `
 
 parser: json {"allowTrailingCommas":true}
+globals: none
 json/no-duplicate-keys = error
 json/no-empty-keys = error
 json/no-unnormalized-keys = error [{"form":"NFC"}]
@@ -13540,10 +15566,12 @@ exports[`tooling resolved rules > vite.config.mjs 1`] = `
 
 exports[`viteApp resolved rules > .storybook/main.js 1`] = `
 
+globals: browser node
 - max-depth
 - max-lines
 - max-lines-per-function
 - max-params
+- no-console
 - sonarjs/cognitive-complexity
 - sonarjs/no-commented-code
 - sonarjs/no-identical-functions
@@ -13554,6 +15582,7 @@ exports[`viteApp resolved rules > .storybook/main.js 1`] = `
 exports[`viteApp resolved rules > .vscode/settings.json 1`] = `
 
 parser: json {"allowTrailingCommas":true}
+globals: none
 json/no-duplicate-keys = error
 json/no-empty-keys = error
 json/no-unnormalized-keys = error [{"form":"NFC"}]
@@ -13567,6 +15596,22 @@ exports[`viteApp resolved rules > cypress/e2e/login.cy.js 1`] = `
 - max-lines
 - max-lines-per-function
 - max-params
+- react/display-name
+- sonarjs/cognitive-complexity
+- sonarjs/no-commented-code
+- sonarjs/no-identical-functions
+- unicorn/consistent-function-scoping
+
+`;
+
+exports[`viteApp resolved rules > cypress/plugins/index.js 1`] = `
+
+globals: browser node
+- max-depth
+- max-lines
+- max-lines-per-function
+- max-params
+- no-console
 - react/display-name
 - sonarjs/cognitive-complexity
 - sonarjs/no-commented-code
@@ -13741,10 +15786,12 @@ exports[`viteApp resolved rules > docs/example.js 1`] = `
 
 exports[`viteApp resolved rules > eslint.config.js 1`] = `
 
+globals: browser node
 - max-depth
 - max-lines
 - max-lines-per-function
 - max-params
+- no-console
 - sonarjs/cognitive-complexity
 - sonarjs/no-commented-code
 - sonarjs/no-identical-functions
@@ -13752,9 +15799,16 @@ exports[`viteApp resolved rules > eslint.config.js 1`] = `
 
 `;
 
+exports[`viteApp resolved rules > lib/handler.js 1`] = `
+
+(same as src/index.js)
+
+`;
+
 exports[`viteApp resolved rules > package.json 1`] = `
 
 parser: json
+globals: none
 json/no-duplicate-keys = error
 json/no-empty-keys = error
 json/no-unnormalized-keys = error [{"form":"NFC"}]
@@ -13764,14 +15818,22 @@ json/no-unsafe-values = error
 
 exports[`viteApp resolved rules > scripts/build.js 1`] = `
 
+globals: browser node
 - max-depth
 - max-lines
 - max-lines-per-function
 - max-params
+- no-console
 - sonarjs/cognitive-complexity
 - sonarjs/no-commented-code
 - sonarjs/no-identical-functions
 - unicorn/consistent-function-scoping
+
+`;
+
+exports[`viteApp resolved rules > server.js 1`] = `
+
+(same as src/index.js)
 
 `;
 
@@ -14456,9 +16518,154 @@ exports[`viteApp resolved rules > src/__mocks__/api.js 1`] = `
 
 `;
 
+exports[`viteApp resolved rules > src/globals.d.ts 1`] = `
+
+parser: typescript-eslint/parser
++ @typescript-eslint/adjacent-overload-signatures = error
++ @typescript-eslint/array-type = error
++ @typescript-eslint/await-thenable = error
++ @typescript-eslint/ban-ts-comment = warn [{"ts-expect-error":"allow-with-description","minimumDescriptionLength":10}]
++ @typescript-eslint/ban-tslint-comment = error
++ @typescript-eslint/class-literal-property-style = error
++ @typescript-eslint/consistent-generic-constructors = error
++ @typescript-eslint/consistent-indexed-object-style = error
++ @typescript-eslint/consistent-return = error [{"treatUndefinedAsUnspecified":false}]
++ @typescript-eslint/consistent-type-assertions = warn [{"assertionStyle":"as","objectLiteralTypeAssertions":"never"}]
++ @typescript-eslint/consistent-type-definitions = warn ["type"]
++ @typescript-eslint/consistent-type-exports = error [{"fixMixedExportsWithInlineTypeSpecifier":true}]
++ @typescript-eslint/consistent-type-imports = warn [{"fixStyle":"inline-type-imports"}]
++ @typescript-eslint/default-param-last = error
++ @typescript-eslint/dot-notation = error [{"allowIndexSignaturePropertyAccess":false,"allowKeywords":true,"allowPattern":"","allowPrivateClassPropertyAccess":false,"allowProtectedClassPropertyAccess":false}]
++ @typescript-eslint/explicit-function-return-type = error [{"allowExpressions":true,"allowTypedFunctionExpressions":true,"allowHigherOrderFunctions":true}]
++ @typescript-eslint/explicit-module-boundary-types = warn
++ @typescript-eslint/no-array-constructor = error
++ @typescript-eslint/no-array-delete = error
++ @typescript-eslint/no-base-to-string = error
++ @typescript-eslint/no-confusing-non-null-assertion = error
++ @typescript-eslint/no-confusing-void-expression = warn [{"ignoreArrowShorthand":true}]
++ @typescript-eslint/no-deprecated = warn
++ @typescript-eslint/no-duplicate-enum-values = error
++ @typescript-eslint/no-duplicate-type-constituents = error
++ @typescript-eslint/no-dynamic-delete = error
++ @typescript-eslint/no-empty-function = error [{"allow":[]}]
++ @typescript-eslint/no-empty-object-type = error
++ @typescript-eslint/no-explicit-any = warn
++ @typescript-eslint/no-extra-non-null-assertion = error
++ @typescript-eslint/no-extraneous-class = error
++ @typescript-eslint/no-floating-promises = warn
++ @typescript-eslint/no-for-in-array = error
++ @typescript-eslint/no-generated-empty-object-type = error
++ @typescript-eslint/no-implied-eval = error
++ @typescript-eslint/no-inferrable-types = error
++ @typescript-eslint/no-invalid-void-type = error
++ @typescript-eslint/no-loop-func = error
++ @typescript-eslint/no-meaningless-void-operator = error
++ @typescript-eslint/no-misused-new = error
++ @typescript-eslint/no-misused-promises = warn
++ @typescript-eslint/no-misused-spread = error
++ @typescript-eslint/no-mixed-enums = error
++ @typescript-eslint/no-namespace = error
++ @typescript-eslint/no-non-null-asserted-nullish-coalescing = error
++ @typescript-eslint/no-non-null-asserted-optional-chain = error
++ @typescript-eslint/no-non-null-assertion = warn
++ @typescript-eslint/no-redundant-type-constituents = error
++ @typescript-eslint/no-require-imports = error
++ @typescript-eslint/no-shadow = error
++ @typescript-eslint/no-this-alias = error
++ @typescript-eslint/no-unnecessary-boolean-literal-compare = error
++ @typescript-eslint/no-unnecessary-condition = warn [{"allowConstantLoopConditions":"only-allowed-literals"}]
++ @typescript-eslint/no-unnecessary-template-expression = error
++ @typescript-eslint/no-unnecessary-type-arguments = error
++ @typescript-eslint/no-unnecessary-type-assertion = warn
++ @typescript-eslint/no-unnecessary-type-constraint = error
++ @typescript-eslint/no-unnecessary-type-conversion = error
++ @typescript-eslint/no-unsafe-class-instance-assignment = error
++ @typescript-eslint/no-unsafe-declaration-merging = error
++ @typescript-eslint/no-unsafe-enum-assignment = error
++ @typescript-eslint/no-unsafe-enum-comparison = warn
++ @typescript-eslint/no-unsafe-function-type = error
++ @typescript-eslint/no-unsafe-never = error
++ @typescript-eslint/no-unsafe-unary-minus = error
++ @typescript-eslint/no-unused-destructure-type-properties = error
++ @typescript-eslint/no-unused-expressions = error [{"allowShortCircuit":true,"allowTaggedTemplates":false,"allowTernary":true}]
++ @typescript-eslint/no-unused-vars = error [{"args":"all","argsIgnorePattern":"^_","varsIgnorePattern":"^_","caughtErrorsIgnorePattern":"^_","ignoreRestSiblings":true}]
++ @typescript-eslint/no-use-before-define = error [{"functions":false,"classes":true,"variables":true}]
++ @typescript-eslint/no-useless-constructor = error
++ @typescript-eslint/no-useless-default-assignment = error
++ @typescript-eslint/no-wrapper-object-types = error
++ @typescript-eslint/non-nullable-type-assertion-style = warn
++ @typescript-eslint/only-throw-error = warn
++ @typescript-eslint/prefer-as-const = error
++ @typescript-eslint/prefer-find = error
++ @typescript-eslint/prefer-for-of = error
++ @typescript-eslint/prefer-function-type = error
++ @typescript-eslint/prefer-includes = error
++ @typescript-eslint/prefer-literal-enum-member = error
++ @typescript-eslint/prefer-namespace-keyword = error
++ @typescript-eslint/prefer-nullish-coalescing = warn
++ @typescript-eslint/prefer-optional-chain = warn
++ @typescript-eslint/prefer-promise-reject-errors = warn
++ @typescript-eslint/prefer-reduce-type-parameter = error
++ @typescript-eslint/prefer-regexp-exec = error
++ @typescript-eslint/prefer-return-this-type = error
++ @typescript-eslint/prefer-string-starts-ends-with = error
++ @typescript-eslint/related-getter-setter-pairs = error
++ @typescript-eslint/require-await = warn
++ @typescript-eslint/restrict-comparison-operands = error
++ @typescript-eslint/restrict-plus-operands = warn [{"allowAny":false,"allowBoolean":false,"allowNullish":false,"allowNumberAndString":false,"allowRegExp":false}]
++ @typescript-eslint/restrict-template-expressions = warn [{"allowNumber":true}]
++ @typescript-eslint/return-await = error ["error-handling-correctness-only"]
++ @typescript-eslint/switch-exhaustiveness-check = warn [{"considerDefaultExhaustiveForUnions":false,"requireDefaultForNonUnion":true}]
++ @typescript-eslint/triple-slash-reference = error
++ @typescript-eslint/unbound-method = warn
++ @typescript-eslint/use-unknown-in-catch-callback-variable = error
+- constructor-super
+- default-case
+- default-param-last
+- dot-notation
+- getter-return
+- import-x/default
+- import-x/no-unresolved
+- max-depth
+- max-lines
+- max-lines-per-function
+- max-params
+- no-class-assign
+- no-const-assign
+- no-dupe-args
+- no-dupe-class-members
+- no-dupe-keys
+- no-func-assign
+- no-implied-eval
+- no-import-assign
+- no-loop-func
+- no-new-native-nonconstructor
+- no-obj-calls
+- no-redeclare
+- no-setter-return
+- no-shadow
+- no-this-before-super
+- no-throw-literal
+- no-undef
+- no-unreachable
+- no-unsafe-negation
+- no-unused-vars
+- no-use-before-define
+- no-useless-constructor
+- no-with
+- prefer-promise-reject-errors
+- sonarjs/cognitive-complexity
++ sonarjs/no-collection-size-mischeck = error
+- sonarjs/no-commented-code
+- sonarjs/no-identical-functions
+- unicorn/consistent-function-scoping
+
+`;
+
 exports[`viteApp resolved rules > src/index.js 1`] = `
 
 parser: espree
+globals: browser
 @eslint-community/eslint-comments/disable-enable-pair = error [{"allowWholeFile":true}]
 @eslint-community/eslint-comments/no-aggregating-enable = error
 @eslint-community/eslint-comments/no-duplicate-disable = error
@@ -14491,7 +16698,7 @@ import-x/no-amd = error
 import-x/no-cycle = error [{"ignoreExternal":true,"allowUnsafeDynamicCyclicDependency":false,"includeTypes":false}]
 import-x/no-duplicates = warn
 import-x/no-dynamic-require = error
-import-x/no-extraneous-dependencies = error [{"devDependencies":["**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/setupTests.{js,ts,jsx,tsx}","**/__mocks__/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.spec.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.cy.{js,jsx,ts,tsx}","**/*.spec.{js,jsx,ts,tsx}","cypress/**/*.{js,jsx,ts,tsx}","**/*.stories.{js,jsx,ts,tsx}","**/*.config.{js,mjs,cjs,ts,mts,cts}",".storybook/**","**/demo/**","**/docs/**","**/fixtures/**","**/__mocks__/**","scripts/**","test/**"],"includeTypes":false}]
+import-x/no-extraneous-dependencies = error [{"devDependencies":["**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/setupTests.{js,ts,jsx,tsx}","**/__mocks__/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.spec.{js,jsx,mjs,cjs,ts,tsx,mts,cts}","**/*.cy.{js,jsx,ts,tsx}","**/*.spec.{js,jsx,ts,tsx}","cypress/**/*.{js,jsx,ts,tsx}","**/*.stories.{js,jsx,ts,tsx}","**/*.config.{js,mjs,cjs,ts,mts,cts}",".storybook/**","**/demo/**","**/docs/**","**/fixtures/**","**/__mocks__/**","scripts/**","test/**","**/setupProxy.{js,ts}","**/*.d.ts"],"includeTypes":false}]
 import-x/no-import-module-exports = error
 import-x/no-mutable-exports = error
 import-x/no-named-default = error
@@ -14891,6 +17098,21 @@ exports[`viteApp resolved rules > src/module.mjs 1`] = `
 
 `;
 
+exports[`viteApp resolved rules > src/setupProxy.js 1`] = `
+
+globals: browser node
+- max-depth
+- max-lines
+- max-lines-per-function
+- max-params
+- no-console
+- sonarjs/cognitive-complexity
+- sonarjs/no-commented-code
+- sonarjs/no-identical-functions
+- unicorn/consistent-function-scoping
+
+`;
+
 exports[`viteApp resolved rules > src/setupTests.js 1`] = `
 
 - max-depth
@@ -15013,6 +17235,10 @@ parser: typescript-eslint/parser
 - getter-return
 - import-x/default
 - import-x/no-unresolved
+- max-depth
+- max-lines
+- max-lines-per-function
+- max-params
 - no-class-assign
 - no-const-assign
 - no-dupe-args
@@ -15037,7 +17263,11 @@ parser: typescript-eslint/parser
 - no-useless-constructor
 - no-with
 - prefer-promise-reject-errors
+- sonarjs/cognitive-complexity
 + sonarjs/no-collection-size-mischeck = error
+- sonarjs/no-commented-code
+- sonarjs/no-identical-functions
+- unicorn/consistent-function-scoping
 
 `;
 
@@ -15199,6 +17429,7 @@ exports[`viteApp resolved rules > tools/release.js 1`] = `
 exports[`viteApp resolved rules > tsconfig.json 1`] = `
 
 parser: json {"allowTrailingCommas":true}
+globals: none
 json/no-duplicate-keys = error
 json/no-empty-keys = error
 json/no-unnormalized-keys = error [{"form":"NFC"}]
@@ -15208,10 +17439,12 @@ json/no-unsafe-values = error
 
 exports[`viteApp resolved rules > vite.config.mjs 1`] = `
 
+globals: browser node
 - max-depth
 - max-lines
 - max-lines-per-function
 - max-params
+- no-console
 - sonarjs/cognitive-complexity
 - sonarjs/no-commented-code
 - sonarjs/no-identical-functions

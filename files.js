@@ -16,6 +16,17 @@ export const VITEST_FILES = ['**/*.test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}', '**/*.
 export const CYPRESS_FILES = ['**/*.cy.{js,jsx,ts,tsx}', '**/*.spec.{js,jsx,ts,tsx}', 'cypress/**/*.{js,jsx,ts,tsx}']
 export const STORY_FILES = ['**/*.stories.{js,jsx,ts,tsx}']
 
+// Files in a front-end repo that run in Node: build and tool config, Storybook's config, scripts and CRA's dev-server
+// proxy (`src/setupProxy.js`). Recursive, so a monorepo's packages/<name>/.storybook/ and packages/<name>/scripts/
+// count too.
+export const NODE_TOOLING_FILES = [
+  '**/*.config.{js,mjs,cjs,ts,mts,cts}',
+  '**/.storybook/**',
+  '**/scripts/**',
+  '**/cypress/plugins/**',
+  '**/setupProxy.{js,ts}',
+]
+
 // Files that only run at dev or build time, so they may import devDependencies.
 export const DEV_FILES = [
   ...JEST_FILES,
@@ -30,6 +41,8 @@ export const DEV_FILES = [
   '**/__mocks__/**',
   'scripts/**',
   'test/**',
+  '**/setupProxy.{js,ts}',
+  '**/*.d.ts', // declarations never run
 ]
 
 export const JSON_FILES = ['**/*.json']
@@ -47,3 +60,7 @@ export const DEFAULT_IGNORES = [
 // What @fs/react-scripts adds to an app that isn't the app's own code: CRA's service-worker registration boilerplate,
 // and the Cypress and Jest coverage `fr-test` writes (ESLint 9 doesn't read .gitignore).
 export const CRA_IGNORES = ['src/serviceWorker.{js,ts}', 'coverage-*/**', '.nyc_output/**']
+
+// The server side of a Frontier app, which runs in Node on Heroku: the root `index.js` that starts it, `server.js`, and
+// the `lib/` and `bin/` folders beside them. Root-level only: everything under `src/` runs in the browser.
+export const CRA_SERVER_FILES = ['index.{js,mjs,cjs}', 'server.{js,mjs,cjs}', 'lib/**', 'bin/**']
