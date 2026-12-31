@@ -85,3 +85,27 @@ export const ARCHES_ACCEPTANCE_FILES = ['test/**']
 
 // node:test suites for CI scripts that run without `npm ci` (such as the blueprint drift check), so not Vitest.
 export const ARCHES_NODE_TEST_FILES = ['scripts/test/**']
+
+// What an Arches monorepo (fs-webdev/arches) has that isn't its own code to lint: the Next docs site's build output and
+// generated types, and create-arches-app's templates, which the services it makes lint themselves.
+export const ARCHES_MONOREPO_IGNORES = [
+  '.next/**',
+  '.turbo/**',
+  '**/.turbo/**',
+  'docs-dist/**',
+  'next-env.d.ts',
+  'packages/create-arches-app/templates/**',
+]
+
+/**
+ * Code in an Arches monorepo that runs in the browser besides its JSX files: the root Next docs app (`app/`,
+ * `mdx-components`) and the packages' client entry points (`client/`, `client.ts`, `next-client.tsx`, `client-init.ts`).
+ */
+export const ARCHES_CLIENT_FILES = [
+  'app/**',
+  'mdx-components.{js,jsx,ts,tsx}',
+  '**/client/**',
+  '**/client.{js,jsx,ts,tsx}',
+  '**/*-client.{js,jsx,ts,tsx}',
+  '**/client-*.{js,jsx,ts,tsx}',
+]
