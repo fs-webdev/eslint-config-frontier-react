@@ -29,7 +29,6 @@ reference). Measured against tree-person-r9's resolved config on 2026-12-22.
 | `no-unused-vars` (and typescript-eslint's) | `args: 'after-used'` | `args: 'all'` | An unused parameter before a used one is reported too; name it `_event` to say it's unused on purpose |
 | `import-x/no-extraneous-dependencies` | `includeTypes: true` | `includeTypes: false` | Type-only imports (`import type` from `@types/*`) are erased from the build, so apps and services can take them from devDependencies |
 | `import-x/order` | airbnb groups | built-ins, packages and internal in one group | Keeps the order rule without fights over grouping |
-| `import-x/extensions` | airbnb's `never` for script extensions | the same, but relative imports of a built `dist/` are skipped | import-x 4.20 reports an extensionless import that resolves to a `.d.ts` next to a `.js` (any built `dist/`) as "cannot be determined", because it only tries `always` extensions; when `dist/` isn't built it reports the same (zion trial: 2) |
 
 ## Added
 
@@ -53,3 +52,4 @@ These rules keep the options airbnb gave them in 11.x; without them, the zion tr
 ## Known churn from the zion trial run
 
 - Unused disable directives (`reportUnusedDisableDirectives: 'error'`): ~540 in zion, all autofixable, most for rules that no longer exist or no longer fire.
+- `import-x/extensions` on an extensionless relative import of a built `dist/` (a `.d.ts` next to a `.js`): import-x 4.17 and later report it as "cannot be determined" ([un-ts/eslint-plugin-import-x#756](https://github.com/un-ts/eslint-plugin-import-x/issues/756)). 2 in zion; disable the rule on those lines until it's fixed.

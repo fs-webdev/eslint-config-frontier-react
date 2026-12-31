@@ -13,8 +13,8 @@
 - Every plugin is now a dependency, so consumers no longer install plugins themselves.
 - The package is ESM (`"type": "module"`).
 - Rule changes from the zion trial: `import-x/named`, `namespace` and `export` are off (TypeScript covers them without
-  the false positives), `no-implicit-coercion` stays off as in 11.x, `prefer-const` keeps airbnb's
-  `ignoreReadBeforeAssign`, and `import-x/extensions` skips relative imports of a built `dist/`. See RULES.md.
+  the false positives), `no-implicit-coercion` stays off as in 11.x, and `prefer-const` keeps airbnb's
+  `ignoreReadBeforeAssign`. See RULES.md.
 - `package-lock.json` is committed, for reproducible CI. It doesn't change what consumers install.
 
 ## 11.8.0 - 2026-09-09
