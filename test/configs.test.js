@@ -179,8 +179,13 @@ describe('reactApp preset', () => {
 
   it("skips CRA's service worker and fr-test's coverage, and lets app code read process.env", async () => {
     const eslint = eslintFor(config)
-    for (const file of ['src/serviceWorker.js', 'coverage-cypress/lcov-report/prettify.js', '.nyc_output/out.json']) {
-      // eslint-disable-next-line no-await-in-loop -- three paths, order doesn't matter
+    for (const file of [
+      'src/serviceWorker.js',
+      'coverage-cypress/lcov-report/prettify.js',
+      '.nyc_output/out.json',
+      'reports/from-jest.json',
+    ]) {
+      // eslint-disable-next-line no-await-in-loop -- a few paths, order doesn't matter
       assert.ok(await eslint.isPathIgnored(file), file)
     }
     assert.ok(!(await eslint.isPathIgnored('src/legacy.js')))
