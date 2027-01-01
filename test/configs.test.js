@@ -159,8 +159,8 @@ describe('quality and testSelectors layers', () => {
   })
 
   it('quality is in every preset, a warning by default and an error when strict', async () => {
-    for (const preset of [presets.reactApp, presets.viteApp, presets.nodeService]) {
-      // eslint-disable-next-line no-await-in-loop -- three presets, order doesn't matter
+    for (const preset of [presets.reactApp, presets.viteApp, presets.nodeService, presets.archesService]) {
+      // eslint-disable-next-line no-await-in-loop -- four presets, order doesn't matter
       assert.equal(await severity(preset(), 'src/legacy.js', 'promise/no-nesting'), 1)
       // eslint-disable-next-line no-await-in-loop -- as above
       assert.equal(await severity(preset({ level: 'strict' }), 'src/legacy.js', 'promise/no-nesting'), 2)
@@ -350,6 +350,7 @@ describe('strictness levels', () => {
   const otherPresets = {
     viteApp: (level) => presets.viteApp({ level }),
     nodeService: (level) => presets.nodeService({ level }),
+    archesService: (level) => presets.archesService({ level }),
     reactMonorepo: (level) => presets.reactMonorepo({ root: fixtures, level }),
   }
   for (const [name, preset] of Object.entries(otherPresets)) {

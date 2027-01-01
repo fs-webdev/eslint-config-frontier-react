@@ -74,3 +74,14 @@ export const CRA_IGNORES = ['src/serviceWorker.{js,ts}', 'coverage-*/**', '.nyc_
 // The server side of a Frontier app, which runs in Node on Heroku: the root `index.js` that starts it, `server.js`, and
 // the `lib/` and `bin/` folders beside them. Root-level only: everything under `src/` runs in the browser.
 export const CRA_SERVER_FILES = ['index.{js,mjs,cjs}', 'server.{js,mjs,cjs}', 'lib/**', 'bin/**']
+
+// What an Arches service (made with create-arches-app) has that isn't its own code to lint: the Nextra docs site in
+// `docs/` (a Next app with its own package.json), and in the `src/types/` package it publishes, the JavaScript and
+// declarations `tsc` writes beside the sources and graphql-codegen's schema types.
+export const ARCHES_IGNORES = ['docs/**', 'src/types/*.{js,d.ts}', 'src/types/GraphQLSchemaTypes.ts']
+
+// An Arches service's acceptance suites: a `test/` package of its own, run with Vitest (`*-spec.ts`, Vitest globals).
+export const ARCHES_ACCEPTANCE_FILES = ['test/**']
+
+// node:test suites for CI scripts that run without `npm ci` (such as the blueprint drift check), so not Vitest.
+export const ARCHES_NODE_TEST_FILES = ['scripts/test/**']

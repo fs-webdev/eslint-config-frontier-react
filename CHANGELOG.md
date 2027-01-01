@@ -30,6 +30,9 @@
 - `untyped` layer: lints without type information, for repos that can't afford type-aware linting yet.
 - `reactApp`, `reactMonorepo` and `viteApp` give build and tool files (`*.config.*`, `.storybook/`, `scripts/`,
   `cypress/plugins/`, at any depth) Node globals and allow `console` there.
+- New `archesService()` preset for Arches services made with create-arches-app (tree-arches, memories-arches): the
+  `nodeService` layers, plus Vitest rules for the `test/` acceptance suites, and ignores for the `docs/` Next site and
+  the generated `src/types/` files.
 - `reactApp` treats an app's server files at the root (`index.js`, `server.js`, `lib/`, `bin/`) as Node code too.
 - `testing.js` (`@fs/eslint-config-frontier-react/testing`): helpers for plain-text snapshot tests of a config.
 - Jest and Cypress rules apply only to their own test files instead of every file. New `vitest` layer, the default for `nodeService()`.

@@ -81,6 +81,19 @@ const cases = {
   nodeService: {
     eslint: eslintFor(presets.nodeService()),
   },
+  // Plus the shapes an Arches service has besides its Express code.
+  archesService: {
+    eslint: eslintFor(presets.archesService()),
+    probes: [
+      ...probes,
+      { path: 'test/smoke/health-spec.ts', why: 'A Vitest acceptance suite in its own test/ package.' },
+      { path: 'scripts/test/drift.test.mjs', why: 'A node:test suite for a CI script, not Vitest.' },
+      { path: 'src/types/index.ts', why: 'The source of the published types package.' },
+      { path: 'src/types/index.js', why: 'JavaScript tsc writes beside the types package source.' },
+      { path: 'src/types/GraphQLSchemaTypes.ts', why: 'graphql-codegen output.' },
+      { path: 'docs/app/page.tsx', why: 'The Next docs site.' },
+    ],
+  },
   tooling: {
     eslint: eslintFor(presets.tooling()),
   },
@@ -159,6 +172,19 @@ describe('reactMonorepo globals', () => {
     const [result] = await cases.reactMonorepo.eslint.lintText('export const env = process.env.NODE_ENV\n', {
       filePath: path.join(fixtures, 'packages/widget/src/env.js'),
     })
+    assert.deepEqual(
+      result.messages.filter((message) => message.ruleId === 'no-undef'),
+      []
+    )
+  })
+})
+
+describe('archesService acceptance suites', () => {
+  it('get the Vitest globals the suites turn on with `globals: true`', async () => {
+    const [result] = await cases.archesService.eslint.lintText(
+      "describe('GET /health', () => {\n  it('returns 200', () => {\n    expect(200).toBe(200)\n  })\n})\n",
+      { filePath: path.join(fixtures, 'test/smoke/health-spec.js') }
+    )
     assert.deepEqual(
       result.messages.filter((message) => message.ruleId === 'no-undef'),
       []
