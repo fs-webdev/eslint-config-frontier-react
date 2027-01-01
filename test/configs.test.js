@@ -7,9 +7,9 @@ import { describe, it } from 'node:test'
 import { fileURLToPath } from 'node:url'
 import { ESLint } from 'eslint'
 import { createTypeScriptImportResolver } from 'eslint-import-resolver-typescript'
-import { configs, presets } from '../index.js'
-import storybook from '../configs/storybook.js'
-import { installedPackages } from '../testing.js'
+import { configs, presets } from '@fs/eslint-config-frontier-react'
+import storybook from '@fs/eslint-config-frontier-react/configs/storybook'
+import { installedPackages } from '@fs/eslint-config-frontier-react/testing'
 
 const fixtures = path.join(path.dirname(fileURLToPath(import.meta.url)), 'fixtures')
 // The fixtures have no node_modules: point type info at their tsconfig, and tell the Jest plugin which version a
@@ -179,8 +179,13 @@ describe('reactApp preset', () => {
 
   it("skips CRA's service worker and fr-test's coverage, and lets app code read process.env", async () => {
     const eslint = eslintFor(config)
-    for (const file of ['src/serviceWorker.js', 'coverage-cypress/lcov-report/prettify.js', '.nyc_output/out.json']) {
-      // eslint-disable-next-line no-await-in-loop -- three paths, order doesn't matter
+    for (const file of [
+      'src/serviceWorker.js',
+      'coverage-cypress/lcov-report/prettify.js',
+      '.nyc_output/out.json',
+      'reports/from-jest.json',
+    ]) {
+      // eslint-disable-next-line no-await-in-loop -- a few paths, order doesn't matter
       assert.ok(await eslint.isPathIgnored(file), file)
     }
     assert.ok(!(await eslint.isPathIgnored('src/legacy.js')))

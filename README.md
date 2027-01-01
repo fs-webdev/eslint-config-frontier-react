@@ -2,7 +2,7 @@
 
 Composable [ESLint flat configs](https://eslint.org/docs/latest/use/configure/configuration-files) for FamilySearch
 frontier apps, Node services, GitHub Actions, tests and tooling. Requires ESLint 9.39+ or 10, and Node 22.22.2+ or
-24.15+.
+24.15+. Written in TypeScript and published as JavaScript with declarations, so an `eslint.config.ts` type-checks.
 
 **CRA apps need a matching @fs/react-scripts.** @fs/react-scripts 8.x lints inside webpack with ESLint 8 and
 extends this package's eslintrc files, which 12.0 removes. Apps can move to 12.0 only with an @fs/react-scripts
@@ -42,7 +42,7 @@ Every plugin is a dependency of this package, so a repo installs only `eslint`, 
 Every preset except `tooling` takes `level`:
 
 - `'default'`: adoptable without a cleanup sprint. Rules that catch real bugs are errors; the AI guardrails, the
-  React Compiler checks and the stricter type-checked rules are warnings (`DEFAULT_WARN_RULES` in `levels.js`).
+  React Compiler checks and the stricter type-checked rules are warnings (`DEFAULT_WARN_RULES` in `src/levels.ts`).
   Run CI with `--max-warnings <today's count>` and lower it over time.
 - `'strict'`: errors only. Those rules and every other warning become errors, except `no-warning-comments` and the
   JSDoc rules. Where repos should end up, and what agents need, since a zero exit code is how an
@@ -148,7 +148,7 @@ Run `lint` and `format:check` as separate CI steps (or jobs, so they run in para
 
 `npm test` loads every layer and preset and lints the fixtures in `test/fixtures` with them, so a typo'd rule, a
 plugin that doesn't load, or a rule that crashes on this ESLint version fails CI instead of a consumer's lint run.
-`npm run lint` lints this repo with its own `tooling` preset. Inspect the result of any config with
+`npm run lint` lints this repo with its own `nodeService({ tests: 'none' })` preset. Inspect the result of any config with
 `npx @eslint/config-inspector`.
 
 `package-lock.json` is committed so CI runs the same plugin versions every time, and a plugin update shows up as a

@@ -79,7 +79,7 @@ and `cloneDeep`, since `structuredClone` isn't in every supported browser.
 The `jest` and `cypress` layers start from the same plugin sets as 11.x: jest, jest-dom and testing-library's React
 set, and cypress recommended with the mocha structure rules.
 
-## Guardrails for AI-written code (`configs/guardrails.js`, `configs/typescript-guardrails.js`, react layer)
+## Guardrails for AI-written code (`src/configs/guardrails.ts`, `src/configs/typescript-guardrails.ts`, react layer)
 
 Every source on linting for coding agents (Ultracite's ESLint provider, Factory's "Using linters to direct agents",
 Claude Code's best practices) lands on the same pattern: lint green is the definition of done, so rules must be
@@ -123,7 +123,7 @@ what to use instead (e.g. `date-fns-tz` → `@fs/zion-locale/date-fns`). They ar
 
 Plugin pins for ESLint 9: unicorn `~65` (66+ needs ESLint 10), `@vitest/eslint-plugin` `<1.6.28` (needs TS 6).
 
-## Opt-out for repos that can't type-check (`configs/untyped.js`)
+## Opt-out for repos that can't type-check (`src/configs/untyped.ts`)
 
 | Rule                                                                                                                      | In `untyped` | Why                                                                                                                                                                            |
 | ------------------------------------------------------------------------------------------------------------------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |

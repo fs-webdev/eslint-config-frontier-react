@@ -6,6 +6,8 @@
   `cypress`, `esx`, `json`, `jsdoc`, `node`, `dont-need-lodash`, `noFixRules`, `prettierSetup`) are replaced by
   flat-config layers in `configs/` and presets (`reactApp`, `reactMonorepo`, `viteApp`, `nodeService`, `tooling`).
   See the README.
+- Written in TypeScript and published as JavaScript with declarations, so `eslint.config.ts` files type-check against
+  it.
 - TypeScript 5.x and 6.0 are supported (typescript-eslint 8), so apps can move to TypeScript 6 with this version.
 - `reactApp` keeps the classic JSX transform by default, as CRA apps and zion use; `reactApp({ jsxRuntime:
   'automatic' })` and `viteApp` use the automatic one. `reactMonorepo` checks each package's imports against its own
@@ -18,7 +20,7 @@
 - **Breaking: no more `eslint-config-airbnb`.** The base is `@eslint/js`, typescript-eslint 8 (type-checked),
   eslint-plugin-react, react-hooks 7, jsx-a11y and `import-x`, plus the airbnb rules we kept. Every change is in
   RULES.md.
-- `reactApp` skips CRA's `src/serviceWorker.js` and `fr-test`'s coverage (`coverage-*/`, `.nyc_output/`), and lets
+- `reactApp` skips CRA's `src/serviceWorker.js` and `fr-test`'s coverage (`coverage-*/`, `.nyc_output/`, `reports/`), and lets
   app code read `process.env`, which @fs/react-scripts' webpack defines; `reactMonorepo` lets each package's `src/` read
   it too.
 - Every plugin is now a dependency, so consumers no longer install plugins themselves.

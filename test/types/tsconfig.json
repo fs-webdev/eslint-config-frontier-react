@@ -1,0 +1,12 @@
+{
+  "compilerOptions": {
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "target": "es2022",
+    "strict": true,
+    "noEmit": true,
+    // The testing helpers use node:test, as their callers do.
+    "types": ["node"]
+  },
+  "files": ["eslint.config.ts", "subpaths.ts"]
+}

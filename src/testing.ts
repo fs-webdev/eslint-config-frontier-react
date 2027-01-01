@@ -3,29 +3,54 @@
 // a diff of a full --print-config dump.
 import assert from 'node:assert/strict'
 import path from 'node:path'
+import type { TestContext } from 'node:test'
+import type { ESLint, Linter } from 'eslint'
 import globals from 'globals'
+
+/** The `rules` of a resolved config. */
+export type ResolvedRules = Readonly<Record<string, unknown>> | undefined
+
+/**
+ * The parts of what `ESLint#calculateConfigForFile` returns that these helpers read. Its `language` is the language
+ * object, not its name.
+ */
+export type ResolvedConfig = {
+  language?: { visitorKeys?: Readonly<Record<string, readonly string[]>> }
+  languageOptions?: {
+    globals?: Linter.Globals
+    parser?: { meta?: { name?: string } }
+    [option: string]: unknown
+  }
+}
+
+/** An `import-x/resolver-next` resolver. */
+export type ImportResolver = {
+  name: string
+  interfaceVersion: 3
+  resolve: (source: string) => { found: true; path: string } | { found: false }
+}
 
 const SEVERITIES = ['off', 'warn', 'error']
 
 // Code-point order rather than localeCompare, so the snapshots are the same whatever the machine's locale.
-const byCodePoint = (a, b) => Number(a > b) - Number(a < b)
+const byCodePoint = (a: string, b: string): number => Number(a > b) - Number(a < b)
 
 /**
  * Names the severity of a rule setting.
- * @param {unknown} setting - A severity, or an array of [severity, ...options].
- * @returns {string} `off`, `warn` or `error`.
+ * @param setting - A severity, or an array of [severity, ...options].
+ * @returns `off`, `warn` or `error`.
  */
-export function severity(setting) {
-  const level = Array.isArray(setting) ? setting[0] : setting
+export function severity(setting: unknown): string {
+  const level: unknown = Array.isArray(setting) ? setting[0] : setting
   return typeof level === 'number' ? (SEVERITIES[level] ?? String(level)) : String(level)
 }
 
 /**
  * Lists the enabled rules of a resolved config.
- * @param {Record<string, unknown> | undefined} rules - The `rules` of a resolved config.
- * @returns {Array<[string, unknown]>} Enabled rules and their settings, sorted by name.
+ * @param rules - The `rules` of a resolved config.
+ * @returns Enabled rules and their settings, sorted by name.
  */
-export function enabledRules(rules) {
+export function enabledRules(rules: ResolvedRules): [string, unknown][] {
   return Object.entries(rules ?? {})
     .filter(([, setting]) => severity(setting) !== 'off')
     .sort(([a], [b]) => byCodePoint(a, b))
@@ -33,31 +58,31 @@ export function enabledRules(rules) {
 
 /**
  * Formats the enabled rules of a resolved config.
- * @param {Record<string, unknown> | undefined} rules - The `rules` of a resolved config.
- * @returns {string[]} One `name = severity [options]` line per rule.
+ * @param rules - The `rules` of a resolved config.
+ * @returns One `name = severity [options]` line per rule.
  */
-export function ruleLines(rules) {
+export function ruleLines(rules: ResolvedRules): string[] {
   return enabledRules(rules).map(([name, setting]) => `${name} = ${settingText(setting)}`)
 }
 
 /**
  * Formats a rule setting.
- * @param {unknown} setting - A severity, or an array of [severity, ...options].
- * @returns {string} The severity, followed by the options as JSON if there are any.
+ * @param setting - A severity, or an array of [severity, ...options].
+ * @returns The severity, followed by the options as JSON if there are any.
  */
-export function settingText(setting) {
+export function settingText(setting: unknown): string {
   const options = Array.isArray(setting) ? setting.slice(1) : []
   return `${severity(setting)}${options.length ? ` ${JSON.stringify(options)}` : ''}`
 }
 
 /**
  * Compares the enabled rules of two resolved configs.
- * @param {Record<string, unknown> | undefined} baseRules - The rules of the baseline file.
- * @param {Record<string, unknown> | undefined} rules - The rules of the file being compared.
- * @returns {string[]} Sorted by rule: `+ name = setting` (only here), `- name` (only in the baseline) and
+ * @param baseRules - The rules of the baseline file.
+ * @param rules - The rules of the file being compared.
+ * @returns Sorted by rule: `+ name = setting` (only here), `- name` (only in the baseline) and
  *   `~ name = setting` (both, set differently).
  */
-export function ruleDelta(baseRules, rules) {
+export function ruleDelta(baseRules: ResolvedRules, rules: ResolvedRules): string[] {
   const base = new Map(enabledRules(baseRules).map(([name, setting]) => [name, settingText(setting)]))
   const here = new Map(enabledRules(rules).map(([name, setting]) => [name, settingText(setting)]))
   const names = [...new Set([...base.keys(), ...here.keys()])].sort(byCodePoint)
@@ -68,14 +93,14 @@ export function ruleDelta(baseRules, rules) {
   })
 }
 
-const GLOBAL_SETS = ['browser', 'node', 'jest', 'vitest', 'mocha']
+const GLOBAL_SETS = ['browser', 'node', 'jest', 'vitest', 'mocha'] as const
 
 /**
  * Names the environments whose globals a resolved config defines in full.
- * @param {import('eslint').Linter.Config} config - What `ESLint#calculateConfigForFile` returned.
- * @returns {string} Such as `browser node jest`, or `none`.
+ * @param config - What `ESLint#calculateConfigForFile` returned.
+ * @returns Such as `browser node jest`, or `none`.
  */
-export function globalSets(config) {
+export function globalSets(config: ResolvedConfig): string {
   const defined = config.languageOptions?.globals ?? {}
   const sets = GLOBAL_SETS.filter((set) =>
     Object.keys(globals[set]).every((name) => Object.hasOwn(defined, name) && defined[name] !== 'off')
@@ -85,11 +110,11 @@ export function globalSets(config) {
 
 /**
  * Names what parses a file under a resolved config.
- * @param {import('eslint').Linter.Config} config - What `ESLint#calculateConfigForFile` returned.
- * @returns {string} The parser's name (`espree` by default), or `json` with its language options other than
+ * @param config - What `ESLint#calculateConfigForFile` returned.
+ * @returns The parser's name (`espree` by default), or `json` with its language options other than
  *   `parserOptions` (which only JavaScript parsers read).
  */
-export function languageName(config) {
+export function languageName(config: ResolvedConfig): string {
   const parser = config.languageOptions?.parser?.meta?.name
   if (parser) return parser
   if (!config.language?.visitorKeys?.Document) return 'espree'
@@ -99,11 +124,11 @@ export function languageName(config) {
 
 /**
  * Counts the enabled rules of a resolved config per plugin.
- * @param {Record<string, unknown> | undefined} rules - The `rules` of a resolved config.
- * @returns {string} One line, such as `core=120 import-x=20 react=40`.
+ * @param rules - The `rules` of a resolved config.
+ * @returns One line, such as `core=120 import-x=20 react=40`.
  */
-export function pluginCounts(rules) {
-  const counts = new Map()
+export function pluginCounts(rules: ResolvedRules): string {
+  const counts = new Map<string, number>()
   for (const [name] of enabledRules(rules)) {
     const slash = name.lastIndexOf('/')
     const plugin = slash === -1 ? 'core' : name.slice(0, slash)
@@ -114,11 +139,11 @@ export function pluginCounts(rules) {
 
 /**
  * Formats lint results.
- * @param {import('eslint').ESLint.LintResult[]} results - What `ESLint#lintFiles` returned.
- * @param {string} root - Paths are shown relative to this directory, with `/` on every platform.
- * @returns {string[]} A line per file with problems, each followed by `line:column severity rule` lines.
+ * @param results - What `ESLint#lintFiles` returned.
+ * @param root - Paths are shown relative to this directory, with `/` on every platform.
+ * @returns A line per file with problems, each followed by `line:column severity rule` lines.
  */
-export function lintLines(results, root) {
+export function lintLines(results: ESLint.LintResult[], root: string): string[] {
   return results
     .filter((result) => result.messages.length)
     .map((result) => [
@@ -134,31 +159,37 @@ export function lintLines(results, root) {
 
 /**
  * A snapshot serializer that stores text as is, not as a JSON string: `t.assert.snapshot(text, { serializers: [asText] })`.
- * @param {string} value - The snapshot text.
- * @returns {string} The same text.
+ * @param value - The snapshot text.
+ * @returns The same text.
  */
-export const asText = (value) => value
+export const asText = (value: string): string => value
 
 /**
  * Joins lines into a snapshot block that starts and ends on its own line, so the snapshot file reads cleanly.
- * @param {string[]} lines - The lines of the block.
- * @returns {string} The block.
+ * @param lines - The lines of the block.
+ * @returns The block.
  */
-export const block = (lines) => `\n${lines.join('\n')}\n`
+export const block = (lines: string[]): string => `\n${lines.join('\n')}\n`
 
 // The part of a snapshot line that names what it's about: the rule (after any `+`, `-` or `~` marker), the preset
 // and file of a plugin-count line, or the file, position and rule of a lint message, so a message whose severity
 // changes reads as one change.
-const lineKey = (line) => {
+const lineKey = (line: string): string => {
   const message = /^(\S+ \d+:\d+) (?:off|warn|error) (.+)$/.exec(line)
   return message ? `${message[1]} ${message[2]}` : line.replace(/^[+~-] /, '').split(/ = |: /)[0]
 }
 
-const isCountList = (text) => text.split(' ').every((token) => /^\S+=\d+$/.test(token))
+const isCountList = (text: string): boolean => text.split(' ').every((token) => /^\S+=\d+$/.test(token))
 
 // How a plugin-count line changed, naming only the plugins whose count differs: `jest rules on 20 → 19`.
-function countChanges(saved, now) {
-  const counts = (text) => new Map(text.split(' ').map((token) => token.split('=')))
+function countChanges(saved: string, now: string): string {
+  const counts = (text: string): Map<string, string> =>
+    new Map(
+      text.split(' ').map((token): [string, string] => {
+        const [plugin, count] = token.split('=')
+        return [plugin, count]
+      })
+    )
   const [before, after] = [counts(saved), counts(now)]
   return [...new Set([...before.keys(), ...after.keys()])]
     .filter((plugin) => before.get(plugin) !== after.get(plugin))
@@ -168,7 +199,7 @@ function countChanges(saved, now) {
 
 // Puts the file header in front of each indented line under it (lint results list messages under their file), so a
 // changed message says which file it's in.
-function withHeaders(lines) {
+function withHeaders(lines: string[]): string[] {
   let header = ''
   return lines.map((line) => {
     if (!/^\s/.test(line)) {
@@ -180,7 +211,7 @@ function withHeaders(lines) {
 }
 
 // A rule line without its `+`, `-` or `~` marker: just the rule and its setting, with `-` (turned off) as `= off`.
-function inWords(line) {
+function inWords(line: string): string {
   const marker = /^([+~-]) /.exec(line)?.[1]
   if (!marker) return line
   return marker === '-' ? `${line.slice(2)} = off` : line.slice(2)
@@ -189,11 +220,11 @@ function inWords(line) {
 /**
  * Lists the lines that differ between a saved snapshot and the current output, pairing lines about the same rule or
  * file so a changed line reads as one entry instead of a removal and an addition.
- * @param {string} saved - The saved snapshot.
- * @param {string} now - The current output.
- * @returns {string[]} One line per change.
+ * @param saved - The saved snapshot.
+ * @param now - The current output.
+ * @returns One line per change.
  */
-export function snapshotChanges(saved, now) {
+export function snapshotChanges(saved: string, now: string): string[] {
   const [savedLines, nowLines] = [saved, now].map((text) => withHeaders(text.split('\n').filter(Boolean)))
   const gone = savedLines.filter((line) => !nowLines.includes(line))
   const added = nowLines.filter((line) => !savedLines.includes(line))
@@ -214,18 +245,18 @@ export function snapshotChanges(saved, now) {
 /**
  * Compares lines with the saved snapshot. On a mismatch it fails with only the lines that changed, instead of
  * node:test's dump of the whole saved and current text.
- * @param {import('node:test').TestContext} t - The test context.
- * @param {string[]} lines - The lines to snapshot.
- * @param {string} [file] - Save the snapshot to this file of its own instead of the test file's `.snapshot`.
+ * @param t - The test context.
+ * @param lines - The lines to snapshot.
+ * @param file - Save the snapshot to this file of its own instead of the test file's `.snapshot`.
  */
-export function assertSnapshot(t, lines, file) {
+export function assertSnapshot(t: TestContext, lines: string[], file?: string): void {
   try {
     if (file) t.assert.fileSnapshot(`${lines.join('\n')}\n`, file, { serializers: [asText] })
     else t.assert.snapshot(block(lines), { serializers: [asText] })
   } catch (error) {
     if (!(error instanceof assert.AssertionError)) throw error
     const changes = snapshotChanges(String(error.expected), String(error.actual))
-    const mismatch = new Error()
+    const mismatch = new Error('differs from the saved snapshot')
     mismatch.name = 'SnapshotChanged'
     mismatch.stack = [
       'SnapshotChanged: differs from the saved snapshot',
@@ -240,14 +271,14 @@ export function assertSnapshot(t, lines, file) {
  * An import resolver for fixtures that have no node_modules. It resolves the named packages to an install location
  * outside the fixtures, so import rules treat them as installed external packages. Nothing reads those files.
  * Put it first in `import-x/resolver-next`, ahead of the repo's own resolver.
- * @param {string[]} names - The packages the fixtures import.
- * @returns {object} An `import-x/resolver-next` resolver.
+ * @param names - The packages the fixtures import.
+ * @returns An `import-x/resolver-next` resolver.
  */
-export function installedPackages(names) {
+export function installedPackages(names: string[]): ImportResolver {
   return {
     name: 'installed-packages',
     interfaceVersion: 3,
-    resolve: (source) =>
+    resolve: (source: string) =>
       names.includes(source)
         ? {
             found: true,

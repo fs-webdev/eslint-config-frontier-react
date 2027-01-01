@@ -1,10 +1,11 @@
 // RULES.md says why each rule is set.
+import type { Linter } from 'eslint'
 import js from '@eslint/js'
 import comments from '@eslint-community/eslint-plugin-eslint-comments/configs'
 import { importX } from 'eslint-plugin-import-x'
 import { createTypeScriptImportResolver } from 'eslint-import-resolver-typescript'
-import { CODE_FILES, DEFAULT_IGNORES, DEV_FILES } from '../files.js'
-import { withPluginsEverywhere } from '../utils.js'
+import { CODE_FILES, DEFAULT_IGNORES, DEV_FILES } from '../files.ts'
+import { withPluginsEverywhere } from '../utils.ts'
 
 /**
  * The syntax `no-restricted-syntax` bans in every file. Exported so a layer that adds its own selectors keeps these:
@@ -24,7 +25,7 @@ export const restrictedGlobals = [
   { name: 'isFinite', message: 'Use Number.isFinite instead.' },
 ]
 
-const bestPractice = {
+const bestPractice: Linter.RulesRecord = {
   'array-callback-return': ['error', { allowImplicit: true }],
   'block-scoped-var': 'error',
   'default-case': ['error', { commentPattern: '^no default$' }],
@@ -71,7 +72,7 @@ const bestPractice = {
   yoda: 'error',
 }
 
-const possibleErrors = {
+const possibleErrors: Linter.RulesRecord = {
   'no-await-in-loop': 'error',
   'no-console': ['warn', { allow: ['error', 'trace', 'time'] }],
   'no-promise-executor-return': 'error',
@@ -80,7 +81,7 @@ const possibleErrors = {
   'no-warning-comments': ['warn', { terms: ['FIXME', 'TODO', 'HACK'], location: 'anywhere' }],
 }
 
-const style = {
+const style: Linter.RulesRecord = {
   'func-names': ['warn', 'as-needed'],
   'new-cap': ['error', { newIsCap: true, capIsNew: false }],
   'no-bitwise': 'error',
@@ -95,7 +96,7 @@ const style = {
   'prefer-object-spread': 'error',
 }
 
-const variablesAndEs6 = {
+const variablesAndEs6: Linter.RulesRecord = {
   'no-label-var': 'error',
   'no-shadow': 'error',
   'no-undef-init': 'error',
@@ -124,7 +125,7 @@ const variablesAndEs6 = {
   'symbol-description': 'error',
 }
 
-const imports = {
+const imports: Linter.RulesRecord = {
   'import-x/no-named-as-default': 'off',
   'import-x/no-named-as-default-member': 'off',
   'import-x/named': 'off',
@@ -152,45 +153,43 @@ const imports = {
  * The environment-agnostic base every other layer builds on: ESLint's recommended rules, the extra bug-catching rules
  * in RULES.md, import hygiene, and eslint-comments. Formatting rules are absent on purpose; Prettier owns formatting.
  */
-const baseConfig = /** @type {import('eslint').Linter.Config[]} */ (
-  withPluginsEverywhere('fs/base', [
-    { name: 'fs/base/ignores', ignores: DEFAULT_IGNORES },
-    {
-      name: 'fs/base/language',
-      files: CODE_FILES,
-      languageOptions: { ecmaVersion: 'latest', sourceType: 'module' },
-      linterOptions: { reportUnusedDisableDirectives: 'error' },
+const baseConfig: Linter.Config[] = withPluginsEverywhere('fs/base', [
+  { name: 'fs/base/ignores', ignores: DEFAULT_IGNORES },
+  {
+    name: 'fs/base/language',
+    files: CODE_FILES,
+    languageOptions: { ecmaVersion: 'latest', sourceType: 'module' },
+    linterOptions: { reportUnusedDisableDirectives: 'error' },
+  },
+  { ...js.configs.recommended, name: 'fs/base/eslint-recommended', files: CODE_FILES },
+  { ...importX.flatConfigs.recommended, name: 'fs/base/import-recommended', files: CODE_FILES },
+  {
+    name: 'fs/base/import-resolver',
+    files: CODE_FILES,
+    settings: {
+      'import-x/resolver-next': [createTypeScriptImportResolver({ alwaysTryTypes: true })],
     },
-    { ...js.configs.recommended, name: 'fs/base/eslint-recommended', files: CODE_FILES },
-    { ...importX.flatConfigs.recommended, name: 'fs/base/import-recommended', files: CODE_FILES },
-    {
-      name: 'fs/base/import-resolver',
-      files: CODE_FILES,
-      settings: {
-        'import-x/resolver-next': [createTypeScriptImportResolver({ alwaysTryTypes: true })],
-      },
+  },
+  { ...comments.recommended, name: 'fs/base/eslint-comments', files: CODE_FILES },
+  {
+    name: 'fs/base/rules',
+    files: CODE_FILES,
+    rules: {
+      ...bestPractice,
+      ...possibleErrors,
+      ...style,
+      ...variablesAndEs6,
+      ...imports,
+      // A whole-file disable at the top of a script needs no closing enable; a mid-file disable must still be paired.
+      '@eslint-community/eslint-comments/disable-enable-pair': ['error', { allowWholeFile: true }],
+      '@eslint-community/eslint-comments/require-description': 'error',
     },
-    { ...comments.recommended, name: 'fs/base/eslint-comments', files: CODE_FILES },
-    {
-      name: 'fs/base/rules',
-      files: CODE_FILES,
-      rules: {
-        ...bestPractice,
-        ...possibleErrors,
-        ...style,
-        ...variablesAndEs6,
-        ...imports,
-        // A whole-file disable at the top of a script needs no closing enable; a mid-file disable must still be paired.
-        '@eslint-community/eslint-comments/disable-enable-pair': ['error', { allowWholeFile: true }],
-        '@eslint-community/eslint-comments/require-description': 'error',
-      },
-    },
-    {
-      name: 'fs/base/commonjs',
-      files: ['**/*.cjs'],
-      languageOptions: { sourceType: 'commonjs' },
-    },
-  ])
-)
+  },
+  {
+    name: 'fs/base/commonjs',
+    files: ['**/*.cjs'],
+    languageOptions: { sourceType: 'commonjs' },
+  },
+])
 
 export default baseConfig

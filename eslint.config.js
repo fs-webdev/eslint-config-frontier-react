@@ -1,5 +1,10 @@
-// This repo lints itself with its own tooling preset, plus JSDoc checks for the exported helpers.
+// This repo lints itself with its own nodeService preset (TypeScript source in src/, JavaScript tests and scripts),
+// plus JSDoc checks for the JavaScript files.
 import { defineConfig } from 'eslint/config'
-import { configs, presets } from './index.js'
+import { configs, presets } from './src/index.ts'
 
-export default defineConfig([{ ignores: ['test/fixtures/**'] }, ...presets.tooling(), ...configs.jsdoc])
+export default defineConfig([
+  { ignores: ['test/fixtures/**'] },
+  ...presets.nodeService({ tests: 'none' }),
+  ...configs.jsdoc,
+])

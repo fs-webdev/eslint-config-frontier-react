@@ -1,0 +1,12 @@
+{
+  // Emits dist/ (JavaScript and declarations) from src/: `npm run build`, which `prepare` runs, so git installs build it.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "allowImportingTsExtensions": false,
+    "declaration": true,
+    "rootDir": "src",
+    "outDir": "dist"
+  },
+  "include": ["src"]
+}

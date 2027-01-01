@@ -1,6 +1,20 @@
 import { readdirSync } from 'node:fs'
 import path from 'node:path'
-import { DEV_FILES } from '../files.js'
+import type { Linter } from 'eslint'
+import { DEV_FILES } from '../files.ts'
+
+/** Where a monorepo's packages are: see `monorepoPackages`. */
+export type MonorepoOptions = {
+  /** The monorepo root, usually `import.meta.dirname` in eslint.config.mjs. */
+  root: string
+  /** The directory holding the packages, relative to `root`. Default `packages`. */
+  packagesDir?: string
+  /**
+   * More dev-only globs per package name, relative to the package (test helpers with names the shared globs don't
+   * match).
+   */
+  extraDevFiles?: Record<string, string[]>
+}
 
 /**
  * Per-package dependency checks for a monorepo (nx, lerna or npm workspaces), such as zion: each package's code may
@@ -9,14 +23,14 @@ import { DEV_FILES } from '../files.js'
  * that its own package.json is missing.
  *
  * Builds one config per package directory.
- * @param {object} options - Where the packages are.
- * @param {string} options.root - The monorepo root, usually `import.meta.dirname` in eslint.config.mjs.
- * @param {string} [options.packagesDir] - The directory holding the packages, relative to `root`.
- * @param {Record<string, string[]>} [options.extraDevFiles] - More dev-only globs per package name, relative to the
- *   package (test helpers with names the shared globs don't match).
- * @returns {import('eslint').Linter.Config[]} One config for each package's code and one for its dev-only files.
+ * @param options - Where the packages are.
+ * @returns One config for each package's code and one for its dev-only files.
  */
-export default function monorepoPackages({ root, packagesDir = 'packages', extraDevFiles = {} }) {
+export default function monorepoPackages({
+  root,
+  packagesDir = 'packages',
+  extraDevFiles = {},
+}: MonorepoOptions): Linter.Config[] {
   const names = readdirSync(path.join(root, packagesDir), { withFileTypes: true })
     .filter((entry) => entry.isDirectory())
     .map((entry) => entry.name)
