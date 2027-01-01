@@ -352,6 +352,7 @@ describe('strictness levels', () => {
     nodeService: (level) => presets.nodeService({ level }),
     archesService: (level) => presets.archesService({ level }),
     reactMonorepo: (level) => presets.reactMonorepo({ root: fixtures, level }),
+    archesMonorepo: (level) => presets.archesMonorepo({ root: fixtures, level }),
   }
   for (const [name, preset] of Object.entries(otherPresets)) {
     it(`passes the level through in ${name}`, async () => {

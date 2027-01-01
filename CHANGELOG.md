@@ -33,6 +33,8 @@
 - New `archesService()` preset for Arches services made with create-arches-app (tree-arches, memories-arches): the
   `nodeService` layers, plus Vitest rules for the `test/` acceptance suites, and ignores for the `docs/` Next site and
   the generated `src/types/` files.
+- New `archesMonorepo({ root })` preset for the Arches framework monorepo: the `nodeService` layers, React rules and
+  browser globals on its client code only, and a dependency check per package.
 - `reactApp` treats an app's server files at the root (`index.js`, `server.js`, `lib/`, `bin/`) as Node code too.
 - `testing.js` (`@fs/eslint-config-frontier-react/testing`): helpers for plain-text snapshot tests of a config.
 - Jest and Cypress rules apply only to their own test files instead of every file. New `vitest` layer, the default for `nodeService()`.

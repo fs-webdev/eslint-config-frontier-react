@@ -21,11 +21,14 @@ import typescriptGuardrails from './configs/typescript-guardrails.ts'
 import vitest from './configs/vitest.ts'
 import {
   ARCHES_ACCEPTANCE_FILES,
+  ARCHES_CLIENT_FILES,
   ARCHES_IGNORES,
+  ARCHES_MONOREPO_IGNORES,
   ARCHES_NODE_TEST_FILES,
   CODE_FILES,
   CRA_IGNORES,
   CRA_SERVER_FILES,
+  JSX_FILES,
   NODE_TOOLING_FILES,
 } from './files.ts'
 import { atLevel, type Level } from './levels.ts'
@@ -81,6 +84,19 @@ export type ArchesServiceOptions = {
    * `test/**`, the `test/` package create-arches-app sets up (`*-spec.ts`).
    */
   acceptanceTests?: string[]
+  /** The strictness level. Default `'default'`. */
+  level?: Level
+}
+
+/**
+ * Options for `archesMonorepo`: where the packages are, as in `monorepoPackages`, and which files run in the browser.
+ */
+export type ArchesMonorepoOptions = MonorepoOptions & {
+  /**
+   * Globs, besides the JSX files, for code that runs in the browser: it gets the React rules and browser globals.
+   * Default `ARCHES_CLIENT_FILES`.
+   */
+  clientFiles?: string[]
   /** The strictness level. Default `'default'`. */
   level?: Level
 }
@@ -275,6 +291,42 @@ export function archesService({
       ...guardrails,
       ...quality,
       ...typescriptGuardrails,
+      ...prettier,
+    ],
+    level
+  )
+}
+
+/**
+ * The Arches framework monorepo (fs-webdev/arches): npm workspaces of Node packages written for NodeNext (imports keep
+ * their `.js` extensions), tested with Vitest, with a few React client entry points and a Next docs site at the root.
+ * The `nodeService` layers everywhere, the React rules (automatic JSX) and browser globals on the JSX files and client
+ * code only, and a no-extraneous-dependencies check per package against that package's own package.json.
+ * @param options - `root` is the monorepo root (`import.meta.dirname`); `packagesDir` and `extraDevFiles` as in
+ *   `monorepoPackages`; the client-code globs and the strictness level.
+ * @returns The preset.
+ */
+export function archesMonorepo({
+  clientFiles = ARCHES_CLIENT_FILES,
+  level = 'default',
+  ...packageOptions
+}: ArchesMonorepoOptions): Linter.Config[] {
+  const reactFiles = [...JSX_FILES, ...clientFiles]
+  return atLevel(
+    [
+      { name: 'fs/arches-monorepo/ignores', ignores: ARCHES_MONOREPO_IGNORES },
+      ...base,
+      ...node,
+      ...typescript,
+      ...scope([...react, ...automaticJsx], { files: reactFiles }),
+      // The browser layer's extensionless imports are for webpack; these files are built by tsup and Next, like the rest.
+      { name: 'fs/arches-monorepo/client', files: reactFiles, languageOptions: { globals: { ...globals.browser } } },
+      ...vitest,
+      ...json,
+      ...guardrails,
+      ...quality,
+      ...typescriptGuardrails,
+      ...monorepoPackages(packageOptions),
       ...prettier,
     ],
     level
