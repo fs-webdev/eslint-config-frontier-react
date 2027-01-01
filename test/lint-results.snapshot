@@ -22,3 +22,5 @@ src/legacy.js
   2:3 error no-var
   3:13 error eqeqeq
   3:21 warn no-console
+test/login.spec.js
+  7:11 error wdio/no-pause

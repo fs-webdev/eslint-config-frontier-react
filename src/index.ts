@@ -21,7 +21,9 @@ import lodash from './configs/lodash.ts'
 import monorepoPackages from './configs/monorepo.ts'
 import node from './configs/node.ts'
 import prettier from './configs/prettier.ts'
+import quality from './configs/quality.ts'
 import react, { jsxRuntime } from './configs/react.ts'
+import testSelectors from './configs/test-selectors.ts'
 import typescript from './configs/typescript.ts'
 import typescriptGuardrails from './configs/typescript-guardrails.ts'
 import untyped from './configs/untyped.ts'
@@ -43,7 +45,9 @@ export type LayerName =
   | 'lodash'
   | 'node'
   | 'prettier'
+  | 'quality'
   | 'react'
+  | 'testSelectors'
   | 'typescript'
   | 'typescriptGuardrails'
   | 'untyped'
@@ -64,7 +68,9 @@ export const configs: Record<LayerName, Linter.Config[]> = {
   lodash,
   node,
   prettier,
+  quality,
   react,
+  testSelectors,
   typescript,
   typescriptGuardrails,
   untyped,

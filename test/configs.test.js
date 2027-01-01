@@ -9,6 +9,7 @@ import { ESLint } from 'eslint'
 import { createTypeScriptImportResolver } from 'eslint-import-resolver-typescript'
 import { configs, presets } from '@fs/eslint-config-frontier-react'
 import storybook from '@fs/eslint-config-frontier-react/configs/storybook'
+import wdio, { wdioFor } from '@fs/eslint-config-frontier-react/configs/wdio'
 import { installedPackages } from '@fs/eslint-config-frontier-react/testing'
 
 const fixtures = path.join(path.dirname(fileURLToPath(import.meta.url)), 'fixtures')
@@ -63,6 +64,8 @@ describe('every layer resolves on its own', () => {
     json: 'package.json',
     jsxRuntime: 'src/Greeting.tsx',
     prettier: 'src/legacy.js',
+    quality: 'src/legacy.js',
+    testSelectors: 'src/Greeting.tsx',
     untyped: 'src/Greeting.tsx',
   }
   for (const [name, layer] of Object.entries(configs)) {
@@ -87,12 +90,94 @@ describe('storybook layer', () => {
   it("checks Storybook's main config for addons that aren't installed", async () => {
     assert.ok((await enabledRules(config, '.storybook/main.js')).includes('storybook/no-uninstalled-addons'))
   })
+  it('swaps await-expect for the type-aware no-floating-promise in TypeScript suites, unless untyped', async () => {
+    const tsSuite = 'test/login.spec.ts'
+    const typed = await enabledRules([...presets.reactApp({ acceptanceTests: ['test/**'] }), ...wdio], tsSuite)
+    assert.ok(typed.includes('wdio/no-floating-promise'))
+    assert.ok(!typed.includes('wdio/await-expect'))
+    const untyped = await enabledRules(
+      [
+        ...presets.reactApp({ acceptanceTests: ['test/**'] }),
+        ...wdioFor(['test/**'], { typed: false }),
+        ...configs.untyped,
+      ],
+      tsSuite
+    )
+    assert.ok(untyped.includes('wdio/await-expect'))
+    assert.ok(!untyped.includes('wdio/no-floating-promise'))
+  })
+
   it('stays out of the presets, since its plugin is an optional peer', async () => {
     assert.ok(
       !(await enabledRules(presets.reactApp(), 'src/Greeting.stories.tsx')).some((rule) =>
         rule.startsWith('storybook/')
       )
     )
+  })
+})
+
+describe('wdio layer', () => {
+  const suite = 'test/login.spec.js'
+  const config = [...presets.reactApp({ acceptanceTests: ['test/**'] }), ...wdio]
+
+  it('lints WebdriverIO suites with the WDIO, mocha and chai rules', async () => {
+    const reported = await lint(config, suite)
+    assert.ok(reported.has('wdio/no-pause'))
+    const rules = await enabledRules(config, suite)
+    for (const rule of ['mocha/no-exclusive-tests', 'chai-friendly/no-unused-expressions']) {
+      assert.ok(rules.includes(rule), rule)
+    }
+    assert.ok(!rules.includes('import-x/extensions'), 'suites are ES modules, which need extensions')
+  })
+
+  it("keeps reactApp's Cypress and Jest layers off the suites given as acceptanceTests", async () => {
+    const isTestRule = (rule) => rule.startsWith('cypress/') || rule.startsWith('jest/')
+    assert.ok((await enabledRules(presets.reactApp(), suite)).some(isTestRule), '*.spec.* is Cypress without it')
+    assert.ok(!(await enabledRules(config, suite)).some(isTestRule))
+  })
+
+  it('covers other folders with wdioFor', async () => {
+    const rules = await enabledRules([...configs.base, ...wdioFor(['ui-tests/**'])], 'ui-tests/login.js')
+    assert.ok(rules.includes('wdio/no-pause'))
+  })
+
+  it('stays out of the presets, since its plugin is an optional peer', async () => {
+    assert.ok(!(await enabledRules(presets.reactApp(), suite)).some((rule) => rule.startsWith('wdio/')))
+  })
+})
+
+describe('quality and testSelectors layers', () => {
+  const severity = async (config, file, rule) => {
+    const setting = (await eslintFor(config).calculateConfigForFile(file)).rules?.[rule]
+    return Array.isArray(setting) ? setting[0] : setting
+  }
+
+  it("relaxes no-duplicate-string in Jest's __fixtures__ folders", async () => {
+    const config = presets.reactApp({ level: 'strict' })
+    assert.equal(await severity(config, 'src/legacy.js', 'sonarjs/no-duplicate-string'), 2)
+    assert.equal(await severity(config, 'packages/a/src/__fixtures__/person.js', 'sonarjs/no-duplicate-string'), 0)
+  })
+
+  it('quality is in every preset, a warning by default and an error when strict', async () => {
+    for (const preset of [presets.reactApp, presets.viteApp, presets.nodeService]) {
+      // eslint-disable-next-line no-await-in-loop -- three presets, order doesn't matter
+      assert.equal(await severity(preset(), 'src/legacy.js', 'promise/no-nesting'), 1)
+      // eslint-disable-next-line no-await-in-loop -- as above
+      assert.equal(await severity(preset({ level: 'strict' }), 'src/legacy.js', 'promise/no-nesting'), 2)
+    }
+  })
+
+  it('quality relaxes repeated strings and uncaught promises in tests', async () => {
+    const config = presets.reactApp()
+    assert.equal(await severity(config, 'src/Greeting.test.tsx', 'sonarjs/no-duplicate-string'), 0)
+    assert.equal(await severity(config, 'src/Greeting.test.tsx', 'promise/catch-or-return'), 0)
+  })
+
+  it('testSelectors asks interactive elements for a data-testid, outside tests and stories', async () => {
+    const config = [...presets.reactApp(), ...configs.testSelectors]
+    assert.ok((await lint(config, 'src/Greeting.tsx')).has('test-selectors/button'))
+    assert.equal(await severity(config, 'src/Greeting.test.tsx', 'test-selectors/button'), undefined)
+    assert.equal(await severity(presets.reactApp(), 'src/Greeting.tsx', 'test-selectors/button'), undefined)
   })
 })
 

@@ -19,6 +19,8 @@ import { fileURLToPath } from 'node:url'
 import { ESLint } from 'eslint'
 import { createTypeScriptImportResolver } from 'eslint-import-resolver-typescript'
 import { configs, presets } from '@fs/eslint-config-frontier-react'
+import wdio from '@fs/eslint-config-frontier-react/configs/wdio'
+import { WDIO_FILES } from '@fs/eslint-config-frontier-react/files'
 import {
   assertSnapshot,
   globalSets,
@@ -40,7 +42,7 @@ const consumerSettings = {
     jest: { version: 30 },
     react: { version: '18.3.1' },
     'import-x/resolver-next': [
-      installedPackages(['react', '@testing-library/react']),
+      installedPackages(['react', '@testing-library/react', 'chai']),
       createTypeScriptImportResolver({ alwaysTryTypes: true }),
     ],
   },
@@ -144,7 +146,8 @@ describe('reactApp lint results', () => {
   })
 
   it('fixtures', async (t) => {
-    const results = await cases.reactApp.eslint.lintFiles(['.'])
+    // With the WDIO layer for the suite under test/, as a repo with acceptance tests composes it.
+    const results = await eslintFor([...presets.reactApp({ acceptanceTests: WDIO_FILES }), ...wdio]).lintFiles(['.'])
     const fatal = results.flatMap((result) => result.messages.filter((message) => message.fatal || !message.ruleId))
     assert.deepEqual(fatal, [], 'every fixture lints without a crash or parse error')
     assertSnapshot(t, lintLines(results, fixtures), path.join(import.meta.dirname, 'lint-results.snapshot'))
